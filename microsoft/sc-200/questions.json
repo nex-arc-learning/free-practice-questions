@@ -1,0 +1,359 @@
+{
+  "provider": "microsoft",
+  "exam": "SC-200",
+  "title": "Security Ops Analyst Associate",
+  "url": "https://nex-arc-learning.com/microsoft/sc-200",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "f2e37a95",
+      "number": 1,
+      "question": "Your company uses Microsoft Purview Insider Risk Management. Investigators finished reviewing Case7 and found that User11 shared a pricing sheet by mistake. The legal team doesn't need to review the case, but the IT service management team requires a ticket record for every insider risk case in the company's ServiceNow instance. The recommended flows are available. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Run the ServiceNow Automate flow",
+          "explanation": "On the case action toolbar, you select Automate to run a Power Automate flow. A recommended flow creates a record for an Insider Risk Management case in ServiceNow, and flows can share case information with other applications. References: https://learn.microsoft.com/en-us/purview/insider-risk-management-cases and https://learn.microsoft.com/en-us/purview/insider-risk-management-settings",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Add the ITSM team as Case7 contributors",
+          "explanation": "Contributors are reviewers who get temporary access to the case. Adding them doesn't create a ServiceNow record. Reference: https://learn.microsoft.com/en-us/purview/insider-risk-management-cases",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Send User11 an email reminder notice",
+          "explanation": "An email notice is sent to the user associated with the case, for example to point them to training. It doesn't create a ticket record. References: https://learn.microsoft.com/en-us/purview/insider-risk-management-notices and https://learn.microsoft.com/en-us/purview/insider-risk-management-cases",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Escalate Case7 for legal investigation",
+          "explanation": "Escalation is for when you need extra legal review for the user's risk activity, and it opens a new eDiscovery (Premium) case. References: https://learn.microsoft.com/en-us/purview/insider-risk-management-cases and https://learn.microsoft.com/en-us/purview/edisc",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Respond to security incidents"
+    },
+    {
+      "id": "e33ce810",
+      "number": 2,
+      "question": "You have devices onboarded to Microsoft Defender for Endpoint. You need accounts with more than 20 failed logons in DeviceLogonEvents during the past day. A teammate wrote: DeviceLogonEvents | where Timestamp > ago(1d) and ActionType == \"LogonFailed\" | where count() > 20 | summarize by AccountName. The query fails before it returns any results. How should you fix the query?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use take 20 after sorting by count.",
+          "explanation": "Incorrect. take returns a fixed number of rows rather than the groups above a threshold. It also needs a count that summarize must create first. References: https://learn.microsoft.com/en-us/kusto/query/take-operator and https://learn.microsoft.com/en-us/kusto/query/summarize-operator",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Summarize by DeviceName, then filter it.",
+          "explanation": "Incorrect. The grouping columns determine what the count represents. Grouping by DeviceName counts failures per device, not per account. Reference: https://learn.microsoft.com/en-us/kusto/query/summarize-operator",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Filter count() > 20, then summarize.",
+          "explanation": "Incorrect. This is the current order. An aggregate count doesn't exist in the individual event rows before summarize creates it. Reference: https://learn.microsoft.com/en-us/kusto/query/summarize-operator",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Summarize, then filter the count.",
+          "explanation": "Correct. The count is created by the summarize operator, so it doesn't exist in the source event rows. Use summarize FailedCount = count() by AccountName, and then apply where FailedCount > 20 to the resulting groups. References: https://learn.microsoft.com/en-us/kusto/query/summarize-operator and https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-query-language and https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicelogonevents-table",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Perform threat hunting"
+    },
+    {
+      "id": "0db2c3db",
+      "number": 3,
+      "question": "You have a Microsoft Sentinel workspace. A firewall named FW1 sends CEF messages to a Linux forwarder named VM1 that runs both CEF via AMA and Syslog via AMA, and FW1 events are duplicated across CommonSecurityLog and Syslog. FW1 supports choosing its target facility. You need to remove the duplicates. The solution must avoid adding KQL processing to the data collection rules (DCRs). What should you do first?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Upgrade the AMA on VM1.",
+          "explanation": "Agent upgrades change how ProcessName identifies CEF headers, but they do not stop two DCRs from collecting the same facility. Reference: https://learn.microsoft.com/en-us/azure/sentinel/cef-syslog-ama-overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Add a Syslog transformation.",
+          "explanation": "An ingestion-time transformation is the documented option when the facility cannot change, and it adds the KQL processing that the requirement rules out. References: https://learn.microsoft.com/en-us/azure/sentinel/cef-syslog-ama-overview and https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/data-collection-rule-overview",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Change FW1's CEF facility.",
+          "explanation": "When the source supports it, the documented fix is to send CEF on a facility that the Syslog DCR does not collect and to configure each DCR with only its relevant facility, which needs no transformation. Reference: https://learn.microsoft.com/en-us/azure/sentinel/cef-syslog-ama-overview",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Create a second workspace for FW1.",
+          "explanation": "A separate workspace splits the data but still ingests FW1 twice if both DCRs collect its facility. Reference: https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/data-collection-rule-overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Manage a security operations environment"
+    },
+    {
+      "id": "655c3876",
+      "number": 4,
+      "question": "Your company uses Microsoft Defender XDR. A SOC manager wants to assess how promptly the team responds to alerts associated with a specific tracked threat, ideally seeing alerts resolved within a few days. You need to show the manager a chart in the threat analytics report that plots related active and resolved alerts over time. Which chart should you use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Related incidents chart",
+          "explanation": "Incorrect. Related incidents shows the number of active alerts, the active incidents they belong to, and their severity. It doesn't plot resolution over time. Reference: https://learn.microsoft.com/en-us/defender-xdr/threat-analytics",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The Alerts over time chart",
+          "explanation": "Correct. The Alerts over time chart shows the number of related Active and Resolved alerts over time. The number of resolved alerts indicates how quickly the organization responds to alerts associated with the threat. References: https://learn.microsoft.com/en-us/defender-xdr/threat-analytics and https://learn.microsoft.com/en-us/defender-xdr/incidents-overview",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "The Recommended actions chart",
+          "explanation": "Incorrect. Recommended actions shows the action status or points for Secure Score-tracked mitigations. It doesn't track alert resolution. References: https://learn.microsoft.com/en-us/defender-xdr/threat-analytics and https://learn.microsoft.com/en-us/defender-xdr/microsoft-secure-score",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The Endpoints exposure chart",
+          "explanation": "Incorrect. Endpoints exposure shows the number of vulnerable devices. It measures weaknesses, not alert resolution. References: https://learn.microsoft.com/en-us/defender-xdr/threat-analytics and https://learn.microsoft.com/en-us/defender-vulnerability-management/defender-vulnerability-management",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Perform threat hunting"
+    },
+    {
+      "id": "f8d978dd",
+      "number": 5,
+      "question": "You have an Azure subscription that uses Microsoft Defender for Cloud. You are creating a suppression rule for an alert type that a benign backup tool triggers on VM9. The same alert type on any other virtual machine in the subscription must still appear as an active alert. You need to configure the suppression rule to meet the requirement. What should you configure in the rule?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set the rule expiration",
+          "explanation": "An expiration date controls how long the rule runs. It doesn't limit which resources the rule matches. Reference: https://learn.microsoft.com/en-us/azure/defender-for-cloud/alerts-suppression-rules",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Apply the rule to the subscription",
+          "explanation": "The rule already applies at the subscription scope, which would include every machine unless an entity condition narrows it. References: https://learn.microsoft.com/en-us/azure/defender-for-cloud/alerts-suppression-rules and https://learn.microsoft.com/en-us/azure/defender-for-cloud/manage-respond-alerts",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Add an entity condition for VM9",
+          "explanation": "When you create a suppression rule, you can add entity conditions to limit the rule to specific resources or entity values, so other machines still generate active alerts. Reference: https://learn.microsoft.com/en-us/azure/defender-for-cloud/alerts-suppression-rules",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Select All alert types",
+          "explanation": "Selecting All applies the rule to every alert type, which broadens suppression instead of limiting it to VM9. References: https://learn.microsoft.com/en-us/azure/defender-for-cloud/alerts-suppression-rules and https://learn.microsoft.com/en-us/azure/defender-for-cloud/alerts-reference",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Respond to security incidents"
+    },
+    {
+      "id": "d099a1e1",
+      "number": 6,
+      "question": "Your company has a Microsoft Sentinel workspace onboarded to the Microsoft Defender portal. You are creating a custom detection rule whose query joins the EmailEvents table from Microsoft Defender for Office 365 with a custom Sentinel table named PartnerDomains_CL. The rule must meet the following requirements: - Keep the join with EmailEvents. - Run at least once every six hours. - Run as few times per day as possible. Which frequency should you select?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Every 3 hours",
+          "explanation": "Correct. Custom frequency is available only if the rule is based only on data that is ingested to Microsoft Sentinel. EmailEvents contains events about the processing of emails on Microsoft Defender for Office 365, so the rule uses the fixed choices: every 24 hours, every 12 hours, every 3 hours, every hour or Continuous (NRT). Every 3 hours is the least frequent of these that still runs at least once every six hours. References: https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules and https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Custom, every 6 hours",
+          "explanation": "Incorrect. Microsoft Sentinel customers who onboard to Microsoft Defender can select Custom frequency only when the rule is based only on data that Microsoft Sentinel ingests. EmailEvents holds Defender for Office 365 email processing events, so Custom isn't available while the join is kept. References: https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules and https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-emailevents-table",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Continuous (NRT)",
+          "explanation": "Incorrect. A query can run continuously only if it references one table only and doesn't use joins, unions or the externaldata operator. This query uses the join operator, which merges the rows of two tables by matching values of the specified columns, to combine EmailEvents with PartnerDomains_CL. References: https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules and https://learn.microsoft.com/en-us/kusto/query/join-operator",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Every hour",
+          "explanation": "Incorrect. Every hour is a supported frequency for a rule that includes Defender data, but it runs the rule 24 times a day. Every 3 hours also meets the six-hour requirement with fewer runs. Reference: https://learn.microsoft.com/en-us/defender-xdr/custom-detection-rules",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Manage a security operations environment"
+    },
+    {
+      "id": "1625de5b",
+      "number": 7,
+      "question": "Your eDiscovery search reports several hundred partially indexed items, including image files and encrypted attachments, in its statistics. An investigator wants to open some of these items in the search sample view to decide whether they are relevant before including them in the delivered evidence. You need to tell the investigator how to view them. What should you say?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Select Generate statistics again",
+          "explanation": "Statistics show counts of partially indexed items but don't make them previewable. References: https://learn.microsoft.com/en-us/purview/edisc-search-results and https://learn.microsoft.com/en-us/purview/edisc-ref-partially-indexed-items",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Open them in the Sample tab",
+          "explanation": "The documentation states that partially indexed items can't be previewed. Reference: https://learn.microsoft.com/en-us/purview/edisc-ref-partially-indexed-items",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Export them to view them",
+          "explanation": "You can't preview partially indexed items; to view partially indexed items returned by a search, you need to export the search results. References: https://learn.microsoft.com/en-us/purview/edisc-ref-partially-indexed-items and https://learn.microsoft.com/en-us/purview/edisc-search-query",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Search them by keyword, then preview",
+          "explanation": "Partially indexed content can't be matched reliably by keyword because its content isn't fully indexed. References: https://learn.microsoft.com/en-us/purview/edisc-ref-partially-indexed-items and https://learn.microsoft.com/en-us/purview/edisc-search-query",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Respond to security incidents"
+    },
+    {
+      "id": "8107e872",
+      "number": 8,
+      "question": "You create an alert tuning rule from an alert raised when Defender for Endpoint blocked UpdateHelper.exe, an approved tool. The Successful rule creation page appears after you save the rule. Future blocks of UpdateHelper.exe, which updates line-of-business apps, must be prevented on the device groups where the tool is approved. What should you do on this page?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Select the file evidence and its scope, then save.",
+          "explanation": "On the Successful rule creation page, add alert-related IOCs to an allow list: select the file in Select evidence (IOC) to allow list, define the scope to apply to, and select Save. Reference: https://learn.microsoft.com/en-us/defender-xdr/investigate-alerts",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Select the alerting device as the only evidence.",
+          "explanation": "An allow indicator for a file helps prevent Defender for Endpoint from blocking trusted files, so the file is the evidence to allow. Reference: https://learn.microsoft.com/en-us/defender-endpoint/defender-endpoint-false-positives-negatives",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Leave the page; the rule allows the file.",
+          "explanation": "The tuning rule changes alert handling; preventing future blocks requires adding the evidence as an allow indicator. References: https://learn.microsoft.com/en-us/defender-xdr/investigate-alerts and https://learn.microsoft.com/en-us/defender-endpoint/indicators-overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Select Resolve alert again for the alert type.",
+          "explanation": "Resolve alert sets matching alerts and incidents to resolved status, which doesn't allow the file. Reference: https://learn.microsoft.com/en-us/defender-xdr/investigate-alerts",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Manage a security operations environment"
+    },
+    {
+      "id": "d48e019e",
+      "number": 9,
+      "question": "You have a Microsoft 365 E5 subscription that uses Microsoft Defender for Endpoint Plan 2. Several high-value servers were onboarded in restricted mode. Before an incident drill, you need to identify which security operations are restricted on each server, so that analysts know which response actions they can use on each one. What should you review for each server?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Restricted security operations tag on the device",
+          "explanation": "Incorrect. The tag only flags that a device has limited functionality. The detailed list of restricted controls is in View security operations information. Reference: https://learn.microsoft.com/en-us/defender-endpoint/restrict-response-actions-high-value-assets",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The device page's Security operations information",
+          "explanation": "Correct. A device page shows a Security operations status of Full or Restricted, and View security operations information displays every security control and its current status. The RestrictedDeviceSecurityOperations property in advanced hunting shows the same restrictions. Reference: https://learn.microsoft.com/en-us/defender-endpoint/restrict-response-actions-high-value-assets",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "The live response command log for each server",
+          "explanation": "Incorrect. The command log records commands that were run in a live response session; it doesn't list the security operations that the onboarding package restricted. References: https://learn.microsoft.com/en-us/defender-endpoint/live-response and https://learn.microsoft.com/en-us/defender-endpoint/restrict-response-actions-high-value-assets",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Action center History for actions that failed",
+          "explanation": "Incorrect. Action center lists submitted actions and their results. The restricted operations themselves are shown on the device page's security operations information. References: https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts and https://learn.microsoft.com/en-us/defender-endpoint/restrict-response-actions-high-value-assets",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Respond to security incidents"
+    },
+    {
+      "id": "3f658517",
+      "number": 10,
+      "question": "You have Microsoft Defender for Endpoint Plan 2 with custom data collection. RuleSrv targets devices that have the dynamic tag CustomNet, and Asset Rule Management shows that the tag rule ran 30 minutes ago and tagged SRV1, SRV2, and SRV3. RuleSrv was created two days ago, and no EDR exclusions are configured. SRV1 and SRV2 run Windows Server 2022 and send events, but SRV3, which runs Windows Server 2016, sends none. What explains this?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Windows Server 2016 isn't a supported OS for it.",
+          "explanation": "Custom data collection supports Windows 10 and 11 with client version 10.8805 or later and Windows Server 2019 and later, so a Windows Server 2016 device isn't eligible. Reference: https://learn.microsoft.com/en-us/defender-endpoint/create-custom-data-collection-rules",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "It reached the 75,000-event limit.",
+          "explanation": "Reaching the limit stops a rule's telemetry after events were collected, but SRV3 has sent no events at all. Reference: https://learn.microsoft.com/en-us/defender-endpoint/create-custom-data-collection-rules",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Its dynamic tag rule hasn't run yet.",
+          "explanation": "The tag rule ran 30 minutes ago and tagged SRV3, so device targeting isn't the cause. Reference: https://learn.microsoft.com/en-us/defender-endpoint/create-custom-data-collection-rules",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Path exclusions for EDR block its collection.",
+          "explanation": "EDR exclusions can prevent custom collection from initializing, but no EDR exclusions are configured in this environment. Reference: https://learn.microsoft.com/en-us/defender-endpoint/create-custom-data-collection-rules",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Manage a security operations environment"
+    }
+  ]
+}

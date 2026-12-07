@@ -1,0 +1,359 @@
+{
+  "provider": "cisco",
+  "exam": "300-415",
+  "title": "ENSDWI – SD-WAN",
+  "url": "https://nex-arc-learning.com/cisco/300-415",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "9eef5175",
+      "number": 1,
+      "question": "A junior operator on the SD-WAN team has been granted the default 'operator' user group in Cisco SD-WAN Manager but cannot start a software upgrade task on WAN Edge routers. Which built-in user group must the operator be a member of to schedule and activate device software upgrades from SD-WAN Manager?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "operator",
+          "explanation": "'operator' is a read-only group; it can view but not initiate software upgrade tasks. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/ios-xe-17/systems-interfaces-book-xe-sdwan/user-access-authentication.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "tenantadmin",
+          "explanation": "'tenantadmin' is used in multitenant deployments to manage a single tenant's resources and is not the default group for upgrade operations in single-tenant mode. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/ios-xe-17/systems-interfaces-book-xe-sdwan/user-access-authentication.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "netadmin",
+          "explanation": "The default 'netadmin' user group has full read/write access to all SD-WAN Manager features, including the Maintenance > Software Upgrade workflow used to schedule and activate device upgrades. The 'operator' group is read-only by default. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/ios-xe-17/systems-interfaces-book-xe-sdwan/user-access-authentication.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "basic",
+          "explanation": "The 'basic' group provides limited read/write to interface and system data only and cannot launch upgrade tasks. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/ios-xe-17/systems-interfaces-book-xe-sdwan/user-access-authentication.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Management and Operations"
+    },
+    {
+      "id": "a9ff0b9c",
+      "number": 2,
+      "question": "An engineer's centralized data policy bound from-service to a branch site-list contains sequence 10, which matches the entire 10.10.0.0/16 source subnet with an accept action, and sequence 20, which matches DSCP EF and applies set local-tloc color mpls. After activation, voice from that subnet is not pinned to mpls and instead follows OMP best path, even though counters confirm the policy is installed. The engineer must restore the intended voice steering with the smallest change. What is the correct fix?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bind the DSCP EF sequence to a separate VPN-list with a higher numeric priority so vSmart evaluates that sequence before the broad sequence regardless of its position in the list.",
+          "explanation": "Incorrect. Sequence evaluation is by position within the policy, not by VPN-list 'priority,' and splitting into another VPN-list does not change first-match ordering. Reordering the sequences is the correct fix. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/m-localized-policy.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Add a count action to the broad accept sequence so the WAN Edge continues evaluating later sequences after recording the first match on those packets.",
+          "explanation": "Incorrect. Adding count does not make an accept non-terminating; the accept still ends evaluation for matched packets. Sequence order, not a count action, governs which set-action applies. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/m-traffic-flow-monitoring.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Leave the order unchanged but convert the broad accept sequence into a default-action accept and move all set-actions into the default action, so every flow is permitted first and then re-matched against the DSCP EF criteria on a second evaluation pass.",
+          "explanation": "Incorrect. There is no second evaluation pass, and the default-action cannot carry per-match set-actions for selective steering. The fix is simply to order the specific sequence before the broad one. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/centralized-policy.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Reorder so the specific DSCP EF sequence precedes the broad subnet-accept sequence, because data policy sequences are evaluated top-down and the first matching sequence's action is applied.",
+          "explanation": "Correct. Data policy sequences are processed in order, and the first match wins. The broad sequence 10 matches the voice packets first and accepts them, so sequence 20 never runs. Placing the specific DSCP EF sequence ahead of the broad accept lets the set local-tloc action take effect. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/centralized-policy.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Policies"
+    },
+    {
+      "id": "1e64fb5d",
+      "number": 3,
+      "question": "After Cisco PKI has signed and installed certificates on all controllers, an administrator wants to safeguard against a vManage disaster-recovery event in which signed controller certificates would otherwise need to be re-issued. Which task should be performed on Cisco SD-WAN Manager?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Generate a new CSR for each controller and submit it manually to Cisco PKI for resigning",
+          "explanation": "Re-generating CSRs creates new key pairs and certificates, which is unnecessary and disruptive when a database backup preserves the existing PKI state.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Take a configuration database backup so the installed controller certificates and serial numbers are preserved",
+          "explanation": "A vManage configuration-database backup stores the issued controller certificates, the trusted serial-number list, and related PKI state, allowing them to be restored after a DR event without re-requesting certificates from Cisco PKI. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/sdwan-xe-disaster-recovery.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Export the Cisco PKI Smart Account token and store it on each controller's bootflash",
+          "explanation": "There is no requirement to copy a Smart Account token to controller bootflash; certificates are already stored on each controller. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/cisco-sd-wan-overlay-network-bringup.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Disable the Cisco PKI authorization method and switch to Enterprise Root Certificate before recovery",
+          "explanation": "Switching authorization methods invalidates existing certificates and forces re-issuance, which is the opposite of what is desired. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/cisco-sd-wan-overlay-network-bringup.html Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/sdwan-xe-disaster-recovery.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Controller Deployment"
+    },
+    {
+      "id": "09caca08",
+      "number": 4,
+      "question": "An engineer protects a real-time control-system application in VPN 50 at a remote site that suffers intermittent loss. The site has one MPLS IPsec transport (color mpls) to the regional hub. In the centralized data policy the engineer selects the Packet Duplication loss-correction action, matches the application, and attaches the policy in the from-service direction. After deployment, tunnel statistics show no duplicated packets and the impairment is unchanged, while reachability, BFD, and the SLA class are all healthy. Why is packet duplication failing to protect this flow?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Packet duplication is only valid as an action inside an application-aware routing policy, so placing it in a centralized data policy prevents the router from ever creating duplicates.",
+          "explanation": "Incorrect. Packet duplication and FEC are loss-correction actions configured within a centralized data policy, not an app-aware routing SLA class. Placing it in the data policy is correct; the data policy is not the problem. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/packet-duplication.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Packet duplication operates only on GRE-encapsulated tunnels, so an IPsec transport silently ignores the duplication action regardless of how the policy is matched.",
+          "explanation": "Incorrect. Packet duplication operates over SD-WAN IPsec tunnels, not GRE; the IPsec encapsulation here is fully supported. The encapsulation claim is reversed. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/packet-duplication.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Packet duplication requires the SLA class to first declare the mpls tunnel out of profile on loss, latency, and jitter simultaneously before the router begins copying packets onto the reserved low-latency parity queue for that color.",
+          "explanation": "Incorrect. Packet duplication is not gated by an SLA class declaring a tunnel out of profile, and there is no reserved parity queue prerequisite; it duplicates onto an alternate tunnel when one exists. The described trigger chain is fabricated. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/packet-duplication.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Packet duplication copies packets onto an alternate SD-WAN tunnel to the next hop, so a site with a single transport has no second tunnel to carry the duplicates and the feature cannot engage.",
+          "explanation": "Correct. Packet duplication mitigates loss by duplicating packets onto an alternate available SD-WAN tunnel to the next-hop router, preferring a tunnel with a different local color. With only one mpls tunnel, there is no second path to carry the copies, so no duplicated packets are produced and the flow gains no resiliency. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/packet-duplication.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Security and Quality of Service"
+    },
+    {
+      "id": "59e6f98f",
+      "number": 5,
+      "question": "A branch guest VPN uses local DIA on biz-internet and currently relies on Cisco Umbrella DNS-layer security, in which the WAN Edge acts as a DNS forwarder and sends guest DNS queries to Umbrella for domain enforcement. Compliance now mandates full inspection of guest web sessions — including IP and port filtering, URL/web-layer control, and file inspection — performed in the cloud rather than on the WAN Edge. The engineer must select the change that meets the new requirement. Which option satisfies it?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Keep the DNS-layer Umbrella integration and add an on-box application-aware firewall, URL filtering, IPS, and AMP profile to the guest VPN so the edge performs deep inspection locally while DNS queries are still resolved by the Umbrella cloud service.",
+          "explanation": "Incorrect. This performs the deep inspection on the WAN Edge, but the requirement explicitly mandates cloud-based inspection rather than on-box enforcement. It also leaves DNS resolution as the only cloud function, not full-flow inspection. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-secure-internet-gateway.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Extend the existing DNS security policy with additional blocked categories and a local-domain bypass list so the DNS forwarder enforces URL and file controls during resolution.",
+          "explanation": "Incorrect. DNS security operates only at name resolution; adding categories or a bypass list cannot deliver IP/port, full-URL, or file inspection because the DNS forwarder never sees the actual web session payload. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Policy-Groups/policy-groups/m-security-policy.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Redirect the guest VPN internet traffic to Cisco Umbrella through a SIG tunnel, which forwards the full traffic flow to the cloud for L3 through L7 inspection beyond DNS resolution.",
+          "explanation": "Correct. DNS-layer security only inspects and enforces on DNS queries. To inspect the full session (IP/port, URL/web layer, and files) in the cloud, the branch must tunnel guest traffic to Umbrella via SIG, which sends the entire flow to the cloud security stack rather than just resolving domains. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-secure-internet-gateway.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Replace DNS security with a centralized data policy that NATs guest flows out the local DIA interface, applying web-layer inspection inline as packets exit.",
+          "explanation": "Incorrect. A NAT DIA action only breaks traffic out locally; it does not by itself perform web-layer or file inspection, and the inspection would be on-box rather than in the cloud as required. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/security/ios-xe-17/security-book-xe/m-secure-internet-gateway.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Policies"
+    },
+    {
+      "id": "14ea1f81",
+      "number": 6,
+      "question": "In an MRF fabric, branches in access region 2 cannot reach branches in access region 3, yet intra-region connectivity and reachability to each region's hub work normally. Control connections to the SD-WAN Controllers are healthy and the border routers report the correct Border-Router role. On region 2 edge routers, OMP routes for region 3 prefixes are absent from the table. The engineer suspects the inter-region route propagation at the border is broken. Which border-router behavior explains inter-region reachability and indicates what to verify to restore it?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The SD-WAN Controller automatically leaks region 3 prefixes into region 2 without any border-router involvement, so the border-router role is irrelevant to inter-region routing.",
+          "explanation": "Incorrect. Inter-region prefix propagation in MRF depends on border routers re-originating routes between regions; the controller does not bypass them to leak prefixes directly between access regions. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/hierarchical-sdwan/hierarchical-sdwan-guide/m-subregions.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Border routers re-originate OMP routes between the core and their access region; verify that region 3 prefixes carried across the core are being re-advertised by region 2's border router into region 2.",
+          "explanation": "Correct. A border router re-originates routes learned in one region into the other region it belongs to, so region 3 prefixes reach region 2 by being re-originated through the core by each region's border routers. Missing region 3 prefixes in region 2 point to a re-origination failure at the border to verify. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/hierarchical-sdwan/hierarchical-sdwan-guide/m-subregions.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Border routers only forward data-plane traffic and never re-originate OMP routes, so the missing region 3 prefixes must originate from a control-policy filter on the controller.",
+          "explanation": "Incorrect. Re-originating OMP routes between an access region and the core is a defining border-router function, not solely a data-plane role; assuming they never touch OMP misdiagnoses the inter-region reachability failure. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/hierarchical-sdwan/hierarchical-sdwan-guide/m-subregions.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Region 2 edge routers must form direct SD-WAN tunnels to region 3's edge routers, so the fix is to enable a full-mesh data policy on the controller that disables border-router re-origination and lets the two access regions exchange OMP routes without ever traversing the core.",
+          "explanation": "Incorrect. Edge routers in different access regions do not build direct cross-core tunnels; inter-region reachability depends on border-router re-origination through the core, not on disabling it. The proposed full-mesh override is not how MRF inter-region routing works. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/hierarchical-sdwan/hierarchical-sdwan-guide/m-subregions.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Architecture"
+    },
+    {
+      "id": "e6868dcf",
+      "number": 7,
+      "question": "A network engineer wants the Cisco Umbrella integration on a Catalyst SD-WAN WAN Edge router to send DNS lookups for risky domain categories (such as newly seen domains) to a cloud-based proxy for deeper URL and file inspection. Which Cisco Umbrella subscription package must the customer have to enable this Intelligent Proxy capability?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cisco Umbrella DNS Security Essentials",
+          "explanation": "DNS Security Essentials provides DNS-layer category and threat blocking but does not include the Intelligent Proxy. Reference: https://www.cisco.com/c/en/us/products/collateral/security/umbrella/datasheet-c78-742916.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Cisco Umbrella Investigate API license",
+          "explanation": "Investigate is a threat-intelligence research subscription and does not enable the Intelligent Proxy on policies. Reference: https://www.cisco.com/c/en/us/products/security/umbrella/index.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Cisco Umbrella DNS Security Advantage",
+          "explanation": "The Intelligent Proxy (selective cloud proxy) feature is included with the DNS Security Advantage package; the Essentials tier provides only DNS-layer blocking and category enforcement. Reference: https://www.cisco.com/c/en/us/products/collateral/security/umbrella/datasheet-c78-742916.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Cisco Umbrella Insights free trial license",
+          "explanation": "A free trial does not unlock the Intelligent Proxy capability for production policies. Reference: https://www.cisco.com/c/en/us/products/security/umbrella/index.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Security and Quality of Service"
+    },
+    {
+      "id": "58ea9b3a",
+      "number": 8,
+      "question": "In the Cisco Catalyst SD-WAN Cloud OnRamp for IaaS workflow, when an administrator maps a discovered AWS host VPC or Azure host VNet to a transit VPC/VNet, which additional selection in vManage determines which segment of the SD-WAN overlay the host workloads will be placed into?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The TLOC color value configured on the transit VPC WAN Edge transport interfaces",
+          "explanation": "TLOC color identifies the WAN transport (e.g., biz-internet, mpls) used by tunnels between WAN Edges; it does not select the service-side VPN segment for a mapped host VPC or VNet. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/policies/ios-xe-17/policies-book-xe/centralized-policy.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The service VPN (segment) identifier associated with the host VPC/VNet mapping",
+          "explanation": "Each host VPC or VNet mapping in Cloud OnRamp for IaaS is bound to a service-side VPN ID configured on the transit WAN Edges. That VPN selection determines which overlay segment the host workloads join, preserving end-to-end VRF segmentation between branch and cloud. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/cloudonramp/ios-xe-17/cloud-onramp-book-xe/m-cloud-onramp-iaas-wan.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "The vSmart controller affinity group assigned to the WAN Edges in the host VPC/VNet",
+          "explanation": "Controller affinity steers WAN Edges to a preferred set of vSmart controllers for control plane scaling; it does not influence which service VPN a mapped host network is placed into. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/cisco-sd-wan-overlay-network-bringup.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The OMP graceful restart timer value applied to advertised host VPC/VNet prefixes",
+          "explanation": "The OMP graceful restart timer governs route persistence during controller restarts and has no role in determining the overlay segment a mapped cloud network joins. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/routing/ios-xe-17/routing-protocols-configuration-guide/OMP-routing-protocol/omp-route-advertisements.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Architecture"
+    },
+    {
+      "id": "474c4c2c",
+      "number": 9,
+      "question": "During a ZTP rollout of vEdge routers, several branches boot, receive DHCP on the WAN port, resolve the ZTP server, and get redirected to the vBond validator, yet the routers never finish joining the overlay and never receive a configuration. The organization-name and vBond IP in Administration > Settings are correct, certificates are valid, and the WAN transport is reachable. The engineer suspects a SD-WAN Manager preparation step was skipped. Which prerequisite most likely remains unmet for these devices to complete ZTP successfully?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "An enterprise root-CA certificate must be manually installed on each vEdge over the console, because ZTP cannot distribute the root chain to hardware routers automatically.",
+          "explanation": "Incorrect. vEdge hardware carries identity in its trusted board ID chip, and root certificates can be distributed automatically or during the provisioning process; manual per-device console installation is not a ZTP prerequisite. Reference: https://www.cisco.com/c/en/us/td/docs/solutions/CVD/SDWAN/cisco-sdwan-design-guide.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "A static default route and loopback system-IP must be pre-configured on each router's bootflash, because ZTP requires a saved bootstrap file to redirect to vBond.",
+          "explanation": "Incorrect. ZTP is the automated, no-touch path and does not depend on a pre-saved bootflash file; the device learns reachability via DHCP and is redirected by the ZTP server, which the scenario confirms already happened. Reference: https://www.cisco.com/c/en/us/support/docs/routers/vedge-router/220445-onboard-new-vedge-device-by-sd-wan-ztp-p.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A centralized control policy must be created on vSmart and applied to the branch site-list before ZTP completes, because vBond will not hand the routers their vManage and vSmart addresses until the OMP route table has been populated for the site.",
+          "explanation": "Incorrect. Control connections and onboarding occur independently of any centralized policy; vBond brokers the vManage and vSmart addresses based on authentication, not on OMP routes, so a missing control policy is not the cause. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/cisco-sd-wan-overlay-network-bringup.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Each router's authorized serial/chassis number must be uploaded or synced into SD-WAN Manager's WAN Edge device list, and a device configuration must be attached to it.",
+          "explanation": "Correct. The controllers can validate and authenticate a WAN Edge only if its serial and chassis numbers are present in the authorized device list, and SD-WAN Manager pushes configuration only when a device configuration is attached. Missing either step explains devices that reach vBond but never fully onboard or receive a config. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/sdwan-xe-gs-book/cisco-sd-wan-overlay-network-bringup.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Router Deployment"
+    },
+    {
+      "id": "3957bad2",
+      "number": 10,
+      "question": "After attaching an updated device template containing a new OSPF feature template to a hub cEdge, an engineer must confirm from SD-WAN Manager—without opening an SSH session to the router—whether the service-side OSPF adjacency to the core has reached full state and which interfaces are participating. Which SD-WAN Manager capability provides this per-device protocol state for validation?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The OMP feature template preview, which renders the live OSPF neighbor table once the device template is committed to the cEdge.",
+          "explanation": "Incorrect. A feature template preview shows intended configuration, not live operational state, and the OMP template does not display OSPF adjacencies. Real Time monitoring provides the actual neighbor status. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/m-troubleshooting.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The Configuration > Templates device-template status page, which displays OSPF adjacency counters next to the template push results and automatically flags any neighbor that fails to reach full state during the attach operation.",
+          "explanation": "Incorrect. The device-template status page reports template push/attach success, not live OSPF neighbor state; it does not poll protocol adjacencies. Real Time monitoring is the correct tool for protocol verification. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/system-interface/ios-xe-17/systems-interfaces-book-xe-sdwan/configure-devices.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The Monitor > Devices Real Time view, which queries the selected cEdge on demand for OSPF neighbor and interface state.",
+          "explanation": "Correct. The Real Time monitoring view under Monitor > Devices issues live operational queries to a chosen device, including OSPF neighbor and OSPF interface data, letting the engineer verify adjacency state directly in SD-WAN Manager without a CLI session. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/m-network.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The vSmart control-connections dashboard, which lists service-side OSPF neighbors because OMP relays their adjacency state to the controller.",
+          "explanation": "Incorrect. vSmart tracks control connections and OMP peering, not service-side IGP adjacencies; OSPF neighbor state is not relayed to the controller. Use the Real Time device view instead. Reference: https://www.cisco.com/c/en/us/td/docs/routers/sdwan/configuration/Monitor-And-Maintain/monitor-maintain-book/vmanage-monitor-overview.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Router Deployment"
+    }
+  ]
+}

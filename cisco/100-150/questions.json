@@ -1,0 +1,359 @@
+{
+  "provider": "cisco",
+  "exam": "100-150",
+  "title": "CCST Networking",
+  "url": "https://nex-arc-learning.com/cisco/100-150",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "fd9e9251",
+      "number": 1,
+      "question": "On a Linux workstation, a technician must document the complete list of routers that traffic passes through between the host and a remote DNS server for a network map. Which tool produces this information?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Run an nslookup query against the DNS server",
+          "explanation": "The nslookup utility resolves names to IP addresses through DNS, but it provides no information about the routers along the path to that server. Reference: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Run a traceroute to the remote DNS server",
+          "explanation": "Traceroute lists each router hop between the source and destination by sending probes with increasing TTL values, providing the ordered path needed to document the route. Reference: https://man7.org/linux/man-pages/man8/traceroute.8.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Open a Wireshark capture session on the host",
+          "explanation": "A Wireshark capture records packets seen by the local interface, but it does not enumerate the ordered list of routers between the host and a remote server. Reference: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Run a ping sweep of the local subnet",
+          "explanation": "A ping sweep identifies which hosts on a subnet are reachable, but it does not reveal the sequence of routers traversed to a remote destination. Reference: https://man7.org/linux/man-pages/man8/ping.8.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Diagnosing Problems"
+    },
+    {
+      "id": "a10a8b1f",
+      "number": 2,
+      "question": "Which list correctly identifies, in order, the four messages of the DHCP DORA process that a client and server use to assign an IP address?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Offer, Discover, Acknowledgment, Request",
+          "explanation": "This begins with the server's Offer, but the process must start with the client's Discover broadcast used to locate available DHCP servers. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-sy/dhcp-15-sy-book/dhcp-overview.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Discover, Offer, Request, Acknowledgment",
+          "explanation": "DORA proceeds as the client broadcasts a Discover, the server replies with an Offer, the client sends a Request to accept it, and the server returns an Acknowledgment to finalize the lease. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-sy/dhcp-15-sy-book/dhcp-overview.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Discover, Request, Offer, Acknowledgment",
+          "explanation": "This swaps the second and third steps; the server must Offer addressing before the client can Request it, so Offer precedes Request in the sequence. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-sy/dhcp-15-sy-book/dhcp-overview.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Request, Discover, Offer, Acknowledgment",
+          "explanation": "This starts with a Request, but the client cannot request an address before discovering a server and receiving an Offer, so Discover must come first. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/15-sy/dhcp-15-sy-book/dhcp-overview.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Standards and Concepts"
+    },
+    {
+      "id": "97db5f15",
+      "number": 3,
+      "question": "An 802.11 access point's Ethernet uplink is plugged into a Cisco Catalyst 2960 access port. Which statement best describes how this design relates the WLAN to the wired LAN?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The access point bridges wireless clients onto the wired LAN, extending Layer 2 connectivity through the 2960 switch",
+          "explanation": "The access point converts 802.11 frames to 802.3 Ethernet and forwards them through its uplink, so wireless clients share the same Layer 2 LAN reached through the 2960. Reference: https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "The access point and the 2960 together form a PAN because they connect over a short patch cable run",
+          "explanation": "Cable length does not define a PAN; a PAN is a short-range personal device grouping, while an AP feeding a switch builds WLAN and wired LAN infrastructure. Reference: https://www.cisco.com/site/us/en/learn/topics/networking/what-is-a-wireless-lan.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The 2960 routes traffic between the WLAN and LAN as completely separate Layer 3 networks by default",
+          "explanation": "The Catalyst 2960 is a Layer 2 access switch that bridges frames rather than routing between separate Layer 3 networks by default. Reference: https://www.cisco.com/c/en/us/products/switches/what-is-a-lan-local-area-network.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The Catalyst 2960 converts the wired LAN into a WLAN by transmitting 802.11 radio signals from its ports",
+          "explanation": "The Catalyst 2960 has no radios and cannot transmit 802.11 signals; the access point, not the switch, provides the wireless WLAN service. Reference: https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-2960-s-series-switches/data_sheet_c78-726680.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Standards and Concepts"
+    },
+    {
+      "id": "5b461d2a",
+      "number": 4,
+      "question": "A technician uses Cisco Packet Tracer to examine the output of 'show ipv6 interface' on a router and notices the address '::' listed as a source during DHCPv6 solicitation. What does this address represent?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The IPv6 loopback address",
+          "explanation": "The IPv6 loopback address is ::1/128, used by a node to send packets to itself. The unspecified address is ::/128 with all zeros. Reference: https://www.rfc-editor.org/rfc/rfc4291",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The IPv6 unspecified address",
+          "explanation": "The all-zeros address ::/128 is the IPv6 unspecified address, used as a source when a host has not yet been assigned an address, such as during DHCPv6 Solicit messages. Reference: https://www.rfc-editor.org/rfc/rfc4291",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "An IPv4-mapped IPv6 address",
+          "explanation": "IPv4-mapped IPv6 addresses always begin with the 96-bit prefix ::ffff:0:0/96, not with all zeros, and embed a 32-bit IPv4 address in the low-order bits. Reference: https://datatracker.ietf.org/doc/html/rfc4291",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The IPv6 default route",
+          "explanation": "The IPv6 default route is written as ::/0, which matches every destination in a routing table; it is not the same as the all-zeros host address ::/128. Reference: https://www.rfc-editor.org/rfc/rfc4291",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Addressing and Subnet Formats"
+    },
+    {
+      "id": "2f14cc11",
+      "number": 5,
+      "question": "After a network engineer successfully logs in to a Cisco switch, the AAA system must decide which configuration commands that engineer is allowed to execute. Which component of AAA performs this function?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Association",
+          "explanation": "Association is a term used in 802.11 wireless networking when a client joins an access point. It is not a component of the AAA security framework on Cisco devices. Reference: https://www.cisco.com/c/en/us/support/docs/security-vpn/terminal-access-controller-access-control-system-tacacs-/10384-security.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Accounting",
+          "explanation": "Accounting logs user activity such as commands entered and session duration for auditing. It records what was done but does not control which commands are permitted. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-mt/sec-usr-aaa-15-mt-book/sec-cfg-accountg.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Authorization",
+          "explanation": "Authorization is the AAA component that determines the specific services, commands, and privilege levels a user is permitted to access after their identity has been verified. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-mt/sec-usr-aaa-15-mt-book/sec-cfg-authorizatn.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Authentication",
+          "explanation": "Authentication validates a user's identity by checking credentials such as a username and password. It takes place before authorization and does not define which commands can be executed. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_usr_aaa/configuration/15-mt/sec-usr-aaa-15-mt-book/sec-cfg-authentifcn.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Security"
+    },
+    {
+      "id": "367d9a01",
+      "number": 6,
+      "question": "A technician is following a home router hardening checklist after enabling WPA2-AES. Which combination of ancillary features should be disabled to reduce the attack surface?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "WPS, UPnP, and remote management",
+          "explanation": "CISA and other security guidance recommend disabling WPS (PIN brute-force risk), UPnP (automatic firewall bypass), and remote management (internet-facing admin exposure) as standard home router hardening steps once WPA2/WPA3 is configured. Reference: https://www.cisa.gov/news-events/news/home-network-security",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "SSID broadcast, UPnP, and NAT",
+          "explanation": "Disabling SSID broadcast offers minimal real security benefit, and NAT should remain enabled for normal network operation and basic inbound protection. Reference: https://www.cisa.gov/sites/default/files/publications/HomeRouterSecurity2011.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "WPA3, UPnP, and remote management",
+          "explanation": "WPA3 provides the strongest wireless authentication and encryption available on home routers and should remain enabled, not disabled, as part of hardening. Reference: https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "WPS, NAT, and DHCP",
+          "explanation": "NAT hides internal addresses and DHCP provides IP configuration; both are normal operational features that should remain enabled. Only WPS belongs on a disable list. Reference: https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Security"
+    },
+    {
+      "id": "468c0195",
+      "number": 7,
+      "question": "An engineer runs 'show ip interface brief' on a Cisco router and observes the following interfaces and addresses: Gi0/0 with 11.0.0.1, Gi0/1 with 10.255.255.1, Gi0/2 with 192.167.1.1, and Gi0/3 with 192.168.1.1. How many of these interfaces are configured with RFC 1918 private addresses?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Three",
+          "explanation": "Only two addresses fall within RFC 1918 blocks. 11.0.0.1 and 192.167.1.1 are commonly confused with private ranges but are actually publicly routable. Reference: https://datatracker.ietf.org/doc/html/rfc1918",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Two",
+          "explanation": "Only 10.255.255.1 (within 10.0.0.0/8) and 192.168.1.1 (within 192.168.0.0/16) are RFC 1918 private addresses. 11.0.0.1 is outside the 10.0.0.0/8 block and 192.167.1.1 is outside the 192.168.0.0/16 block; both are public. Reference: https://datatracker.ietf.org/doc/html/rfc1918",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Four",
+          "explanation": "Not all four addresses are private. 11.0.0.1 falls outside 10.0.0.0/8 and 192.167.1.1 falls outside 192.168.0.0/16, so both are publicly routable addresses. Reference: https://datatracker.ietf.org/doc/html/rfc1918",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "One",
+          "explanation": "This is incorrect because two of the four addresses fall within the RFC 1918 reserved ranges. Both 10.255.255.1 and 192.168.1.1 are private, requiring careful boundary analysis. Reference: https://datatracker.ietf.org/doc/html/rfc1918",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Addressing and Subnet Formats"
+    },
+    {
+      "id": "db017686",
+      "number": 8,
+      "question": "A packet arrives at a Cisco ISR 1000 router, but its destination IP address does not match any entry in the routing table and no default route is configured. What does the router do with the packet?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It discards the packet and may send an ICMP destination unreachable message",
+          "explanation": "When a router finds no matching route and no default route (gateway of last resort) exists, it drops the packet because it has no path to the destination, and it can notify the source with an ICMP destination unreachable message. Reference: https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/16448-default.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "It forwards the packet to the device that originally sent it for rerouting",
+          "explanation": "Returning the packet to its sender is not standard forwarding behavior; an unroutable packet is discarded, not bounced back for the source to reroute. Reference: https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/16448-default.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "It floods the packet out of every active interface except the one it arrived on",
+          "explanation": "Flooding out all ports is switching behavior for unknown unicast frames at Layer 2, not how a router handles a packet with no matching route. Reference: https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/16448-default.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "It buffers the packet until a matching route is dynamically learned",
+          "explanation": "Routers do not hold packets waiting for a route to appear; without a matching entry or default route the packet is dropped immediately rather than queued. Reference: https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/16448-default.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Infrastructure"
+    },
+    {
+      "id": "30f85295",
+      "number": 9,
+      "question": "A technician suspects intermittent packet loss on a multi-hop path between a Windows 11 workstation and a remote server. Which diagnostic utility sends packets to each router along the path over a period of time and reports per-hop packet loss statistics?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ping -t",
+          "explanation": "The ping -t option sends continuous ICMP echo requests to a single destination but does not enumerate intermediate hops or provide per-hop loss statistics. Reference: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "pathping",
+          "explanation": "pathping combines the functions of ping and tracert, identifying each router on the path and then sending echo requests over approximately 125 seconds to compute latency and packet loss statistics for each hop and link. Reference: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/pathping",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "netstat -s",
+          "explanation": "netstat -s displays cumulative protocol statistics from the local host's network stack but does not send probes to remote hops or measure path loss. Reference: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "tracert",
+          "explanation": "tracert identifies the routers along a path using ICMP Time Exceeded messages but only sends a small number of probes per hop and does not compute ongoing packet-loss statistics. Reference: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Endpoints and Media Types"
+    },
+    {
+      "id": "0360cc18",
+      "number": 10,
+      "question": "During a structured troubleshooting call, a technician reports that a Catalyst 2960's SYST LED is completely off even though the switch is connected to a power strip, and a console session returns no output. Correlating the dark LED with the inability to collect any 'show' output, what should the technician conclude and do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "POST has failed, so wait for the SYST LED to turn amber and then rerun show version",
+          "explanation": "An amber SYST LED indicates the switch has power but failed POST, which is a different condition from an off LED; with no power the switch cannot run POST or return show output, so waiting for amber is incorrect. Reference: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/hardware/installation/guide/2960_hg/higover.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The switch is operating normally, so collect 'show interfaces' output and then close the ticket",
+          "explanation": "A steady green SYST LED indicates normal operation, not an off LED, and a powered-off switch cannot return any 'show interfaces' output, so the issue cannot be closed as healthy. Reference: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/hardware/installation/guide/2960_hg/higover.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The switch is still booting, so retry the console session once POST finishes shortly",
+          "explanation": "A switch that is powering up energizes its SYST LED during boot rather than leaving it completely off, so an entirely dark LED with no console output points to no power rather than an in-progress boot. Reference: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/hardware/installation/guide/2960_hg/hgtrbl.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The switch has no power; verify the power source before escalating as a hardware issue",
+          "explanation": "An off SYST LED means the switch is not powered on, which also explains why no console or 'show' output is available; the technician should verify the outlet, power strip, and power cord and escalate as a power or hardware fault. Reference: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/hardware/installation/guide/2960_hg/hgtrbl.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Infrastructure"
+    }
+  ]
+}

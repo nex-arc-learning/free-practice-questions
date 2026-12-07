@@ -1,0 +1,359 @@
+{
+  "provider": "github",
+  "exam": "GH-600",
+  "title": "Developing in Agentic AI Systems",
+  "url": "https://nex-arc-learning.com/github/gh-600",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "183e0bd4",
+      "number": 1,
+      "question": "A developer in VS Code has 11 MCP servers installed for different projects. While working in a repository named geo-services, every agent request fails with the error \"Cannot have more than 128 tools per request.\" Only two of the servers are relevant to this repository, and the developer wants to keep all of the servers installed for other projects. What should the developer do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Uninstall the nine unneeded MCP servers from the user profile so that fewer tools load.",
+          "explanation": "Uninstalling does reduce the count, but it removes servers the developer needs for other projects; deselecting servers in the tools picker reduces the enabled count without uninstalling anything. Reference: https://code.visualstudio.com/docs/agents/run/tools",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Move the two relevant servers into the workspace .vscode/mcp.json file so that VS Code loads only workspace servers.",
+          "explanation": "Servers configured in the user profile's mcp.json are available across all workspaces, so adding workspace servers does not stop the other nine from contributing tools to the request. Reference: https://code.visualstudio.com/docs/agent-customization/mcp-servers",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Set chat.agent.thinking.collapsedTools so that tool calls are grouped into fewer entries.",
+          "explanation": "chat.agent.thinking.collapsedTools only changes how tool call details are grouped in the chat conversation; it does not reduce the number of tools enabled for a request. Reference: https://code.visualstudio.com/docs/agents/run/tools",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Deselect the unneeded MCP servers in the chat tools picker to bring the request under the limit.",
+          "explanation": "VS Code documents that a chat request can have at most 128 tools enabled at a time; the fix is to open the tools picker in the Chat view and deselect some tools or entire MCP servers to reduce the count. Limiting enabled tools to those relevant to the task is also the documented practice, and it keeps every server installed. References: https://code.visualstudio.com/docs/agents/run/tools and https://code.visualstudio.com/docs/agents/concepts/tools",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Implement tool use and environment interaction"
+    },
+    {
+      "id": "4b149cf0",
+      "number": 2,
+      "question": "An investigator in a GitHub repository named claims-ops must report, for every artifact that workflow run 8842 produced, the date on which GitHub will delete it. The report must reflect what is stored for each existing artifact rather than what the repository retention setting currently says. You have a token with read access. Which REST request should you send?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "GET /repos/{owner}/{repo}/actions/runs/8842/logs, which downloads the complete log archive for that workflow run.",
+          "explanation": "The run logs endpoint returns the archived logs of the run, not artifact metadata, so nothing in its response states when an uploaded artifact is scheduled for deletion. References: https://docs.github.com/en/rest/actions/workflow-runs and https://docs.github.com/en/rest/actions/artifacts",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "GET /repos/{owner}/{repo}/actions/runs/8842, which returns that workflow run's own record.",
+          "explanation": "The workflow run record describes the run itself, including its status, conclusion and head commit; artifact expiration is carried on the artifact records that the run's artifacts endpoint returns. References: https://docs.github.com/en/rest/actions/workflow-runs and https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "GET /repos/{owner}/{repo}/actions/artifacts/{artifact_id}/zip, which downloads one artifact.",
+          "explanation": "The download endpoint returns the artifact's contents in the requested archive format and takes one artifact id, so it neither enumerates a run's artifacts nor reports a scheduled deletion date. References: https://docs.github.com/en/rest/actions/artifacts and https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "GET /repos/{owner}/{repo}/actions/runs/8842/artifacts, which returns each artifact's expires_at.",
+          "explanation": "The list workflow run artifacts endpoint returns the artifact records for one run, and each record carries expires_at, the date-time at which that artifact is scheduled to be deleted. The removal documentation points at exactly this value when you need to confirm the date an artifact will be removed. References: https://docs.github.com/en/rest/actions/artifacts and https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Orchestrate multi-agent coordination"
+    },
+    {
+      "id": "6045fff5",
+      "number": 3,
+      "question": "Your platform team's VS Code setup for a repository named ops-toolkit combines built-in tools with many MCP server and extension tools, and agent requests regularly exceed the limit of 128 tools per request. Developers need every tool to stay enabled without deselecting tools manually before each request, and the solution must use a VS Code setting. What should you configure?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure github.copilot.chat.planAgent.additionalTools so that extra tools load only during planning.",
+          "explanation": "github.copilot.chat.planAgent.additionalTools gives the Plan agent access to additional tools during research and planning; it adds tools rather than managing a set that already exceeds the limit. Reference: https://code.visualstudio.com/docs/agents/run/planning",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure workbench.browser.enableChatTools to turn off the built-in browser tools and reduce the tool count.",
+          "explanation": "workbench.browser.enableChatTools controls whether the built-in browser tools are available; turning it off removes tools from the agent, which breaks the requirement to keep every tool enabled. Reference: https://code.visualstudio.com/docs/agents/run/browser-tools",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Configure github.copilot.chat.virtualTools.threshold so that VS Code groups large tool sets into virtual tools automatically.",
+          "explanation": "github.copilot.chat.virtualTools.threshold sets the tool count over which virtual tools are used; virtual tools group similar tools and let the model activate them on demand, which lets a request go beyond the limit of 128 tools. VS Code names it as the alternative to deselecting tools when a request exceeds the limit. References: https://code.visualstudio.com/docs/agents/reference/ai-settings and https://code.visualstudio.com/docs/agents/run/tools",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Configure chat.agent.thinking.collapsedTools so that tool calls are grouped together in the chat conversation.",
+          "explanation": "chat.agent.thinking.collapsedTools controls how tool call details are grouped in the chat conversation; it is a display setting and does not change how many tools a request can carry. Reference: https://code.visualstudio.com/docs/agents/run/tools",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Implement tool use and environment interaction"
+    },
+    {
+      "id": "015de99f",
+      "number": 4,
+      "question": "You have a GitHub repository named risk-engine whose preToolUse command hook is a bash script. The script echoes a progress object, then echoes one decision object for its file check and a second decision object for its network check. In testing the hook's decisions are ignored and every tool call follows the default permission flow. What explains this behaviour?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Two decision objects concatenate into invalid JSON, so the hook is treated as producing no output.",
+          "explanation": "Copilot strips recognized progress lines and then parses everything remaining as a single JSON document. The reference states that two or more non-progress JSON objects on stdout concatenate into invalid JSON and are ignored, and that output which fails to parse falls through to default behaviour, so exactly one final decision object must be emitted. Reference: https://docs.github.com/en/copilot/reference/hooks-reference",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Progress objects are parsed as decisions, so the progress line overrode both decision objects that followed it.",
+          "explanation": "Progress messages are display-only and are removed from the output stream before parsing, so they never reach the decision logic or override anything. The reference states explicitly that emitting progress lines alongside a final decision object is the intended pattern. References: https://docs.github.com/en/copilot/reference/hooks-reference and https://docs.github.com/en/copilot/concepts/agents/hooks",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Decision objects are read only from stderr, so nothing written to stdout reached the permission flow.",
+          "explanation": "The decision channel for a command hook is stdout: exit code 0 means stdout is parsed as the hook output JSON, and stderr is surfaced to the user rather than parsed. The how-to's debugging guidance also sends diagnostic text to stderr precisely to keep stdout clean. References: https://docs.github.com/en/copilot/reference/hooks-reference and https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/use-hooks",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Decision objects are ignored unless the hook entry also sets a matcher for the tool name.",
+          "explanation": "A matcher filters which invocations a hook fires for and is optional; omitting it means the hook receives every tool. Because the hook clearly ran, filtering is not what discarded its output. Reference: https://docs.github.com/en/copilot/reference/hooks-reference",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Implement guardrails and accountability"
+    },
+    {
+      "id": "2ce1f0ea",
+      "number": 5,
+      "question": "You have a GitHub repository named catalog-api. Two agents each added a different validation rule inside the same conflicting block of src/validate.ts, and the reconciled file must contain both rules exactly once. A reviewer wants the inline conflict action that retains the current version and the incoming version together, without editing the block by hand. Which action should the reviewer select?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Complete Merge without editing that block",
+          "explanation": "Complete Merge is taken once all conflicts are resolved: it stages the changes and closes the editor, so it finishes a resolution rather than choosing which versions the block keeps. References: https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts and https://code.visualstudio.com/docs/agents/run/review-code-edits",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Accept Current Change on that conflict block",
+          "explanation": "Accept Current Change keeps only your branch's version, so the second agent's rule is discarded and the requirement that both rules survive cannot be met. The rules arrived on separate branches, which worktrees keep apart until this merge. References: https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts and https://code.visualstudio.com/docs/sourcecontrol/branches-worktrees",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Accept Both Changes on that conflict block",
+          "explanation": "The inline conflict editor offers Accept Current Change, Accept Incoming Change, and Accept Both Changes, and the last of these is documented as keeping both versions, one after the other. Where two agent contributions are additive rather than mutually exclusive, that action produces the required file directly. Reference: https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Accept Incoming Change on that conflict block",
+          "explanation": "Accept Incoming Change keeps only the incoming branch's version, which drops the rule the current branch contributed and therefore fails the same requirement. Reference: https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Orchestrate multi-agent coordination"
+    },
+    {
+      "id": "3ead3cc5",
+      "number": 6,
+      "question": "A developer uses GitHub Copilot CLI in a repository named metrics-lib. Since adding a user-level instruction file at $HOME/.copilot/instructions/style.instructions.md, the agent formats Python with tabs. You are evaluating whether that file causes the behavior. You need to exclude only that file for the current session and repeat the task, without deleting or editing any file. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Delete the style file, restart Copilot CLI, and rerun the task in a new session.",
+          "explanation": "Deleting the file violates the requirement not to delete or edit files, and it removes the instructions from every later session instead of only the current one. The session-level toggle exists for this comparison. Reference: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Set COPILOT_CUSTOM_INSTRUCTIONS_DIRS to an empty folder and restart so no user-level instruction files load.",
+          "explanation": "COPILOT_CUSTOM_INSTRUCTIONS_DIRS names additional directories to search for AGENTS.md and *.instructions.md files; it adds sources rather than suppressing the user-level locations under $HOME/.copilot. The style file would still load. References: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions and https://docs.github.com/en/copilot/how-tos/copilot-cli/cli-best-practices",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Run /instructions, disable the user-level style file for this session, and rerun the task.",
+          "explanation": "The /instructions command shows the instruction files discovered for the current session and lets you enable or disable individual files; a disabled file is not included. That isolates the suspected source for a controlled comparison without changing anything on disk. References: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions and https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Run /context and remove the Custom Instructions category from the current session.",
+          "explanation": "/context visualizes context window usage, including a Custom Instructions line showing how many tokens loaded instructions use. It is a read-only usage view and cannot remove or disable instruction files. Reference: https://docs.github.com/en/copilot/concepts/agents/copilot-cli/context-management",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Perform evaluation, error analysis, and tuning"
+    },
+    {
+      "id": "32c60981",
+      "number": 7,
+      "question": "After GitHub Copilot upgrade generated plan.md for a repository named retail-suite, a developer wants to delete the Common project from the plan to save time, although the Web and Api projects both depend on it. Execution has not started yet. You need to advise the developer about editing the plan before telling Copilot to move to execution. What should you say?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Delete it and list Common in upgrade-options.md, so the agent upgrades it in a later scenario run.",
+          "explanation": "upgrade-options.md stores confirmed decisions such as strategy, project approach and package management, not a list of projects deferred to another run. Reference: https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/concepts",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Delete it, because plan.md edits are ignored once the execution stage creates tasks.md.",
+          "explanation": "Editing the plan to adjust upgrade steps before moving to execution is supported, and execution builds its tasks from that plan, so the edit would take effect. Reference: https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/how-to-upgrade-with-github-copilot",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Keep Common in the plan, because removing a dependency of Web and Api can make their upgrade fail.",
+          "explanation": "The plan depends on project interdependencies, and the upgrade doesn't succeed if you modify the plan so that the upgrade path cannot complete; removing a project that others depend on is the documented example. Reference: https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/how-to-upgrade-with-github-copilot",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Delete it freely, because Copilot re-derives the dependency order from the solution during execution.",
+          "explanation": "Execution breaks the plan into sequential tasks, and plan.md documents the dependency paths to follow, which is why removing a depended-on project from it can break the upgrade. Reference: https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Manage memory, state, and execution"
+    },
+    {
+      "id": "5df3822f",
+      "number": 8,
+      "question": "A developer starts GitHub Copilot CLI in a repository named issue-triage with --available-tools='bash,edit,view' and --allow-tool='Tracker(create_issue)' for a configured MCP server named Tracker. The developer expected the agent to open tracking issues without prompting, but it never calls create_issue during the whole session. You need to explain the result. What should you tell the developer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The tool is outside the available set, so the model cannot use it despite the --allow-tool grant.",
+          "explanation": "--available-tools disables all tools other than those specified, and GitHub states that a tool outside the available set cannot be used at all, even if it is specified with --allow-tool. Visibility and permission are separate layers of control. References: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools and https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "MCP server tools always require an interactive prompt, whatever --allow-tool specifies.",
+          "explanation": "GitHub documents --allow-tool='MyMCP(create_issue)' as allowing that MCP tool without prompting. Reference: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The --allow-tool grant needs one interactive approval first, so the tool waits for a prompt that never came.",
+          "explanation": "A tool named with --allow-tool can be used without prompting from the start of the session; command-line grants apply to the current session directly. Reference: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "--available-tools is a deny rule, and deny rules take precedence over the grant.",
+          "explanation": "--available-tools restricts which tools the model is aware of; it is the visibility layer, separate from the allow and deny permission rules of --allow-tool and --deny-tool. References: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools and https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Prepare agent architecture and SDLC processes"
+    },
+    {
+      "id": "e5d7f3a1",
+      "number": 9,
+      "question": "A governance review at Contoso examines twenty merged agent pull requests. Each one contains a clean diff and a green check, and nothing else: no scope statement, no assumptions, and no record of the decision points the agent passed through. Reviewers repeatedly cannot say at which stage a later regression was introduced, even with the full commit history available. Which anti-pattern does this describe?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Blind trust in automation, because the reviewers accepted the green check as sufficient evidence for merging the work.",
+          "explanation": "That anti-pattern is the mindset that a passing build makes a change safe, whereas the described gap is the missing decision trail rather than over-reliance on checks. Reference: https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/5-identify-risks-traceability",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Over-permissioned agents, because a workflow able to merge its own change needs no reviewer to record any decision.",
+          "explanation": "Over-permissioned agents concerns tokens and tooling holding broader access than necessary, which is unrelated to whether intermediate reasoning artifacts were published. Reference: https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/5-identify-risks-traceability",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Hidden reasoning, because the workflow exposes only the diff without the intermediate artifacts such as the plan, assumptions and decision points.",
+          "explanation": "Traceability guidance defines hidden reasoning as a workflow that exposes only outputs, meaning the diff, without intermediate artifacts such as the plan, assumptions, decision points, and execution context. Its mitigation is to require a plan, link workflow runs, and record decisions in pull request comments so the failing stage can be located. References: https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/5-identify-risks-traceability and https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Planless execution, because a diff accompanied by a passing check proves the agent never formed any approach at all.",
+          "explanation": "Planless execution is the agent beginning to change code without a clear, inspectable approach; here the shortfall observed is that no intermediate artifact was exposed for review, even though reviewing the plan is a documented part of the workflow. References: https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/5-identify-risks-traceability and https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Perform evaluation, error analysis, and tuning"
+    },
+    {
+      "id": "2bd0a285",
+      "number": 10,
+      "question": "You have a GitHub repository named claims-hub whose Copilot cloud agent jobs send a record of each tool call to https://audit.contoso.com/ingest through an http postToolUse hook entry. No records reach the collector, and each new pull request body contains a firewall warning that names audit.contoso.com. The records must be retained outside the ephemeral sandbox. You need to fix the delivery. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Move the hooks file from the default branch to the pull request branch the agent creates.",
+          "explanation": "Copilot cloud agent uses the hooks configuration file only when it is present on the repository's default branch, so moving it off that branch would stop the hook entirely. Reference: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/use-hooks",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Raise the hook entry's timeoutSec so that slow responses from the collector are not dropped.",
+          "explanation": "The pull request warning shows that the firewall blocked the request, which a longer timeout cannot change; timeoutSec only sets how long a hook may run, 30 seconds by default. References: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall and https://docs.github.com/en/copilot/concepts/agents/hooks",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Have a repository administrator add audit.contoso.com to the cloud agent firewall's custom allowlist.",
+          "explanation": "The cloud agent sandbox is restricted by its firewall, so reaching a host such as this collector requires an admin-configured allow rule, and a request blocked by the firewall adds a warning to the pull request body. Repository administrators can add the domain to the firewall's custom allowlist. References: https://docs.github.com/en/copilot/reference/hooks-reference and https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Change the entry to a command hook that appends each record to a CSV file in the workspace.",
+          "explanation": "Files that hooks write inside the cloud agent sandbox, such as logs and CSVs, are discarded when the job ends; to retain hook output, it must be sent through an http hook entry. Reference: https://docs.github.com/en/copilot/reference/hooks-reference",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Prepare agent architecture and SDLC processes"
+    }
+  ]
+}

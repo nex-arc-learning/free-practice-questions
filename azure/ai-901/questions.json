@@ -1,0 +1,359 @@
+{
+  "provider": "azure",
+  "exam": "AI-901",
+  "title": "Azure AI Fundamentals",
+  "url": "https://nex-arc-learning.com/azure/ai-901",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "79501692",
+      "number": 1,
+      "question": "Every call your Python application makes to a Foundry deployment through the Responses API returns 404 Not Found. The project endpoint in your code includes /api/projects/ followed by the project name, and the same credential works for other project calls. What should you check first?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "That the model behind the deployment supports the Responses API rather than only chat completions.",
+          "explanation": "Wrong because a deployment that cannot serve the Responses API returns 400 Model not supported, and the documented remedy is to call chat.completions.create instead. That is a different status code from the one the application receives. Reference: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/endpoints",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "That the value in the model parameter matches the deployment name shown in the Foundry portal.",
+          "explanation": "Microsoft's troubleshooting guidance attributes 404 Not Found to a wrong endpoint or deployment name, and asks you to confirm both that the endpoint URL includes /api/projects/ with your project name and that the deployment name matches the portal. The stem already confirms the endpoint half, which leaves the name in the model parameter. Reference: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/generate-responses",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "That the deployment's tokens-per-minute allocation has not been consumed by other deployments.",
+          "explanation": "Wrong because tokens-per-minute quota is assigned per region and per model and then allocated to each deployment as you create it. Exhausting it blocks new deployments and throttles traffic; it does not make an existing deployment unresolvable. Reference: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/deploy-foundry-models",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "That your account holds the role required to run inference on the Foundry resource.",
+          "explanation": "Wrong because a missing or expired credential surfaces as 401 Unauthorized, with the documented fix of assigning the inference role on the resource. The stem also states the same credential succeeds on other project calls. Reference: https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/generate-responses",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Implement AI solutions by using Microsoft Foundry"
+    },
+    {
+      "id": "05990a8d",
+      "number": 2,
+      "question": "You must classify 500 short support tickets with a single Foundry chat model deployment. Pasting all 500 tickets into one prompt exceeds the model's context window. Each ticket needs its own one-line label in the reply. How should you structure the calls?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Send the tickets in batches whose prompt tokens and expected labels together fit the model's context window.",
+          "explanation": "The combined token count of the messages you send plus the requested output tokens must stay within the model's limit, and Microsoft states that it is your responsibility to keep the prompt and the completion inside that limit. Sizing each batch so its tickets and its labels fit together is the way to honor a budget that input and output share. Reference: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/chatgpt",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Ask the model to label only the tickets that fit, then resend the same full prompt for the rest.",
+          "explanation": "Wrong because the oversized prompt is rejected before the model can act on any instruction inside it, and resending the identical prompt repeats the same oversized input. Reference: https://learn.microsoft.com/en-us/agent-framework/journey/llm-fundamentals",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Request a higher tokens-per-minute quota for the deployment so that the single large prompt is admitted.",
+          "explanation": "Wrong because quota is throughput assigned per region, model, and deployment, while the context window is a fixed property of the model that bounds one request. More quota per minute does not widen one request's budget. Reference: https://learn.microsoft.com/en-us/azure/developer/ai/gen-ai-concepts-considerations-developers",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Raise the requested output-token value for the one large request so that the 500 labels fit in the reply.",
+          "explanation": "Wrong because the request already fails on its input size, and the requested output is added to that total rather than carved out of it. Asking for more generation makes the combined figure larger, not smaller. Reference: https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/chatgpt",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Identify AI concepts and capabilities"
+    },
+    {
+      "id": "300e72bf",
+      "number": 3,
+      "question": "Your finance team writes support notes that refer to bank account numbers by the in-house abbreviation BAN. Text PII detection returns no entity for those values, although it detects the same numbers in notes that spell the term out in full. What should you configure on the request?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Add BAN to the request's piiCategories list so it is returned as a category.",
+          "explanation": "piiCategories selects among the service's predefined entity categories, whose names are fixed and documented. It cannot introduce a category named after a token from your own vocabulary. Reference: https://learn.microsoft.com/en-us/azure/ai-services/language-service/personally-identifiable-information/concepts/entity-categories",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Add BAN to the value exclusion list so the abbreviation is treated as financial data.",
+          "explanation": "The value exclusion policy names values that should stay undetected and unredacted, such as the terms a police department wants left visible. It suppresses output rather than adding detections. Reference: https://learn.microsoft.com/en-us/azure/ai-services/language-service/personally-identifiable-information/how-to/adapt-to-domain-pii",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Define BAN as an entity synonym that maps to the bank account number entity type.",
+          "explanation": "The entitySynonyms feature exists for exactly this case: it lets you define custom synonyms for a supported entity type so the prebuilt model recognizes specialized, informal, or abbreviated vocabulary it does not understand by default. Microsoft's own example maps the abbreviation BAN onto the international bank account number type, with the synonym's language specified. Reference: https://learn.microsoft.com/en-us/azure/ai-services/language-service/personally-identifiable-information/how-to/adapt-to-domain-pii",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Disable strict entity validation so the abbreviated values pass the service's checks.",
+          "explanation": "Entity validation checks detected values for integrity to limit false positives and can be switched off for latency-sensitive workloads. It never teaches the model new vocabulary, so the abbreviation still maps to no entity type. Reference: https://learn.microsoft.com/en-us/azure/ai-services/language-service/personally-identifiable-information/how-to/redact-text-pii",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Implement AI solutions by using Microsoft Foundry"
+    },
+    {
+      "id": "b1bce14a",
+      "number": 4,
+      "question": "A gaming community lets members upload screenshots and fan artwork to public galleries. Before a picture appears in a gallery, the platform must flag imagery that shows violence or sexual content, and moderators want a rating per category so that borderline pictures can be handled differently from extreme ones. Which Azure AI Content Safety capability should the upload pipeline call?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Call the Prompt Shields API on each uploaded picture and block the submissions it flags.",
+          "explanation": "Wrong because Prompt Shields scans text for the risk of a user input attack on a large language model, and its documented input limit is a prompt of characters plus supporting documents. It defends a model against jailbreak prompts and inspects no image content. Reference: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Add the unwanted material to a blocklist and reject each submission that the blocklist matches.",
+          "explanation": "Wrong because blocklists customize text moderation: you upload your own list of blocklist items, which are terms matched against submitted text alongside the built-in categories. A gallery upload carries artwork rather than wording, so there is nothing for a term list to match. Reference: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/how-to/use-blocklist",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Call the Analyze image API on each uploaded picture and route the submission on the returned ratings.",
+          "explanation": "The Analyze image API scans images for sexual content, violence, hate, and self-harm with multi-severity levels. Content Safety applies the same four harm categories to text and images, and every flagged category comes back with a severity rating that indicates how serious the flagged content is, which is what lets moderators separate borderline uploads from extreme ones. References: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/harm-categories and https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Call the groundedness detection API on each uploaded picture and block the submissions it flags.",
+          "explanation": "Wrong because groundedness detection checks whether the text responses of large language models are grounded in the source materials that users supply, working from grounding sources and a query. It audits generated wording against sources and has no harm categories for pictures. Reference: https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Identify AI concepts and capabilities"
+    },
+    {
+      "id": "c8d67b0f",
+      "number": 5,
+      "question": "A Python app holds one TextAnalyticsClient for Azure Language in Foundry Tools and submits volunteer feedback notes to recognize_entities. The notes arrive in many languages, and the source system records no language for them. Each note must be filed under its language and analyzed with that language. What should the app do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Send the notes to recognize_entities once per common language code and keep whichever run returns more entities.",
+          "explanation": "Wrong because the number of entities returned is not evidence of the language a note is written in; a run made with the wrong code can still return entities. The documented pattern is to state which supported language the text is in, not to infer it from output volume. Reference: https://learn.microsoft.com/en-us/azure/ai-services/language-service/named-entity-recognition/how-to-call",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Set the language argument on recognize_entities to the code that most of the notes use.",
+          "explanation": "Wrong because that argument applies one code to the whole batch, and only a language carried on an individual document overrides it. Notes in other languages would be analyzed under the wrong code, and the app would still hold no language value to file them by. Reference: https://learn.microsoft.com/en-us/python/api/azure-ai-textanalytics/azure.ai.textanalytics.textanalyticsclient?view=azure-python",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Call detect_language with the notes on that client, then pass each returned code as the note's language.",
+          "explanation": "detect_language accepts the same documents list on the same client and returns, for each document, the main language with its readable name, ISO 639-1 code and confidence score. The app stores that code as the note's language and supplies it on the recognize_entities call for the same note. References: https://learn.microsoft.com/en-us/python/api/overview/azure/ai-textanalytics-readme?view=azure-python and https://learn.microsoft.com/en-us/azure/ai-services/language-service/language-detection/overview",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Read each note's language from the tags that come back with its recognized entities.",
+          "explanation": "Wrong because NER returns type, tags and metadata per entity, and a tag expresses that entity's place in the type hierarchy with a confidence score, such as Seattle carrying City, GPE and Location. No tag reports the language of the document. Reference: https://learn.microsoft.com/en-us/azure/ai-services/language-service/named-entity-recognition/how-to-call",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Implement AI solutions by using Microsoft Foundry"
+    },
+    {
+      "id": "91f00492",
+      "number": 6,
+      "question": "An existing photo-sharing app shows a description under a picture as soon as the user finishes uploading it, inside the same web request that handled the upload. Its existing integration calls Analyze Image in Azure Vision in Foundry Tools with the Caption feature. What should the developer expect from that call?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A webhook has to be registered first so that the service can post the description back when the analysis completes.",
+          "explanation": "No callback endpoint takes part in an Analyze Image call. The description is returned on the request itself, and a failure surfaces immediately as a non-success HTTP status code that the client library raises as an exception. Reference: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/how-to/call-analyze-image-40",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The analysis comes back in the response to the same request that sent the picture.",
+          "explanation": "The Analyze call is synchronous and blocks execution until the service returns the results or an error occurs, so the caption is available in the response to that request. Version 4.0 deliberately unified the visual features, Read included, into one synchronous API to give callers insights in a single call. Image Analysis 4.0 is deprecated and retires on September 25, 2028; existing customers should plan migration using https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/migration-options. Reference: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/how-to/call-analyze-image-40",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "An operation identifier comes back, and the app polls that operation until the analysis finishes.",
+          "explanation": "Polling an operation identifier is the pattern for services that analyze content asynchronously. Image Analysis 4.0 was built the other way round, offering the Read engine and the other features in one synchronous API, so no identifier is issued for the caller to poll. Reference: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-image-analysis",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The result is written to an output storage container that the app reads after the analysis finishes.",
+          "explanation": "The service writes nothing to storage on the caller's behalf. The analysis is returned as JSON in the response body, where the caption is read from the captionResult section of that payload, so there is no container for the app to poll or read. Reference: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-describe-images-40",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Identify AI concepts and capabilities"
+    },
+    {
+      "id": "6b68e53d",
+      "number": 7,
+      "question": "A compliance reviewer asks where Content Understanding processes the documents that your Python app submits by URL. The app calls begin_analyze with an analyzer id and an inputs list only, and no location option is configured anywhere in the code. What should you tell the reviewer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "In the resource's data zone, because the resource's geography sets that boundary",
+          "explanation": "dataZone is one of the three selectable processing location values, not the behaviour that applies when none is chosen. A request stays inside the resource's data zone only when the call asks for that value. Reference: https://learn.microsoft.com/en-us/python/api/azure-ai-contentunderstanding/azure.ai.contentunderstanding.contentunderstandingclient?view=azure-python",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "In any Azure datacenter worldwide, because the processing location defaults to global",
+          "explanation": "processingLocation is an optional parameter whose documented default is global, and the global value states that data may be processed in any Azure data center globally. With nothing set on the client or the call, that default governs every submission the app makes. Reference: https://learn.microsoft.com/en-us/rest/api/contentunderstanding/content-analyzers/analyze?view=rest-contentunderstanding-2025-11-01",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "In the datacenter hosting the mapped model deployment, because the analyzer calls it there",
+          "explanation": "Content Understanding does call the Foundry model deployments mapped in the resource defaults for generative work, but that mapping chooses which model runs, not the locations in which the service may process the submitted content. Reference: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/models-deployments",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "In the resource's own region only, because the service endpoint fixes where work runs",
+          "explanation": "The endpoint routes the request to the Foundry resource but does not confine where the content may be processed. Holding processing to the resource's own geography requires setting processing_location to geography explicitly. Reference: https://learn.microsoft.com/en-us/rest/api/contentunderstanding/content-analyzers/analyze-binary?view=rest-contentunderstanding-2025-11-01",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Implement AI solutions by using Microsoft Foundry"
+    },
+    {
+      "id": "6b1ee3b2",
+      "number": 8,
+      "question": "A colleague published a prompt agent named support-triage in your Microsoft Foundry project. You are adding a lightweight Python script that invokes the published agent through the Responses API. The script sends the user's question and an agent reference on every call. Which identifier does that agent reference carry?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A GUID agent identifier that Foundry generates for each agent",
+          "explanation": "Wrong because the documentation states that agents no longer have a GUID called AgentID; they are addressed by name and version instead. Building a lookup around a generated GUID leaves the request with no value that the agent reference schema accepts. Reference: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/runtime-components",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The agent name stored in the project, optionally with a version",
+          "explanation": "Foundry stores agents as named, versioned assets, and the runtime article states that agents are identified by agent name and agent version. The Python sample passes an agent_reference whose fields are the reference type and the agent name, with the version optional, so the name is what selects the stored definition. Reference: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/runtime-components",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "The project display name, the resource group, and the agent's creation date",
+          "explanation": "Wrong because the project is already fixed by the endpoint URL, which has the form https://your-resource.services.ai.azure.com/api/projects/your-project-name. Portal metadata such as a resource group or a creation date never appears in the request body. Reference: https://learn.microsoft.com/en-us/python/api/overview/azure/ai-projects-readme",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The name of the model deployment that the agent definition uses",
+          "explanation": "Wrong because a deployment name routes the request straight to a model deployment. The agent reference exists so that the request selects the stored definition, which supplies the model together with the instructions and tools the colleague configured. Reference: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/azure-functions",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Implement AI solutions by using Microsoft Foundry"
+    },
+    {
+      "id": "ed0a42fd",
+      "number": 9,
+      "question": "A legal team's Content Understanding analyzer processes service agreements. One required field is the agreement end date, which is never written on the page but follows from the stated start date and the term length. Which field method should you choose?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "An extract field combined with a routine in your application that computes the end date after every analyze call.",
+          "explanation": "This pushes reasoning back into your own code, which is the build-your-own pattern Microsoft contrasts with the managed service's built-in reasoning, validation, and enrichment. The analyzer already supports inferred fields, and the extract half still has no printed value to read. Reference: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/choosing-right-ai-tool",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "A classify field, which returns one option from the predefined list of categories it declares.",
+          "explanation": "Classify selects a value from a fixed set of categories and pairs with an enumeration of permitted options. A calculated calendar date has an unbounded range of possible values, so it cannot be enumerated. Reference: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/concepts/analyzer-reference",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A generate field, which returns a value the model infers from the content it has analyzed.",
+          "explanation": "Microsoft gives this exact case for unstructured documents: Content Understanding can infer fields not explicitly present in the document, such as deriving a contract end date from a start date and duration. Generate produces values freely from the content and is documented as best for fields requiring interpretation. Reference: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/choosing-right-ai-tool",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "An extract field, which returns a value found directly in the document content.",
+          "explanation": "Extract captures values as they appear in the content and is intended for literal text extraction from a specific location. A date that appears nowhere on the page gives it nothing to capture. Reference: https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Identify AI concepts and capabilities"
+    },
+    {
+      "id": "037d5b50",
+      "number": 10,
+      "question": "A hotel concierge desktop tool uses the Speech SDK for Python to capture one short spoken request from a guest. The single-shot recognition call has completed, and the reason on the returned result shows that speech was recognized. What should the tool read to display the guest's words?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Read the properties collection of the recognition result.",
+          "explanation": "The properties attribute returns other result values as a dictionary indexed by property id, which serves diagnostic and service settings. The recognized words are exposed directly by the result's text attribute, not through that collection. Reference: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-started-speech-to-text?pivots=programming-language-python",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Read the result_id property of the recognition result.",
+          "explanation": "The result id is a unique identifier for one recognition result, useful for correlating log entries and events. It is an opaque identifier rather than the transcript of the utterance. Reference: https://learn.microsoft.com/en-us/python/api/azure-cognitiveservices-speech/azure.cognitiveservices.speech.speechrecognitionresult?view=azure-python",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Read the offset value of the recognition result.",
+          "explanation": "The offset reports where the recognized speech begins inside the audio, expressed in ticks of one hundred nanoseconds. It locates the utterance and carries none of its words. Reference: https://learn.microsoft.com/en-us/python/api/azure-cognitiveservices-speech/azure.cognitiveservices.speech.speechrecognitionresult?view=azure-python",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Read the text property of the recognition result.",
+          "explanation": "The result's text attribute holds the normalized text that the speech recognition engine generated from the recognized input, which is what the tool displays. The documented Python flow prints that property in the branch where the reason reports recognized speech. Reference: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-recognize-speech?pivots=programming-language-python",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Implement AI solutions by using Microsoft Foundry"
+    }
+  ]
+}

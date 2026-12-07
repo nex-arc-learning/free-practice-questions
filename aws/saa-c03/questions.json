@@ -1,0 +1,359 @@
+{
+  "provider": "aws",
+  "exam": "SAA-C03",
+  "title": "Solutions Architect – Associate",
+  "url": "https://nex-arc-learning.com/aws/saa-c03",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "da7bb429",
+      "number": 1,
+      "question": "A photo-sharing application stores user uploads in an Amazon S3 bucket. Each time an object is uploaded, a function must generate a thumbnail. The processing takes only a few seconds, occurs sporadically throughout the day, and the company wants to pay only when processing actually runs. Which compute option will meet these requirements MOST cost-effectively?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use an Amazon EC2 Auto Scaling group that processes uploads as they arrive.",
+          "explanation": "Incorrect. An Auto Scaling group keeps at least one EC2 instance running and requires server management, so it is not the most cost-effective fit for brief, infrequent tasks. Reference: https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-groups.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Use AWS Batch to schedule recurring jobs that scan the bucket for new objects.",
+          "explanation": "Incorrect. AWS Batch is designed for batch jobs rather than near-real-time, event-driven processing of individual uploads, and scheduled scans add latency and cost. Reference: https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Use AWS Lambda invoked by Amazon S3 event notifications to generate the thumbnails.",
+          "explanation": "Correct. Lambda is event-driven, runs short stateless tasks, scales automatically, and charges only for the compute time used, which fits sporadic, few-second thumbnail generation. Reference: https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Use AWS Fargate tasks that run continuously and poll the S3 bucket for new objects.",
+          "explanation": "Incorrect. Continuously running Fargate tasks would incur cost during idle periods and represent over-provisioning for short, sporadic work. Reference: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design Resilient Architectures"
+    },
+    {
+      "id": "c65d0373",
+      "number": 2,
+      "question": "A company uses Amazon Redshift for its data warehouse. The analytics team reports that queries joining a large fact table (500 million rows) with a small dimension table (5,000 rows) are performing slowly. Both tables currently use EVEN distribution. A solutions architect needs to optimize the query performance. Which combination of distribution styles should the solutions architect implement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use ALL distribution for both the fact table and the dimension table to ensure all data is available on every node.",
+          "explanation": "Incorrect. ALL distribution copies the entire table to every node. Applying this to a 500 million row fact table would consume enormous storage across all nodes and significantly increase data loading times. ALL distribution should only be used for small tables. Reference: https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-best-dist-key.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Use EVEN distribution for the fact table and use KEY distribution for the dimension table on the join column.",
+          "explanation": "Incorrect. EVEN distribution for the fact table does not optimize for joins because matching rows are not co-located. KEY distribution on the small dimension table would spread its few rows across nodes without benefit. This would still require significant data redistribution during joins. Reference: https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-best-dist-key.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Use KEY distribution for the fact table on the join column and use ALL distribution for the dimension table.",
+          "explanation": "Correct. KEY distribution on the fact table's join column co-locates rows with the same join key on the same slice, reducing data movement. ALL distribution on the small dimension table replicates it to every node, eliminating the need for data redistribution during joins. This combination minimizes network traffic and improves join performance. Reference: https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-best-dist-key.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Use KEY distribution for both tables on different columns to spread data evenly across slices.",
+          "explanation": "Incorrect. Using KEY distribution on different columns for joined tables would not co-locate matching rows on the same slices. This would result in data redistribution during joins, negating the performance benefit of KEY distribution. Reference: https://docs.aws.amazon.com/redshift/latest/dg/c_best-practices-best-dist-key.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design High-Performing Architectures"
+    },
+    {
+      "id": "c4c8dc0f",
+      "number": 3,
+      "question": "A company is running a data warehouse application on Amazon EC2 that performs large sequential read and write operations on cold data that is accessed approximately once per month. The workload does not require high IOPS or low latency. The company needs 8 TB of storage capacity and wants to minimize storage costs. Which Amazon EBS volume type is the MOST cost-effective for this workload?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "General Purpose SSD (gp3)",
+          "explanation": "Incorrect. gp3 volumes are SSD-backed and optimized for workloads requiring balanced price and performance with IOPS as the primary attribute. For infrequently accessed data with large sequential I/O that does not require low latency, gp3 would be more expensive than HDD-backed options. Reference: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Cold HDD (sc1)",
+          "explanation": "Correct. sc1 volumes provide the lowest cost per GB of all EBS volume types and are designed for less frequently accessed workloads with large, cold datasets. For workloads with infrequent access patterns that perform large sequential I/O and do not require high IOPS or low latency, sc1 is the most cost-effective option. Reference: https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Throughput Optimized HDD (st1)",
+          "explanation": "Incorrect. While st1 is also HDD-backed and suitable for sequential workloads, it is designed for frequently accessed data. sc1 provides lower cost per GB and is more appropriate for data accessed only once per month. Reference: https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "General Purpose SSD (gp2)",
+          "explanation": "Incorrect. gp2 volumes are SSD-backed and more expensive per GB than HDD options. For infrequently accessed cold data with sequential I/O patterns that do not require low latency or high IOPS, gp2 would not be cost-effective. Reference: https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Design High-Performing Architectures"
+    },
+    {
+      "id": "c96fdf9d",
+      "number": 4,
+      "question": "A company stores application configuration data in AWS Systems Manager Parameter Store and database credentials in AWS Secrets Manager. The application development team wants to simplify their code by using a single API to retrieve both configuration data and database credentials. Which approach meets this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reference the Secrets Manager secrets from Parameter Store using the /aws/reference/secretsmanager/ prefix and retrieve all values using the Parameter Store GetParameter API.",
+          "explanation": "Correct. Parameter Store is integrated with Secrets Manager so that you can retrieve Secrets Manager secrets when using other AWS services that already support references to Parameter Store parameters. By using the /aws/reference/secretsmanager/ prefix, you can retrieve secrets from Secrets Manager through the Parameter Store GetParameter API, providing a unified access pattern. Reference: https://docs.aws.amazon.com/systems-manager/latest/userguide/integration-ps-secretsmanager.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Store both configuration data and database credentials in Parameter Store SecureString parameters and use the GetParameters API for batch retrieval of all values.",
+          "explanation": "Incorrect. Parameter Store does not provide automatic rotation services for stored secrets. For database credentials that require rotation, AWS recommends using Secrets Manager. SecureString parameters are suitable for sensitive data but lack the rotation lifecycle management that Secrets Manager provides. Reference: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create an AWS Lambda function that retrieves values from both services and exposes them through a single Amazon API Gateway endpoint for simplified application access.",
+          "explanation": "Incorrect. This approach introduces unnecessary complexity and additional components to manage. The native integration between Parameter Store and Secrets Manager allows applications to retrieve both configuration data and secrets using the Parameter Store API without custom code or additional infrastructure. Reference: https://docs.aws.amazon.com/systems-manager/latest/userguide/integration-ps-secretsmanager.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Store both configuration data and database credentials in AWS Secrets Manager and retrieve all values using the Secrets Manager GetSecretValue API for unified access.",
+          "explanation": "Incorrect. While this approach provides a single API, Secrets Manager is designed specifically for sensitive credentials and incurs additional costs compared to Parameter Store for non-sensitive configuration data. AWS recommends using Parameter Store for non-sensitive configuration data that doesn't require frequent rotation. Reference: https://docs.aws.amazon.com/secretsmanager/latest/userguide/integrating_parameterstore.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Design Secure Architectures"
+    },
+    {
+      "id": "515615ff",
+      "number": 5,
+      "question": "A company runs a document management system on Amazon EC2 instances that stores files on Amazon EFS. Analysis shows that 85% of files are rarely accessed after the first month but must remain immediately available when requested. The remaining 15% of files are accessed daily. A solutions architect needs to reduce storage costs while maintaining immediate file accessibility. Which solution meets these requirements?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure an EFS lifecycle policy with a Transition into IA setting of 30 days. Set Transition into Standard to On first access to move files back when accessed.",
+          "explanation": "Incorrect. While this configuration enables EFS Intelligent-Tiering and moves infrequently accessed files to IA, setting Transition into Standard to On first access would move files back to Standard storage whenever they are accessed. This could increase costs through repeated tiering charges if files are occasionally accessed but not daily, making it less cost-effective for this scenario. Reference: https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure an EFS lifecycle policy with a Transition into Archive setting of 30 days. Set Transition into Standard to None to keep files in the Archive storage class.",
+          "explanation": "Incorrect. Files cannot transition directly to Archive storage class without first transitioning to IA storage. The TransitionToArchive policy must be set to a value later than or equal to the TransitionToIA value. Additionally, Archive is optimized for files accessed a few times per year or less, not for files that must be immediately available. Reference: https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Configure an EFS lifecycle policy with a Transition into IA setting of 30 days. Set Transition into Standard to None to keep files in the IA storage class after access.",
+          "explanation": "Correct. This configuration automatically moves files that have not been accessed for 30 days to the EFS Infrequent Access (IA) storage class, which offers storage prices up to 95% lower than EFS Standard. Setting Transition into Standard to None keeps files in IA even when accessed, avoiding repeated tiering charges for occasional access patterns. Files remain immediately accessible in the IA storage class with low double-digit millisecond latencies. Reference: https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Configure the EFS file system to use One Zone storage class with a lifecycle policy Transition into IA setting of 30 days and Transition into Standard to On first access.",
+          "explanation": "Incorrect. While One Zone with IA lifecycle management can reduce costs, this option unnecessarily reduces availability by using single-AZ storage when the scenario does not indicate that reduced durability is acceptable. Additionally, using On first access would cause repeated tiering for occasionally accessed files. One Zone is best for workloads that do not require Multi-AZ resilience. Reference: https://docs.aws.amazon.com/efs/latest/ug/storage-classes.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design Cost-Optimized Architectures"
+    },
+    {
+      "id": "0797279a",
+      "number": 6,
+      "question": "A company has multiple Amazon RDS for MySQL databases in the same AWS Region with varying instance sizes in the db.r5 instance family. The company purchased Reserved Instances for db.r5.xlarge instances but now needs to scale some databases to db.r5.2xlarge instances. The solutions architect needs to ensure the Reserved Instance discounts continue to apply after the scaling operation. What should the solutions architect do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Contact AWS Support to transfer the Reserved Instance capacity from db.r5.xlarge to db.r5.2xlarge instances.",
+          "explanation": "Incorrect. Contacting AWS Support to transfer capacity is not required. RDS Reserved Instances for MySQL automatically provide size flexibility within the instance family, and the billing system applies discounts based on normalized units across all instance sizes in the family. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Purchase new Reserved Instances for db.r5.2xlarge instances and sell the existing db.r5.xlarge Reserved Instances on the Reserved Instance Marketplace.",
+          "explanation": "Incorrect. This approach is unnecessary because RDS Reserved Instances for MySQL offer size flexibility within the instance family. The existing Reserved Instance discounts will automatically apply to the larger instance sizes using normalized units. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Scale the databases as needed because RDS Reserved Instances for MySQL provide size flexibility within the same instance family and Region.",
+          "explanation": "Correct. Amazon RDS Reserved Instances for MySQL provide instance size flexibility, meaning the discounted rate automatically applies to usage of any size within the same DB instance family using the same database engine in the same Region. The Reserved Instance discount is applied based on normalized units, allowing seamless scaling within the instance family. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Modify the existing Reserved Instances to change the instance class from db.r5.xlarge to db.r5.2xlarge before scaling the databases.",
+          "explanation": "Incorrect. RDS Reserved Instances cannot be modified to change the instance class after purchase. However, this action is unnecessary because MySQL RDS Reserved Instances provide automatic size flexibility within the same instance family. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design Cost-Optimized Architectures"
+    },
+    {
+      "id": "9fc969e2",
+      "number": 7,
+      "question": "A company deploys a containerized web application on Amazon ECS with AWS Fargate behind an Application Load Balancer. Users reach the application through the company's custom domain over HTTPS, and the security team requires AWS to manage and automatically renew the public certificate presented to clients so that it never expires unexpectedly. Which AWS service should the solutions architect use to meet this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use AWS WAF to terminate TLS at the load balancer by supplying a managed public certificate.",
+          "explanation": "Incorrect. AWS WAF inspects and filters web requests to protect against threats such as SQL injection. It does not supply TLS certificates or terminate HTTPS connections at the load balancer. Reference: https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Use AWS Key Management Service (AWS KMS) to generate a data key and attach it to the load balancer HTTPS listener.",
+          "explanation": "Incorrect. KMS generates and manages encryption keys for data at rest and envelope encryption. It does not produce TLS certificates and cannot be attached to an HTTPS listener to encrypt traffic in transit. Reference: https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Use AWS Certificate Manager (ACM) to provision the public certificate and attach it to the load balancer HTTPS listener.",
+          "explanation": "Correct. ACM provisions public TLS certificates, integrates with the Application Load Balancer HTTPS listener, and renews eligible certificates automatically, which prevents unexpected expiration for the custom domain. Reference: https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Use AWS Systems Manager Parameter Store to hold an imported certificate and renew it on the listener automatically.",
+          "explanation": "Incorrect. Parameter Store holds configuration data and secrets, but it does not issue public TLS certificates or automatically renew certificates on a load balancer listener. Reference: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design Secure Architectures"
+    },
+    {
+      "id": "8e32eaaa",
+      "number": 8,
+      "question": "A company runs a multi-tier web application with an Amazon CloudFront distribution in front of an Application Load Balancer. The security team wants to implement defense-in-depth protection using AWS WAF. They need to protect against common web exploits at the edge while ensuring that any requests bypassing CloudFront are also filtered at the regional level. What is the recommended approach to meet this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a single regional web ACL in the us-east-1 Region and associate it with both the CloudFront distribution and the Application Load Balancer to maintain consistent security policies.",
+          "explanation": "Incorrect. A web ACL associated with CloudFront cannot be associated with regional resources like ALB. CloudFront requires a web ACL with global scope (us-east-1), while ALB requires a regional web ACL in the same Region as the ALB. Each resource type needs its own web ACL. Reference: https://docs.aws.amazon.com/waf/latest/developerguide/classic-web-acl-associating-cloudfront-distribution.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Use AWS Firewall Manager to create a single security policy that deploys identical web ACL rules to both CloudFront and ALB. Configure the policy scope to include all Regions where resources exist.",
+          "explanation": "Incorrect. While Firewall Manager can manage WAF policies across accounts and resources, it still creates separate web ACLs for CloudFront (global) and regional resources. A single policy cannot deploy the exact same web ACL to both resource types due to scope differences. Reference: https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create a global web ACL in the us-east-1 Region and associate it with the CloudFront distribution. Create a separate regional web ACL in the ALB Region and associate it with the ALB. Use similar managed rule groups in both web ACLs.",
+          "explanation": "Correct. CloudFront requires a web ACL created in the us-east-1 Region (global scope), while ALB requires a regional web ACL in the same Region as the ALB. Creating separate web ACLs for each resource type provides defense-in-depth by filtering traffic at both the edge and regional layers. Reference: https://docs.aws.amazon.com/waf/latest/APIReference/Welcome.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Subscribe to AWS Shield Advanced and enable the automatic application layer DDoS mitigation feature. Shield Advanced will automatically create and manage web ACLs for both CloudFront and ALB.",
+          "explanation": "Incorrect. While Shield Advanced provides DDoS protection and integrates with AWS WAF, it does not automatically create web ACLs for all resources. Web ACLs still need to be created and associated manually or through Firewall Manager policies. Shield Advanced adds a rule group to existing web ACLs. Reference: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary-capabilities.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design Secure Architectures"
+    },
+    {
+      "id": "059ea667",
+      "number": 9,
+      "question": "A company runs an internal reporting application on Amazon EC2 instances backed by an Amazon Aurora MySQL DB cluster in a single AWS Region. The application is not business critical, and management has approved a recovery time objective (RTO) of 18 hours and a recovery point objective (RPO) of 6 hours. The company wants to spend as little as possible to maintain a disaster recovery (DR) site in a second Region. Which solution will meet these requirements MOST cost-effectively?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Provision a full-scale copy of the EC2 instances and Aurora cluster in the second Region and actively serve user traffic from both Regions at the same time.",
+          "explanation": "Incorrect. This describes a multi-site active-active strategy, which provides near-zero RTO and RPO but is the most expensive option. It far exceeds the modest recovery objectives and contradicts the goal of minimizing cost. Reference: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Use AWS Backup to schedule backups of the EC2 instances and the Aurora cluster and copy them to the second Region. Restore the resources in that Region only when a disaster occurs.",
+          "explanation": "Correct. The 18-hour RTO and 6-hour RPO are generous enough for a backup and restore strategy, which is the lowest-cost DR approach because no compute or database resources run in the DR Region until a disaster is declared. AWS Backup can centrally schedule backups of both the EC2 instances and the Aurora cluster and copy them to a second Region. Reference: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Replicate the Aurora cluster to the second Region and keep a reduced fleet of EC2 instances running continuously behind a load balancer so traffic can be served immediately.",
+          "explanation": "Incorrect. This describes a warm standby strategy, which keeps scaled-down resources always running and therefore costs more than necessary for an 18-hour RTO. A warm standby is appropriate when the RTO is measured in minutes, not hours. Reference: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Continuously replicate Aurora data to the second Region and prepare EC2 AMIs there, but keep all application instances turned off until a failover is required.",
+          "explanation": "Incorrect. This describes a pilot light strategy, which continuously runs the replicated database and so costs more than backup and restore. It is suited to an RTO of tens of minutes, which is unnecessary given the approved 18-hour RTO. Reference: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Design Resilient Architectures"
+    },
+    {
+      "id": "70fe93e4",
+      "number": 10,
+      "question": "A financial services company runs a critical production database on Amazon RDS for MySQL with Multi-AZ deployment in a single AWS Region. During a recent Availability Zone failure, the application experienced connection errors for approximately 90 seconds before resuming normal operations. The company wants to reduce application downtime during future failover events. Which approach should a solutions architect recommend to minimize connection disruption during failover?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Increase the storage IOPS for the RDS instance to improve failover performance and reduce switchover time.",
+          "explanation": "Incorrect. Increasing storage IOPS improves read/write performance but does not directly reduce failover time. Failover time is primarily affected by DNS propagation and database recovery, not storage performance. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Convert the RDS instance to a Single-AZ deployment with automated backups enabled for faster recovery.",
+          "explanation": "Incorrect. A Single-AZ deployment does not provide automatic failover capability. If the instance fails, it must be manually recovered from a backup, which takes significantly longer than Multi-AZ failover. This approach reduces availability rather than improving it. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Add multiple read replicas across different Availability Zones to automatically handle failover traffic.",
+          "explanation": "Incorrect. Read replicas do not automatically handle failover for write traffic. Read replicas use asynchronous replication and require manual promotion to become a primary instance. They complement Multi-AZ but do not replace its automatic failover functionality. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Configure the application to use Amazon RDS Proxy in front of the Multi-AZ RDS database instance.",
+          "explanation": "Correct. RDS Proxy continuously monitors both the primary and standby instances, allowing it to bypass DNS propagation delays during failover. RDS Proxy eliminates the typical 35 seconds of DNS propagation delay and provides faster failover response for client applications, reducing overall downtime during failover events. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Design Resilient Architectures"
+    }
+  ]
+}

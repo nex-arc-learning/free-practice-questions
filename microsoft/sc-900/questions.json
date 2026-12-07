@@ -1,0 +1,359 @@
+{
+  "provider": "microsoft",
+  "exam": "SC-900",
+  "title": "Security, Compliance & Identity",
+  "url": "https://nex-arc-learning.com/microsoft/sc-900",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "a3c99e50",
+      "number": 1,
+      "question": "Vendors and contractors need a few specific internal resources but shouldn't join the internal network. Which approach fits identity-centered security?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "open firewall ports for the vendors' IP addresses",
+          "explanation": "Incorrect. Opening ports for IP addresses still relies on network location. Microsoft recommends treating identity as the primary security perimeter and explicitly verifying every access request. Reference: https://learn.microsoft.com/en-us/azure/security/fundamentals/identity-management-best-practices",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "add the vendors to the trusted internal subnet",
+          "explanation": "Incorrect. Placing external users on the trusted network extends perimeter trust, which is the model that no longer works. When users connect from outside the boundary, the perimeter alone isn't a reliable control. Reference: https://learn.microsoft.com/en-us/training/modules/describe-identity-principles-concepts/3-define-identity-primary-security-perimeter",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "give the vendors a shared VPN account",
+          "explanation": "Incorrect. A VPN account still grants network-level access. An attacker who compromises a VPN credential can bypass perimeter defenses entirely. Reference: https://learn.microsoft.com/en-us/training/modules/describe-identity-principles-concepts/3-define-identity-primary-security-perimeter",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "authorize each verified identity for those resources",
+          "explanation": "Correct. Partners and customers need access to specific resources without becoming part of the internal network. With identity as the perimeter, each identity is verified and controlled for what it's authorized to do, so the right people access the right resources. References: https://learn.microsoft.com/en-us/training/modules/describe-identity-principles-concepts/3-define-identity-primary-security-perimeter and https://learn.microsoft.com/en-us/entra/fundamentals/identity-fundamental-concepts",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Describe the concepts of security, compliance, and identity"
+    },
+    {
+      "id": "87eed57b",
+      "number": 2,
+      "question": "After onboarding Microsoft Sentinel to the Defender portal, how are related Sentinel and Defender alerts combined into incidents?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "by separate correlation per product",
+          "explanation": "Incorrect. Separate correlation for Sentinel and Defender incidents describes Sentinel in the Azure portal; the Defender portal correlates across domains. Reference: https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "by analysts merging them by hand",
+          "explanation": "Incorrect. After onboarding to the Defender portal, adding or removing alerts from incidents isn't supported; the portal correlates alerts automatically. References: https://learn.microsoft.com/en-us/azure/sentinel/automation/automation and https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "by automatic cross-domain correlation",
+          "explanation": "Correct. In the Defender portal, Sentinel and Defender alerts get automatic cross-domain correlation with AI and machine learning, using the portal's own correlation engine, so the full attack story appears in one incident. References: https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal and https://learn.microsoft.com/en-us/azure/sentinel/automation/automation",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "by Sentinel incident rules",
+          "explanation": "Incorrect. After onboarding, Sentinel's incident creation rules must be disabled because all incident creation happens in the Defender portal. Reference: https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Describe the capabilities of Microsoft security solutions"
+    },
+    {
+      "id": "18f1011e",
+      "number": 3,
+      "question": "A company's datacenter will connect privately to Azure by using ExpressRoute. Through what is this private connection established?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A connectivity provider",
+          "explanation": "Correct. ExpressRoute extends on-premises networks into the Microsoft cloud over a private connection with the help of a connectivity provider, and its connections don't go over the public internet. References: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction and https://learn.microsoft.com/en-us/azure/expressroute/expressroute-connectivity-models",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "A point-to-site VPN client",
+          "explanation": "Incorrect. A point-to-site VPN connects an individual client computer to a virtual network and is started from that computer, not a private datacenter connection. Reference: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "An on-site VPN device",
+          "explanation": "Incorrect. An on-premises VPN device connects to an Azure VPN gateway for a site-to-site VPN, whose traffic travels through an encrypted tunnel over the internet rather than a private ExpressRoute connection. Reference: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "A peered virtual network",
+          "explanation": "Incorrect. Virtual network peering connects two or more virtual networks in Azure, while an on-premises network connects through options such as a site-to-site VPN or ExpressRoute. References: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview and https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Describe the capabilities of Microsoft security solutions"
+    },
+    {
+      "id": "9b6a08be",
+      "number": 4,
+      "question": "Reviewers apply the same set of filters to a premium eDiscovery review set every day. How can they quickly reapply those filters?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a new hold on the sources",
+          "explanation": "Incorrect. A hold preserves content in its original content locations from inadvertent or intentional deletion; it doesn't filter items that are already in a review set. Reference: https://learn.microsoft.com/en-us/purview/edisc-hold-create",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Save the filters as a query",
+          "explanation": "Correct. After content is added to a review set, you can apply filters to display only the items that match your criteria, and then save the filter sets as a query so you can quickly reapply them. References: https://learn.microsoft.com/en-us/purview/edisc and https://learn.microsoft.com/en-us/purview/edisc-review-set-search",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Apply a retention label to items",
+          "explanation": "Incorrect. Retention labels assign retain or delete settings to individual items for data lifecycle management; they aren't used to filter a review set. Reference: https://learn.microsoft.com/en-us/purview/retention",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Rerun the search on the sources",
+          "explanation": "Incorrect. Searches aren't immutable in eDiscovery, so rerunning one updates its results from the live data sources; it doesn't reapply filters to the static content in a review set. Reference: https://learn.microsoft.com/en-us/purview/edisc",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Describe the capabilities of Microsoft compliance solutions"
+    },
+    {
+      "id": "7cff073a",
+      "number": 5,
+      "question": "Your organization uses Microsoft Entra ID. Managers must confirm every quarter that members of a project group still need membership. What should you use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Microsoft Entra access reviews",
+          "explanation": "Access reviews let organizations review group memberships, enterprise application access, and role assignments regularly so that only the right people keep continued access, and reviews can recur quarterly. Reference: https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Conditional Access policies",
+          "explanation": "Conditional Access brings signals together to make access decisions and enforce organizational policies when users sign in; it does not periodically recertify whether existing members still need a group. Reference: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Microsoft Entra Privileged Identity Management",
+          "explanation": "PIM provides just-in-time, time-based, and approval-based activation of privileged roles; a review of an ordinary security group's members is created in access reviews or Microsoft Entra groups, not in PIM. References: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure and https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Microsoft Entra ID Protection",
+          "explanation": "ID Protection helps organizations detect, investigate, and remediate identity-based risks such as leaked credentials; it does not ask managers to confirm continued group membership. Reference: https://learn.microsoft.com/en-us/entra/id-protection/overview-identity-protection",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Describe the capabilities of Microsoft Entra"
+    },
+    {
+      "id": "43352aa7",
+      "number": 6,
+      "question": "An eDiscovery case was closed without errors after a matter settled, but the matter has now resumed. What can the legal team do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Rebuild it from audit logs",
+          "explanation": "Incorrect. Audit logs record user and admin activities, while the case itself is what contains its searches, holds, and review sets. References: https://learn.microsoft.com/en-us/purview/audit-solutions-overview and https://learn.microsoft.com/en-us/purview/edisc",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Restore it from an export",
+          "explanation": "Incorrect. An export package holds copies of search results, and search export packages are deleted 14 days after creation; it doesn't restore a case. Reference: https://learn.microsoft.com/en-us/purview/edisc-search-export",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Reopen the closed case",
+          "explanation": "Correct. On the Cases dashboard, the Closed status means the case was closed without errors and the case can be reopened. Reference: https://learn.microsoft.com/en-us/purview/edisc-cases-manage",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Ask Microsoft to restore it",
+          "explanation": "Incorrect. A case that shows the Closed status can be reopened by the organization, so no restore by Microsoft is involved. Reference: https://learn.microsoft.com/en-us/purview/edisc-cases-manage",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Describe the capabilities of Microsoft compliance solutions"
+    },
+    {
+      "id": "c1deb774",
+      "number": 7,
+      "question": "Which activity is an example of AD domain dominance that Microsoft Defender for Identity is designed to highlight?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "enumerating group members",
+          "explanation": "Incorrect. Enumerating user names and group membership is suspicious discovery activity in the reconnaissance stage. Reference: https://learn.microsoft.com/en-us/defender-for-identity/what-is",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "password spray",
+          "explanation": "Incorrect. Password spray is listed among the risky behaviors that Microsoft Entra ID Protection detects, not as a domain dominance behavior. Reference: https://learn.microsoft.com/en-us/entra/id-protection/overview-identity-protection",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "phishing email delivery",
+          "explanation": "Incorrect. Protection against malicious email messages is provided by Defender for Office 365 within Defender XDR. Reference: https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Golden Ticket activity",
+          "explanation": "Correct. AD domain dominance detections highlight behavior associated with full domain compromise, such as remote code execution on domain controllers, DCShadow, malicious domain controller replication, and Golden Ticket activity. Reference: https://learn.microsoft.com/en-us/defender-for-identity/what-is",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Describe the capabilities of Microsoft security solutions"
+    },
+    {
+      "id": "e83bdb86",
+      "number": 8,
+      "question": "A Microsoft Sentinel scheduled analytics rule runs its query at the configured interval. When does the rule produce an alert?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "only after a playbook approves it",
+          "explanation": "Incorrect. Playbooks run response and remediation actions on incidents and alerts; they don't approve whether a rule creates an alert. Reference: https://learn.microsoft.com/en-us/azure/sentinel/automation/automate-responses-with-playbooks",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "whenever a workbook is refreshed",
+          "explanation": "Incorrect. Workbooks visualize and monitor connected data; refreshing a visualization doesn't act as a configured detection rule. Reference: https://learn.microsoft.com/en-us/azure/sentinel/monitor-your-data",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "when results pass its threshold",
+          "explanation": "Correct. If the number of results captured by a scheduled rule's query passes the threshold configured in the rule, the rule produces an alert. Reference: https://learn.microsoft.com/en-us/azure/sentinel/threat-detection",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "each time an analyst reruns it manually",
+          "explanation": "Incorrect. Manually rerunning queries is how hunting works; to surface a query's insights as alerts, you create a detection rule based on it. Reference: https://learn.microsoft.com/en-us/azure/sentinel/hunting",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Describe the capabilities of Microsoft security solutions"
+    },
+    {
+      "id": "e526b01e",
+      "number": 9,
+      "question": "When the grant section of one Conditional Access policy selects several controls, which combination option applies by default?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Require one of the selected controls",
+          "explanation": "Incorrect. Require one of the selected controls is an option the admin must choose; with it, prompts appear in the defined order until one requirement is met. It is not the default. Reference: https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-policies",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Require all the selected controls",
+          "explanation": "Correct. Admins can require all the selected controls or one of the selected controls, and by default Conditional Access requires all selected controls. References: https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-grant and https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-policies",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Require the strongest selected control",
+          "explanation": "Incorrect. No such combination option exists; restricting which method combinations are acceptable is done with the separate Require authentication strength control. References: https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths and https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-grant",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Require only the first listed control",
+          "explanation": "Incorrect. There's no first-control-only option; the two documented choices are all selected controls (the default) or one of the selected controls. Reference: https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-grant",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Describe the capabilities of Microsoft Entra"
+    },
+    {
+      "id": "ac0fee4c",
+      "number": 10,
+      "question": "With Microsoft Entra Cloud Sync, where does provisioning orchestration take place for synchronization between Active Directory and Microsoft Entra ID?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "on each domain controller",
+          "explanation": "Incorrect. Cloud Sync agents can be deployed on domain controllers or dedicated servers, but the synchronization configuration and scheduling are managed by the cloud service. Reference: https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/what-is-cloud-sync",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "in the on-premises AD FS farm",
+          "explanation": "Incorrect. An AD FS farm handles federated sign-ins, where authentication occurs on-premises; it doesn't orchestrate provisioning agents. References: https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-fed and https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/choose-ad-authn",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "on the Connect Sync server",
+          "explanation": "Incorrect. Microsoft Entra Connect is an on-premises application, so its synchronization runs on-premises, unlike Cloud Sync. References: https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-azure-ad-connect and https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/what-is-cloud-sync",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "in Microsoft Online Services",
+          "explanation": "Correct. With Cloud Sync, provisioning orchestration occurs entirely in Microsoft Online Services rather than on-premises infrastructure, while lightweight agents act as secure bridges. Reference: https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/what-is-cloud-sync",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Describe the capabilities of Microsoft Entra"
+    }
+  ]
+}

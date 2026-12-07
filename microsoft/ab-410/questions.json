@@ -1,0 +1,359 @@
+{
+  "provider": "microsoft",
+  "exam": "AB-410",
+  "title": "Intelligent Apps Builder Associate",
+  "url": "https://nex-arc-learning.com/microsoft/ab-410",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "4c999d61",
+      "number": 1,
+      "question": "Before accepting a plan's technology proposal, you hover over the information icon on each proposed technology. The info cards show that every user role is supported by at least one technology and that each technology uses the planned tables. No changes are needed. What should you do next?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Select Looks good to accept the proposal",
+          "explanation": "This answer is correct. After you review the proposed technologies and the roles and tables in their info cards, select Looks good to accept the proposed technologies. Reference: https://learn.microsoft.com/en-us/power-apps/maker/plan-designer/create-plan",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Export the plan to PDF to accept it",
+          "explanation": "This answer is incorrect. Export as a PDF shares the plan's document content with stakeholders. It doesn't accept the proposal. Reference: https://learn.microsoft.com/en-us/power-apps/maker/plan-designer/create-plan",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Select Add technology to confirm them",
+          "explanation": "This answer is incorrect. Add technology adds an existing app that isn't related to the proposed scenarios. It doesn't confirm the proposal. Reference: https://learn.microsoft.com/en-us/power-apps/maker/plan-designer/build-solution",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Select Show details on each tile",
+          "explanation": "This answer is incorrect. Show details is on the data model, where it opens the data workspace. It doesn't accept the technology proposal. Reference: https://learn.microsoft.com/en-us/power-apps/maker/plan-designer/create-plan",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Create a foundation for intelligent applications"
+    },
+    {
+      "id": "32f9635f",
+      "number": 2,
+      "question": "A form screen has a check box named chkOther labeled Other reason. A text input named txtReason must appear only while chkOther is checked and must be hidden whenever it's cleared, without any behavior formulas. Which formula should you set for txtReason's Visible property?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Self.Value",
+          "explanation": "This answer is incorrect. Self refers to the control whose property is being set, here txtReason, not the check box. References: https://learn.microsoft.com/en-us/power-platform/power-fx/reference/operators and https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/control-check-box",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "chkOther",
+          "explanation": "This answer is incorrect. This references the control itself rather than its Value, the property that holds the check box's state. References: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/control-check-box and https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/properties-core",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "chkOther.Value",
+          "explanation": "This answer is correct. Visible determines whether a control appears or is hidden, and Value is the value of an input control such as a check box. References: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/properties-core and https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/control-check-box",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "chkOther.Default",
+          "explanation": "This answer is incorrect. Default is the initial value of a control before the user changes it, so it doesn't follow later changes. References: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/control-check-box and https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/properties-core",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Create intelligent applications"
+    },
+    {
+      "id": "98a90857",
+      "number": 3,
+      "question": "A company stores service requests in a Microsoft Dataverse table named Requests. Each time a new row is added to Requests, the assigned engineer must receive an email immediately. You need to create a flow that starts from the row event without any user action. Which type of flow should you create?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Automated cloud flow",
+          "explanation": "This answer is correct. An automated cloud flow is triggered by an event, such as the arrival of an email or a new record. Adding a row to Requests is a service event, so an automated cloud flow with a Dataverse row trigger starts without any user action. References: https://learn.microsoft.com/en-us/power-automate/overview-cloud and https://learn.microsoft.com/en-us/power-automate/triggers-introduction",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Instant cloud flow",
+          "explanation": "This answer is incorrect. An instant cloud flow starts with the selection of a button or control. The engineer email must be sent when the row is added, not when a user manually starts the flow. Reference: https://learn.microsoft.com/en-us/power-automate/overview-cloud",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Desktop flow",
+          "explanation": "This answer is incorrect. Desktop flows automate tasks on the web or the desktop. The requirement is an event-driven cloud automation for a Dataverse row, which is the purpose of a cloud flow. Reference: https://learn.microsoft.com/en-us/power-automate/flow-types",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Business process flow",
+          "explanation": "This answer is incorrect. A business process flow guides users through stages of a business process, and instant flows can be added as steps in it. It does not start an automation when a Dataverse row is added. References: https://learn.microsoft.com/en-us/power-automate/create-instant-flows and https://learn.microsoft.com/en-us/power-automate/overview-cloud",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Build business application logic and automation"
+    },
+    {
+      "id": "78a9db86",
+      "number": 4,
+      "question": "A canvas app built in phone format is opened by field supervisors in a maximized desktop browser. The whole layout grows to fill the window and looks oversized, and it never shows additional columns or content in the extra space. You must take the first step toward a responsive layout. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set every screen's Fill to a lighter color",
+          "explanation": "This answer is incorrect. Fill is the background color of a screen; it has no effect on whether the layout scales or responds to the window size. References: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/control-screen and https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/create-responsive-layout",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Raise App.MinScreenWidth",
+          "explanation": "This answer is incorrect. MinScreenWidth sets the minimum dimensions you design for; it doesn't stop Scale to fit from scaling the whole layout. References: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/create-responsive-layout and https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/control-screen",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Turn off Scale to fit",
+          "explanation": "This answer is correct. Responsiveness is activated by turning off the app's Scale to fit setting, which is on by default; with it on, the layout scales to fit the screen and can't use the additional pixels. References: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/create-responsive-layout and https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/set-aspect-ratio-portrait-landscape",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Turn on Lock aspect ratio",
+          "explanation": "This answer is incorrect. With Lock aspect ratio on, the app keeps its designed ratio no matter the device, for example showing dark bars around a phone layout in a browser. References: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/set-aspect-ratio-portrait-landscape and https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/create-responsive-layout",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Create intelligent applications"
+    },
+    {
+      "id": "019593c5",
+      "number": 5,
+      "question": "You try to use Create agent from app in a new Power Platform environment named Sandbox1. The tenant has Publish Copilots with AI features turned on, and block unmanaged customizations is disabled. Sandbox1 was created without a Dataverse data store. You must meet agent builder's prerequisites. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enable block unmanaged customizations",
+          "explanation": "This answer is incorrect. Block unmanaged customizations must be disabled for agent builder, so enabling it adds a blocker instead of removing one. References: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/agent-builder and https://learn.microsoft.com/en-us/power-platform/alm/block-unmanaged-customizations",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Turn off Publish Copilots with AI features",
+          "explanation": "This answer is incorrect. That setting must be turned on for agent builder; turning it off removes a prerequisite. Reference: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/agent-builder",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Add a Dataverse database to it",
+          "explanation": "This answer is correct. Agent builder requires a Dataverse database in the environment, which can be added to an environment that doesn't have one yet. References: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/agent-builder and https://learn.microsoft.com/en-us/power-platform/admin/create-database",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Republish the source canvas app",
+          "explanation": "This answer is incorrect. Republishing the canvas app does not add the Dataverse database that agent builder requires in the environment. Reference: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/agent-builder",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Create intelligent applications"
+    },
+    {
+      "id": "67b11fc0",
+      "number": 6,
+      "question": "A Dataverse table named Employee has a Salary column that is secured with column-level security. You create a calculated column named Bonus that multiplies Salary by 0.1. Users without access to Salary must not be able to read the bonus amount. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Remove Salary from the main form",
+          "explanation": "This answer is incorrect. Removing the source column from a form doesn't protect the derived value. Column-level security controls who can view a column's data. References: https://learn.microsoft.com/en-us/power-platform/admin/field-level-security and https://learn.microsoft.com/en-us/power-apps/maker/data-platform/define-calculated-fields",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Hide Bonus on the Employee main form",
+          "explanation": "This answer is incorrect. The Hide property applies only to a form and doesn't affect data privileges; users can still read the column in other forms or through the Web API. Reference: https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/add-move-or-delete-fields-on-form",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Secure only the Salary column",
+          "explanation": "This answer is incorrect. Salary is already secured. The derived Bonus value can still reveal salary data unless the calculated column itself is secured. Reference: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/define-calculated-fields",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Secure the calculated column",
+          "explanation": "This answer is correct. If a calculated column uses secured columns, you should consider securing the calculated column as well so users can't access data for which they don't have permissions. The editor warns you when a calculation uses secured columns. References: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/define-calculated-fields and https://learn.microsoft.com/en-us/power-platform/admin/field-level-security",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Build business application logic and automation"
+    },
+    {
+      "id": "a1ea7919",
+      "number": 7,
+      "question": "For a three-month pilot, a maker wants to enable Creating a new activity on a Dataverse table named Assets so that users can track tasks against assets. If the pilot fails, the maker plans to turn the setting off again. What should you tell the maker?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It can be cleared in Properties",
+          "explanation": "This answer is incorrect. The documentation states that once enabled this setting can't be disabled. Reference: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/types-of-entities",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "It can't be disabled once on",
+          "explanation": "This answer is correct. Once the Creating a new activity setting is enabled on a table, it can't be disabled, so it's a durable schema decision. Reference: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/types-of-entities",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Removing the activity forms turns it off",
+          "explanation": "This answer is incorrect. Forms are presentation assets, and the activity setting itself can't be disabled once enabled. Reference: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/types-of-entities",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "It turns off on its own",
+          "explanation": "This answer is incorrect. The setting doesn't expire; once enabled it can't be disabled. Reference: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/types-of-entities",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Create a foundation for intelligent applications"
+    },
+    {
+      "id": "4a34c58c",
+      "number": 8,
+      "question": "Facilities staff want to report building issues by chatting with an assistant in Microsoft Teams, which asks clarifying questions. Each issue must then follow a fixed sequence: create a work order, assign it to the site team, and notify the reporter, the same way every time. What should you recommend?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "An agent that decides each step itself",
+          "explanation": "This answer is incorrect. Agent flows provide consistent, rule-based execution. Letting the agent choose the steps doesn't keep the fixed sequence. Reference: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "A model-driven app in Teams",
+          "explanation": "This answer is incorrect. A model-driven app provides forms, views, and dashboards over tables, not a chat conversation. Reference: https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/model-driven-app-overview",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A canvas app opened in Teams",
+          "explanation": "This answer is incorrect. A canvas app is a user interface that you design with screens, not a conversation with follow-up questions. Reference: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/getting-started",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "A conversational agent plus an agent flow",
+          "explanation": "This answer is correct. An agent handles conversations with users, and agent flows are deterministic: they follow a rule-based path, and they can be triggered by agents. References: https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio and https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Create a foundation for intelligent applications"
+    },
+    {
+      "id": "f14dab8b",
+      "number": 9,
+      "question": "A cloud flow named Flow1 uses the When an action is performed trigger for a Dataverse custom action named new_ApproveDiscount. The custom action returns an output parameter named DiscountApproved. A later Condition must test that returned value. Which dynamic content should the Condition use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The body/SdkMessage trigger value",
+          "explanation": "This answer is incorrect. SdkMessage is an output of the When a row is added, modified or deleted trigger, where it's Create, Update, or Delete. Reference: https://learn.microsoft.com/en-us/power-automate/dataverse/create-update-delete-trigger",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "ActionInputs DiscountApproved",
+          "explanation": "This answer is incorrect. The ActionInputs prefix identifies the action's input parameters, and DiscountApproved is an output parameter. Reference: https://learn.microsoft.com/en-us/power-automate/dataverse/action-trigger",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "ActionOutputs DiscountApproved",
+          "explanation": "This answer is correct. The custom action's input and output parameters are available as dynamic content. The prefixes ActionInputs and ActionOutputs specify whether a parameter is an input or an output. Reference: https://learn.microsoft.com/en-us/power-automate/dataverse/action-trigger",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The Get a row by ID output for the row",
+          "explanation": "This answer is incorrect. Get a row by ID retrieves the columns of a specific row. It doesn't return the custom action's output parameters. Reference: https://learn.microsoft.com/en-us/power-automate/dataverse/get-row-id",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Build business application logic and automation"
+    },
+    {
+      "id": "4894161c",
+      "number": 10,
+      "question": "A prompt with a PDF document input works when it runs on GPT-5 reasoning, but the same prompt fails on GPT-4.1 mini when users pass very large PDFs. The PDFs meet the documented file size and page limits for image or document inputs. What is the most likely cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "GPT-4.1 mini needs code interpreter for PDF",
+          "explanation": "This answer is incorrect. PDF is a supported file type for image or document input. Code interpreter lets a prompt generate and execute Python code. References: https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-inputs-prompt and https://learn.microsoft.com/en-us/microsoft-copilot-studio/code-interpreter-for-prompts",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "GPT-4.1 mini requires a higher temperature",
+          "explanation": "This answer is incorrect. Temperature controls the randomness of the output generated by the model. Reference: https://learn.microsoft.com/en-us/microsoft-copilot-studio/prompt-model-settings",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "GPT-4.1 mini can't process document inputs",
+          "explanation": "This answer is incorrect. The Mini category lists image and document processing among its use cases. Reference: https://learn.microsoft.com/en-us/microsoft-copilot-studio/prompt-model-settings",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "GPT-4.1 mini allows far fewer tokens per model call",
+          "explanation": "This answer is correct. GPT-4.1 mini accepts input up to 128K tokens, while GPT-5 reasoning allows context up to 400K tokens. The number of input and output tokens allowed in each exchange varies with the model. References: https://learn.microsoft.com/en-us/microsoft-copilot-studio/prompt-model-settings and https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-inputs-prompt",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Build business application logic and automation"
+    }
+  ]
+}

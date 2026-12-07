@@ -1,0 +1,359 @@
+{
+  "provider": "aws",
+  "exam": "AIF-C01",
+  "title": "AI Practitioner",
+  "url": "https://nex-arc-learning.com/aws/aif-c01",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "13d7a650",
+      "number": 1,
+      "question": "A healthcare company with 40 AWS accounts in AWS Organizations plans to process protected health information with Amazon Bedrock. Compliance requires every current and future member account to be covered by the Business Associate Addendum. What should the company do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Download a HIPAA certification from AWS Artifact",
+          "explanation": "There is no HIPAA certification for a cloud provider. AWS aligns its HIPAA program with the BAA and HIPAA eligible services rather than issuing a certificate. Reference: https://aws.amazon.com/compliance/hipaa-compliance/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Enable an AWS Config conformance pack for HIPAA rules",
+          "explanation": "A conformance pack evaluates resource configurations against rules. It does not create the legal agreement that HIPAA covered entities need with AWS. Reference: https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Accept the BAA separately in each account",
+          "explanation": "Accepting the BAA account by account covers only those accounts. New member accounts would not be covered until someone accepts it again, which misses the requirement for future accounts. Reference: https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Accept the BAA for the organization in Artifact",
+          "explanation": "With AWS Organizations, the company can accept an agreement such as the BAA in AWS Artifact on behalf of all accounts in the organization. Existing and subsequent member accounts are then covered automatically. References: https://docs.aws.amazon.com/artifact/latest/ug/managing-agreements.html and https://aws.amazon.com/compliance/hipaa-compliance/",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Security, Compliance, and Governance for AI Solutions"
+    },
+    {
+      "id": "c9356674",
+      "number": 2,
+      "question": "An analytics application already has its own code to run and log SQL queries. It needs Amazon Bedrock to turn users' natural-language questions into SQL for a structured data store, without retrieving data or generating a response. Which operation meets this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Retrieve operation alone",
+          "explanation": "Retrieve returns results from the knowledge base. The application wants the SQL, not the retrieved data. References: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html and https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The RetrieveAndGenerate operation",
+          "explanation": "RetrieveAndGenerate retrieves data and generates a natural-language response, which the application does not want. Reference: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-retrieval.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A vector similarity query",
+          "explanation": "Vector similarity compares embeddings of text. It does not produce SQL for a structured data store. Reference: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The GenerateQuery operation",
+          "explanation": "GenerateQuery converts natural-language queries into SQL queries appropriate to the data source, and you can use it independently in your own workflow. References: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-build-structured.html and https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_GenerateQuery.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Applications of Foundation Models"
+    },
+    {
+      "id": "6793ffac",
+      "number": 3,
+      "question": "A designer using Amazon Nova Canvas writes 'a modern office with large windows' in the negativeText field of the request and writes only 'an image' in the main text prompt. The generated images rarely show an office. What is causing this result?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The main text must use negation words alongside negativeText",
+          "explanation": "AWS advises avoiding negating words such as 'no', 'not' and 'without' in both the text and negativeText values. Reference: https://docs.aws.amazon.com/nova/latest/userguide/image-gen-req-resp-structure.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "negativeText needs at least 1,024 characters before it applies",
+          "explanation": "The negativeText value must be 1 to 1,024 characters long, so 1,024 is the maximum length rather than a minimum. Reference: https://docs.aws.amazon.com/nova/latest/userguide/image-gen-req-resp-structure.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "negativeText takes effect only when a guardrail is also attached",
+          "explanation": "negativeText is an optional parameter of the image generation request; guardrails are separate safeguards that filter undesirable content. References: https://docs.aws.amazon.com/nova/latest/userguide/image-gen-req-resp-structure.html and https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The desired scene belongs in text, not in negativeText",
+          "explanation": "In Amazon Nova Canvas requests, the text field is the text prompt used to generate the image, and negativeText is a text prompt that defines what not to include. Negative prompts exclude objects or style characteristics. References: https://docs.aws.amazon.com/nova/latest/userguide/image-gen-req-resp-structure.html and https://docs.aws.amazon.com/nova/latest/userguide/prompting-image-negative.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Applications of Foundation Models"
+    },
+    {
+      "id": "e0042405",
+      "number": 4,
+      "question": "A company wants to use Amazon Bedrock LLM-as-a-judge evaluation to score responses from a model that it hosts outside Amazon Bedrock, without moving or importing that model into Bedrock. How can the company do this?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Deploy the model on Bedrock first",
+          "explanation": "Moving the model is unnecessary, because Bedrock can evaluate supplied response data directly. Reference: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Fine-tune a Bedrock model first",
+          "explanation": "Fine-tuning a different model does not evaluate the externally hosted model's responses. Reference: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Bring its own responses",
+          "explanation": "You can evaluate a non-Amazon Bedrock model by providing your own inference response data in the prompt dataset; Bedrock then skips the model invoke step and directly evaluates the data you supply. Reference: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Use a human evaluation job",
+          "explanation": "A human evaluation job uses workers to rate responses instead of an LLM judge, so it does not meet the requirement. Reference: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Applications of Foundation Models"
+    },
+    {
+      "id": "d2525ebc",
+      "number": 5,
+      "question": "A business case for an agentic AI claims system counts 6,000 released staff hours as a cash saving from lower overtime. The same case also counts those 6,000 hours as the value of staff redeployed to fraud reviews. What should the analyst change?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Value the hours at a higher loaded rate",
+          "explanation": "A different hourly rate changes the size of each benefit but still counts the same hours twice. Fully loaded hourly rates are part of an accurate cost baseline, not a fix for double-counting. References: https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-economics/assessing-costs.html and https://aws.amazon.com/blogs/machine-learning/beyond-hours-saved-building-the-business-case-for-agentic-automation/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Remove both benefits from the business case entirely",
+          "explanation": "Removing both understates the case. Released capacity has value when spending falls or when the capacity is redirected to a named, measurable outcome, so each hour still counts once. Success measurement tracks both cost savings and strategic value improvements. References: https://aws.amazon.com/blogs/machine-learning/beyond-hours-saved-building-the-business-case-for-agentic-automation/ and https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-economics/measuring-success.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Keep both benefits to show the full value",
+          "explanation": "Keeping both counts the same 6,000 hours twice, which overstates the value. Each released hour belongs in either the cash cost reduction or the redeployed value. Reference: https://aws.amazon.com/blogs/machine-learning/beyond-hours-saved-building-the-business-case-for-agentic-automation/",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Count each released hour in only one benefit",
+          "explanation": "For each released hour, count redeployed value or a cash cost reduction, not both. Assigning each benefit to one value pool keeps double-counting out of the business case. Reference: https://aws.amazon.com/blogs/machine-learning/beyond-hours-saved-building-the-business-case-for-agentic-automation/",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Fundamentals of GenAI"
+    },
+    {
+      "id": "d0c3ef63",
+      "number": 6,
+      "question": "An HR screening model rejects qualified applicants with career gaps far more often than other applicants, and most of those rejected are caregivers. A team is mapping each risk to an AWS responsible AI dimension. Which dimension does this risk belong to?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Fairness across stakeholder groups",
+          "explanation": "In the AWS responsible AI dimensions, fairness means considering impacts on different groups of stakeholders, such as a group that is rejected more often. References: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html and https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp02.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Veracity of generated outputs",
+          "explanation": "Veracity and robustness concern achieving correct outputs, even with unexpected or adversarial inputs, rather than unequal impact on a group. Reference: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Controllability of system behavior",
+          "explanation": "Controllability is about mechanisms to monitor and steer behavior; it does not name the harm of disparate rejections. References: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html and https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/rairc03-bp07.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Transparency about the use of AI",
+          "explanation": "Transparency enables stakeholders to make informed choices about engaging with an AI system, which is a different dimension addressed through a transparency strategy. References: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/responsible-ai.html and https://docs.aws.amazon.com/wellarchitected/latest/responsible-ai-lens/raigt01-bp01.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Guidelines for Responsible AI"
+    },
+    {
+      "id": "14c85d2d",
+      "number": 7,
+      "question": "A developer is reviewing how a transformer-based LLM processes the sentence \"The server crashed because it overheated.\" The model must determine that \"it\" refers to \"the server.\" Which mechanism makes this possible?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Positional encoding vectors",
+          "explanation": "Positional encoding adds token order information because attention has no inherent sense of position; it does not decide which earlier word a token refers to. References: https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/how-ai-inference-works.html and https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Convolutional filter layers",
+          "explanation": "Convolutional filters capture local patterns in grid-like data such as images; they are the defining mechanism of CNNs, not transformers. Reference: https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Self-attention layers",
+          "explanation": "Self-attention lets a transformer weigh the importance of different parts of the input sequence when processing each element, so the model can link \"it\" to \"the server.\" References: https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-inference-architecture-and-best-practices-on-aws/how-ai-inference-works.html and https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/ and https://aws.amazon.com/what-is/generative-ai/",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Recurrent hidden states",
+          "explanation": "A recurrent hidden state belongs to RNNs, which process one element at a time; transformers use self-attention, which eliminates the need for recurrence. Reference: https://aws.amazon.com/what-is/transformers-in-artificial-intelligence/",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Fundamentals of GenAI"
+    },
+    {
+      "id": "1c7d8f33",
+      "number": 8,
+      "question": "A machine learning lead explains experiment tracking to a new team member. The team uses managed MLflow on Amazon SageMaker AI to manage its iterative training work. What does experiment tracking record so that results can be compared and reproduced?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Each run's data, parameters, metrics, and resulting artifacts",
+          "explanation": "Experimentation involves combinations of data, algorithms, and parameters, and MLflow experiment tracking organizes and compares these runs and their metrics; full traceability connects results to the specific code, data, or parameters that produced them. References: https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html and https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp01.md",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Only the final model file that is chosen for production",
+          "explanation": "Keeping only the final model loses the configurations behind each result, which is what reproducibility and comparison require. Reference: https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/mlrel03-bp01.md",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The live endpoint latency and error rates in production",
+          "explanation": "Endpoint latency and errors are operational metrics collected by monitoring services, not the training run records of experiment tracking. Reference: https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The approval status of each deployed model version",
+          "explanation": "Approval status for model versions is recorded in a model registry, which is distinct from tracking experiment runs. Reference: https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Fundamentals of AI and ML"
+    },
+    {
+      "id": "63244bba",
+      "number": 9,
+      "question": "Business analysts at an insurer must clean, transform, and featurize claims data before a model is trained. The analysts do not write code and want to build the preparation steps in a visual interface. Which AWS capability will meet these requirements?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Amazon SageMaker Processing jobs",
+          "explanation": "SageMaker Processing runs data processing and feature engineering tasks on managed infrastructure, but data scientists supply scripts and create the jobs through the API or AWS CLI, which requires code. Reference: https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "SageMaker hyperparameter tuning jobs",
+          "explanation": "Automatic model tuning runs many training jobs over hyperparameter ranges and chooses the best model by a selected metric; it tunes training rather than preparing data. Reference: https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Data Wrangler in Amazon SageMaker Canvas",
+          "explanation": "Data Wrangler in Amazon SageMaker Canvas prepares, featurizes, and analyzes data with little to no coding, including data cleaning and featurization transforms such as categorical encoding. Reference: https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-data-prep.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Amazon SageMaker Model Registry",
+          "explanation": "SageMaker Model Registry catalogs trained models as versions in model groups and associates metadata with them, rather than preparing training data. Reference: https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Fundamentals of AI and ML"
+    },
+    {
+      "id": "89d0cdf6",
+      "number": 10,
+      "question": "A chatbot model achieved a low toxicity score in an Amazon Bedrock automatic evaluation on a built-in dataset. The product lead proposes skipping runtime safeguards because the evaluation proved the model is safe. What is the BEST response?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Replace the evaluation with CloudTrail logs",
+          "explanation": "CloudTrail records who made a request to Amazon Bedrock and when. It does not measure or filter harmful content. Reference: https://docs.aws.amazon.com/bedrock/latest/userguide/logging-using-cloudtrail.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Scores don't guarantee safe outputs",
+          "explanation": "A low toxicity value shows that the model is not producing large amounts of toxic content on the evaluated prompts. AWS recommends that customers assess performance on their own content for each use case, and Amazon Bedrock Guardrails still helps filter toxic responses at runtime. References: https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-report-programmatic.html and https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html and https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Agree, because the score proves safety",
+          "explanation": "The toxicity metric is computed on the evaluated responses, so it cannot prove that every future output is safe. Reference: https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-report-programmatic.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Agree, once a human evaluation also passes",
+          "explanation": "Human evaluation also measures a sample of responses. AWS recommends assessing performance on your own content for each use case, and runtime safeguards such as Amazon Bedrock Guardrails still filter harmful content. References: https://docs.aws.amazon.com/ai/responsible-ai/nova-micro-lite-pro/overview.html and https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Guidelines for Responsible AI"
+    }
+  ]
+}

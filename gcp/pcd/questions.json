@@ -1,0 +1,359 @@
+{
+  "provider": "gcp",
+  "exam": "PCD",
+  "title": "Professional Cloud Developer",
+  "url": "https://nex-arc-learning.com/gcp/pcd",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "5ea48fe5",
+      "number": 1,
+      "question": "You are developing an application that frequently lists objects in a Cloud Storage bucket. After deployment to production, you observe that your request rate is approaching 5000 read requests per second. You want to ensure continued reliable operation while the bucket scales. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enable hierarchical namespace on the bucket to bypass the initial QPS limits and allow unlimited read requests immediately.",
+          "explanation": "Incorrect. While buckets with hierarchical namespace enabled offer up to 8 times higher initial QPS limits, they do not provide unlimited requests. The proper approach still involves gradual ramp-up and retry logic. Reference: https://cloud.google.com/storage/docs/request-rate",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Ramp up your request rate gradually, no faster than doubling every 20 minutes, and implement retry logic with exponential backoff for 408 and 429 errors.",
+          "explanation": "Correct. Cloud Storage auto-scales based on request patterns, but the initial limit is approximately 5000 read requests per second. Google recommends ramping up gradually and retrying requests with exponential backoff when encountering 408 or 429 response codes. Reference: https://cloud.google.com/storage/docs/request-rate",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Request a quota increase through the Google Cloud Console to immediately raise the read request limit beyond 5000 requests per second.",
+          "explanation": "Incorrect. Cloud Storage rate limits are managed through auto-scaling rather than fixed quotas that can be increased. The service automatically scales capacity based on gradual traffic increases. Reference: https://cloud.google.com/storage/docs/request-rate",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Distribute objects across multiple buckets using consistent hashing to spread the read load and avoid hitting per-bucket rate limits.",
+          "explanation": "Incorrect. While distributing across buckets can help with extremely high loads, this requires significant architectural changes and adds operational complexity. The recommended approach is to gradually ramp up requests to allow auto-scaling. Reference: https://cloud.google.com/storage/docs/request-rate",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Integrating applications with Google Cloud services"
+    },
+    {
+      "id": "e98a768e",
+      "number": 2,
+      "question": "Your GKE-based application reports custom health metrics using Prometheus format. You want to be notified when a critical service stops reporting its health metric for more than 15 minutes, indicating a potential outage. You need to configure the appropriate alerting policy. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a forecasted metric-value alerting policy that predicts when the health metric will drop to zero based on historical trends over a 15-minute forecast window.",
+          "explanation": "Incorrect. Forecasted alerting policies predict future metric values based on trends, but they don't detect the complete absence of metric data. When a service stops reporting entirely, forecast calculations cannot be performed. Metric-absence conditions are designed specifically for this use case. Reference: https://cloud.google.com/monitoring/alerts/metric-forecast",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create a metric-absence alerting policy that monitors the custom health metric, set the trigger absence time to 15 minutes, and ensure the policy has at least one successful metric data point after creation.",
+          "explanation": "Correct. A metric-absence alerting policy triggers when no data is received for a specified duration. Setting the trigger absence time to 15 minutes means the condition is met after 15 minutes of missing data. The policy requires at least one successful measurement after creation to establish a baseline. Reference: https://cloud.google.com/monitoring/alerts/metric-absence",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Create a metric-threshold alerting policy that monitors the custom health metric, set the threshold to zero, and configure the retest window to 15 minutes.",
+          "explanation": "Incorrect. A metric-threshold policy compares metric values against a threshold. If the metric stops reporting entirely, a threshold condition cannot detect this absence because there are no values to compare. You need a metric-absence condition for this scenario. Reference: https://cloud.google.com/monitoring/alerts/concepts-indepth",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Create a log-based alerting policy that monitors application logs for error messages, configure a filter that matches 'health check failed' messages within a 15-minute window.",
+          "explanation": "Incorrect. Log-based alerting policies detect specific log messages, not the absence of metrics. If the service stops completely, it may not generate logs either. A metric-absence alerting policy is the appropriate choice for detecting when metrics stop being reported. Reference: https://cloud.google.com/logging/docs/alerting/log-based-alerts",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Integrating applications with Google Cloud services"
+    },
+    {
+      "id": "d1b67bdb",
+      "number": 3,
+      "question": "Your team runs automated integration tests in Cloud Build that occasionally produce flaky results. You want to configure your build to allow specific test steps to fail without failing the entire build, but only when the failure produces a specific exit code (exit code 3) that indicates a known flaky condition. How should you configure this in your cloudbuild.yaml?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set allowFailure: true on the test step to allow the step to fail without affecting the overall build status.",
+          "explanation": "Incorrect. The allowFailure field allows any failure regardless of exit code, which would mask genuine test failures. The allowExitCodes field provides more precise control over which specific exit codes are acceptable. Reference: https://cloud.google.com/build/docs/build-config-file-schema",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure a Cloud Build notifier to filter builds that fail with exit code 3 and automatically retry them.",
+          "explanation": "Incorrect. Cloud Build notifiers are used for sending notifications about build events, not for controlling build behavior or automatic retries based on exit codes. The allowExitCodes field is the correct approach for this scenario. Reference: https://cloud.google.com/build/docs/build-config-file-schema",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Add the allowExitCodes field to the test step and specify [3] as the allowed exit code value.",
+          "explanation": "Correct. The allowExitCodes field allows you to specify that a build step failure can be ignored when that step returns a particular exit code. This enables fine-grained control over which specific failure types are acceptable. Reference: https://cloud.google.com/build/docs/build-config-file-schema",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Wrap the test command in a shell script that catches exit code 3 and converts it to exit code 0 before returning.",
+          "explanation": "Incorrect. While this workaround could function, it adds unnecessary complexity and obscures the actual test result. Cloud Build's native allowExitCodes field provides a cleaner, more maintainable solution for this scenario. Reference: https://cloud.google.com/build/docs/build-config-file-schema",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Building and testing applications"
+    },
+    {
+      "id": "ff863268",
+      "number": 4,
+      "question": "You are developing a CPU-intensive API using Cloud Run that processes image transformations. Your application is single-threaded due to a legacy library constraint, but you allocated 4 vCPUs per instance because the application requires 8 GiB of memory. During load testing, you notice that the application is not scaling properly despite high latency. Upon investigation, you see that average CPU utilization remains low even when requests are queuing. What should you do to improve the autoscaling behavior?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Increase the maximum instances limit to allow Cloud Run to provision more instances during traffic spikes.",
+          "explanation": "Incorrect. Increasing max instances alone won't help because the autoscaler isn't triggering new instances due to the low average CPU utilization across all vCPUs. The underlying scaling metric issue must be addressed first. Reference: https://cloud.google.com/run/docs/about-instance-autoscaling",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Increase the request timeout setting to give instances more time to process requests before autoscaling.",
+          "explanation": "Incorrect. Increasing request timeout doesn't address the autoscaling issue. The problem is that CPU-based autoscaling isn't triggering because the average CPU utilization across all vCPUs appears low despite one core being maxed out. Reference: https://cloud.google.com/run/docs/configuring/request-timeout",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Enable instance-based billing to allocate CPU continuously and improve CPU utilization calculations for autoscaling.",
+          "explanation": "Incorrect. Instance-based billing allocates CPU outside of request processing but doesn't change how CPU utilization is calculated across multiple vCPUs. The fundamental issue of single-threaded workload on multi-vCPU instances remains. Reference: https://cloud.google.com/run/docs/configuring/billing-settings",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Lower the maximum concurrency setting to encourage scaling based on request throughput instead of CPU utilization.",
+          "explanation": "Correct. When a single-threaded application runs on multi-vCPU instances, it may max out one vCPU core while others remain idle. The Cloud Run autoscaler measures average CPU utilization across all vCPUs, which can remain deceptively low. Lowering maximum concurrency becomes an important tool to force scaling based on request throughput rather than relying on CPU-based autoscaling. Reference: https://cloud.google.com/run/docs/about-concurrency",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Designing highly scalable, available, and reliable cloud-native applications"
+    },
+    {
+      "id": "56e8100a",
+      "number": 5,
+      "question": "Your company has a Cloud Run service that connects to a Cloud SQL instance in a VPC network through a Serverless VPC Access connector. The security team requires that all outbound traffic from the Cloud Run service must go through the VPC network to enforce firewall rules and use Cloud NAT for external API calls. How should you configure the Cloud Run service to meet this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure VPC Service Controls to create a service perimeter that includes the Cloud Run service and requires egress rules.",
+          "explanation": "Incorrect. While VPC Service Controls can restrict data exfiltration, they do not route traffic through the VPC network or enable Cloud NAT for external calls. Reference: https://cloud.google.com/run/docs/configuring/vpc-connectors",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure the VPC egress setting to 'Route all traffic to the VPC' when deploying the Cloud Run service with the connector.",
+          "explanation": "Correct. Setting the egress to 'Route all traffic to the VPC' (ALL_TRAFFIC) ensures that all outbound requests from the Cloud Run service are routed through the VPC network, where firewall rules and Cloud NAT can be applied. Reference: https://cloud.google.com/run/docs/configuring/vpc-connectors",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Configure the VPC egress setting to 'Route only requests to private IPs to the VPC' and add static routes for external APIs.",
+          "explanation": "Incorrect. The 'private-ranges-only' egress setting only routes traffic to internal addresses through the VPC. External traffic bypasses the VPC and cannot be controlled by Cloud NAT or firewall rules. Reference: https://cloud.google.com/run/docs/configuring/vpc-connectors",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Create a Cloud Armor security policy and attach it to the Cloud Run service to control egress traffic.",
+          "explanation": "Incorrect. Cloud Armor protects services from incoming traffic and DoS attacks; it does not control egress traffic from Cloud Run to external destinations. Reference: https://cloud.google.com/run/docs/configuring/vpc-connectors",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Deploying applications"
+    },
+    {
+      "id": "9bf70841",
+      "number": 6,
+      "question": "Your organization uses VPC Service Controls to protect Cloud Storage and BigQuery services within a perimeter. Users within VMs in the perimeter's VPC network report they can access unsupported Google Cloud services like Cloud Shell, potentially creating data exfiltration paths. How should you address this security gap?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enable VPC accessible services and configure it to allow only restricted services. Configure DNS to point *.googleapis.com to restricted.googleapis.com for VMs inside the perimeter.",
+          "explanation": "Correct. VPC accessible services limits what services can be accessed from network endpoints inside the perimeter. Combined with the restricted VIP (restricted.googleapis.com), this blocks access to unsupported services that could be used for data exfiltration. Reference: https://cloud.google.com/vpc-service-controls/docs/service-perimeters",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Create egress rules that explicitly deny access to unsupported services from identities within the perimeter to prevent data exfiltration through those services.",
+          "explanation": "Incorrect. Egress rules in VPC Service Controls are allow rules that permit access to external resources; they cannot be configured to deny access. VPC accessible services is the correct feature to limit service access from inside a perimeter. Reference: https://cloud.google.com/vpc-service-controls/docs/service-perimeters",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Configure firewall rules on the VPC network to block outbound traffic to IP addresses associated with unsupported Google Cloud services like Cloud Shell.",
+          "explanation": "Incorrect. Google Cloud services share IP ranges, and services like Cloud Shell don't have dedicated IP ranges that can be blocked by firewall rules. VPC Service Controls and VPC accessible services are the appropriate mechanisms for this scenario. Reference: https://cloud.google.com/vpc-service-controls/docs/service-perimeters",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Add all unsupported services to the restricted services list in the perimeter configuration to block access to services like Cloud Shell from within the VPC.",
+          "explanation": "Incorrect. VPC Service Controls only allows adding supported services to the restricted services list. Attempting to restrict an unsupported service using gcloud or the Access Context Manager API will result in an error. Reference: https://cloud.google.com/vpc-service-controls/docs/overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Designing highly scalable, available, and reliable cloud-native applications"
+    },
+    {
+      "id": "a0f16dc0",
+      "number": 7,
+      "question": "You are developing a Cloud Run service that needs to access API keys stored in Secret Manager. The API keys are rotated regularly, and you want the running application to use updated secrets without requiring a new deployment. What is the recommended approach?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Store the secret in Memorystore for Redis and poll for changes from your application code periodically.",
+          "explanation": "Incorrect. This adds unnecessary infrastructure complexity. Secret Manager with volume mounts natively supports secret rotation. Memorystore is designed for caching application data, not for managing secrets. Reference: https://cloud.google.com/run/docs/configuring/services/secrets",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure a Cloud Scheduler job to trigger redeployment of the Cloud Run service whenever the secret is rotated.",
+          "explanation": "Incorrect. While this would eventually update the secrets, it requires unnecessary redeployments and adds operational complexity. Mounting secrets as volumes allows automatic refresh without redeployment. Reference: https://cloud.google.com/run/docs/configuring/services/secrets",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Expose the secret as an environment variable with the latest alias. Environment variables automatically refresh when secrets are rotated.",
+          "explanation": "Incorrect. Environment variables are resolved at instance startup time, not at runtime. Once the instance starts, the environment variable value does not change until a new instance starts. Volume mounts should be used for secrets that need to be refreshed during runtime. Reference: https://cloud.google.com/run/docs/configuring/services/secrets",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Mount the secret as a volume and read the secret value from the file at runtime. Cloud Run fetches the latest secret value when reading the mounted volume.",
+          "explanation": "Correct. When you mount secrets as a volume, Cloud Run makes the secret available as files. When reading a volume, Cloud Run always fetches the secret value from Secret Manager. This method works well with secret rotation as the application can read updated values without redeployment. Reference: https://cloud.google.com/run/docs/configuring/services/secrets",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Deploying applications"
+    },
+    {
+      "id": "7b871db4",
+      "number": 8,
+      "question": "Your Cloud Build pipeline reads a secret from Secret Manager during a build step. To meet a new compliance requirement, your security team needs assurance that the secret payload is never written to build logs, build history, or persistent disks on the build worker. Which approach should you use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use the env field of the build step to set the environment variable to the literal secret value, and rely on the default service account encryption to protect it at rest.",
+          "explanation": "Incorrect because values placed in the env field are stored in the cloudbuild.yaml file as plaintext and are visible in build history. Sensitive values must be retrieved from Secret Manager at runtime. Reference: https://cloud.google.com/build/docs/build-config-file-schema",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Pass the secret value as a user-defined substitution variable on the build trigger, and reference it with $_SECRET inside the build step's args field.",
+          "explanation": "Incorrect because user-defined substitutions are stored in the trigger configuration and may appear in the build history and logs. They are not encrypted and are unsuitable for storing sensitive values. Reference: https://cloud.google.com/build/docs/configuring-builds/substitute-variable-values",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Store the secret in Cloud Storage with object-level encryption using a Cloud KMS key. Download the object in a build step, read its contents into an environment variable, and delete the local file before the step exits.",
+          "explanation": "Incorrect because the plaintext secret is written to the build worker's local disk during download, which violates the requirement that the payload never touches persistent disks. Secret Manager's availableSecrets injection avoids writing to disk. Reference: https://cloud.google.com/build/docs/securing-builds/use-secrets",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Reference the secret using the availableSecrets field and the secretEnv attribute in the build step. Avoid printing the environment variable inside any script executed by the step.",
+          "explanation": "Correct because secrets referenced through availableSecrets and exposed via secretEnv are injected as environment variables at runtime and are scrubbed from the build log output, and they are not persisted in build history. The remaining risk is the build script itself echoing the value, which the developer controls. Reference: https://cloud.google.com/build/docs/securing-builds/use-secrets",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Building and testing applications"
+    },
+    {
+      "id": "0867a760",
+      "number": 9,
+      "question": "You are operating a social media analytics platform using Cloud Bigtable. Your row key design uses user_id as the prefix. After launching a marketing campaign, you discover that a few celebrity accounts receive significantly more traffic than other users, causing elevated P99 latencies. You need to resolve this performance issue while maintaining the ability to query data by user. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure garbage collection policies to retain fewer versions of data for celebrity user rows to reduce storage and access overhead.",
+          "explanation": "Incorrect. Garbage collection policies control data retention and storage, not read/write performance. Hotspotting is caused by concentrated access patterns in the row key space, which garbage collection does not address. Reference: https://cloud.google.com/bigtable/docs/schema-design",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Enable autoscaling on the Bigtable cluster to automatically add nodes when traffic increases from celebrity accounts.",
+          "explanation": "Incorrect. Autoscaling is not the correct solution for resolving hotspotting. Hot tablets are caused by uneven access patterns in the row key space, and adding more nodes does not solve this problem. Google recommends reviewing row key and schema design for hotspot issues. Reference: https://cloud.google.com/blog/products/databases/dive-deep-into-bigtable-autoscaling-and-how-it-optimizes-costs",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create separate Bigtable tables for celebrity users to isolate their traffic from regular users.",
+          "explanation": "Incorrect. Creating separate tables for different users is not a recommended practice. Bigtable performs better with consolidated datasets in single tables, and sending requests to many tables increases backend connection overhead. Reference: https://cloud.google.com/bigtable/docs/schema-design",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Implement key salting by prepending a computed hash prefix to the row key, distributing traffic for highly active rows across multiple tablets.",
+          "explanation": "Correct. Key salting prepends an additional value (salt) to the row key, creating multiple physical rows for one logical row. This distributes the throughput across multiple tablets and nodes, reducing hotspots from highly active users like celebrity accounts. Reference: https://cloud.google.com/blog/products/databases/cloud-bigtable-schema-optimization-key-salting/",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Designing highly scalable, available, and reliable cloud-native applications"
+    },
+    {
+      "id": "164080af",
+      "number": 10,
+      "question": "Your HorizontalPodAutoscaler on a GKE Standard cluster correctly scales a Deployment out toward its maxReplicas during traffic spikes. However, many of the new Pods remain in a Pending state with FailedScheduling events indicating insufficient CPU on the existing nodes. You need the cluster to provide capacity for the additional Pods automatically. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lower the CPU resource requests on the Deployment's containers so that more Pods can be packed onto the existing nodes during traffic spikes.",
+          "explanation": "Incorrect because reducing requests below actual needs causes CPU contention and degraded performance, and it does not address sustained capacity needs. Reference: https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Enable cluster autoscaler on the node pool so that nodes are added automatically when Pods cannot be scheduled due to insufficient resources.",
+          "explanation": "Correct because the HPA only adjusts Pod counts; the cluster autoscaler adds nodes when Pods are unschedulable, providing the capacity needed for scaled-out Pods. Reference: https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Reduce the maxReplicas value in the HorizontalPodAutoscaler so that the Deployment never requests more Pods than the current nodes can schedule.",
+          "explanation": "Incorrect because capping replicas to fit current nodes limits the application's ability to handle load rather than supplying the required capacity. Reference: https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Create a second HorizontalPodAutoscaler that targets the same Deployment using memory utilization so that the combined autoscalers distribute Pods more evenly across the available nodes and avoid the Pending state.",
+          "explanation": "Incorrect because multiple HPAs on one Deployment cause conflicting scaling decisions and still do not add node capacity to schedule Pending Pods. Reference: https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Deploying applications"
+    }
+  ]
+}

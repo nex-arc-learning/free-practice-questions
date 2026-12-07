@@ -1,0 +1,359 @@
+{
+  "provider": "cisco",
+  "exam": "100-140",
+  "title": "CCST IT Support",
+  "url": "https://nex-arc-learning.com/cisco/100-140",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "536b51c5",
+      "number": 1,
+      "question": "To protect confidential customer data managed through Webex Control Hub, an organization wants every administrator who signs in to Control Hub to be authenticated with a second factor in addition to their password. Which approach BEST enforces this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enable end-to-end encryption for messages so admin sign-ins are protected",
+          "explanation": "End-to-end encryption protects user message and file content in transit and at rest. It does not authenticate administrators or add a second factor to Control Hub sign-in.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Restrict Control Hub access to the corporate LAN by IP allow list only",
+          "explanation": "An IP allow list controls network location but does not verify the identity of the user with a second factor. A stolen password used from an allow-listed network would still grant admin access. Reference: https://www.cisco.com/c/en/us/products/collateral/conferencing/webex-control-hub/datasheet-c78-740770.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Integrate Control Hub with the company's identity provider using SSO and require MFA in the IdP",
+          "explanation": "Cisco's recommended approach is to federate Control Hub sign-in with the corporate identity provider via SAML SSO, then enforce multi-factor authentication policies in the IdP. This ensures every administrator login is subject to the company's MFA policy. Reference: https://www.cisco.com/c/en/us/products/collateral/conferencing/webex-control-hub/datasheet-c78-740770.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Share a single admin account among the IT team and rotate the password monthly",
+          "explanation": "Shared accounts eliminate accountability, prevent per-administrator audit logging, and do not provide a second authentication factor. This violates Cisco confidentiality and admin best practices. Reference: https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Common Threats and Preventions"
+    },
+    {
+      "id": "d6fb3174",
+      "number": 2,
+      "question": "A user successfully completes Cisco ISE BYOD onboarding on a personal Android phone, but after the Network Setup Assistant finishes, the phone keeps reconnecting to the open provisioning SSID instead of the secure corporate 802.1X SSID. What is the BEST guidance for the help desk technician to give the user?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reset the phone's network settings, which will preserve the new corporate 802.1X profile while removing only the provisioning SSID",
+          "explanation": "A network settings reset on Android removes all Wi-Fi profiles, including the corporate 802.1X profile just installed by the Network Setup Assistant, forcing the user to onboard again. Reference: https://www.cisco.com/c/en/us/td/docs/security/ise/3-3/admin_guide/b_ise_admin_3_3/b_ISE_admin_33_byod.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Re-run the BYOD self-registration portal a second time to install a second copy of the corporate SSID profile at higher priority",
+          "explanation": "The Network Setup Assistant installs a single supplicant profile; re-running the portal creates a duplicate registration in ISE rather than reordering Wi-Fi priority on the device. Reference: https://www.cisco.com/c/en/us/td/docs/security/ise/3-3/admin_guide/b_ise_admin_3_3/b_ISE_admin_33_byod.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Disable and re-enable Bluetooth on the phone so the corporate SSID profile becomes the highest-priority network",
+          "explanation": "Bluetooth state has no effect on Wi-Fi network selection priority on Android. Toggling Bluetooth will not change which SSID the phone joins. Reference: https://www.cisco.com/c/en/us/td/docs/security/ise/3-3/admin_guide/b_ise_admin_3_3/b_ISE_admin_33_byod.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Forget the provisioning SSID in the Android Wi-Fi settings so the phone uses the new corporate SSID profile installed by the Network Setup Assistant",
+          "explanation": "Android remembers previously joined networks and prefers a saved open SSID over a newly added secured one if both are in range. Forgetting the provisioning SSID removes that preference, allowing the device to associate to the corporate 802.1X SSID using the supplicant profile that BYOD onboarding just installed. Reference: https://www.cisco.com/c/en/us/td/docs/security/ise/3-3/admin_guide/b_ise_admin_3_3/b_ISE_admin_33_byod.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Operating System and Application Issues"
+    },
+    {
+      "id": "7e12c119",
+      "number": 3,
+      "question": "A help desk technician is reviewing a suspicious email's From header and notices the sender address is 'security@xn--accunts-h2a.com'. The visible display name reads 'Microsoft Account Team'. Which type of phishing technique is the attacker using?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A display-name-only spoof where the underlying email address is unrelated to Microsoft",
+          "explanation": "A pure display-name spoof would show 'Microsoft' as the friendly name with an obviously unrelated address (such as @gmail.com). Here the domain itself is crafted to look like 'accounts' once the Punycode is rendered, which is an IDN homograph rather than a simple display-name spoof. Reference: https://www.cisco.com/c/en/us/products/security/what-is-social-engineering.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "An internationalized domain name (IDN) homograph attack using Punycode to mimic a trusted domain",
+          "explanation": "The 'xn--' prefix in the domain indicates a Punycode-encoded internationalized domain name. Attackers register IDN domains that contain non-ASCII characters that visually resemble Latin letters, so the rendered domain looks like a trusted brand while the underlying ASCII Punycode form differs. Cisco Secure Email's URL and sender analysis is designed to detect these homograph/lookalike domains. Reference: https://www.cisco.com/c/en/us/products/security/email-security/what-is-phishing.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "A reply-chain hijacking attack inserting malicious content into a legitimate thread",
+          "explanation": "Reply-chain hijacking requires an attacker to gain access to an existing email thread and inject a malicious reply. The scenario describes a brand-new message from a lookalike Punycode domain, with no evidence of an ongoing conversation being hijacked.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "A DKIM replay attack reusing a valid signature from a legitimate Microsoft message",
+          "explanation": "A DKIM replay attack reuses a previously valid DKIM-signed message to deliver new spam, but it does not involve registering a Punycode-encoded lookalike domain. The 'xn--' prefix is the signature of an IDN homograph, not a signature reuse. Reference: https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Common Threats and Preventions"
+    },
+    {
+      "id": "249039b7",
+      "number": 4,
+      "question": "When a help desk technician opens a TAC case in Cisco Support Case Manager (SCM) for a non-production issue—such as a request for documentation clarification or general product information that has no operational impact—which severity level matches Cisco's published severity definitions?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Severity 1",
+          "explanation": "Severity 1 is reserved for production network down conditions or critical business impact. Using S1 for a documentation question would misuse Cisco's escalation resources and incorrectly raise the case priority. Reference: https://www.cisco.com/c/dam/en_us/about/doing_business/legal/service_descriptions/docs/cisco-severity-and-escalation-guidelines.pdf",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Severity 2",
+          "explanation": "Severity 2 indicates that network operation is severely degraded or significant aspects of the business are negatively impacted. An informational request does not meet that threshold. Reference: https://www.cisco.com/c/dam/en_us/about/doing_business/legal/service_descriptions/docs/cisco-severity-and-escalation-guidelines.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Severity 4",
+          "explanation": "Cisco's published severity definitions reserve Severity 4 for issues with no impact on operations, such as requests for information, documentation clarification, or general product questions. Selecting S4 in SCM correctly sets customer expectations and routes the case appropriately. Reference: https://www.cisco.com/c/dam/en_us/about/doing_business/legal/service_descriptions/docs/cisco-severity-and-escalation-guidelines.pdf",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Severity 3",
+          "explanation": "Severity 3 applies when network performance is degraded but most business operations remain functional. A pure information request has no operational impact and should be opened as Severity 4 instead. Reference: https://www.cisco.com/c/dam/en_us/about/doing_business/legal/service_descriptions/docs/cisco-severity-and-escalation-guidelines.pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Job Tools"
+    },
+    {
+      "id": "b3c0c8cc",
+      "number": 5,
+      "question": "In the Knowledge-Centered Service (KCS) methodology used by many help desks that contribute to and consume the Cisco.com Knowledge Base, a complete knowledge article is structured around four standard sections. Which set of sections BEST represents the KCS article structure?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Summary, Screenshots, Workaround, Owner",
+          "explanation": "Screenshots, workaround, and owner are optional metadata, not the four required KCS content sections. An article structured this way would lack the standardized Issue/Environment/Resolution/Cause fields needed for reuse. Reference: https://www.cisco.com/c/dam/en_us/about/doing_business/legal/service_descriptions/docs/cisco-severity-and-escalation-guidelines.pdf",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Symptom, Root Cause Analysis, Change Request, Post-Mortem",
+          "explanation": "Root cause analysis, change requests, and post-mortems are problem-management and ITIL artifacts. They are not the four content sections of a KCS knowledge article and would not be created during normal help desk interactions.",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Title, Severity, Priority, Status",
+          "explanation": "Severity, priority, and status are ticket fields rather than the body sections of a KCS knowledge article. They describe how an incident is being managed, not the reusable knowledge content. Reference: https://www.cisco.com/c/en/us/support/web/tsd-cisco-worldwide-contacts.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Issue, Environment, Resolution, Cause",
+          "explanation": "KCS v6 defines the standard article template as Issue (the question or symptom in the user's words), Environment (the product, version, and context), Resolution (the steps that fixed it), and Cause (why it happened). This structure is what Cisco-aligned help desks use so that articles are searchable, reusable, and consistent. Reference: https://www.atlassian.com/itsm/service-request-management/slas",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "IT Support Job Tasks and Responsibilities"
+    },
+    {
+      "id": "10833783",
+      "number": 6,
+      "question": "A small organization has just created a new Microsoft Entra ID tenant. The IT administrator wants the simplest, no-cost way to ensure that all users, including administrators, are required to register for and use multifactor authentication with the Microsoft Authenticator app. The organization does not have Entra ID P1 or P2 licenses. Which option BEST meets this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enable Microsoft Entra ID security defaults for the tenant",
+          "explanation": "Security defaults are a free, preconfigured set of identity security settings available to all Entra ID tenants. When enabled, they require all users to register for MFA using the Microsoft Authenticator app and enforce MFA for administrators and risky sign-ins, with no P1/P2 license required. Reference: https://learn.microsoft.com/en-us/entra/fundamentals/security-defaults",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Configure per-user MFA from the legacy MFA portal for each account",
+          "explanation": "Per-user MFA is a legacy approach that Microsoft recommends moving away from in favor of security defaults or Conditional Access. It also does not automatically enforce Authenticator registration for all users in a managed way. Reference: https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-userstates",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create a Conditional Access policy that requires MFA for all users",
+          "explanation": "Conditional Access provides granular control but requires a Microsoft Entra ID P1 (or higher) license for the users it targets. It does not meet the 'no-cost, no P1/P2' constraint stated in the scenario. Reference: https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Deploy Microsoft Entra Connect with password hash synchronization",
+          "explanation": "Entra Connect with password hash sync synchronizes on-premises AD identities and password hashes to the cloud. It is an identity sync solution and does not, by itself, enforce MFA registration or sign-in requirements. Reference: https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-phs",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Connectivity and Resource Access Issues"
+    },
+    {
+      "id": "d3c2f6df",
+      "number": 7,
+      "question": "A help desk technician is finalizing a ticket after replacing a faulty docking station. In what order should the technician structure the closure summary so it is most useful to future technicians?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Resolution applied, results observed, troubleshooting steps performed, problem description",
+          "explanation": "Leading with the resolution before the problem is stated makes the note difficult to search and reuse. A reader cannot tell whether the fix applies to their case until the symptom is described first. Reference: https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-it-support.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Troubleshooting steps performed, problem description, resolution applied, results observed",
+          "explanation": "Listing steps before the problem is defined inverts the diagnostic narrative and obscures why those steps were chosen. The problem description must come first to provide context. Reference: https://learningcontent.cisco.com/documents/100-140+CCST+IT+Support+BP+04052024-FINAL_dm.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Problem description, troubleshooting steps performed, results observed, resolution applied",
+          "explanation": "Cisco's documentation guidance recommends a logical narrative that begins with what was reported, lists what was tried, records what was observed, and ends with the final fix. This order lets future technicians match symptoms first and then follow the path to the resolution. Reference: https://learningcontent.cisco.com/documents/100-140+CCST+IT+Support+BP+04052024-FINAL_dm.pdf",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Results observed, resolution applied, problem description, troubleshooting steps performed",
+          "explanation": "Starting with results and resolution before describing the problem prevents another technician from matching the entry to a similar incident. The recommended order is problem first, then actions, results, and resolution. Reference: https://www.cisco.com/c/en/us/training-events/training-certifications/certifications/entry/ccst/it-support.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "IT Support Job Tasks and Responsibilities"
+    },
+    {
+      "id": "61fdf4f3",
+      "number": 8,
+      "question": "A user is trying to install a 3D modeling application that requires 20 GB of free disk space on the system drive. The installer fails partway through with an insufficient space error. Using System Information (msinfo32), where should the help desk technician look to confirm the free space on the C: drive?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Components > Storage > Drives",
+          "explanation": "In System Information, the Components > Storage > Drives node lists each logical drive with its size, free space, file system, and volume name. This is the documented location to verify available disk space for an installation. Reference: https://support.microsoft.com/en-US/Windows/Experience/description-of-microsoft-system-information-msinfo32-exe-tool",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "System Summary > Installed Physical Memory",
+          "explanation": "Installed Physical Memory reports total RAM, not disk capacity. It is unrelated to evaluating storage space for application installation. Reference: https://support.microsoft.com/en-US/Windows/Experience/description-of-microsoft-system-information-msinfo32-exe-tool",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Hardware Resources > Memory",
+          "explanation": "The Hardware Resources > Memory node lists memory address ranges reserved by hardware devices. It does not display logical drive capacity or free space. Reference: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msinfo32",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Software Environment > Loaded Modules",
+          "explanation": "Loaded Modules lists the DLLs currently loaded by running processes. It contains no information about drive capacity or free space. Reference: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msinfo32",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Hardware Issues"
+    },
+    {
+      "id": "d64c430c",
+      "number": 9,
+      "question": "A help desk technician uses Cisco Webex to start a screen-sharing session with a remote user who cannot open shared network drives. During the session, the technician confirms the symptoms, runs ipconfig /all and net use, and concludes that an expired Active Directory password is the probable cause. According to the Cisco eight-step problem-solving process, what should the technician do NEXT?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Implement the password reset immediately because the cause has been identified",
+          "explanation": "Implementing a change (Step 5) before devising a plan (Step 4) violates the documented sequence. Cisco's methodology requires a written plan before changes are made so the action can be reviewed and rolled back.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Restart the Webex session and gather additional information about the user's environment",
+          "explanation": "Gathering information is Step 2 and has already been completed. Repeating earlier steps without first attempting a planned resolution wastes queue time and delays SLA-tracked tickets. Reference: https://learningcontent.cisco.com/documents/100-140+CCST+IT+Support+BP+04052024-FINAL_dm.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Document the final resolution in the ticketing system to keep KPI metrics accurate",
+          "explanation": "Documentation (Step 8) is performed after the change has been implemented and the results observed. Documenting before any corrective action has occurred records no resolution and skews KPI data. Reference: https://learningcontent.cisco.com/documents/100-140+CCST+IT+Support+BP+04052024-FINAL_dm.pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Devise a plan to resolve the problem before making any changes on the user's device",
+          "explanation": "Step 3 of the Cisco process is 'identify a probable cause,' which the technician has just completed. The next step (Step 4) is to devise a plan to resolve the problem so the change is deliberate and reversible before implementation. Reference: https://learningcontent.cisco.com/documents/100-140+CCST+IT+Support+BP+04052024-FINAL_dm.pdf",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Job Tools"
+    },
+    {
+      "id": "783add5f",
+      "number": 10,
+      "question": "A user calls the help desk because they were added to an Active Directory security group earlier this morning that grants access to the Finance shared drive, but they still receive \"Access Denied\" when trying to map the drive. The technician confirms the group membership is correct in Active Directory Users and Computers. What should the technician instruct the user to do FIRST to receive the new permissions?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Run gpupdate /force at an elevated Command Prompt to immediately refresh the group membership in the local security token",
+          "explanation": "gpupdate /force reapplies Group Policy settings but does not rebuild the Kerberos ticket or refresh group SIDs in the user's logon token. Group membership changes still require a new logon to take effect, even after gpupdate /force completes. Reference: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpupdate",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Sign out of Windows and sign back in to obtain an updated Kerberos ticket that includes the new group membership",
+          "explanation": "Active Directory group memberships are placed into the user's Kerberos ticket (security token) at logon. When a user is added to a new security group, the existing ticket does not include the new SID until a new logon occurs. Signing out and back in forces issuance of a fresh ticket with the updated group membership, after which the share permission check will succeed. Reference: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Clear the Windows credential cache from Credential Manager and then reconnect to the shared drive",
+          "explanation": "Credential Manager stores saved usernames and passwords for resources; it does not store the Kerberos ticket that carries group membership. Clearing it will not add the new group SID to the user's access token. Reference: https://learn.microsoft.com/en-us/windows/win32/secauthn/credential-manager",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Ask the Active Directory administrator to replicate the domain controllers manually before retrying the mapping",
+          "explanation": "Default AD replication completes within minutes between domain controllers in a site, and the technician has already verified the group membership is visible. Manual replication will not refresh the user's existing Kerberos ticket, which is the actual cause of the access denial. Reference: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Connectivity and Resource Access Issues"
+    }
+  ]
+}

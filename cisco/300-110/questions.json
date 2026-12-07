@@ -1,0 +1,359 @@
+{
+  "provider": "cisco",
+  "exam": "300-110",
+  "title": "WLSD – Wireless Design",
+  "url": "https://nex-arc-learning.com/cisco/300-110",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "b86112c4",
+      "number": 1,
+      "question": "A designer is enabling Catalyst Center RRM with DCA on a Catalyst 9800 controller managing Catalyst 9136 APs in the 6 GHz band. Which channel set does DCA prefer when selecting 6 GHz operating channels so that out-of-the-box clients can discover the BSSs more quickly?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "All 59 available 20 MHz channels weighted equally by interference cost only",
+          "explanation": "DCA does evaluate interference cost, but in 6 GHz it explicitly prefers PSCs to optimize client discovery rather than weighting all channels equally. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-16/config-guide/b_wl_17_16_cg/m_rrm_c9800.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Only DFS channels in UNII-5 to align with 5 GHz DFS rules",
+          "explanation": "There are no DFS channels in 6 GHz under FCC/ETSI rules; AFC governs UNII-5 standard-power use, not DFS. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-14/config-guide/b_wl_17_14_cg/m_6-ghz_band_operations.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The eight lowest UNII-5 channels to keep all APs in the same sub-band",
+          "explanation": "Restricting DCA to the lowest UNII-5 channels would defeat the purpose of 6 GHz capacity and is not how Cisco's 6 GHz DCA algorithm operates. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-14/config-guide/b_wl_17_14_cg/m_6-ghz_band_operations.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The 20 MHz Preferred Scanning Channels (PSCs), one every 80 MHz across the 6 GHz band",
+          "explanation": "DCA in the 6 GHz band biases its channel plan toward the 802.11ax-defined PSCs (every fourth 20 MHz channel) so that out-of-the-box clients performing PSC-only scanning can discover the BSSs without relying on Reduced Neighbor Reports. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-12/config-guide/b_wl_17_12_cg/m-radio-resource-management-ewlc.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Wired and Wireless Infrastructure"
+    },
+    {
+      "id": "e821d65c",
+      "number": 2,
+      "question": "In a Cisco Embedded Wireless Controller (EWC) deployment with an HA SKU standby AP, in which forwarding mode must the subordinate access points operate when they join the active EWC?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sniffer mode so the active EWC can centrally analyze every frame for the site",
+          "explanation": "Sniffer mode is a per-AP diagnostic mode and is not the operating mode required for subordinate APs that serve clients in an EWC deployment. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/ewc/17-15/config-guide/ewc_cg_17_15/m_ewc_high_availability.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Bridge (mesh) mode where each subordinate AP forms a wireless backhaul to the active EWC",
+          "explanation": "Bridge/mesh operation between the EWC and subordinate APs is not how EWC distributes client traffic; subordinates connect over the wired infrastructure in FlexConnect mode. Reference: https://www.cisco.com/c/en/us/products/collateral/wireless/embedded-wireless-controller-catalyst-access-points/white-paper-c11-743398.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Local mode with all client data centrally switched through the active EWC AP",
+          "explanation": "Local mode with central switching is not supported on EWC because the active AP is itself a Catalyst AP, not a centralized data-plane controller; subordinates must run FlexConnect. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/ewc/16-12/config-guide/ewc_cg_16_12/flexconnect.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "FlexConnect mode with local switching of client data at the AP",
+          "explanation": "On EWC the subordinate APs are supported only as FlexConnect APs; client data is locally switched at each subordinate AP and the EWC handles control-plane functions such as authentication and management. Reference: https://www.cisco.com/c/en/us/support/docs/wireless/embedded-wireless-controller-on-catalyst-access-points/215303-embedded-wireless-controller-conversion.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "WLAN High Availability"
+    },
+    {
+      "id": "1c477b5f",
+      "number": 3,
+      "question": "An engineer is bringing up a mobility tunnel between a Cisco Catalyst 9800-40 hardware controller and a Catalyst 9800-CL virtual controller. The peer IP, MAC, and group name are correct, the WLCs can reach each other on UDP 16666, but the control path stays in 'Control and Data Path Down' on the 9800-40. Which additional validation step is required because of the 9800-CL peer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Disable secure mobility on the 9800-40 because the 9800-CL does not support DTLS on the control path",
+          "explanation": "Secure mobility (DTLS) on the control path is always enabled on Catalyst 9800 platforms, including the 9800-CL, and cannot be disabled. Reference: https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/213913-building-mobility-tunnels-on-catalyst-98.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Replace UDP 16666 with TCP 16666 on the 9800-CL peer because virtual controllers use TCP for mobility control",
+          "explanation": "Mobility control on the 9800 always uses UDP 16666; there is no TCP variant for virtual controllers. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-16/config-guide/b_wl_17_16_cg/m_vewlc_mobility.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Configure the SHA1 hash of the 9800-CL's self-signed certificate on the 9800-40 peer entry",
+          "explanation": "The 9800-CL uses a self-signed certificate (SSC) instead of a SUDI certificate, so the local peer must be configured with the SSC SHA1 hash of the 9800-CL or DTLS authentication for the mobility control path will fail and the peer remains DOWN. Reference: https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/213913-building-mobility-tunnels-on-catalyst-98.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Configure a mobility group password on the 9800-CL because virtual controllers require a pre-shared key for the control path",
+          "explanation": "The 9800 mobility control path is authenticated by certificate-based DTLS, not by a group password; there is no PSK option for the mobility tunnel. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-16/config-guide/b_wl_17_16_cg/m_vewlc_mobility.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Mobility"
+    },
+    {
+      "id": "9dae292f",
+      "number": 4,
+      "question": "In a Cisco Catalyst Center AP HA design, an architect wants APs onboarded through PnP to inherit Site, Policy, and RF Tags that point to AP Join Profile, Flex Profile, and WLAN Profile constructs created from a network profile bound to a site. Which provisioning step must complete first so that AP provisioning succeeds end to end?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Provision each AP individually first so it is in inventory, then the Catalyst 9800 picks up the AP-specific tags from inventory",
+          "explanation": "APs cannot inherit tags that do not yet exist on the controller, so the WLC must be provisioned before APs; controllers do not pull AP tags from inventory. Reference: https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/m_provision-wireless-devices.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Provision the Catalyst 9800 controller from Catalyst Center so the network profile and tag definitions are pushed to the WLC",
+          "explanation": "Catalyst Center applies the site's network profile to the Catalyst 9800 first, which creates the AP Join Profile, Flex Profile, WLANs, and tag definitions on the WLC. Only after WLC provisioning can APs claim and inherit those tags during their own provisioning step. Reference: https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/m_provision-wireless-devices.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Run Discovery against the AP management subnet so all APs are added to Catalyst Center inventory before provisioning the controller",
+          "explanation": "Catalyst Center learns APs through the Catalyst 9800, not via direct subnet Discovery, and Discovery does not push the network profile required for tag application.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Add a static route on Catalyst Center to the AP management VLAN so the appliance can reach APs before provisioning the controller",
+          "explanation": "Catalyst Center reachability to the AP management subnet is unrelated to the controller-then-AP provisioning order required for tag inheritance. Reference: https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/m_provision-wireless-devices.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "WLAN High Availability"
+    },
+    {
+      "id": "5a9633b0",
+      "number": 5,
+      "question": "An engineer designing a high-density auditorium managed by Catalyst Center wants APs to ignore weak clients and roaming candidates from neighboring cells so that cell sizes stay small, while still letting DCA and TPC operate normally on those radios. Which RRM-related parameter should be tuned in the RF profile to enforce this receive-side cell boundary?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "TPC Power Threshold",
+          "explanation": "The TPC Power Threshold tunes how aggressively transmit power is reduced based on the third-loudest neighbor's RSSI; it changes Tx power, not the receive demodulation floor. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-12/config-guide/b_wl_17_12_cg/m_rrm_c9800.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "DCA Sensitivity",
+          "explanation": "DCA Sensitivity (Low/Medium/High) controls the dB margin required to trigger a channel change and does not constrain receive sensitivity per AP. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-16/config-guide/b_wl_17_16_cg/m_rrm_c9800.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Coverage Hole Detection threshold",
+          "explanation": "CHD threshold defines the per-client SNR/level below which APs raise Tx power; it does not filter weak frames at the receiver. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/technotes/8-8/b_C9800_rrm_dg.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "RxSOP threshold",
+          "explanation": "RxSOP (Receiver Start Of Packet) sets the minimum RSSI at which the AP radio will demodulate an incoming frame; raising RxSOP shrinks the effective cell on the receive side without disturbing the DCA and TPC algorithms. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_rx_sop_ewlc.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Wired and Wireless Infrastructure"
+    },
+    {
+      "id": "a97f8b7a",
+      "number": 6,
+      "question": "During a post-deployment Layer 1 survey of a hospital cafeteria, Chanalyzer reports a non-Wi-Fi duty cycle of 45% on 2.4 GHz channels 9-11 only during lunch hours, with a wide, sweeping waveform in the Waveform view. Which spectrum-allocation change should the designer recommend?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Move the cafeteria APs to channel 1 and rely on 5 GHz for primary coverage in that area",
+          "explanation": "The signature matches a microwave oven, which dominates the upper 2.4 GHz channels; relocating 2.4 GHz APs to channel 1 and emphasizing 5 GHz avoids the interference window. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_rrm_ewlc.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Disable 802.11b data rates so the microwave's energy is no longer detected on the channel",
+          "explanation": "Disabling legacy rates reduces airtime overhead but does not remove or hide a non-Wi-Fi RF source from the spectrum.",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Increase 2.4 GHz transmit power on channel 11 to overpower the interferer",
+          "explanation": "Raising TX power cannot overcome a high duty-cycle non-Wi-Fi source and will instead expand co-channel interference for clients. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_rrm_c9800.html Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_rrm_ewlc.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Enable DFS channels on 2.4 GHz to allow the AP to move away from the interferer",
+          "explanation": "DFS exists only on 5 GHz UNII-2/2e channels; 2.4 GHz has no DFS mechanism. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_rrm_c9800.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Wireless Site Survey"
+    },
+    {
+      "id": "b9539480",
+      "number": 7,
+      "question": "An engineer is finalizing licensing for a Catalyst 9800-80 controller managed by Cisco Catalyst Center. The customer plans to use AI-Enhanced RRM, Cisco DNA Assurance, and intent-based policy automation across all 1,200 access points. Which licensing approach correctly meets these requirements?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Purchase Cisco DNA Essentials for 1,200 APs because Catalyst Center automatically enables Advantage features on managed APs",
+          "explanation": "Catalyst Center does not auto-elevate Essentials APs to Advantage features; Advantage capabilities are gated by the per-AP DNA Advantage subscription that must be purchased explicitly.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Purchase a single Cisco DNA Advantage subscription for the 9800-80 controller covering all 1,200 APs",
+          "explanation": "DNA wireless subscriptions are licensed per AP, not as a single controller-level entitlement that covers all joined APs. Reference: https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9800-series-wireless-controllers/nb-06-wrles-dna-sub-lic-og-cte-en.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Purchase Cisco DNA Essentials for the 1,200 APs and add a Catalyst Center Assurance license per site",
+          "explanation": "Catalyst Center Assurance and AI-Enhanced RRM are unlocked by the per-AP DNA Advantage subscription, not by a separate per-site Assurance add-on layered on Essentials. Reference: https://www.cisco.com/c/m/en_us/products/software/dna-subscription-wireless/en-sw-sub-matrix-wireless.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Purchase a Cisco DNA Advantage term subscription for each of the 1,200 APs",
+          "explanation": "AI-Enhanced RRM in Catalyst Center, Cisco DNA Assurance, and intent-based policy automation are Advantage-tier features and require a Cisco DNA Advantage subscription on every AP that participates in those services. Reference: https://www.cisco.com/c/en/us/products/collateral/software/one-wireless-subscription/nb-06-dna-sw-sub-wl-data-sheet-ctp-en.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Wired and Wireless Infrastructure"
+    },
+    {
+      "id": "03cdc5ac",
+      "number": 8,
+      "question": "An engineer compares an Ekahau Pro predictive heatmap to a post-deployment passive survey of the same floor and finds that measured signal strength is consistently 6-8 dB lower than predicted in interior offices. Which corrective action best aligns the predictive model with the measured environment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Switch the survey type from passive to active to capture the missing signal",
+          "explanation": "Active surveys measure client throughput and roaming, not raw RF coverage levels; they will not resolve a propagation-model error.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Increase the AP transmit power in the deployed network to match the predictive output",
+          "explanation": "Raising live TX power masks a model error rather than correcting it and creates oversized cells and CCI in production. Reference: https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/m_provision-wireless-devices.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Lower the data-rate requirement in the Capacity profile until heatmaps agree",
+          "explanation": "Changing data-rate requirements only adjusts coverage thresholds in visualizations; it does not correct the underlying propagation model. Reference: https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/m_work-with-wireless-2d-and-3d-maps.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Update wall attenuation values in the predictive model to match the actual building materials",
+          "explanation": "A systematic prediction-vs-measurement gap concentrated behind interior walls indicates the modeled wall attenuation is too low; assigning material-correct attenuation values realigns the predictive heatmap with measured RF behavior. Reference: https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/2-3-7/user_guide/b_cisco_catalyst_center_user_guide_237/m_design-the-network-hierarchy.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Wireless Site Survey"
+    },
+    {
+      "id": "4b09105c",
+      "number": 9,
+      "question": "In a Cisco Catalyst 9800 guest-access design, APs join an internal foreign controller while all visitor traffic must exit through a DMZ anchor controller. For the anchor relationship to form, how must the foreign and anchor controllers be related in the mobility configuration?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "They must be members of the same HA SSO redundancy pair, with the anchor acting as the standby unit",
+          "explanation": "HA SSO is intra-controller redundancy, not the inter-controller mobility peering used for guest anchoring. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_vewlc_mobility.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "They must reside on the same management VLAN with no mobility peering, because anchoring is established purely through Layer 2 adjacency",
+          "explanation": "Anchoring uses a CAPWAP-based mobility tunnel between peers and does not rely on Layer 2 adjacency or a shared management VLAN. Reference: https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/213912-configure-mobility-anchor-on-catalyst-98.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "They must belong to the same RF group with an identical RF group name so the foreign controller can export the guest client radio context to the anchor over the mobility tunnel",
+          "explanation": "A shared RF group name coordinates RRM, not anchoring; mobility peering, not RF grouping, establishes the anchor relationship. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_vewlc_mobility.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "They must be configured as mobility peers so the guest WLAN can be anchored across the mobility tunnel between them",
+          "explanation": "Auto-anchor requires the foreign and anchor WLCs to be mobility peers; the guest WLAN is then exported across the mobility tunnel to the DMZ anchor. Reference: https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/213912-configure-mobility-anchor-on-catalyst-98.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Mobility"
+    },
+    {
+      "id": "daebc903",
+      "number": 10,
+      "question": "Within a FlexConnect site tag on a Catalyst 9800, which profile supplies the VLAN mapping that places locally switched client traffic onto the correct branch VLANs?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Policy Profile",
+          "explanation": "The Policy Profile binds a WLAN to a VLAN and toggles central versus local switching, but the branch VLAN definitions for FlexConnect come from the Flex Profile. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_vewlc_flex_connect.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The AP Join Profile",
+          "explanation": "The AP Join Profile defines CAPWAP timers, AP authentication, and management settings, not the branch VLAN mapping for locally switched traffic. Reference: https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9800-series-wireless-controllers/guide-c07-743627.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The Flex Profile",
+          "explanation": "The Flex Profile carries the native VLAN, VLAN-to-name mappings, and local-switching parameters that a FlexConnect site uses to place locally switched client traffic onto branch VLANs. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_vewlc_flex_connect.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The RF Profile",
+          "explanation": "The RF Profile sets band, channel, and power parameters applied through an RF tag and has no role in VLAN mapping. Reference: https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9800-series-wireless-controllers/guide-c07-743627.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Mobility"
+    }
+  ]
+}

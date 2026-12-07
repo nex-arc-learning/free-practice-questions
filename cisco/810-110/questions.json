@@ -1,0 +1,359 @@
+{
+  "provider": "cisco",
+  "exam": "810-110",
+  "title": "AITECH – AI Technical Practitioner",
+  "url": "https://nex-arc-learning.com/cisco/810-110",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "9353b67f",
+      "number": 1,
+      "question": "An analyst removes the protected attribute of ethnicity from a dataset before running AI-assisted analysis, yet the model's outputs still differ sharply by group because ZIP code and product history correlate strongly with ethnicity. Which consideration best explains this persistent fairness risk?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Correlated proxy variables can indirectly encode protected attributes",
+          "explanation": "Even after a protected attribute is dropped, features that correlate with it act as proxies and can reintroduce group-based bias into AI-assisted conclusions, so fairness must be assessed on outcomes rather than on the mere absence of the sensitive field. Reference: https://www.cisco.com/c/en/us/about/trust-center/responsible-ai.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Deleting the sensitive column fully removes bias from the workflow",
+          "explanation": "Removing the protected attribute does not eliminate bias when correlated proxy features remain, so this assumption leaves disparate outcomes undetected and unaddressed. Reference: https://www.nist.gov/itl/ai-risk-management-framework",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Enlarging the dataset will automatically neutralize the group differences",
+          "explanation": "Adding more records does not resolve structural correlations between proxy features and protected groups; larger biased data can entrench the disparity rather than remove it. Reference: https://www.cisco.com/c/en/us/about/trust-center/responsible-ai.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Lowering the model temperature will reduce the demographic disparity",
+          "explanation": "Temperature controls output randomness during generation and has no bearing on whether proxy features encode protected attributes in the analysis. Reference: https://docs.anthropic.com/en/api/messages",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Data Research and Analysis"
+    },
+    {
+      "id": "2113824c",
+      "number": 2,
+      "question": "A network architect uses the Cisco AI Assistant in Webex to summarize a 40-page security policy document. The initial output is accurate but too generic. The architect then asks, 'Now rewrite the summary focusing only on access-control implications for remote workers,' followed by 'Add three bullet points on exception-handling procedures.' Which prompt-engineering technique is the architect applying?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Retrieval-augmented prompting with embeddings",
+          "explanation": "RAG adds retrieved context from a vector store to a prompt; it is not the technique being demonstrated by successive follow-up instructions. Reference: https://www.cisco.com/site/us/en/learn/training-certifications/exams/aitech.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Role-based prompting with persona assignment",
+          "explanation": "Role prompting assigns an identity such as 'senior security engineer' but does not by itself explain the multi-turn refinement observed here.",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Zero-shot prompting with constraints only",
+          "explanation": "Zero-shot prompting provides a single instruction without examples or follow-ups; it does not describe the multi-turn refinement shown in the scenario. Reference: https://help.webex.com/en-us/article/nk8k6ff/Cisco-AI-Assistant-in-Webex",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Iterative prompting to progressively refine output",
+          "explanation": "Iterative prompting issues successive follow-up prompts that narrow scope and add detail to a prior response, which is exactly the refinement pattern described for shaping policy summaries in Cisco AI Assistant. Reference: https://www.cisco.com/site/us/en/learn/training-certifications/exams/aitech.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Prompt Engineering"
+    },
+    {
+      "id": "35c77362",
+      "number": 3,
+      "question": "A bank uses Cisco Webex CCAI to power a customer-facing virtual agent. Leadership is concerned about hallucinated answers that could misstate fees or regulatory disclosures. Which benefit of the RAG pipeline most directly mitigates this risk?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Responses are grounded in retrieved passages from vetted enterprise documents",
+          "explanation": "By constraining the LLM to generate answers conditioned on retrieved, authoritative source passages, RAG reduces fabrication and enables citation-backed responses for regulated content such as fees and disclosures. Reference: https://www.cisco.com/c/en/us/products/contact-center/webex-contact-center/ai.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "The LLM is retrained on every new customer call transcript in real time",
+          "explanation": "Real-time retraining on call transcripts is neither performed nor advisable; it introduces privacy and quality risks and is not how CCAI ensures answer accuracy. Reference: https://trustportal.cisco.com/c/r/ctp/trust-portal.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The virtual agent uses a larger context window than standard models",
+          "explanation": "A larger context window alone does not improve factual accuracy; without retrieval grounding, the model can still hallucinate regardless of window size. Reference: https://www.cisco.com/c/en/us/solutions/artificial-intelligence/ai-readiness.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The virtual agent randomly samples multiple answers and returns the longest",
+          "explanation": "Randomly selecting the longest answer has no correlation with factual correctness and can actually amplify inaccurate content.",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Generative AI Models"
+    },
+    {
+      "id": "27a20d10",
+      "number": 4,
+      "question": "A governed agentic workflow uses MCP tools that can send customer emails and modify CRM records. The security team must prevent the model from autonomously executing these high-impact actions without oversight. Which MCP-aligned control most directly limits unauthorized agent actions?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Raise the model temperature so the agent behaves more cautiously when deciding to call tools",
+          "explanation": "Temperature affects output randomness in generation and has no bearing on whether tool execution is authorized or approved. Reference: https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Lengthen each tool description with warnings that discourage misuse of the email and CRM functions",
+          "explanation": "Descriptive warnings are advisory text the model may ignore; they do not enforce an approval boundary against unauthorized execution. Reference: https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Reclassify the email and CRM tools as resources so their execution is approved automatically by the client",
+          "explanation": "Converting actions to resources misrepresents their nature, and resources are read-only data, so this would either break functionality or hide the action behind an inappropriate primitive rather than gating it. Reference: https://modelcontextprotocol.io/specification/2025-06-18/server/resources",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Require explicit user consent and approval before each tool invocation is executed",
+          "explanation": "MCP guidance treats tools as model-controlled functions that can run real actions, and it mandates explicit user consent before any tool runs, which inserts an authorization gate that prevents autonomous high-impact execution. Reference: https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Agentic AI"
+    },
+    {
+      "id": "c5438714",
+      "number": 5,
+      "question": "A compliance team must be able to demonstrate, during an audit, who used the corporate AI coding assistant, what data was submitted, and whether any proprietary content was exposed. Which capability best supports this governance requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Larger context windows for richer prompts",
+          "explanation": "Expanding the context window changes how much input the model processes but creates no audit trail for governance or compliance review.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Higher temperature settings for varied responses",
+          "explanation": "Temperature affects generation randomness and produces no records of who used the tool or what data was submitted. Reference: https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Chained prompting across multiple steps",
+          "explanation": "Chained prompting structures complex tasks but does not record usage or evidence of data handling for auditors. Reference: https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Centralized audit logging and usage monitoring",
+          "explanation": "Capturing detailed logs of users, prompts, and outputs gives auditors the traceability needed to investigate potential data exposure and demonstrate compliance, a core observability and governance control. Reference: https://www.nist.gov/itl/ai-risk-management-framework",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Development and Workflow Automation"
+    },
+    {
+      "id": "938b3817",
+      "number": 6,
+      "question": "An enterprise is onboarding Cisco AI Defense via Security Cloud Control and wants a clear mapping of capabilities to paradigms so their governance team can assign owners. Which pairing correctly matches a Cisco AI Defense capability to the appropriate AI paradigm?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Autonomous inventory of AI models and agents across distributed clouds to agentic AI; drafting of policy narratives that map findings to MITRE ATLAS to generative AI",
+          "explanation": "Continuous autonomous inventory and classification of AI assets is an agentic, tool-using task, while producing policy narratives and standards-aligned write-ups is generative content creation, matching how the platform is structured. Reference: https://www.cisco.com/site/us/en/products/security/ai-defense/index.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Algorithmic red teaming to generative AI; drafting of quarterly executive summaries to agentic AI",
+          "explanation": "Algorithmic red teaming is autonomous adversarial probing (agentic), and quarterly executive summaries are generative content, so both halves of this pairing are wrong. Reference: https://www.cisco.com/site/us/en/products/security/ai-defense/index.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Real-time guardrail enforcement against prompt injection to generative AI; autonomous closed-loop response to adversarial attacks to generative AI",
+          "explanation": "Both runtime guardrail enforcement and closed-loop adversarial response are autonomous agentic functions, so labeling them as generative AI is incorrect. Reference: https://www.cisco.com/site/us/en/products/security/ai-defense/index.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Scanning third-party models for backdoors and tool-poisoning to generative AI; inventorying MCP servers to generative AI",
+          "explanation": "Supply-chain scanning of models and MCP servers and asset inventory are autonomous, policy-driven agentic capabilities rather than generative content tasks. Reference: https://www.cisco.com/site/us/en/products/security/ai-defense/index.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Agentic AI"
+    },
+    {
+      "id": "cc3a004c",
+      "number": 7,
+      "question": "A team is preparing to integrate third-party models and MCP servers from public repositories into their application. They need to block malicious AI supply-chain assets such as model backdoors, unsafe pickle files, and tool-poisoning attacks before the assets enter the build pipeline. Which Cisco AI Defense capability directly addresses this need?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Algorithmic red teaming of the application endpoint",
+          "explanation": "Red teaming probes a deployed model's behavior for content and safety risks but is not the mechanism used to inspect downloaded artifacts for embedded supply-chain threats. Reference: https://www.cisco.com/site/us/en/products/security/ai-defense/index.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Runtime detection of sensitive data leakage",
+          "explanation": "Runtime leakage detection inspects live inference traffic, not model artifacts imported into the build pipeline.",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Continuous discovery of shadow AI usage",
+          "explanation": "Discovery reveals which AI assets exist across the environment but does not analyze artifact internals for malicious code or backdoors. Reference: https://www.cisco.com/site/us/en/products/security/ai-defense/index.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Programmatic scanning of third-party AI assets",
+          "explanation": "Cisco AI Defense programmatically scans third-party models, repositories, and MCP servers to proactively block malicious assets such as model backdoors, pickle files that execute on deserialization, tool-poisoning attacks, and rug-pull attacks. Reference: https://www.cisco.com/site/us/en/products/security/ai-defense/index.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Development and Workflow Automation"
+    },
+    {
+      "id": "2e96bb95",
+      "number": 8,
+      "question": "A network engineer is drafting a prompt for the Cisco Catalyst Center AI Assistant to generate VLAN provisioning recommendations for a branch site. The engineer wants the assistant to act strictly as an assurance-focused advisor and avoid suggesting changes outside the approved site scope. Which prompt construction best enforces this role-scoped behavior?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Paste the entire running configuration of every device and ask for 'anything interesting'",
+          "explanation": "Dumping raw configs without a role, scope, or task statement wastes context-window tokens and gives the model no guidance on what recommendations are acceptable.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Define a system role as 'Catalyst Center assurance advisor for Branch-SJC only' with explicit scope and output constraints",
+          "explanation": "Assigning a specific role ('assurance advisor'), naming the target scope (Branch-SJC), and adding output constraints bounds the model's response space so it acts within the engineer's intent-based policy and does not drift into other sites or functions. Reference: https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/ai-assistant/user-guide.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Set temperature to the maximum value and remove all system instructions",
+          "explanation": "Removing instructions and maximizing randomness directly undermines role-scoping and consistency, which is the opposite of constraint-bound prompting. Reference: https://www.cisco.com/c/en/us/solutions/artificial-intelligence/responsible-ai-framework.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Ask an open-ended question such as 'What should I configure on the network today?' and let the model decide",
+          "explanation": "Open-ended prompts without role or scope invite drift and hallucination because no constraints bound the site, device, or intent. Reference: https://www.cisco.com/c/en/us/solutions/artificial-intelligence/responsible-ai-framework.html Reference: https://www.cisco.com/c/en/us/td/docs/cloud-systems-management/network-automation-and-management/catalyst-center/ai-assistant/user-guide.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Prompt Engineering"
+    },
+    {
+      "id": "7e7d6822",
+      "number": 9,
+      "question": "A Webex AI product manager is evaluating two candidate multimodal models on Hugging Face to add visual document understanding (VQA over PDFs and screenshots) to the Webex AI Assistant. Before running any integration work, which criterion on the Hugging Face model card should be validated first to determine whether the model can be used in a commercial Webex feature?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "License terms of the model",
+          "explanation": "Hugging Face model cards publish license information for every model, and licenses range from permissive commercial-use (for example, Apache 2.0, MIT) to research-only; validating the license first prevents downstream rework when a model cannot legally be shipped in a commercial Webex feature. Reference: https://huggingface.co/docs/hub/model-cards-components",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Number of downloads in the last month",
+          "explanation": "Download counts indicate community popularity but do not grant any legal right to use the model commercially, so they are not a gating criterion for selection. Reference: https://huggingface.co/docs/hub/models-the-hub",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Repository README formatting style",
+          "explanation": "README formatting affects readability of documentation but is unrelated to capability, legality, or fitness of the model for a Webex document intelligence feature. Reference: https://huggingface.co/docs/hub/model-cards",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Default inference widget language",
+          "explanation": "The inference widget language is a UI convenience on the Hub page and has no bearing on whether the model is suitable or licensed for Webex production use. Reference: https://huggingface.co/docs/hub/models-widgets",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Generative AI Models"
+    },
+    {
+      "id": "a20233e6",
+      "number": 10,
+      "question": "An administrator uses the Cisco AI Assistant for Duo to retrieve information about recent admin activity and device registrations. Which control most directly enforces accountability over what the assistant can return?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The assistant bypasses RBAC so administrators can troubleshoot any tenant quickly",
+          "explanation": "Bypassing RBAC would break tenant isolation and the accountability model; the AI Assistant explicitly enforces, rather than bypasses, administrator permissions. Reference: https://duo.com/docs/ai-assistant",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The assistant returns anonymized results so identities are never exposed to administrators",
+          "explanation": "Anonymizing all results would defeat the troubleshooting use case and is not how Duo's AI Assistant enforces access boundaries. Reference: https://duo.com/docs/ai-assistant",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The assistant honors the administrator's existing role-based permissions when returning data",
+          "explanation": "The Cisco AI Assistant for Duo respects administrator permissions so that users only access data they are authorized to see, which anchors accountability to the existing RBAC model. Reference: https://duo.com/docs/ai-assistant",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The assistant caches all responses locally on the admin workstation for later review",
+          "explanation": "Local caching does not govern what data may be retrieved and is not the mechanism that enforces authorized access. Reference: https://duo.com/docs/",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Ethics and Security"
+    }
+  ]
+}

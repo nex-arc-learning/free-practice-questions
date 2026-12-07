@@ -1,0 +1,359 @@
+{
+  "provider": "comptia",
+  "exam": "220-1201",
+  "title": "A+ Core 1",
+  "url": "https://nex-arc-learning.com/comptia/220-1201",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "e1966be5",
+      "number": 1,
+      "question": "A technician is troubleshooting a SOHO network where all clients can communicate with each other using private IP addresses but cannot access external websites. The router has a valid public IP address on its WAN interface. Which of the following should the technician verify on the router?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The wireless channel width is configured to the maximum bandwidth",
+          "explanation": "Wireless channel width affects throughput and signal quality for wireless clients but would not cause a situation where local communication works while all external website access fails. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "NAT is enabled on the router's WAN interface",
+          "explanation": "If internal clients can communicate locally but cannot reach external websites despite the router having a valid public IP, NAT is likely disabled or misconfigured. NAT must translate private addresses to the public address for internet access. Reference: https://datatracker.ietf.org/doc/html/rfc791",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "DHCP reservations are configured for each internal client",
+          "explanation": "DHCP reservations ensure specific devices always receive the same IP address but are not required for internet connectivity. Dynamic DHCP assignments provide sufficient configuration for accessing external resources. Reference: https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-scopes",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The DHCP lease duration is set to at least 24 hours",
+          "explanation": "DHCP lease duration controls how long a client retains its IP address configuration. Since clients already have valid private IP addresses and communicate locally, lease time is not the cause of the internet access failure.",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Networking"
+    },
+    {
+      "id": "5047ac89",
+      "number": 2,
+      "question": "A technician is troubleshooting a tablet that fails to synchronize contacts and calendar data with the user's cloud account. The device has a stable Wi-Fi connection and can browse the internet normally. Which of the following should the technician verify next?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The account credentials and sync settings on the device",
+          "explanation": "When internet connectivity is confirmed, the next logical step for synchronization failures is to verify the user's cloud account credentials are correct and that sync is enabled for contacts and calendar in the device's account settings. Ref: CompTIA A+ Core 1 (220-1201) Exam Objectives Domain 1.0 - Mobile Devices. Reference: https://www.comptia.org/certifications/a",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "The NFC radio is currently enabled in the wireless settings",
+          "explanation": "NFC is a very short-range communication technology used for contactless payments and quick device pairing. It has no role in cloud-based data synchronization of contacts and calendar events. Ref: CompTIA A+ Core 1 (220-1201) Exam Objectives Domain 1.0 - Mobile Devices. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The cellular data plan has sufficient remaining data bandwidth",
+          "explanation": "The scenario states the device is connected to Wi-Fi and can browse the internet without issues, so the cellular data plan is not relevant. The sync failure is isolated to the cloud account configuration. Ref: CompTIA A+ Core 1 (220-1201) Exam Objectives Domain 1.0 - Mobile Devices. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The Bluetooth pairing status with a nearby desktop computer",
+          "explanation": "Bluetooth provides direct short-range wireless connections for peripherals and file transfers. Cloud-based synchronization of contacts and calendar data uses the internet connection, not a Bluetooth link to a desktop. Ref: CompTIA A+ Core 1 (220-1201) Exam Objectives Domain 1.0 - Mobile Devices. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Mobile devices"
+    },
+    {
+      "id": "8a1abefb",
+      "number": 3,
+      "question": "A technician must deploy ruggedized PCs in a dusty industrial workshop where airborne particles are heavy, the processors are low-power, and minimizing internal dust buildup is a priority. Which of the following cooling approaches is the most appropriate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A custom open-loop liquid cooling system with exposed tubing",
+          "explanation": "A custom open-loop liquid system is complex, maintenance-heavy, and overkill for low-power processors, offering no advantage in a dusty, rugged setting. Reference: https://partners.comptia.org/docs/default-source/resources/comptia-a-220-1201-exam-objectives-(2-0).pdf",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Passive air cooling using a large heat sink with no fan",
+          "explanation": "A large finned heat sink with no fan cools a low-power processor through passive convection while drawing no dusty air into the system, directly reducing internal particle buildup. Reference: https://partners.comptia.org/docs/default-source/resources/comptia-a-220-1201-exam-objectives-(2-0).pdf",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "A high-RPM fan-based air cooler pulling in workshop air",
+          "explanation": "A high-RPM fan continuously pulls dust-laden workshop air across the components, accelerating internal buildup and contradicting the goal of minimizing dust. Reference: https://partners.comptia.org/docs/default-source/resources/comptia-a-220-1201-exam-objectives-(2-0).pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Multiple intake fans with no dust filters installed",
+          "explanation": "Adding several unfiltered intake fans maximizes the volume of dusty air entering the chassis, which is the worst possible choice for this environment. Reference: https://partners.comptia.org/docs/default-source/resources/comptia-a-220-1201-exam-objectives-(2-0).pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Hardware"
+    },
+    {
+      "id": "8ff9eaa5",
+      "number": 4,
+      "question": "A technician is explaining cloud service models to a project team. Which of the following best describes a managed runtime environment in PaaS?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The provider delivers a complete ready-to-use application to end users over the internet",
+          "explanation": "Delivering a complete ready-to-use application to end users describes Software as a Service (SaaS), not PaaS — PaaS provides a development platform rather than a finished application. Reference: https://csrc.nist.gov/pubs/sp/800/145/final",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The consumer manages the physical server hardware and configures the hypervisor environment",
+          "explanation": "Managing physical server hardware and hypervisors is the provider's responsibility in all cloud service models — consumers never manage physical infrastructure in cloud environments. Reference: https://partners.comptia.org/docs/default-source/resources/comptia-a-220-1201-exam-objectives-(2-0).pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The provider manages the OS, applies runtime updates, and maintains the platform",
+          "explanation": "In a PaaS managed runtime environment, the provider handles operating system patches, runtime updates, and platform maintenance so that developers focus solely on building and deploying applications. Reference: https://csrc.nist.gov/pubs/sp/800/145/final",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The consumer installs and configures the operating system on provisioned virtual machines",
+          "explanation": "Installing and configuring the operating system on virtual machines is the consumer's responsibility in IaaS, not PaaS — PaaS abstracts the OS layer entirely from the consumer. Reference: https://partners.comptia.org/docs/default-source/resources/comptia-a-220-1201-exam-objectives-(2-0).pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Virtualization and cloud computing"
+    },
+    {
+      "id": "ad1fa5c2",
+      "number": 5,
+      "question": "Which of the following is an advantage of using a physical loopback plug on an Ethernet port rather than pinging the loopback address 127.0.0.1?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It measures cable signal attenuation rather than only verifying DHCP responses.",
+          "explanation": "A loopback plug tests the NIC interface, not cable signal quality — measuring attenuation is a function of a cable certifier or cable tester device. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "It confirms DNS name resolution rather than only checking IP routing tables.",
+          "explanation": "Neither a physical loopback plug nor pinging 127.0.0.1 tests DNS resolution — a loopback plug tests NIC hardware functionality, not name resolution services. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "It verifies the NIC hardware rather than only the TCP/IP software stack.",
+          "explanation": "A physical loopback plug tests the NIC's actual transmit and receive circuitry at the hardware level, while pinging 127.0.0.1 only confirms the TCP/IP protocol stack is functioning within the operating system. Reference: https://www.comptia.org/certifications/a and https://partners.comptia.org/docs/default-source/resources/comptia-a-220-1201-exam-objectives-(2-0).pdf",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "It validates the switch port link status rather than only testing driver installation.",
+          "explanation": "A loopback plug tests only the local NIC's send and receive capability and does not communicate with or confirm the status of any remote switch port. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Hardware and network troubleshooting"
+    },
+    {
+      "id": "39db6d5f",
+      "number": 6,
+      "question": "A technician is troubleshooting a desktop that powers on but produces no display. The motherboard has four diagnostic LEDs labeled CPU, DRAM, VGA, and BOOT. The VGA LED remains illuminated after startup. Which of the following should the technician do next?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reseat the graphics card and check its power cables.",
+          "explanation": "The VGA diagnostic LED on the motherboard is part of the POST system and indicates a problem with the graphics card or its connection. Reseating the GPU in its PCIe slot and verifying its power cable connections directly addresses the indicated failure point. Reference: https://www.comptia.org/certifications/a",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Install additional RAM modules into the empty DIMM slots.",
+          "explanation": "Adding more RAM does not address a VGA LED indicator. A memory-related POST failure would cause the DRAM diagnostic LED to illuminate, not the VGA LED. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Replace the SATA cables connected to the storage drives.",
+          "explanation": "SATA cables connect storage devices and have no relationship to the VGA diagnostic LED. A storage issue would cause the BOOT LED to illuminate rather than the VGA LED. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Reconnect the front panel header cables to the motherboard.",
+          "explanation": "Front panel headers control power buttons, reset switches, and case LEDs. They have no impact on the VGA POST diagnostic and would not resolve a graphics card detection failure. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Hardware and network troubleshooting"
+    },
+    {
+      "id": "474e3943",
+      "number": 7,
+      "question": "After upgrading a desktop CPU, a technician needs to verify that all processor cores are active and running at the proper speed. Which of the following locations allows the technician to enable or disable CPU cores?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Windows Task Manager utility",
+          "explanation": "Task Manager displays real-time CPU utilization and core activity for monitoring purposes, but it does not provide the ability to enable or disable physical CPU cores at the hardware firmware level. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Windows Device Manager listing",
+          "explanation": "Device Manager lists logical processors and allows disabling of system devices at the operating system level, but it does not provide true hardware-level CPU core enabling as configured in BIOS/UEFI. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "BIOS/UEFI firmware interface",
+          "explanation": "The BIOS/UEFI firmware provides hardware-level settings to enable or disable individual CPU cores, configure clock speed multipliers, and manage other low-level processor features before the operating system loads. Reference: https://www.comptia.org/certifications/a",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "System Configuration boot options",
+          "explanation": "The System Configuration utility (msconfig) can limit the number of processors used during the Windows boot process, but it does not enable or disable physical CPU cores at the firmware level. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Hardware"
+    },
+    {
+      "id": "43093690",
+      "number": 8,
+      "question": "A user reports that the desktop computer fans are running at full speed and producing excessive noise even when the system is idle. Which of the following should the technician adjust to allow the fans to scale speed based on system temperature?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The power supply voltage selector on the rear of the PSU",
+          "explanation": "The PSU voltage selector switch sets the AC input voltage range for the power supply unit and has no relationship to controlling individual case fan speeds or thermal response behavior. Reference: https://www.comptia.org/certifications/a - CompTIA A+ Core 1 (220-1201) Exam Objectives Domain 3.0 - Hardware.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The display adapter properties in Windows Device Manager",
+          "explanation": "Windows Device Manager manages device drivers and hardware properties for display adapters but does not provide direct control over chassis fan speed curves or temperature-based fan behavior. Reference: https://www.comptia.org/certifications/a - CompTIA A+ Core 1 (220-1201) Exam Objectives Domain 3.0 - Hardware.",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The drive interface mode in the storage controller settings",
+          "explanation": "Storage controller settings manage drive interface modes such as AHCI or RAID configurations for connected storage devices and have no effect on chassis fan speed or thermal management. Reference: https://www.comptia.org/certifications/a - CompTIA A+ Core 1 (220-1201) Exam Objectives Domain 3.0 - Hardware.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The fan curve in the BIOS/UEFI hardware monitor settings",
+          "explanation": "The BIOS/UEFI fan curve settings define how fan speed responds to temperature thresholds, allowing fans to run quietly at low RPM during idle and automatically increase speed under heavy thermal load conditions. Reference: https://www.comptia.org/certifications/a - CompTIA A+ Core 1 (220-1201) Exam Objectives Domain 3.0 - Hardware.",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Hardware"
+    },
+    {
+      "id": "645db30c",
+      "number": 9,
+      "question": "A technician is configuring a firewall and needs to allow traffic so that workstations can resolve hostnames to IP addresses. Which of the following default ports should the technician open?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "389",
+          "explanation": "Port 389 is assigned to LDAP (Lightweight Directory Access Protocol), which queries directory services for user and object information, not for hostname-to-IP resolution. Reference: https://www.comptia.org/certifications/a and https://datatracker.ietf.org/doc/html/rfc4511",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "68",
+          "explanation": "Port 68 is the DHCP client port used for receiving dynamically assigned IP address configurations from a DHCP server, not for resolving hostnames to IP addresses. Reference: https://www.comptia.org/certifications/a and https://datatracker.ietf.org/doc/html/rfc2131",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "161",
+          "explanation": "Port 161 is assigned to SNMP (Simple Network Management Protocol), which is used for monitoring and managing network devices, not for resolving hostnames. Reference: https://www.comptia.org/certifications/a and https://datatracker.ietf.org/doc/html/rfc1157",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "53",
+          "explanation": "Port 53 is assigned to DNS (Domain Name System), which is the protocol responsible for translating hostnames into IP addresses, making it the correct port to open for name resolution traffic. Reference: https://www.comptia.org/certifications/a and https://datatracker.ietf.org/doc/html/rfc1035",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Networking"
+    },
+    {
+      "id": "17283aba",
+      "number": 10,
+      "question": "A technician runs a wire map test on a newly terminated Cat6 Ethernet cable. Which of the following does a wire map test verify?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Electromagnetic interference protection from the cable shielding",
+          "explanation": "Shielding effectiveness testing requires specialized equipment that measures coupling attenuation, which is beyond the scope of a basic cable tester's wire map function. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Pin-to-pin connectivity between both ends of the cable",
+          "explanation": "A wire map test verifies that each pin at one end of the cable is connected to the correct corresponding pin at the other end, confirming proper termination and continuity through all conductors. Reference: https://www.comptia.org/certifications/a",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Maximum supported data transfer speed for the cable category",
+          "explanation": "Data transfer speed validation requires a cable certifier that measures bandwidth and frequency performance, not a basic cable tester performing wire map verification. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Overall cable length and signal attenuation levels",
+          "explanation": "Cable length measurement and attenuation testing require a time-domain reflectometer (TDR) or cable certifier, which are more advanced than a basic cable tester used for wire map tests. Reference: https://www.comptia.org/certifications/a",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Hardware and network troubleshooting"
+    }
+  ]
+}

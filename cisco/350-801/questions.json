@@ -1,0 +1,359 @@
+{
+  "provider": "cisco",
+  "exam": "350-801",
+  "title": "CLCOR – Collaboration Core",
+  "url": "https://nex-arc-learning.com/cisco/350-801",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "3de16f7b",
+      "number": 1,
+      "question": "In a Hybrid Calling for Webex Devices deployment, which protocol does the Webex Device Connector use to read provisioning data such as directory numbers and device records from Cisco Unified Communications Manager?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "LDAP queries against the CUCM embedded directory",
+          "explanation": "CUCM does not expose its end-user or device database via LDAP for third-party reads; LDAP integration is for synchronizing users into CUCM from an external corporate directory, not for reading CUCM provisioning.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "SIP SUBSCRIBE/NOTIFY to the CUCM SIP trunk",
+          "explanation": "SIP SUBSCRIBE/NOTIFY is used in CUCM for presence and line-status events on phones and trunks. It is not the API used by Device Connector to read provisioning records from the CUCM database. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/admin/14SU2/cucm_b_feature-configuration-guide-for-cisco14su2/cucm_mp_bb2a18b6_00_blf-presence-12-0.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "AXL over HTTPS to the CUCM publisher",
+          "explanation": "Webex Device Connector queries CUCM through the Administrative XML (AXL) SOAP API over HTTPS, typically on TCP 8443 to the publisher, to read the on-premises device, line, and user records that it associates with cloud-registered Webex devices. An AXL-enabled application user must exist in CUCM for this to succeed. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cloudCollaboration/wbxt/hybridservices/hybridcalldevices/wbxhs_m_deployment-guide-for-webex-devices-hybrid-call/wbxhs_m_deployment-guide-for-webex-devices-hybrid-call_chapter_01.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "SNMP polling using the CISCO-CCM-MIB",
+          "explanation": "The CISCO-CCM-MIB exposes performance and registration counters for monitoring but does not provide read access to directory number or device provisioning attributes used by Device Connector. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/managed_services/11_5_1/cucm_b_cucm-imp-managed-services-1151/cucm_b_cucm-imp-managed-services-1151_chapter_0110.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Cloud and Hybrid Services"
+    },
+    {
+      "id": "d43b7832",
+      "number": 2,
+      "question": "A Cisco Unified Communications Manager administrator must permanently prevent any user from dialing 1-900 premium numbers through the 9.1900XXXXXXX route pattern, and any attempt must return a reorder/fast-busy treatment to the caller without consuming a trunk or prompting for a Forced Authorization Code. Which configuration on the route pattern achieves this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure the route pattern with 'Urgent Priority' enabled and an empty Gateway/Route List",
+          "explanation": "Urgent Priority forces immediate routing of the pattern by collapsing the interdigit timer; an empty Gateway/Route List would cause an unpredictable failure rather than the intended block treatment, and Urgent Priority is unrelated to toll fraud blocking.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Set Route Option to 'Route this pattern' and check 'Require Forced Authorization Code'",
+          "explanation": "Requiring a FAC still permits the call to complete for any user who knows a valid authorization code, so 1-900 calls would not be permanently prevented. The requirement is to block the pattern outright, not gate it behind a code. Reference: https://www.cisco.com/c/en/us/support/unified-communications/unified-communications-manager-callmanager/products-command-reference-list.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Set Route Option to 'Block this pattern' with release cause 'Unallocated Number'",
+          "explanation": "On the Route Pattern Configuration page, selecting the Route Option 'Block this pattern' and choosing a release cause such as Unallocated Number causes Cisco UCM digit analysis to immediately reject calls that match the pattern. The PSTN trunk is never seized and the calling phone receives reorder tone with the specified Q.850 cause, which is the standard toll-fraud blocking technique for unwanted patterns. Reference: https://www.cisco.com/c/en/us/support/unified-communications/unified-communications-manager-callmanager/products-installation-and-configuration-guides-list.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Remove the route pattern from every Calling Search Space and leave it in the <None> partition",
+          "explanation": "Patterns placed in <None> are reachable by every device because <None> is implicitly present in every CSS. This would make the 1-900 pattern dialable from every phone rather than blocking it. Reference: https://www.cisco.com/c/en/us/support/unified-communications/unified-communications-manager-callmanager/series.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "On-Premises Call Control"
+    },
+    {
+      "id": "c42d8eef",
+      "number": 3,
+      "question": "After renewing the server certificate on Cisco Expressway-E X14, a B2B SIP TLS call from a federation partner fails. The Expressway-E diagnostic log shows 'TLS handshake failed: certificate is not yet valid' and 'X509_V_ERR_CERT_NOT_YET_VALID' even though the certificate was issued five minutes ago with a 'Not Before' date of today. Which root cause must the engineer correct first?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Expressway-E system clock is set incorrectly because NTP synchronization is failing",
+          "explanation": "The Expressway-E validates the certificate's notBefore and notAfter fields against its local clock. If NTP synchronization fails, the system clock can drift behind the certificate's notBefore time, causing OpenSSL to return X509_V_ERR_CERT_NOT_YET_VALID and abort the TLS handshake. Fixing NTP and forcing a time resync resolves the error. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X14-3/exwy_b_cisco-expressway-administrator-guide-x143/exwy_m_network-and-system-settings-x143.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "The traversal zone uses a TLS verify subject name that does not match the certificate",
+          "explanation": "A subject-name mismatch raises 'TLS negotiation failed: peer certificate subject does not match', not a notBefore validity error. The notBefore field is evaluated before subject-name verification. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X14-3/exwy_b_cisco-expressway-administrator-guide-x143/exwy_m_zones-and-neighbors-x143.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The intermediate CA chain was uploaded in the wrong order on Expressway-E",
+          "explanation": "An incorrectly ordered chain typically produces 'unable to get issuer certificate' or 'unknown_ca', not 'certificate is not yet valid'. The notBefore check is independent of chain ordering. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/config_guide/X14-3/cert_creation_use/exwy_b_cisco-expressway-certificate-creation-and-use-deployment-guide-x14-3/exwy_m_generating-a-certificate-signing-request.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The certificate's signature algorithm is SHA-1, which Expressway X14 rejects",
+          "explanation": "Although SHA-1 server certificates are deprecated, Expressway-E reports them with a signature-algorithm warning, not as 'not yet valid'. SHA-1 is unrelated to the notBefore check. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/config_guide/X14-3/cert_creation_use/exwy_b_cisco-expressway-certificate-creation-and-use-deployment-guide-x14-3/exwy_m_server-certificate-requirements-for-unified.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Infrastructure and Design"
+    },
+    {
+      "id": "d2692703",
+      "number": 4,
+      "question": "A network architect is documenting how DSCP markings traverse a Mobile and Remote Access call flow. A Webex App on the public internet sends SRTP video to an Expressway-E, which traverses the call to the Expressway-C and then to CUCM. Which statement best describes Expressway's behavior with respect to DSCP on the media stream?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Expressway-E marks traffic but Expressway-C forwards with DSCP 0 to force the LAN switches to re-classify",
+          "explanation": "Both Expressway-C and Expressway-E apply their configured QoS Audio, Video, Signaling, and XMPP DSCP values at egress. Neither node forces DSCP 0 on the internal leg of the traversal. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X14-3/exwy_b_cisco-expressway-administrator-guide-x143/exwy_m_network-and-system-settings-x143.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Expressway preserves the inbound DSCP value end to end and never remarks media or signaling",
+          "explanation": "Expressway does not transparently preserve DSCP from untrusted sources. It applies its own configured per-class DSCP values on the egress packet, which is essential because endpoints on the internet cannot be trusted to mark correctly. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X14-3/exwy_b_cisco-expressway-administrator-guide-x143/exwy_m_network-and-system-settings-x143.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Expressway remarks the traffic at egress using the configured per-traffic-type DSCP values, regardless of the value received",
+          "explanation": "From X8.9 onward, Cisco Expressway applies separate DSCP values per traffic type (Audio, Video, Signaling, XMPP) at egress on both Expressway-C and Expressway-E. The original DSCP from the untrusted internet side is replaced, which makes the Expressway pair the enforced trust boundary for collaboration QoS marking. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X14-3/exwy_b_cisco-expressway-administrator-guide-x143/exwy_m_network-and-system-settings-x143.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Expressway applies a single combined DSCP value to all media and signaling, as in releases prior to X8.9",
+          "explanation": "Before X8.9 a single DSCP applied to all traffic, but current Expressway releases (X8.9 and later, including X14) provide separate per-traffic-type values for Audio, Video, Signaling, and XMPP. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/expressway/admin_guide/X14-3/exwy_b_cisco-expressway-administrator-guide-x143/exwy_m_network-and-system-settings-x143.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Media and QoS"
+    },
+    {
+      "id": "d462f84d",
+      "number": 5,
+      "question": "A partner administrator is writing an automation that reads and modifies Webex Calling location settings (voicemail, internal dialing, PSTN connection) across multiple customer organizations through the Webex public APIs. Which authentication and authorization model must the integration use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Mutual TLS using a Webex-issued client certificate with the meeting:admin_config_write scope",
+          "explanation": "Webex APIs authenticate using bearer tokens, not client certificates. The meeting:admin_config_write scope governs Webex Meetings site configuration, not Webex Calling telephony configuration. Reference: https://developer.webex.com/docs/api/v1/meeting-preferences",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "OAuth 2.0 authorization code grant with the spark-admin:telephony_config_write scope",
+          "explanation": "Webex public APIs require OAuth 2.0. To modify Webex Calling location configuration, the integration must be granted the spark-admin:telephony_config_write scope (and spark-admin:telephony_config_read for reads) through the authorization code grant flow against an admin account with the required role. Reference: https://developer.webex.com/docs/integrations",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "A static API key issued in Control Hub with the analytics:read_all scope",
+          "explanation": "Webex does not issue static API keys for admin APIs, and analytics:read_all only authorizes read access to historical analytics data, not telephony configuration changes. Reference: https://developer.webex.com/docs/admin",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Basic authentication with the customer admin's Control Hub username and password",
+          "explanation": "Webex APIs do not accept Basic authentication with admin credentials. All access is via bearer tokens obtained through OAuth 2.0 integrations, bots, or service apps. Reference: https://developer.webex.com/docs/api/getting-started",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Cloud and Hybrid Services"
+    },
+    {
+      "id": "41370e71",
+      "number": 6,
+      "question": "A Webex Calling customer has many remote and roaming Webex App users on laptops. The administrator must ensure that when a roaming user dials 911 from the Webex App, the call is routed with the user's current physical location automatically detected and conveyed to the PSAP. Which Webex Calling capability provides this?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Webex Emergency Services powered by RedSky/Intrado with HELD location discovery",
+          "explanation": "Webex Calling integrates with a third-party emergency services provider (RedSky/Intrado). The Webex App and MPP endpoints use HTTP Enabled Location Delivery (HELD/HELD+) to obtain a dynamic civic location from the provider based on the network the device is attached to. The call is then routed to the appropriate PSAP with that civic address. Reference: https://help.webex.com/en-us/article/faq_emergency_services_dynamic_e911",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "A Local Gateway dial peer matching destination-pattern 911 with codec g711ulaw and dtmf-relay rtp-nte",
+          "explanation": "A Local Gateway can route 911 to a PSTN trunk but does not by itself provide dynamic location discovery for nomadic Webex App users. Dynamic E911 requires the cloud emergency services integration. Reference: https://help.webex.com/en-us/article/jr1i3r/Get-started-with-Local-Gateway",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A Webex Calling translation pattern that prepends the user's E.164 DID to the digits 911",
+          "explanation": "Translation patterns in Webex Calling manipulate dialed digits for routing, but they cannot determine the device's physical location and cannot convey civic address information to a PSAP. Reference: https://help.webex.com/en-us/article/nsioxhh/Webex-Calling-translation-patterns",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The location-level Emergency Callback Number configured in Control Hub under Calling > Locations",
+          "explanation": "The Emergency Callback Number is a static fallback number used when no user-level ECBN is configured. It does not provide dynamic location detection for roaming Webex App users. Reference: https://help.webex.com/en-us/article/14a1mlb/Set-the-emergency-callback-number-for-your-Webex-Calling-organization",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Protocols and Endpoints"
+    },
+    {
+      "id": "db2a2595",
+      "number": 7,
+      "question": "While planning delegated administration in Cisco Unified Communications Manager 14, an engineer is deciding whether a new privileged identity used by an in-house provisioning portal should be created as an application user or as an end user. Which statement correctly describes a key RBAC-related difference between application users and end users in CUCM?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Application users are automatically excluded from User Rank enforcement, allowing them to be placed into any access control group regardless of rank",
+          "explanation": "User Rank is enforced equally for application and end users; an application user’s rank value must still meet the Minimum Rank configured on the access control group it is added to. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/admin/14SU2/adminGd/cucm_b_administration-guide-14su2/cucm_b_test-adminguide_chapter_010.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Application users authenticate against the internal CUCM database and cannot be imported from LDAP, whereas end users may use either local or LDAP authentication",
+          "explanation": "Application users always reside in the local CUCM database and authenticate against locally configured credentials; LDAP synchronization and LDAP authentication apply only to end users. This is why machine-to-machine integrations such as AXL/JTAPI portals are normally implemented as application users assigned to access control groups containing the required role(s). Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/admin/14SU2/adminGd/cucm_b_administration-guide-14su2/cucm_b_test-adminguide_chapter_010.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Application users inherit the Standard CCM Super Users group by default at creation and the assignment cannot be removed",
+          "explanation": "No CUCM user type, application or end, inherits Standard CCM Super Users automatically; group membership is always explicitly configured and freely removable by an administrator with sufficient privilege. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/admin/14SU2/adminGd/cucm_b_administration-guide-14su2/cucm_b_test-adminguide_chapter_010.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Application users can be members of access control groups, but only end users can be assigned roles through access control groups",
+          "explanation": "Both account types receive privileges by being added to access control groups; CUCM uses the same RBAC mechanism for both. The difference lies in authentication source and the available tabs on the configuration page, not in how roles are inherited. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/admin/14SU2/adminGd/cucm_b_administration-guide-14su2/cucm_b_test-adminguide_chapter_010.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "On-Premises Call Control"
+    },
+    {
+      "id": "ce0b1bb2",
+      "number": 8,
+      "question": "An attacker on the PSTN sends an out-of-dialog REFER through an inbound SIP trunk to redirect an established call to an international number, bypassing the inside user's class of service. Which checkbox on the SIP Trunk Security Profile must an engineer leave unchecked to block this toll-fraud vector?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Transmit Security Status",
+          "explanation": "Transmit Security Status controls whether CUCM forwards the security icon information of the connected call leg to the peer. It is a UI/indication setting and has no influence on whether out-of-dialog REFERs are honored. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/12_5_1/cucm_b_security-guide-1251/cucm_b_security-guide-1251_chapter_011000.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Accept Unsolicited Notification",
+          "explanation": "Accept Unsolicited Notification controls whether CUCM accepts NOTIFY messages outside of a subscription (for example, MWI from a voicemail server). It is unrelated to REFER-based call redirection and disabling it does not stop OOD-REFER toll fraud. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/12_5_1/cucm_b_security-guide-1251/cucm_b_security-guide-1251_chapter_011000.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Accept Out-of-Dialog REFER",
+          "explanation": "When 'Accept Out-of-Dialog REFER' is checked on a SIP Trunk Security Profile, CUCM honors REFER requests that arrive outside of an existing dialog from the peer trunk. Attackers use OOD-REFER to instruct CUCM to place a new call to an attacker-controlled PSTN number on their behalf. Leaving the box unchecked causes CUCM to reject these requests and is the recommended hardening for off-cluster trunks. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/12_5_1/cucm_b_security-guide-1251/cucm_b_security-guide-1251_chapter_011000.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Accept Replaces Header",
+          "explanation": "The Replaces header is processed inside an existing transfer/pickup dialog and is used for attended transfer interworking. It does not let an external peer launch a new outbound call, so leaving it unchecked does not address out-of-dialog REFER fraud. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cucm/security/12_5_1/cucm_b_security-guide-1251/cucm_b_security-guide-1251_chapter_011000.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "On-Premises Call Control"
+    },
+    {
+      "id": "ffc2facb",
+      "number": 9,
+      "question": "A Webex Calling user has an active call and wants a custom application to park the call against the user's own extension so a colleague can retrieve it from any phone. Which Call Controls API endpoint must the application invoke?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "POST /v1/telephony/calls/transfer",
+          "explanation": "Transfer hands the call to a specific destination address and ends the user's participation. It is not a park-and-retrieve workflow against a park slot or extension. Reference: https://developer.webex.com/docs/api/v1/call-controls/transfer",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "POST /v1/telephony/calls/park",
+          "explanation": "The Webex Calling Call Controls API exposes POST /v1/telephony/calls/park to place a specified active call (callId in the body) into a park slot. The response returns the parked-against extension so it can be communicated to the retrieving party. Reference: https://developer.webex.com/docs/api/v1/call-controls/park",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "POST /v1/telephony/calls/hold",
+          "explanation": "The hold endpoint places a call on hold on the same device but does not park it; another phone cannot retrieve a held call from a different extension. Reference: https://developer.webex.com/docs/api/v1/call-controls/hold",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "POST /v1/telephony/calls/pickup",
+          "explanation": "The pickup endpoint answers a call that is alerting another member of the user's call pickup group; it does not park an active call. Reference: https://developer.webex.com/docs/api/v1/call-controls/pickup",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Cloud and Hybrid Services"
+    },
+    {
+      "id": "b268457b",
+      "number": 10,
+      "question": "On a Cisco IOS XE gateway configured as a DSP farm for Cisco Unified Communications Manager, an engineer must define a primary and secondary CUCM server for the SCCP client so that DSP resources fail over if the primary server becomes unreachable. Which configuration achieves this redundancy under the sccp ccm-group?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "associate profile 1 register CUCM01 followed by associate profile 1 register CUCM02",
+          "explanation": "The associate profile command links a dspfarm profile to an SCCP ccm-group; it does not enumerate multiple CUCM servers. The 'register' keyword takes the device name to use, not a CUCM hostname. Reference: https://www.cisco.com/c/en/us/support/unified-communications/unified-communications-manager-callmanager/products-installation-and-configuration-guides-list.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "sccp ccm 10.1.1.10 priority 1 group 1 followed by sccp ccm 10.1.1.11 priority 1 group 1",
+          "explanation": "Each sccp ccm global entry must use a unique identifier, and priority is assigned within the ccm-group with associate ccm, not directly on the sccp ccm command. Assigning identical priorities would also produce an invalid configuration. Reference: https://www.cisco.com/c/en/us/support/unified-communications/unified-border-element/products-installation-and-configuration-guides-list.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "associate ccm 1 priority 1 followed by associate ccm 2 priority 2",
+          "explanation": "Under sccp ccm-group, the associate ccm <id> priority <n> command links previously defined sccp ccm entries to the group and orders them. Priority 1 is the primary, priority 2 the secondary, up to priority 4. The DSP farm registers to priority 1 first and fails over to priority 2 if the primary CUCM is unreachable. Reference: https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/series.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "ccm-manager redundant-host 10.1.1.10 10.1.1.11",
+          "explanation": "ccm-manager redundant-host is an MGCP gateway command used to designate backup call agents for MGCP, not a DSP farm SCCP client redundancy mechanism.",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Voice Gateways and Session Border Controllers"
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "provider": "cisco",
+  "exam": "350-101",
+  "title": "WLCOR – Wireless Core",
+  "url": "https://nex-arc-learning.com/cisco/350-101",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "231a9201",
+      "number": 1,
+      "question": "Following an ISSU activation on a Catalyst 9800 pair, the engineer wants to make the new IOS-XE image the permanent running version so that subsequent reloads do not revert. Which command accomplishes this?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "install rollback to committed",
+          "explanation": "install rollback returns the controller to the previously committed image, which would undo the upgrade rather than finalize it. Reference: https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/217900-upgrade-catalyst-9800-wireless-lan-contr.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "install commit",
+          "explanation": "install commit finalizes the upgrade, making the activated image persistent across reloads; without it, the system will roll back to the previous image after the auto-abort timer expires. Reference: https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/215550-hitless-software-upgrade-on-catalyst-980.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "write memory",
+          "explanation": "write memory saves the running-configuration to startup-config but has no effect on which IOS-XE image is committed for future boots. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_configuration_management.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "install abort",
+          "explanation": "install abort cancels the in-progress upgrade and reverts the controller to the prior committed image, which is the opposite of the intended outcome. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ha/configuration/xe-17/ha-xe-17-book/ha-issu.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Wireless Monitoring and Management"
+    },
+    {
+      "id": "331e3594",
+      "number": 2,
+      "question": "A network engineer enabled 802.1X with WPA2-Enterprise on a Catalyst 9800 WLAN and pointed it to ISE. Clients authenticate successfully, but all users land in the default VLAN defined on the policy profile rather than the VLAN pushed by ISE. Which configuration change on the WLC resolves this?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Change the WLAN Layer 2 security to WPA3-Personal SAE",
+          "explanation": "Switching to WPA3-Personal removes 802.1X entirely and breaks RADIUS-based authorization, so ISE cannot push any VLAN assignment at all. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-12/config-guide/b_wl_17_12_cg/m_wpa3.html Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_wpa3.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Disable fast SSID change on the WLAN profile",
+          "explanation": "Fast SSID change controls how quickly a client can move between SSIDs on the same controller and has no bearing on whether ISE-returned VLANs are applied. Reference: https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/213920-wireless-debugging-and-log-collection-on.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Enable DHCP required on the policy profile",
+          "explanation": "DHCP required forces the client to obtain an IP before forwarding traffic, but it does not cause the WLC to honor RADIUS VLAN attributes returned by ISE. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/config-guide/b_wl_16_10_cg/dhcp.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Enable AAA override on the policy profile",
+          "explanation": "On IOS-XE, the policy profile must have 'aaa-override' enabled so that RADIUS-returned attributes such as Tunnel-Private-Group-ID replace the statically configured VLAN on the policy profile. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/config-guide/b_wl_16_10_cg/aaa-override.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Wireless Network Operation"
+    },
+    {
+      "id": "993f814c",
+      "number": 3,
+      "question": "On a Catalyst 9800 WLC running IOS-XE 17.x, an administrator changes the Site Tag assigned to an operational AP via the 'ap name AP01 site-tag SITE-BRANCH01' command. What is the expected impact on the AP?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Only the RF profile is reloaded on the radios while client sessions remain intact",
+          "explanation": "RF profile reloading is associated with RF Tag changes on the radios, not Site Tag changes; Site Tag binds AP Join and Flex Profiles and forces a rejoin. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_rrm_c9800.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The AP applies the new Site Tag in-service without any CAPWAP interruption to associated clients",
+          "explanation": "Site Tag changes affect AP Join Profile parameters that require a CAPWAP re-establishment; this cannot be applied without the AP rejoining, so clients are briefly disconnected. Reference: https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/213911-understand-catalyst-9800-wireless-contro.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The controller rejects the change until the AP is manually placed in maintenance mode first",
+          "explanation": "No maintenance mode is required; the IOS-XE command is accepted and the AP automatically rejoins to apply the configuration.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The AP tears down its CAPWAP tunnel and rejoins the WLC to apply the new Site Tag",
+          "explanation": "Changing the Site Tag forces the AP to disconnect and re-establish its CAPWAP association so it can inherit the new AP Join Profile and Flex Profile referenced by the new tag. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_config_model.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Wireless Network Operation"
+    },
+    {
+      "id": "afa36e6a",
+      "number": 4,
+      "question": "A Catalyst 9800 AP shows a 5 GHz radio transmit power of 14 dBm. The AP is connected to an external antenna with 6 dBi gain and negligible cable loss. Which value represents the resulting EIRP in milliwatts?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "100 mW",
+          "explanation": "EIRP (dBm) = Tx power (dBm) + antenna gain (dBi) - losses, so 14 + 6 = 20 dBm, which converts to 100 mW using the rule of 10s (10 dBm = 10 mW, +10 dB = x10). Reference: https://www.cisco.com/c/en/us/support/docs/wireless-mobility/wireless-lan-wlan/27147-multipath.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "25 mW",
+          "explanation": "25 mW corresponds to 14 dBm, which is the conducted transmit power alone and ignores the 6 dBi antenna gain that must be added to calculate EIRP. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "200 mW",
+          "explanation": "200 mW equates to 23 dBm, which would require 9 dBi of gain added to 14 dBm; the antenna in this scenario provides 6 dBi, yielding 20 dBm EIRP.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "50 mW",
+          "explanation": "50 mW equals 17 dBm, which would imply only 3 dBi of antenna gain added to 14 dBm; the scenario specifies 6 dBi, not 3 dBi, of gain. Reference: https://www.cisco.com/c/en/us/support/docs/wireless/aironet-1200-series/23231-powervalues-23231.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "RF Fundamentals"
+    },
+    {
+      "id": "30714831",
+      "number": 5,
+      "question": "An administrator changes the country code on a Catalyst 9800 WLC from US to DE so that an AP shipped with a -ROW regulatory domain can operate in Germany. What is the primary effect on the joined APs?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The APs continue operating with their previous FCC limits until each AP is manually reloaded from the CLI",
+          "explanation": "Country code changes are pushed to APs through CAPWAP and take effect immediately on radio reset; a manual AP CLI reload is not required to enforce the new regulatory profile. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-6/config-guide/b_wl_17_6_cg/m_country_codes_ewlc.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The APs refuse to join the WLC until the AP regulatory domain SKU is physically changed to -E",
+          "explanation": "A -ROW (rest-of-world) AP can legally operate under any supported ETSI country code; only domain-locked SKUs such as -B or -A require a matching country family. Reference: https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/nb-06-wifi6-cat-9100-ser-ap-ds-cte-en.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The allowed channel set and per-channel maximum transmit power on each radio are constrained to ETSI regulatory limits",
+          "explanation": "The country code on the Catalyst 9800 enforces the regulatory domain policy, restricting usable channels (including DFS behavior) and capping conducted transmit power to the values permitted by the local regulator such as ETSI. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_country_codes_ewlc.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Only the allowed channel list changes while the transmit power continues using FCC-derived values",
+          "explanation": "The country code simultaneously governs both allowed channels and regulator-specific power limits; power caps are not left at FCC values when a non-US country is configured. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/config-guide/b_wl_17_3_cg/m_country_codes_ewlc.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "RF Fundamentals"
+    },
+    {
+      "id": "3049fe1e",
+      "number": 6,
+      "question": "A voice-over-Wi-Fi deployment marks SIP/RTP traffic to the Voice access category. Which EDCA parameter combination gives AC_VO the highest probability of winning medium contention?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Smallest AIFSN and smallest CWmin/CWmax values",
+          "explanation": "AC_VO is assigned the smallest AIFSN (2) and the smallest contention window (CWmin=3, CWmax=7), so voice frames back off for the shortest average time and statistically win contention against AC_VI, AC_BE, and AC_BK. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_qos_802_11_wmm_relationships.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Largest AIFSN with smallest CWmin window",
+          "explanation": "A large AIFSN forces longer waiting before contending, so this combination would lower, not raise, voice priority on the medium. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_qos_wireless_qos_overview.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Largest AIFSN and largest CWmin and CWmax values",
+          "explanation": "This is the profile of AC_BK (Background), which is intentionally the lowest-priority access category and is unsuitable for voice. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_qos_wireless_qos_overview.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Smallest AIFSN with largest CWmax window",
+          "explanation": "A very large CWmax increases the random backoff range after collisions, which again decreases the probability of winning the medium rapidly for voice traffic. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_qos_802_11_wmm_relationships.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "802.11 Technology Fundamentals"
+    },
+    {
+      "id": "275a6c5c",
+      "number": 7,
+      "question": "An engineer commits an NSO service that creates a WLAN plus matching policy-tag mappings across several Catalyst 9800 controllers. During the commit the third WLC rejects the edit-config RPC. What does NSO do by default?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Commit the successful edits on the first two controllers and flag the third WLC as out-of-sync for operator-driven manual reconciliation",
+          "explanation": "NSO transactions are atomic across devices by default; leaving partial state and only flagging drift would break the service-model invariant. Reference: https://developer.cisco.com/docs/nso/guides/#!the-nso-transaction-manager",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Leave the transaction pending and automatically retry the failed edit-config on the third WLC using exponential backoff until it succeeds",
+          "explanation": "NSO does not silently retry a failed transaction indefinitely; the default is abort-on-failure unless a commit queue with retry policy is explicitly configured. Reference: https://developer.cisco.com/docs/nso/guides/#!commit-queue",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Mark CDB as authoritative and force-overwrite the third controller's running configuration with the service intent, raising only a warning",
+          "explanation": "NSO will not force overwrite a device when an RPC fails; such behavior would violate transactional integrity between CDB and the devices. Reference: https://developer.cisco.com/docs/nso/guides/#!the-nso-transaction-manager",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Abort the transaction and automatically roll back the partial changes already applied on the first two controllers so no device is left in a half-configured state",
+          "explanation": "NSO uses a distributed transaction with a two-phase commit across all devices in scope; any device RPC error causes the entire transaction to be rolled back, keeping CDB and the network consistent. Reference: https://developer.cisco.com/docs/nso/guides/#!the-nso-transaction-manager",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Automation and AI"
+    },
+    {
+      "id": "7dd7e542",
+      "number": 8,
+      "question": "A Windows 11 laptop must authenticate to a WPA2-Enterprise WLAN on a Catalyst 9800 WLC using mutual X.509 certificate authentication enforced by Cisco ISE. Which EAP method must the administrator select in the native Windows supplicant under the 802.1X Authentication tab?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Microsoft: Smart Card or other certificate (EAP-TLS)",
+          "explanation": "EAP-TLS is selected in the Windows native supplicant as 'Smart Card or other certificate'; it uses X.509 certificates on both supplicant and ISE for mutual TLS authentication as required. Reference: https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/network-access",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Microsoft: EAP-SIM using the SIM card credential",
+          "explanation": "EAP-SIM authenticates clients with cellular SIM credentials and is intended for mobile operator networks, not enterprise certificate-based wireless authentication. Reference: https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/network-access",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Microsoft: Protected EAP (PEAP) with EAP-MSCHAPv2",
+          "explanation": "PEAP-MSCHAPv2 only authenticates the ISE server with a certificate and authenticates the client with a username/password hash, so it is not mutual certificate authentication. Reference: https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/certificate-requirements-eap-tls-peap",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Microsoft: EAP-TTLS with PAP as the inner method",
+          "explanation": "Windows native supplicants do support EAP-TTLS, but using PAP as an inner method transmits passwords and is not certificate-based client authentication. Reference: https://learn.microsoft.com/en-us/windows-server/networking/technologies/extensible-authentication-protocol/configure-eap-profiles",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Client Connectivity Configuration"
+    },
+    {
+      "id": "daafc2cd",
+      "number": 9,
+      "question": "A network architect is pairing a foreign Catalyst 9800 with a DMZ anchor Catalyst 9800 for a guest WLAN. Which statement about the policy profile configuration on the two controllers is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The policy profile name must be identical on foreign and anchor, but each controller defines its own VLAN assignment",
+          "explanation": "For guest anchoring on 9800, the policy profile name must match exactly on both WLCs because the foreign references it when punting clients, while each WLC still maintains its own local VLAN mapping (guest VLAN on the anchor, typically disabled/none on foreign). Reference: https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/213913-building-a-guest-anchor-on-catalyst-9800.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Only the WLAN profile name needs to match while each policy profile can be independently named",
+          "explanation": "On IOS-XE 9800 guest anchoring, it is the policy profile name (not just the WLAN profile) that must be identical on both controllers for the mobility export to succeed. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_vewlc_mobility.html Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-3/config-guide/b_wl_17_3_cg/m_mobility_ewlc.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Both WLCs must share the same VLAN ID, requiring Layer 2 extension between branch and DMZ",
+          "explanation": "Guest anchor's purpose is to avoid extending the guest VLAN across the WAN; the anchor terminates the client on its own DMZ VLAN. Reference: https://www.cisco.com/c/en/us/support/docs/wireless/catalyst-9800-series-wireless-controllers/213913-building-a-guest-anchor-on-catalyst-9800.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The policy profile names must differ so that the mobility tunnel can distinguish foreign from anchor",
+          "explanation": "Policy profile names must be the same on both controllers; differing names cause the anchor to reject the client handoff from the foreign. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_vewlc_mobility.html Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-3/config-guide/b_wl_17_3_cg/m_mobility_ewlc.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Client Connectivity Configuration"
+    },
+    {
+      "id": "268d14b5",
+      "number": 10,
+      "question": "An engineer is bringing a new Catalyst 9800-40 WLC online and must ensure that only SSH version 2 is allowed for CLI management while Telnet is explicitly disabled. Which command sequence on the VTY lines meets this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ip ssh version 2 then line vty 0 15 with transport input ssh and login local",
+          "explanation": "Forcing the SSH server to version 2 and then permitting only SSH on the VTY lines disables fallback to Telnet or SSHv1 and requires local authentication. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_config_secure_shell_ewlc.html Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_secure_shell_ver2.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "no ip ssh server then line vty 0 15 with transport preferred none",
+          "explanation": "Disabling the SSH server entirely removes remote CLI access and does not enforce SSHv2; transport preferred none is not a substitute for input restriction. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/config_library/17-1/sec-sec-for-usr-svcs.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "ip telnet source-interface then line vty 0 15 with transport input telnet ssh",
+          "explanation": "Allowing transport input telnet ssh keeps Telnet enabled in parallel with SSH and violates the hardening goal of SSH-only access. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/security/config_library/17-1/sec-sec-for-usr-svcs.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "ip ssh version 1 then line vty 0 15 with transport input all and login",
+          "explanation": "SSHv1 is deprecated and insecure; transport input all also permits Telnet, so this does not meet the requirement. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_config_secure_shell_ewlc.html Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-9/config-guide/b_wl_17_9_cg/m_secure_shell_ver2.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Wireless Network Implementation"
+    }
+  ]
+}

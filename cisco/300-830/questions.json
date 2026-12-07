@@ -1,0 +1,359 @@
+{
+  "provider": "cisco",
+  "exam": "300-830",
+  "title": "CLCCE – Cloud Customer Experience",
+  "url": "https://nex-arc-learning.com/cisco/300-830",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "72cf061c",
+      "number": 1,
+      "question": "In a Webex Contact Center Analyzer custom report, an administrator wants the tabular visualization to show a footer row that automatically displays the grand total of Handled Contacts and the average of Average Handle Time across all rows. Which Analyzer authoring option provides this without adding a separate visualization?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Export the visualization to CSV and compute totals in a spreadsheet",
+          "explanation": "Spreadsheet totals are external to Analyzer and are not refreshed as the report is rerun; this defeats the purpose of an interactive custom report. Reference: https://help.webex.com/en-us/article/tajemk",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Add a second visualization beneath the first and hard-code the totals",
+          "explanation": "Creating a second visualization with hard-coded totals duplicates work and will not stay in sync as filters change; Analyzer already supports a native summary row. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cust_contact/contact_center/webexcc/Analyzer_2/b_analyzeronloinehelp/_b_analyzeronloinehelp_chapter_010.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Apply a row filter that selects only the highest-value row",
+          "explanation": "A row filter restricts which rows appear, but it does not compute or display a grand total or an average across rows. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cust_contact/contact_center/webexcc/Analyzer_2/b_analyzeronloinehelp/_b_analyzeronloinehelp_chapter_010.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Enable the Show Summary option for the visualization",
+          "explanation": "Analyzer visualizations expose a Show Summary toggle that adds an automatic summary row at the foot of the tabular output, applying the appropriate aggregation (Sum, Average, etc.) defined on each measure. Reference: https://www.cisco.com/c/en/us/td/docs/voice_ip_comm/cust_contact/contact_center/webexcc/Analyzer_2/b_analyzeronloinehelp/_b_analyzeronloinehelp_chapter_010.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Tenant Configuration and Reporting"
+    },
+    {
+      "id": "26dcd196",
+      "number": 2,
+      "question": "As part of validating cloud-to-cloud signaling dependencies between Webex Contact Center and Webex Calling, an administrator must confirm one foundational service prerequisite on agent endpoints and on the customer network. Which service must be reachable and accurate to avoid TLS handshake and SIP registration failures?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SNMPv3 polling of the Webex media nodes",
+          "explanation": "SNMP is not used to manage Webex cloud services and is not a network prerequisite for integration. Reference: https://help.webex.com/en-us/article/WBX264/Network-Requirements-for-Webex-Services",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "NTP time synchronization to an authoritative time source",
+          "explanation": "Webex services rely on TLS, OAuth tokens, and SIP timers that fail when endpoint or network clocks drift; Cisco's network prerequisites require NTP synchronization on agent devices and infrastructure. Reference: https://help.webex.com/en-us/article/WBX264/Network-Requirements-for-Webex-Services",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "TFTP access to a Cisco-hosted configuration server",
+          "explanation": "Webex App and Webex Calling endpoints do not retrieve configuration via TFTP from a Cisco-hosted server. Reference: https://help.webex.com/en-us/article/WBX264/Network-Requirements-for-Webex-Services",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "LDAP binding from agent endpoints directly to the Webex cloud",
+          "explanation": "Webex Contact Center user authentication uses Webex Identity/SSO, not direct LDAP bindings from endpoints to the cloud. Reference: https://help.webex.com/en-us/article/WBX264/Network-Requirements-for-Webex-Services",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Tenant Configuration and Reporting"
+    },
+    {
+      "id": "76c45f1e",
+      "number": 3,
+      "question": "A Webex Contact Center analyst needs a historical visualization that lists each completed agent session row, including login time, logout time, and the agent state durations for that session. Which Analyzer record type should be selected as the basis of the visualization?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Customer Session Record (CSR)",
+          "explanation": "CSR aggregates customer-side interaction details; it is not the per-agent-session source. Reference: https://help.webex.com/en-us/article/tajemk/Cisco-Webex-Contact-Center-Analyzer-User-Guide",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Agent Session Record (ASR)",
+          "explanation": "ASR is the Analyzer record type that exposes one row per agent session with login/logout timestamps and state-duration measures, making it the correct basis for a per-session historical visualization. Reference: https://help.webex.com/en-us/article/tajemk/Cisco-Webex-Contact-Center-Analyzer-User-Guide",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Agent Activity Record (AAR)",
+          "explanation": "AAR exposes individual agent state transitions, not the consolidated session-level totals required here. Reference: https://help.webex.com/en-us/article/tajemk/Cisco-Webex-Contact-Center-Analyzer-User-Guide",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Customer Activity Record (CAR)",
+          "explanation": "CAR captures activity events within a customer session, not full agent session summaries. Reference: https://help.webex.com/en-us/article/tajemk/Cisco-Webex-Contact-Center-Analyzer-User-Guide",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Tenant Configuration and Reporting"
+    },
+    {
+      "id": "460e40c8",
+      "number": 4,
+      "question": "An enterprise wants to deploy geo-redundant PSTN ingress for Webex Contact Center across two regions. The team is comparing how each architecture implements site-pair redundancy for inbound voice. Which statement is most accurate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Webex Calling integration requires the customer to operate two regional Unified CM clusters for geo-redundancy",
+          "explanation": "Webex Calling integration is fully cloud-delivered and does not require any on-premises Unified CM cluster for redundancy. Reference: https://help.webex.com/en-us/article/n0u7xqkb/Integrate-Webex-Calling-with-Webex-Contact-Center",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "All three architectures rely on customer-deployed paired SBCs for regional failover",
+          "explanation": "Only Local Gateway involves customer-deployed paired SBCs; the cloud options do not place that burden on the customer. Reference: https://help.webex.com/en-us/article/nzlkrli/Get-started-with-Local-Gateway",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Cloud Connected PSTN requires the customer to deploy redundant CCP appliances at two of its own data centers",
+          "explanation": "CCP is partner-delivered and does not require any customer appliance; the CCP partner operates redundant infrastructure on the customer's behalf. Reference: https://help.webex.com/en-us/article/nrqsbsj/Get-started-with-Cloud-Connected-PSTN-(CCP)",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Local Gateway requires the customer to deploy and operate a pair of SBCs in separate sites and configure failover at the customer layer",
+          "explanation": "With Local Gateway, geographic redundancy is a customer responsibility: the customer deploys primary and secondary SBCs in different sites and configures the carrier and Webex SIP routing for failover between them. Reference: https://help.webex.com/en-us/article/nzlkrli/Get-started-with-Local-Gateway",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Telephony and Call Routing"
+    },
+    {
+      "id": "45e90d1a",
+      "number": 5,
+      "question": "A product manager wants to use Topic Analytics output to drive Flow Designer changes, such as adding self-service options for the most common contact drivers. Which statement best describes how Topic Analytics is intended to be used in this scenario?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Topic Analytics provides insight that administrators use to manually update flows and self-service options",
+          "explanation": "Topic Analytics is an insight-and-discovery tool: it surfaces what customers are contacting about so administrators can decide which self-service options or flow changes to build in Flow Designer; it does not modify flows on its own. Reference: https://help.webex.com/en-us/article/v72wjab/Get-started-with-Topic-Analytics",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Topic Analytics requires a Webex AI Agent license to expose any discovered topics",
+          "explanation": "Topic Analytics is delivered as part of the Cisco AI Assistant for Webex Contact Center capabilities and is not gated by a Webex AI Agent license. Reference: https://help.webex.com/en-us/article/nvvv1zb/Cisco-AI-Assistant-for-Webex-Contact-Center",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Topic Analytics automatically generates and publishes new Flow Designer flows for each discovered topic",
+          "explanation": "Topic Analytics does not author or publish flows; flow changes are made by administrators in Flow Designer. Reference: https://help.webex.com/en-us/article/nhovcy4/Build-and-manage-flows-in-Webex-Contact-Center",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Topic Analytics replaces Flow Designer as the routing engine for digital channels",
+          "explanation": "Routing for digital and voice channels continues to be defined in Flow Designer; Topic Analytics is an analytics feature, not a routing engine. Reference: https://help.webex.com/en-us/article/nhovcy4/Build-and-manage-flows-in-Webex-Contact-Center",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Advanced Features and AI"
+    },
+    {
+      "id": "31b0d7fc",
+      "number": 6,
+      "question": "During SIP signaling capture between a CUBE local gateway and the Webex Contact Center voice POP, the engineer notices the POP requires reliable delivery of provisional responses (180 Ringing and 183 Session Progress) using the PRACK method. By default the CUBE does not advertise support for this. Which CUBE configuration enables this behavior on the outbound dial-peer toward the Webex voice POP?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enable 'asymmetric payload full' under voice service voip sip",
+          "explanation": "Asymmetric payload controls dynamic-payload alignment for DTMF and codec, not reliable provisional response negotiation. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/cube/configuration/cube-book/voi-dymc-payld-dtmf.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Add 'early-offer forced' under the outbound dial-peer voice class sip",
+          "explanation": "Early-offer forces SDP into the initial INVITE for media negotiation; it has no effect on PRACK/100rel support.",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Configure 'session transport tcp tls' on the outbound dial-peer",
+          "explanation": "Transport selection changes how SIP messages are carried; it does not control whether 1xx responses are sent reliably with PRACK. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/voice/cube/configuration/cube-book/voi-cube-overview.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Apply a voice class sip with 'rel1xx supported 100rel' under the outbound dial-peer",
+          "explanation": "Reliable provisional responses are negotiated via the SIP Require/Supported '100rel' option tag, which CUBE advertises only when 'rel1xx supported 100rel' is configured (typically in a voice class sip applied to the outbound dial-peer toward the Webex voice POP). Without it CUBE responds 'rel1xx disable' and PRACK is never used. Reference: https://www.cisco.com/c/en/us/support/docs/voice/session-initiation-protocol-sip/116086-configure-cube-cucm-sip-00.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Telephony and Call Routing"
+    },
+    {
+      "id": "ef0ecfa2",
+      "number": 7,
+      "question": "An administrator is enabling Cisco AI Assistant summarization for voice in a Webex Contact Center tenant and wants to understand what input the AI summary is generated from. Which data source is used by the summarization service?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The wrap-up code that the agent enters at the end of the call",
+          "explanation": "Wrap-up codes are short categorical labels chosen after the summary is produced and do not contain enough content to generate a narrative summary. Reference: https://help.webex.com/en-us/article/n4nl2lh/Manage-auxiliary-codes",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The SIP signaling messages exchanged for the call",
+          "explanation": "SIP signaling carries call control information, not the audio or text of the conversation, and cannot be summarized as a customer interaction. Reference: https://help.webex.com/en-us/article/p31548/Webex-Contact-Center-network-connectivity-requirements",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The speech-to-text transcript of the recorded interaction",
+          "explanation": "AI-generated summaries are produced from the real-time speech-to-text transcript of the voice interaction; the LLM operates over that transcript to build the agent-facing summary. Reference: https://help.webex.com/en-us/article/ndt475w/Enhance-your-efficiency-using-AI-generated-summaries",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The Analyzer historical interval record for the call",
+          "explanation": "Analyzer records contain aggregated metrics about the interaction and do not capture conversation content. Reference: https://help.webex.com/en-us/article/tajemk/Cisco-Webex-Contact-Center-Analyzer-User-Guide",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Advanced Features and AI"
+    },
+    {
+      "id": "c277abe6",
+      "number": 8,
+      "question": "A Webex Contact Center customer using Cloud Connected PSTN wants supervisors to load a list of leads and have the system automatically dial each number, presenting connected calls to available agents who did not need to review the contact beforehand. Which outbound dialing mode should be selected on the campaign?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Inbound queue overflow mode",
+          "explanation": "Inbound queue overflow handles inbound contact distribution and is not an outbound dialing mode. Reference: https://help.webex.com/en-us/article/ubg5qd/Create-queues-and-configure-routing-patterns-for-Webex-Contact-Center",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Preview dialing mode",
+          "explanation": "Preview mode requires the agent to review the contact record and explicitly initiate the call, which contradicts the stated requirement that agents do not review the contact beforehand. Reference: https://help.webex.com/en-us/article/n6c9pkz/Create-an-outbound-campaign-for-Webex-Contact-Center",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Progressive dialing mode",
+          "explanation": "Progressive mode automatically dials the next contact on the list as soon as an agent becomes available and connects answered calls without requiring the agent to preview the record, which matches the described workflow. Reference: https://help.webex.com/en-us/article/n6c9pkz/Create-an-outbound-campaign-for-Webex-Contact-Center",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Manual outdial through the Agent Desktop dial pad",
+          "explanation": "Manual outdial requires the agent to key in each number on the dial pad and does not consume a campaign list. Reference: https://help.webex.com/en-us/article/itebdl/Get-started-with-Agent-Desktop-for-Webex-Contact-Center",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Telephony and Call Routing"
+    },
+    {
+      "id": "27bc842a",
+      "number": 9,
+      "question": "Inbound Apple Messages for Business contacts reach Webex Contact Center and the flow successfully routes them to a queue, but the contacts wait indefinitely while several agents in the linked team show the Available state. The administrator confirms the team is mapped to the queue and that multimedia profile capacity for social is non-zero. What should be checked next?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The DNS resolution of the Webex Calling region used by the tenant",
+          "explanation": "Webex Calling DNS affects voice signaling reachability and has no role in digital queue delivery decisions. Reference: https://help.webex.com/en-us/article/p31548/Webex-Contact-Center-network-connectivity-requirements",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The recording schedule configured on the Apple Messages for Business entry point",
+          "explanation": "Recording governs interaction capture for compliance and does not prevent the routing engine from selecting an Available agent. Reference: https://help.webex.com/en-us/article/nq1pqcb/Configure-call-recording-in-Webex-Contact-Center",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The skill requirements set on the queue versus the skill profiles assigned to the agents",
+          "explanation": "Skills-based queues only deliver contacts to agents whose assigned skill profile satisfies the queue's skill requirements; if no agent on the mapped team holds the required skill, contacts wait indefinitely even though agents appear Available and have multimedia capacity. Reference: https://help.webex.com/en-us/article/ubg5qd/Create-queues-and-configure-routing-patterns-in-Webex-Contact-Center",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The historical reporting retention period for digital contacts",
+          "explanation": "Reporting retention controls how long completed-contact data is stored in Analyzer and does not influence active queue routing. Reference: https://help.webex.com/en-us/article/tajemk/Cisco-Webex-Contact-Center-Analyzer-User-Guide",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Digital Channels"
+    },
+    {
+      "id": "67b4a5c5",
+      "number": 10,
+      "question": "A Webex Contact Center developer needs the Search API to return tasks that satisfy at least one of several alternative conditions (for example, the queue is 'Sales' OR the queue is 'Renewals'), rather than requiring all conditions to match. Which Search API filter construct expresses this OR relationship?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Issue a separate GraphQL Search request per value and union the results in the client",
+          "explanation": "Multiple round-trips work but are not the schema-supported way to express OR; the documented filter grammar already supports it natively.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Concatenate the alternative values into one string separated by the pipe character",
+          "explanation": "Filter scalars are typed; the API does not parse pipe-delimited values inside a single equality predicate. Reference: https://developer.webex.com/docs",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Use an 'in' filter that lists the alternative values, or combine predicates under an 'or' logical operator",
+          "explanation": "The Search API filter grammar provides set-membership operators such as 'in' that match any value in a list, and a logical 'or' operator for combining independent predicates; either pattern yields an OR relationship across the alternative values. Reference: https://developer.webex.com/docs/api/v1/search",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Repeat the same field name with different values inside a single 'and' block",
+          "explanation": "Inside an 'and' block, all predicates must match, which produces AND semantics, not OR. Reference: https://developer.webex.com/docs/api/getting-started",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Advanced Features and AI"
+    }
+  ]
+}

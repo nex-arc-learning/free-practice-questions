@@ -1,0 +1,359 @@
+{
+  "provider": "cisco",
+  "exam": "200-201",
+  "title": "CCNA Cybersecurity",
+  "url": "https://nex-arc-learning.com/cisco/200-201",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "7888d744",
+      "number": 1,
+      "question": "Following a confirmed data exfiltration incident, the SOC lead conducts a lessons-learned meeting per NIST SP 800-61 and identifies that Cisco Stealthwatch missed early indicators because the affected database server was not classified correctly. Which post-incident action best feeds this lesson back into the detection capability?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Disable the affected host group temporarily to prevent further false negatives during baseline learning",
+          "explanation": "Disabling a host group stops monitoring of those assets and creates a visibility gap rather than improving detection. The post-incident phase requires improved detection coverage, not removal of monitoring on critical assets. Reference: https://csrc.nist.gov/pubs/sp/800/61/r2/final",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Export all historical flow data to an offline archive and remove it from the Flow Collector",
+          "explanation": "Archiving and removing flow data reduces the historical context Stealthwatch uses to model behavior and conflicts with the NIST SP 800-61 requirement to retain evidence and refine detection. Reference: https://csrc.nist.gov/pubs/sp/800/61/r2/final",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Increase the global alarm severity threshold so previously missed flows generate critical alarms",
+          "explanation": "Raising the global severity threshold suppresses lower-severity alarms instead of surfacing them and does not address the underlying classification problem that caused the missed detection. Reference: https://www.cisco.com/c/en/us/products/security/stealthwatch/index.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Update the host group classification and rebuild the behavioral baseline for the database server",
+          "explanation": "Reclassifying the asset into the correct Stealthwatch host group ensures the Flow Collector applies the appropriate policy and Core Events for that role, and rebuilding the baseline lets Secure Network Analytics learn the expected traffic profile so future deviations trigger alarms. This directly implements the NIST SP 800-61 post-incident recommendation to improve detection based on lessons learned. Reference: https://www.cisco.com/c/en/us/support/security/stealthwatch/products-installation-and-configuration-guides-list.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Security Policies and Procedures"
+    },
+    {
+      "id": "a4c271a9",
+      "number": 2,
+      "question": "A SOC integrates Cisco Secure Network Analytics (SNA) alarms with a SIEM that already collects Windows Event Logs and Linux auditd records. Which native SNA mechanism is used to forward alarms to the SIEM for correlation with the host artifacts?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "An auditd plugin on the Flow Collector that streams /var/log/audit/audit.log to the SIEM",
+          "explanation": "auditd is a Linux host audit daemon used on monitored endpoints; SNA does not expose its internal appliance audit log as a SIEM data source for alarm forwarding, which is performed via Response Management syslog actions instead. Reference: https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/security_hardening/auditing-the-system_security-hardening",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "A Response Management action on the SMC that sends a syslog message in CEF format to the SIEM collector",
+          "explanation": "Cisco Secure Network Analytics forwards alarms to a SIEM by configuring an Action under Configuration > Response Management on the SMC (Manager) that emits a syslog message, commonly using a CEF-formatted custom string that the SIEM parses for correlation with host logs. Reference: https://www.cisco.com/c/en/us/td/docs/security/stealthwatch/management_console/smc_users_guide/SW_7_0_0_SMC_Users_Guide_DV_1_0.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "NetFlow v9 templates exported directly from the SMC to the SIEM ingestion port",
+          "explanation": "The SMC consumes flow telemetry; it does not export NetFlow to downstream collectors. Raw NetFlow originates from exporters such as routers, switches, or Flow Sensors and is sent to the Flow Collector, not from the SMC to the SIEM.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Windows Event Forwarding (WEF) configured on the Flow Collector to push events to the SIEM",
+          "explanation": "Windows Event Forwarding is a Microsoft host-based mechanism that subscribes to Windows Event Logs from other Windows endpoints; it is not a feature of Cisco Secure Network Analytics appliances, which run on a Linux-based image. Reference: https://learn.microsoft.com/en-us/windows/security/threat-protection/use-windows-event-forwarding-to-assist-in-intrusion-detection",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Host-Based Analysis"
+    },
+    {
+      "id": "d3fcfa57",
+      "number": 3,
+      "question": "During post-incident review, a SOC analyst discovers that a confirmed ransomware payload traversed a Cisco FTD device protected by an intrusion policy, but no intrusion event was generated in Firepower Management Center for the malicious traffic. How should this gap be classified?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "True positive",
+          "explanation": "A true positive requires that a detection rule correctly fire on actual malicious activity. Because no intrusion event was generated, no detection occurred, so this cannot be a true positive.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "False negative",
+          "explanation": "A false negative occurs when malicious traffic passes through a detection system without triggering an alert or event. The ransomware traversing FTD without generating an intrusion event in FMC is a classic false negative, indicating a signature gap or misconfigured intrusion policy. Reference: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/intrusion-policies-overview.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "False positive",
+          "explanation": "A false positive is a benign event incorrectly flagged as malicious. In this scenario, actual malicious traffic was missed entirely, which is the opposite of a false positive. Reference: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/intrusion-tuning-rules.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Indicator of attack",
+          "explanation": "An indicator of attack describes observed adversary tactics or behavior in progress. The scenario is about a detection failure category, not about characterizing the type of evidence observed. Reference: https://www.cisco.com/c/en/us/products/security/what-is-threat-intelligence.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Security Concepts"
+    },
+    {
+      "id": "95670ca4",
+      "number": 4,
+      "question": "In Cisco Secure Network Analytics (Stealthwatch), an internal host generates a 'Suspect Data Loss' alarm after transferring 4.2 GB to an external IP over 6 hours via HTTPS, far exceeding its 24-hour rolling baseline of 80 MB. Which conclusion best classifies this event as impactful versus no-impact?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "No-impact event because the Suspect Data Loss alarm only triggers on internal-to-internal flows",
+          "explanation": "The Suspect Data Loss alarm specifically tracks outbound transfers from inside hosts to external destinations, not internal-to-internal flows, which would generate different behavioral alarms.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "No-impact event because Stealthwatch only inspects packet payloads and HTTPS encryption prevents any conclusion",
+          "explanation": "Stealthwatch is a flow-based analytics platform that does not require payload decryption; it derives detections from NetFlow/IPFIX metadata such as byte counts and flow duration, so HTTPS does not nullify the alarm. Reference: https://www.cisco.com/c/en/us/products/security/stealthwatch/index.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Impactful event only if the destination IP appears in the Stealthwatch Labs Intelligence Center (SLIC) feed",
+          "explanation": "While SLIC threat intelligence enrichment increases confidence, the alarm itself is generated from baseline deviation and is considered impactful regardless of SLIC correlation; SLIC matching is corroborative, not required. Reference: https://www.cisco.com/c/en/us/products/security/stealthwatch/index.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Impactful event because the flow telemetry shows a confirmed deviation from the host's behavioral baseline consistent with exfiltration",
+          "explanation": "The Suspect Data Loss alarm fires when outbound bytes from a host significantly exceed its established baseline, providing flow-based evidence of probable exfiltration that warrants investigation as a high-impact event. Reference: https://www.cisco.com/c/en/us/support/security/stealthwatch/products-installation-and-configuration-guides-list.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Network Intrusion Analysis"
+    },
+    {
+      "id": "21b9812d",
+      "number": 5,
+      "question": "A SOC analyst inspects an X.509 certificate in Wireshark and needs to identify the Certificate Authority that issued the server certificate. Which certificate field provides this information?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Authority Key Identifier",
+          "explanation": "The Authority Key Identifier extension provides a hash of the issuing CA's public key to assist in chain building, but it does not contain the CA's name. The Issuer DN is the human-readable identification. Reference: https://datatracker.ietf.org/doc/html/rfc5280#section-4.2.1.1",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Serial Number",
+          "explanation": "The Serial Number is a unique integer assigned by the issuing CA to distinguish the certificate from others it has issued, but it does not name the CA itself. Reference: https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.2.2",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Issuer",
+          "explanation": "The Issuer field contains the Distinguished Name of the Certificate Authority that signed and issued the certificate. It is used to build the trust chain by matching against the Subject of the issuing CA certificate. Reference: https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.2.4",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Subject",
+          "explanation": "The Subject field identifies the entity the certificate was issued to (such as the server hostname or organization), not the CA that issued it. Reference: https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.2.6",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Security Monitoring"
+    },
+    {
+      "id": "00c8c9aa",
+      "number": 6,
+      "question": "An analyst must investigate suspected malware command-and-control communications occurring over HTTPS. Which approach does Cisco Encrypted Traffic Analytics use to identify the malicious sessions?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Acts as a TLS man-in-the-middle proxy and decrypts each session for inspection",
+          "explanation": "Inline TLS decryption is performed by SSL/TLS proxies and middleboxes, not by ETA. The ETA solution was specifically designed to deliver detection without breaking end-to-end encryption.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Blocks all outbound HTTPS sessions until each destination is manually whitelisted",
+          "explanation": "ETA is a detection and analytics technology, not an enforcement allowlist. Blocking all HTTPS would break normal business traffic and is not how ETA operates. Reference: https://www.cisco.com/c/en/us/solutions/enterprise-networks/enterprise-network-security/eta.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Analyzes flow metadata and cryptographic packet characteristics without decrypting the payload",
+          "explanation": "Cisco ETA detects threats in encrypted traffic by inspecting metadata exposed during the TLS handshake and observing packet timing and length patterns produced by the flow. This avoids the privacy, performance, and key-management problems of inline decryption while still enabling high-fidelity malware detection. Reference: https://www.cisco.com/c/en/us/solutions/enterprise-networks/enterprise-network-security/eta.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Requires the web server's private key to decrypt and re-encrypt each TLS flow",
+          "explanation": "Passive key-based decryption requires the server private key and only works with RSA key exchange, not modern PFS ciphers. ETA does not consume private keys; it operates on observable metadata. Reference: https://www.cisco.com/c/en/us/td/docs/security/stealthwatch/eta/SW_7_0_0_Encrypted_Traffic_Analytics_DV_3_0.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Security Monitoring"
+    },
+    {
+      "id": "28be6894",
+      "number": 7,
+      "question": "A SOC analyst opens the Device Trajectory view in Cisco Secure Endpoint for an infected workstation. Which information does this view primarily provide to support host-based investigation?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A list of every endpoint in the organization that has ever executed the same SHA-256 hash as the infected workstation",
+          "explanation": "Tracking a single file's spread across multiple endpoints is the function of File Trajectory, not Device Trajectory, which is scoped to one host.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "A static inventory of installed applications, OS patches, and registry keys present on the workstation",
+          "explanation": "Device Trajectory presents activity events over time, not a static configuration inventory; software inventory is a separate Secure Endpoint capability. Reference: https://docs.amp.cisco.com/en/SecureEndpoint/Secure%20Endpoint%20User%20Guide.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A NetFlow export of all bidirectional sessions to and from the host within the last 24 hours",
+          "explanation": "Flow-level visibility from network telemetry is provided by Cisco Secure Network Analytics, not by the Secure Endpoint Device Trajectory view, which is sourced from connector telemetry. Reference: https://www.cisco.com/c/en/us/products/security/stealthwatch/index.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "A chronological timeline of file, process, and network activity observed by the connector on that specific endpoint",
+          "explanation": "Device Trajectory shows the sequence of file creations, executions, parent/child process relationships, and network connections recorded by the Secure Endpoint connector, allowing analysts to reconstruct exactly what happened on the host and when. Reference: https://docs.amp.cisco.com/en/SecureEndpoint/Secure%20Endpoint%20User%20Guide.pdf",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Host-Based Analysis"
+    },
+    {
+      "id": "1a88c10a",
+      "number": 8,
+      "question": "A network team connects a Firepower Threat Defense sensor to a switch SPAN port to analyze traffic without affecting forwarding. Which deployment characteristic best describes this setup?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Routed firewall deployment performing stateful NAT translation",
+          "explanation": "A SPAN feed carries mirrored frames only and cannot be used for routing or NAT; the sensor is not in the forwarding path and does not perform Layer 3 rewriting. Reference: https://www.cisco.com/c/en/us/td/docs/security/firepower/70/configuration/guide/fpmc-config-guide-v70/interface_overview_for_firepower_threat_defense.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Passive IDS deployment that can alert but not block",
+          "explanation": "A SPAN or tap feed delivers only copies of packets to the sensor, so Firepower operates as an IDS that generates intrusion events for analysis in FMC but cannot drop, modify, or reset the original flows. Reference: https://www.cisco.com/c/en/us/td/docs/security/firepower/70/configuration/guide/fpmc-config-guide-v70/ips_device_deployments_and_configuration.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Inline IPS deployment with fail-open hardware bypass",
+          "explanation": "An inline IPS sits in the data path on a bridged interface pair, optionally using fail-to-wire NICs; a SPAN-fed sensor never sees production packets directly, so it is not an inline deployment. Reference: https://www.cisco.com/c/en/us/td/docs/security/firepower/70/configuration/guide/fpmc-config-guide-v70/ips_device_deployments_and_configuration.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Inline tap mode that drops matched packets after copying them",
+          "explanation": "Inline tap mode places the sensor in the path and inspects a copy of the traffic, but it explicitly does not drop packets; production traffic is forwarded untouched while the original copy is analyzed. Reference: https://www.cisco.com/c/en/us/td/docs/security/firepower/70/configuration/guide/fpmc-config-guide-v70/ips_device_deployments_and_configuration.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Security Concepts"
+    },
+    {
+      "id": "c260837e",
+      "number": 9,
+      "question": "Which Snort rule header correctly alerts on inbound TCP traffic from any external host to a web server farm on port 443?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "alert tcp $HOME_NET 443 -> $EXTERNAL_NET any",
+          "explanation": "This header reverses source and destination, alerting on outbound traffic originating from the internal web server's port 443 to any external port, which would match server response traffic rather than inbound connections. Reference: https://docs.snort.org/rules/headers/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "alert tcp $EXTERNAL_NET any -> $HOME_NET 443",
+          "explanation": "This header uses the correct action (alert), protocol (tcp), variables ($EXTERNAL_NET as source and $HOME_NET as destination), the unidirectional operator (->), and specifies the destination port 443 for HTTPS traffic, matching only inbound connections to internal web servers. Reference: https://docs.snort.org/rules/headers/",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "alert tcp $EXTERNAL_NET 443 <- $HOME_NET any",
+          "explanation": "Snort does not support a left-pointing direction operator (<-); only -> and <> are valid. Additionally, the source port and destination layout are reversed for the stated objective. Reference: https://docs.snort.org/rules/headers/",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "log udp $EXTERNAL_NET any <> $HOME_NET 443",
+          "explanation": "This rule uses the wrong protocol (udp instead of tcp), the wrong action (log instead of alert), and the bidirectional operator (<>), making it unsuitable for alerting on inbound TCP web traffic. Reference: https://docs.snort.org/rules/headers/",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Network Intrusion Analysis"
+    },
+    {
+      "id": "b11b3d9e",
+      "number": 10,
+      "question": "An analyst is hunting for reflected XSS attempts using Cisco Secure Network Analytics (Stealthwatch). Which characteristic of NetFlow telemetry limits direct detection of the XSS payload?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "NetFlow records flow metadata and does not contain HTTP URI or payload content",
+          "explanation": "NetFlow exports key/value flow records (IP addresses, ports, protocol, byte and packet counts, timestamps) and does not include application payload such as HTTP request URIs where reflected XSS strings appear, so payload-based XSS detection requires a complementary application-layer source. Reference: https://www.cisco.com/c/en/us/products/security/stealthwatch/index.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "NetFlow records are encrypted end-to-end, preventing the Flow Collector from analyzing URI fields",
+          "explanation": "NetFlow/IPFIX exports are not end-to-end encrypted to obscure URIs from the Flow Collector; the URI is simply not part of the standard flow record format. Reference: https://www.rfc-editor.org/rfc/rfc7011",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "NetFlow only exports records for sessions terminated by a TCP RST, so short web requests are dropped",
+          "explanation": "NetFlow exports records based on inactive/active flow timeouts and cache eviction, not exclusively on RST termination, so short HTTP transactions are still recorded. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/fnetflow/configuration/15-mt/fnf-15-mt-book.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "NetFlow strips the source IP from external clients before export to the Flow Collector",
+          "explanation": "NetFlow preserves the 5-tuple including source IP; this preservation is the basis for host-based investigation and policy enforcement in Secure Network Analytics. Reference: https://www.cisco.com/c/en/us/products/collateral/security/stealthwatch/at-a-glance-c45-739398.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Security Monitoring"
+    }
+  ]
+}

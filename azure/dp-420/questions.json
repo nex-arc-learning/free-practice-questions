@@ -1,0 +1,359 @@
+{
+  "provider": "azure",
+  "exam": "DP-420",
+  "title": "Cosmos DB AI Developer Associate",
+  "url": "https://nex-arc-learning.com/azure/dp-420",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "1608035e",
+      "number": 1,
+      "question": "You have a Java application that uses Azure Cosmos DB Java SDK 4.70 in Direct mode against an account with a write region in East US and a read region in West US. The default consistency level is Session. Inventory reads in West US must return the freshest data committed in that region. No cross-region lag bound is needed, and reads must not wait on other regions. Which read consistency strategy should you use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "EVENTUAL for availability",
+          "explanation": "EVENTUAL maximizes availability and minimizes latency, but a read can come from a lagging replica and return stale data. References: https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/how-to-manage-consistency and https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "GLOBAL_STRONG for every read",
+          "explanation": "GLOBAL_STRONG gives linearizable reads across all regions synchronously, which makes reads wait on other regions. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/how-to-manage-consistency",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "LATEST_COMMITTED reads",
+          "explanation": "LATEST_COMMITTED performs quorum reads with barrier requests against the local region's replicas to return the freshest locally committed data. It needs Direct mode, which the Java SDK supports. References: https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/how-to-manage-consistency and https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/sdk-connection-modes",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "SESSION with user tokens",
+          "explanation": "SESSION gives read-your-writes and monotonic reads within a session, not the latest data committed by other writers. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/how-to-manage-consistency",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design and develop database solutions"
+    },
+    {
+      "id": "27d42112",
+      "number": 2,
+      "question": "You have an Azure Cosmos DB for NoSQL container named orders that is partitioned by /customerId and stores both order items and customer items. Each order item has a customerRef property that holds the id of a customer item in the same logical partition. App1 must reject any new order whose customerRef doesn't match an existing customer item. You need to enforce the rule. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Define customerRef as a foreign key",
+          "explanation": "There's no concept of a foreign key constraint in Azure Cosmos DB, so links between items are effectively weak and the database doesn't verify them. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/modeling-data",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure a cascading delete on customer items",
+          "explanation": "Azure Cosmos DB has no foreign key constraints, so the database neither verifies relationships between items nor acts on them; references are weak links that the application must maintain. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/modeling-data",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Validate the customer in a stored procedure",
+          "explanation": "Azure Cosmos DB has no foreign key constraint and doesn't verify relationships between items. To make sure a referenced item exists, you check it in the application or with server-side triggers or stored procedures, which run atomically within one logical partition. References: https://learn.microsoft.com/en-us/azure/cosmos-db/modeling-data and https://learn.microsoft.com/en-us/azure/cosmos-db/stored-procedures-triggers-udfs",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Add a unique key policy that includes customerRef",
+          "explanation": "A unique key policy ensures that values are unique within a logical partition. It would stop two orders from sharing a customerRef value rather than verify that the customer exists. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/unique-keys",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design and develop database solutions"
+    },
+    {
+      "id": "d85bb639",
+      "number": 3,
+      "question": "You are designing an Azure Cosmos DB for NoSQL data model in which products and tags have a many-to-many relationship. A product has at most 10 tags, but one tag can apply to millions of products. The product page must read a product's tag IDs with one point read, and no item may contain an array that grows without bound. What should you store?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tag IDs on each product item only",
+          "explanation": "Reference arrays work for many-to-many relationships when the collections stay bounded. Each product has at most 10 tags, so its tag IDs fit on the product, while an array of product IDs on a tag would grow without bound. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/modeling-data",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "ID arrays on both products and tags",
+          "explanation": "The tag-side array would grow without bound, which the guidance on unbounded, mutable arrays says to avoid. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/modeling-data",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A link item per pair",
+          "explanation": "Link items add at least two extra queries to load related data, so the product page couldn't read its tag IDs with one point read; point reads cost fewer RUs than queries. References: https://learn.microsoft.com/en-us/azure/cosmos-db/modeling-data and https://learn.microsoft.com/en-us/azure/cosmos-db/request-units",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Product IDs on each tag",
+          "explanation": "A tag can apply to millions of products, so its array would be a mutable, growing collection that can reach the 2-MB maximum item size. References: https://learn.microsoft.com/en-us/azure/cosmos-db/modeling-data and https://learn.microsoft.com/en-us/azure/cosmos-db/concepts-limits",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Design and develop database solutions"
+    },
+    {
+      "id": "eae59288",
+      "number": 4,
+      "question": "You have a web application that runs on four virtual machines behind Azure Load Balancer, which distributes requests round-robin without session affinity. Each virtual machine has its own CosmosClient instance for an Azure Cosmos DB for NoSQL account that uses Session consistency. Users sometimes don't see a profile change that they just saved. You need to ensure that users read their own writes. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set ConsistencyLevel.Strong on each request",
+          "explanation": "The traditional ConsistencyLevel override can only relax the account's Session default, so it can't make the reads Strong. References: https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/how-to-manage-consistency and https://learn.microsoft.com/en-us/dotnet/api/microsoft.azure.cosmos.itemrequestoptions.consistencylevel",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Share one CosmosClient object",
+          "explanation": "Each virtual machine runs its own process, so its CosmosClient instance and its session token cache can't be shared with another machine. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/how-to-manage-consistency",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Change the default consistency to Eventual",
+          "explanation": "Eventual consistency removes the read-your-writes guarantee that the users need. The fix is to pass the session token between the nodes. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Flow the session token to later reads",
+          "explanation": "To make several web nodes participate in one session, send the session token from the write response to the client tier, for example in a cookie, and have it flow back to the web tier and the CosmosClient for later reads. References: https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/how-to-manage-consistency and https://learn.microsoft.com/en-us/dotnet/api/microsoft.azure.cosmos.itemrequestoptions.sessiontoken",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Design and develop database solutions"
+    },
+    {
+      "id": "4ee81737",
+      "number": 5,
+      "question": "You are choosing one of four Microsoft Fabric workspaces as the fleet analytics destination for a fleet named fleet1. Each workspace uses OneLake as default storage. The destination must meet every documented prerequisite so that you can select it and an existing lakehouse on the Fleet analytics page. You need to choose the workspace. Which workspace should you choose?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lakehouse, but no capacity",
+          "explanation": "A workspace without licensed or trial Fabric capacity doesn't meet the destination prerequisites, even when a lakehouse already exists. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-enable-fleet-analytics",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Trial capacity and a lakehouse",
+          "explanation": "A Fabric destination needs a workspace with OneLake default storage that is backed by licensed or trial Fabric capacity, and you select an existing lakehouse in it from the Fleet analytics page. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-enable-fleet-analytics",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "A Pro license per user, but no capacity",
+          "explanation": "The prerequisite is that the workspace itself is backed by licensed or trial Fabric capacity. This workspace has no capacity assigned, so user licenses don't make it a valid destination. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-enable-fleet-analytics",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Trial capacity, no lakehouse created yet",
+          "explanation": "Capacity is in place, but configuration selects an existing OneLake lakehouse in the workspace. Without a lakehouse, there is nothing to select as the destination. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-enable-fleet-analytics",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Secure, optimize, and deploy database solutions"
+    },
+    {
+      "id": "7661e589",
+      "number": 6,
+      "question": "You have an Azure Cosmos DB for NoSQL account named account1 that uses continuous backup. During a storage incident, the Azure Storage backup media for one region is unavailable for 20 minutes while App1 continues writing to container1. You need to identify what happens to the mutations made during that period. What should you identify?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "They persist locally and are flushed later",
+          "explanation": "If the Azure Storage backup media is down or unavailable, mutations are persisted locally until it is available and are then flushed to prevent loss of fidelity. References: https://learn.microsoft.com/en-us/azure/cosmos-db/continuous-backup-restore-introduction and https://learn.microsoft.com/en-us/azure/cosmos-db/provision-account-continuous-backup",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "They make App1 writes fail until the media returns",
+          "explanation": "Backup is asynchronous, so writes don't wait for the backup media. References: https://learn.microsoft.com/en-us/azure/cosmos-db/continuous-backup-restore-introduction and https://learn.microsoft.com/en-us/azure/cosmos-db/get-latest-restore-timestamp",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "They are captured by the next periodic full backup",
+          "explanation": "The account uses continuous mode; periodic full backups don't apply. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/periodic-backup-restore-introduction",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "They are skipped by the backup",
+          "explanation": "Mutations aren't skipped; they're held locally and flushed when the media returns. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/continuous-backup-restore-introduction",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Secure, optimize, and deploy database solutions"
+    },
+    {
+      "id": "87aa7411",
+      "number": 7,
+      "question": "You have an Azure Cosmos DB for NoSQL account named account1 that runs only in East US with zone redundancy enabled. A disaster recovery plan states that account1 can recover writes from a complete East US regional outage because its replicas span availability zones. You need to identify the correct change to meet the plan. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Increase the provisioned RU/s",
+          "explanation": "More throughput doesn't protect against the loss of the region. Reference: https://learn.microsoft.com/en-us/azure/reliability/reliability-cosmos-db-nosql",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Add a region to account1",
+          "explanation": "Zone redundancy protects against a zone failure within a region, not an entire regional outage, so another account region is required for regional outage tolerance. References: https://learn.microsoft.com/en-us/azure/cosmos-db/high-availability and https://learn.microsoft.com/en-us/azure/cosmos-db/enable-zone-redundancy",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Enable zone redundancy twice",
+          "explanation": "Zone redundancy is a per-region setting, and repeating it doesn't add a region. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/enable-zone-redundancy",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Rely on zone redundancy only",
+          "explanation": "Zone-redundant replicas are all in East US and can't survive a full regional outage. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/high-availability",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Secure, optimize, and deploy database solutions"
+    },
+    {
+      "id": "a88f8787",
+      "number": 8,
+      "question": "You have an Azure Cosmos DB for NoSQL account named account1 with vector search enabled. Six months ago, you enabled vector indexing and search on a container named legacy for a pilot. The pilot has ended, and a manager asks you to turn the vector search capability off for that container while keeping its data. What should you identify?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set the third VectorDistance argument to false",
+          "explanation": "That argument only chooses between index use and brute force for a query; it doesn't change the container. References: https://learn.microsoft.com/en-us/cosmos-db/query/vectordistance and https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Disable it from the account Features page",
+          "explanation": "The Features page enables the account capability; vector search enabled on a container can't be disabled. References: https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search and https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-dotnet-vector-index-query",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "It can't be disabled on that container",
+          "explanation": "Once vector indexing and search are enabled on a container, it can't be disabled; this is a documented current limitation. References: https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search and https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Remove the vectorIndexes entry to disable it",
+          "explanation": "Index entries can be dropped, but vector search, once enabled on a container, can't be disabled. References: https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search and https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Implement AI and analytics capabilities in database solutions"
+    },
+    {
+      "id": "3df861d0",
+      "number": 9,
+      "question": "You have an Azure Cosmos DB for NoSQL account named account1 that hosts a container named kb for a RAG chatbot. To save storage, an engineer proposes dropping the /text property from each chunk item and keeping only /embedding, /title and /sourceUrl, because vector search uses only the embedding. You need to explain why /text must stay in each item. What should you identify?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The language model decodes text back from the vectors",
+          "explanation": "Retrieved records are supplied to the model as input; the original chunk text, not the vector, is what passes to the model as grounding data. References: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-generate-embeddings and https://learn.microsoft.com/en-us/azure/cosmos-db/vector-database",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Vector indexes require a text property in every stored item",
+          "explanation": "Vector indexes are defined on the vector path in the indexing policy, and a vector embedding policy describes only vector properties. References: https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search and https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Vectors can't be stored without text",
+          "explanation": "A vector policy describes a vector path by its data type, dimensions and distance function; no text property is required to store vectors. References: https://learn.microsoft.com/en-us/azure/cosmos-db/vector-search and https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-generate-embeddings",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The text, not the vector, grounds the model's answer",
+          "explanation": "The embedding is used to find semantically relevant chunks, but it is the original text of those chunks that passes to the language model as grounding data. References: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-generate-embeddings and https://learn.microsoft.com/en-us/azure/cosmos-db/vector-database",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Implement AI and analytics capabilities in database solutions"
+    },
+    {
+      "id": "6889542a",
+      "number": 10,
+      "question": "You have an Azure Cosmos DB for NoSQL account named account1. A container named orders is read by a latest version change feed processor. A notification function must react only when an order's status is changed to shipped, and must ignore every other create and update to the same items. The account doesn't use continuous backup. You need to implement the selection. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Query the feed with a WHERE clause",
+          "explanation": "Change feed reads use a feed iterator, not a SQL query, and latest version mode can't be filtered by operation. References: https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-pull-model and https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-modes",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Set an operation filter on the builder",
+          "explanation": "The latest version change feed has no filter for a specific type of operation. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-modes",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Add a marker and filter in code",
+          "explanation": "You can't filter the latest version feed for a specific type of operation; add a soft marker to the item and filter on it while processing changes. References: https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-modes and https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-processor",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Read in all versions and deletes mode",
+          "explanation": "That mode requires continuous backup, which the account doesn't use. References: https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-modes and https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design and develop database solutions"
+    }
+  ]
+}

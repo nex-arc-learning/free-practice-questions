@@ -1,0 +1,359 @@
+{
+  "provider": "cisco",
+  "exam": "350-201",
+  "title": "CBRCOR – Cybersecurity Core",
+  "url": "https://nex-arc-learning.com/cisco/350-201",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "988360d5",
+      "number": 1,
+      "question": "An automation script must obtain a fresh bearer token to call the Cisco XDR API. It POSTs grant_type=client_credentials to the /iroh/oauth2/token endpoint using HTTP Basic with the client_id and client_password. The server responds with HTTP 200 OK and a JSON body containing the keys access_token, token_type, expires_in, and scope. Which interpretation correctly maps the 200 response to the token-lifecycle next step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The 200 response indicates the existing token has been refreshed in place; the original token will continue to work and no header change is needed",
+          "explanation": "client_credentials returns a brand-new access_token each call; the previous token is not 'refreshed in place' and must be replaced in subsequent Authorization headers. Reference: https://datatracker.ietf.org/doc/html/rfc6749#section-4.4",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The 200 means the request was accepted asynchronously; the script must poll a status URL until the token_type field becomes 'Bearer'",
+          "explanation": "OAuth2 client_credentials is synchronous; the access_token is returned in the same 200 response, and token_type is set immediately. Reference: https://datatracker.ietf.org/doc/html/rfc6749#section-5.1",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The credentials were accepted; extract the access_token value and send it as 'Authorization: Bearer <access_token>' on subsequent API calls until expires_in elapses",
+          "explanation": "HTTP 200 from the OAuth2 token endpoint confirms successful client_credentials authentication. The script reads the access_token from the JSON body and uses it as a bearer token; expires_in (in seconds) tells the script when it must refresh. Reference: https://datatracker.ietf.org/doc/html/rfc6749#section-4.4.3",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The 200 indicates only that the endpoint exists; the script must follow up with a separate GET to retrieve the access_token",
+          "explanation": "OAuth2 returns the token directly in the 200 response body of the token request; no follow-up call is required. The token endpoint is RFC 6749-compliant. Reference: https://datatracker.ietf.org/doc/html/rfc6749#section-5.1",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Automation"
+    },
+    {
+      "id": "97b68f6e",
+      "number": 2,
+      "question": "A network team has legacy NetFlow v5 exporters and several Cisco Secure Firewalls that must feed both an on-prem Cisco Secure Network Analytics deployment and Cisco Security Analytics and Logging (SAL) SaaS for ML-based behavioral analytics. Which Cisco component is purpose-built to receive this heterogeneous telemetry, transform it, and replicate copies to multiple destinations including SAL and the SNA Flow Collectors?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cisco Identity Services Engine (ISE) Policy Service Node",
+          "explanation": "ISE handles authentication, authorization, and posture; it does not normalize or replicate NetFlow/syslog telemetry to analytics back-ends. Reference: https://www.cisco.com/c/en/us/products/security/identity-services-engine/ise-ds.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Cisco Telemetry Broker",
+          "explanation": "Cisco Telemetry Broker (CTB) ingests heterogeneous telemetry (NetFlow, IPFIX, syslog, NSEL), transforms and filters it, and brokers copies to multiple destinations such as Secure Network Analytics Flow Collectors and SAL SaaS for downstream ML analytics. Reference: https://www.cisco.com/c/en/us/products/security/telemetry-broker/index.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Cisco Cyber Vision Sensor",
+          "explanation": "Cyber Vision sensors provide passive OT/IoT asset visibility; they do not act as a telemetry-replication broker for SNA and SAL. Reference: https://www.cisco.com/c/en/us/products/security/cyber-vision/index.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Cisco Catalyst Center Assurance",
+          "explanation": "Catalyst Center Assurance focuses on network operations telemetry for the Catalyst fabric; it is not a multi-destination broker for security analytics pipelines. Reference: https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/dna-center/nb-06-dna-center-data-sheet-cte-en.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Automation"
+    },
+    {
+      "id": "3275249c",
+      "number": 3,
+      "question": "A SOC director is preparing a board update to justify SOAR automation funding. The director uses Cisco Secure Network Analytics alarm timestamps (alarm-fired time vs analyst-acknowledged/closed time) to compute mean time to detect (MTTD) and mean time to respond (MTTR) over the last quarter. MTTD averages 4 minutes, but MTTR averages 19 hours. Which metric-driven message most accurately justifies the SOAR investment to leadership?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "An MTTD of 4 minutes indicates the SIEM correlation engine is broken, and a SOAR platform will replace the SIEM and rebuild all correlation rules from scratch",
+          "explanation": "A 4-minute MTTD is excellent and indicates correlation is working; SOAR orchestrates across a SIEM rather than replacing it, so this misreads both the metric and the SOAR/SIEM relationship.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Both MTTD and MTTR are within target, so the funding should instead be redirected to deploying additional NetFlow exporters and increasing flow retention to seven years for compliance",
+          "explanation": "An MTTR of 19 hours is not within target for most SOC programs and a SOAR justification cannot be redirected to telemetry expansion without addressing the response gap shown in the data. Reference: https://csrc.nist.gov/pubs/sp/800/61/r2/final",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "An MTTR of 19 hours indicates flow telemetry must be retained longer; the SOAR investment will provide the cold-storage tier required for that extended retention",
+          "explanation": "Long MTTR reflects analyst response capacity, not flow-retention duration, and SOAR is not a storage tier; the narrative confuses workflow automation with telemetry archival. Reference: https://csrc.nist.gov/pubs/sp/800/61/r2/final",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Detection latency is low; response time is the dominant cost, so SOAR playbooks that auto-enrich, triage, and contain alarms will reduce MTTR with the largest measurable impact",
+          "explanation": "Stealthwatch alarm-fired and acknowledged timestamps directly yield MTTD and MTTR, and the data shows the bottleneck is response, not detection. SOAR's core value (orchestration, automated enrichment, and containment playbooks) targets exactly that gap, making this the metric-aligned executive narrative the 350-201 exam expects. Reference: https://www.cisco.com/c/en/us/products/security/security-orchestration-automation-response.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Techniques"
+    },
+    {
+      "id": "bde4aa58",
+      "number": 4,
+      "question": "Pre-deployment policy for Cisco Umbrella applied to staging instances built from a hardened image must prevent any DNS resolution to domains classified as Command and Control Callbacks, Malware, and Newly Seen Domains, while still surfacing each blocked attempt to the SOC. Which Umbrella configuration accomplishes this?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Add the threats to the Content Categories list and set the action to Allow with logging",
+          "explanation": "Content Categories cover acceptable-use topics (gambling, social media, etc.), not threat categories; allowing them would not block C2 or malware domains. Reference: https://docs.umbrella.com/deployment-umbrella/docs/content-categories",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Apply the Default policy without modification because it already blocks all Security Categories at maximum sensitivity",
+          "explanation": "The Default policy does not enable every Security Category by default; categories such as Newly Seen Domains must be explicitly enabled to block. Reference: https://docs.umbrella.com/deployment-umbrella/docs/manage-policies",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Disable the Intelligent Proxy and rely solely on a custom destination list of known-bad FQDNs",
+          "explanation": "Static destination lists cannot keep pace with C2 and Newly Seen Domains, and disabling the Intelligent Proxy reduces, not increases, threat coverage.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Enable the relevant Security Categories in the policy with the action set to Block, with logging enabled so blocks appear in Activity Search",
+          "explanation": "Security Categories (Malware, C2 Callbacks, Newly Seen Domains, etc.) are the threat-oriented categories Umbrella enforces; setting them to Block with logging both stops the resolution and exposes attempts in Activity Search/reports. Reference: https://www.cisco.com/c/en/us/products/security/umbrella/index.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Techniques"
+    },
+    {
+      "id": "8ddaca49",
+      "number": 5,
+      "question": "A messaging engineer is configuring Cisco Secure Email Gateway to use Talos-driven sender intelligence so that mail from low-reputation IPs is rejected at SMTP conversation time, while mail from neutral-reputation IPs is throttled and content-scanned. Which Talos data point should the engineer bind these mail-flow policies to?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The web URL category (e.g., 'Business and Industry') Talos assigns to the sending domain",
+          "explanation": "Web URL category is consumed by Secure Web Appliance/Umbrella for HTTP/S policy, not by Email Gateway for SMTP connection acceptance. Reference: https://talosintelligence.com/reputation_center",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The IP Reputation (SBRS) score that Talos computes for the sending mail server",
+          "explanation": "Talos publishes a numeric IP Reputation score (historically branded SenderBase Reputation Score, SBRS) for sending mail servers. Cisco Secure Email Gateway maps SBRS ranges to mail-flow policies (BLOCKED, THROTTLED, ACCEPTED, TRUSTED), enabling reputation-based connection-time decisions before content inspection.",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "The CVSS vector string Talos has assigned to the most recent CVE for the sending MTA software",
+          "explanation": "CVSS vectors describe vulnerability severity, not whether a given IP is currently sending malicious mail; mail-flow policy is reputation-based. Reference: https://www.first.org/cvss/specification-document",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The Snort SID that Talos has published for the sending domain",
+          "explanation": "Snort SIDs identify IPS rules for in-band traffic inspection, not SMTP-time sender reputation classification at an email gateway. Reference: https://www.snort.org/rule_docs",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Techniques"
+    },
+    {
+      "id": "13c9ff44",
+      "number": 6,
+      "question": "After dynamic analysis completes in Cisco Secure Malware Analytics, an analyst must (1) share findings with other SOC teammates for human review and (2) feed the extracted IOCs into a SOAR playbook that programmatically updates blocklists. Which output options are most appropriate for these two purposes, respectively?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A printed PDF for human review, and an HTML report scraped by the SOAR playbook to extract IOCs from the sample's analysis page",
+          "explanation": "Scraping rendered HTML is fragile and unsupported when a structured JSON API is available; SOAR platforms should consume the official API.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "A screen recording exported from the Glovebox for human review, and a CSV email export of indicators for SOAR ingestion into the playbook",
+          "explanation": "Glovebox recordings are useful for understanding interactive runs but are not the standard collaboration artifact, and emailed CSVs are not the supported programmatic interface for SOAR consumption. Reference: https://www.cisco.com/c/en/us/td/docs/security/threat_grid/admin-guide/v2-12/b_threat-grid-admin-guide.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A raw PCAP attached to the case for human review, and a YARA rule auto-published by Threat Grid for SOAR consumption in blocklisting",
+          "explanation": "PCAPs are evidence artifacts, not summaries fit for SOC review, and Threat Grid does not auto-publish YARA rules to SOAR for blocklisting; blocklists are built from extracted indicators. Reference: https://www.cisco.com/c/en/us/products/security/threat-grid/index.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "A shareable sample-report URL (permalink) for human review, and the JSON report retrieved via the Threat Grid API for SOAR automation",
+          "explanation": "Threat Grid produces a permalinked sample report viewable by other authorized users (ideal for SOC review) and exposes the same analysis as machine-readable JSON via /samples/{id}/analysis.json, which SOAR platforms parse to extract IOCs. Reference: https://www.cisco.com/c/en/us/td/docs/security/threat_grid/api-docs/threat-grid-api.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Processes"
+    },
+    {
+      "id": "7e39663c",
+      "number": 7,
+      "question": "A database server in Cisco Secure Network Analytics generates these alarms in order: 'Suspect Data Hoarding' followed by 'Suspect Data Loss' to an external IP. Cisco Threat Intelligence Director flags the destination IP on a feed only two hours after the data loss event. Which interpretation of this sequence is most accurate for kill-chain narrative reconstruction?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The sequence indicates Reconnaissance because data was being collected internally before being moved",
+          "explanation": "Reconnaissance is attacker information gathering before compromise; internal data accumulation by an already-active attacker followed by outbound transfer is exfiltration, not reconnaissance. Reference: https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Without a concurrent TID hit at the time of the flow, the data loss alarm should be dismissed as a false positive event",
+          "explanation": "Stealthwatch behavioral alarms are independent of TID; absence of an immediate TID match does not invalidate a behavioral exfiltration finding and should not be discarded. Reference: https://www.cisco.com/c/en/us/products/collateral/security/stealthwatch/at-a-glance-c45-739851.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Suspect Data Loss is an internal-only metric in Stealthwatch and does not reflect external exfiltration",
+          "explanation": "Suspect Data Loss specifically tracks abnormally large outbound transfers from an inside host to an outside destination, which is exfiltration evidence.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Actions on Objectives (exfiltration); the late TID hit reflects feed lag and should be retroactively correlated to the timeline",
+          "explanation": "Data Hoarding followed by Data Loss to an external endpoint indicates staging then exfiltration, which is Actions on Objectives. TID feeds are time-shifted intelligence; analysts should retroactively enrich prior flow records when a feed update arrives. Reference: https://www.cisco.com/c/en/us/td/docs/security/firepower/630/configuration/guide/fpmc-config-guide-v63/cisco_threat_intelligence_director__tid_.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Processes"
+    },
+    {
+      "id": "db10eadb",
+      "number": 8,
+      "question": "While documenting detective controls in a threat model, an analyst maps each Cisco Talos campaign advisory to the corresponding Snort SIDs and ClamAV signatures Talos publishes alongside it. What role do these signatures play within the threat model?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "They serve as compensating preventive controls that fully replace patching obligations for the underlying vulnerabilities the campaign exploits",
+          "explanation": "Detection signatures do not remediate the underlying vulnerability; patching remains required, and signatures are detective rather than preventive. Reference: https://csrc.nist.gov/pubs/sp/800/40/r4/final",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "They define the asset inventory boundaries used to scope the threat model and identify trust boundaries between architectural zones",
+          "explanation": "Asset and trust-boundary definition is performed during model decomposition and is unrelated to detection signatures. Reference: https://csrc.nist.gov/publications/detail/sp/800-154/draft",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "They operationalize the campaign's IOCs and TTPs as network and host detective controls deployable across the SOC stack",
+          "explanation": "Talos releases Snort and ClamAV coverage with its advisories so defenders can immediately deploy network and endpoint detections that map to the documented IOCs and behaviors, fulfilling the detective-control role in the threat model. Reference: https://blog.talosintelligence.com/",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "They quantify residual risk so analysts can compute CVSS environmental scores for each documented technique referenced in the entry",
+          "explanation": "Signatures do not produce CVSS environmental metrics; CVSS scoring is independent of detection content. Reference: https://www.first.org/cvss/v3.1/specification-document",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Processes"
+    },
+    {
+      "id": "a53da87c",
+      "number": 9,
+      "question": "A SOC manager observes that one /24 server VLAN has produced zero Cisco Secure Network Analytics alarms in 90 days while every other equivalent VLAN averages 40-60 alarms per month. Before claiming the silent VLAN as 'low risk' in the next IR plan revision, what should the manager conclude from this metric pattern?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The alarm engine is functioning correctly and the segment can be downgraded to quarterly review in the IR plan",
+          "explanation": "Downgrading review cadence based on a likely coverage gap propagates the error into the incident response plan. Reference: https://csrc.nist.gov/publications/detail/sp/800-137/final",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The VLAN should be removed from monitoring scope to reduce SOC noise, since it generates no actionable signal",
+          "explanation": "Removing an unverified-silent segment from scope institutionalizes the blind spot rather than resolving it. Reference: https://csrc.nist.gov/pubs/sp/800/61/r2/final",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The host-group policy should be deleted because zero alarms means the policy thresholds are correctly tuned",
+          "explanation": "Deleting the host group eliminates the very construct needed to confirm whether telemetry is reaching Secure Network Analytics.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The absence of alarms more likely indicates a telemetry coverage gap that should be validated before drawing risk conclusions",
+          "explanation": "A statistically anomalous absence of alarms in an otherwise comparable segment typically signals that NetFlow exporters, host-group membership, or sensor placement is missing for that VLAN, and the gap must be confirmed before any retrospective metric is trusted. Reference: https://www.cisco.com/c/en/us/products/collateral/security/stealthwatch/at-a-glance-c45-742275.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Fundamentals"
+    },
+    {
+      "id": "36cf34e3",
+      "number": 10,
+      "question": "A SOC director reviews Cisco XDR Control Center metrics and notes that mean MTTR is 8 hours while median MTTR is 1.5 hours for the same reporting period. Which interpretation best explains the gap and indicates the appropriate next step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A small number of complex, long-running incidents are skewing the mean upward; the team should report both statistics and investigate the outlier incidents for systemic delays",
+          "explanation": "A large mean-vs-median gap indicates a right-skewed distribution driven by a few outliers. Investigating those outliers (rather than the typical case) is where process improvement will yield the greatest reduction in MTTR. Reference: https://www.cisco.com/c/en/us/products/security/xdr/index.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Mean and median always match for properly recorded incidents; the divergence shows that XDR clock synchronization with integrated sources has failed",
+          "explanation": "Mean and median match only for symmetric distributions; SOC response times are typically right-skewed, so divergence is expected and not a clock-sync indicator. Reference: https://www.cisco.com/c/en/us/products/security/xdr/index.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The median is incorrect because XDR derives MTTR exclusively from the mean; the divergence indicates a dashboard data-integrity issue that should be opened with TAC",
+          "explanation": "XDR computes both statistics independently from the same incident records; a divergence between mean and median is a normal property of skewed distributions, not a defect.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Because mean exceeds median, most incidents are missing SLA; the team should focus first on closing the median-time incidents to bring the mean down",
+          "explanation": "When mean exceeds median, more than half of incidents are below the mean; the way to reduce the mean is to address the long-tail outliers, not the typical incidents. Reference: https://www.cisco.com/site/us/en/products/security/xdr/index.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Fundamentals"
+    }
+  ]
+}

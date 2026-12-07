@@ -1,0 +1,359 @@
+{
+  "provider": "gcp",
+  "exam": "PCDE",
+  "title": "Professional Database Engineer",
+  "url": "https://nex-arc-learning.com/gcp/pcde",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "57e16c51",
+      "number": 1,
+      "question": "Your company uses Cloud SQL Enterprise Plus edition for PostgreSQL with a primary instance in us-east1 and a designated DR replica in us-west2. After testing your disaster recovery procedures, you want to return the deployment to its original state with the original primary back in us-east1 without any data loss. What operation should you perform?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Promote the replica in us-east1 to a standalone instance, which automatically re-establishes the replication relationship with the current primary in us-west2.",
+          "explanation": "Incorrect. Standard replica promotion creates a standalone instance and breaks the replication relationship permanently. It does not maintain any connection with the former primary. Advanced DR switchover is required to reverse roles while preserving the DR topology. Reference: https://cloud.google.com/sql/docs/postgres/replication/cross-region-replicas",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Delete the DR replica in us-east1 and create a new DR replica from the current primary, which will restore the original topology with proper replication configuration.",
+          "explanation": "Incorrect. This approach would not restore the original topology because it would create a new replica from the current primary (us-west2), keeping us-west2 as primary. Additionally, deleting and recreating involves downtime and data synchronization overhead. Switchover preserves the topology and ensures zero data loss. Reference: https://cloud.google.com/sql/docs/postgres/use-advanced-disaster-recovery",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Perform a switchover operation, which reverses the roles of the primary instance and DR replica with zero data loss by waiting for the replica to catch up before completing the role reversal.",
+          "explanation": "Correct. Switchover lets you reverse the roles of the primary instance and DR replica with zero data loss. The primary remains in read-only mode until the DR replica catches up with all replication updates. After synchronization, the DR replica becomes the primary and the previous primary becomes the new DR replica. This is ideal for returning to the original state after DR testing. Reference: https://cloud.google.com/sql/docs/postgres/use-advanced-disaster-recovery",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Perform a replica failover operation, which promotes the DR replica while maintaining the replication relationship and automatically reconfigures the old primary as a replica.",
+          "explanation": "Incorrect. While replica failover does promote the DR replica and convert the old primary to a replica, it can result in data loss if the DR replica experiences replication lag at the time of failover. Switchover is the correct choice when zero data loss is required and the primary region is available. Reference: https://cloud.google.com/sql/docs/postgres/use-advanced-disaster-recovery",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Migrate data solutions"
+    },
+    {
+      "id": "995148d7",
+      "number": 2,
+      "question": "Your company runs mixed analytical workloads in BigQuery with varying demand throughout the day. Critical ETL jobs run overnight with predictable slot requirements, while ad-hoc BI queries occur during business hours with unpredictable demand. You want to optimize costs while ensuring reliable ETL performance. How should you configure your reservations?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a single reservation with zero baseline slots and rely entirely on autoscaling to handle both ETL and BI workloads throughout the day.",
+          "explanation": "Incorrect because a zero baseline configuration provides no performance guarantee for critical ETL workloads. Autoscaling depends on capacity availability and could result in unpredictable or degraded query speeds for time-sensitive jobs. Reference: https://cloud.google.com/bigquery/docs/reservations-workload-management",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create two separate reservations with baseline slots only - one sized for peak ETL demand and another sized for maximum expected BI query demand.",
+          "explanation": "Incorrect because using only baseline slots for variable workloads results in over-provisioning during low-demand periods. You would pay for baseline slots whether used or not, increasing costs during periods of low BI query activity. Reference: https://cloud.google.com/bigquery/docs/reservations-workload-management",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create a reservation with baseline slots sufficient for overnight ETL workloads and configure autoscaling slots for business hours burst capacity.",
+          "explanation": "Correct because baseline slots are guaranteed and always available, which is ideal for predictable ETL workloads. Autoscaling slots provide elasticity for variable BI query demand during business hours without paying for idle capacity. Baseline slots must be fully utilized before autoscaling activates, ensuring cost efficiency. Reference: https://docs.cloud.google.com/bigquery/docs/slots#slot-autoscaling",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Create a reservation sized for maximum expected demand and enable idle slot sharing between projects to utilize unused capacity efficiently.",
+          "explanation": "Incorrect because sizing for maximum demand results in significant over-provisioning during normal operations. While idle slot sharing helps within an organization, it does not reduce costs of over-provisioned baseline slots. Reference: https://docs.cloud.google.com/bigquery/docs/slots#slot-autoscaling",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design innovative, scalable, and highly available cloud database solutions"
+    },
+    {
+      "id": "55e5b5df",
+      "number": 3,
+      "question": "Your application occasionally shows sessions being deleted by Cloud Spanner with NOT_FOUND errors. The application has variable traffic patterns with periods of low activity. What is the most likely cause and recommended solution?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Spanner database service deleted sessions that were idle for more than 1 hour. Configure the keep-alive interval to send periodic requests to keep sessions active.",
+          "explanation": "Correct. The Spanner database service can delete a session when it is idle for more than 1 hour. Sessions should be kept alive by sending periodic requests, such as a dummy query 'Select 1'. The keep-alive interval should be less than 60 minutes; the default is 30 minutes. Reference: https://cloud.google.com/spanner/docs/sessions",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "The application has session leaks preventing new sessions from being created. Enable stack trace tracking to identify the leaking code.",
+          "explanation": "Incorrect. Session leaks would cause requests to wait indefinitely or fail with RESOURCE_EXHAUSTED, not NOT_FOUND errors. NOT_FOUND errors specifically indicate sessions were deleted server-side, typically due to inactivity. Reference: https://cloud.google.com/spanner/docs/sessions",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The session pool MaxSessions limit was exceeded causing the oldest sessions to be evicted. Increase the MaxSessions configuration value.",
+          "explanation": "Incorrect. NOT_FOUND errors indicate sessions were deleted by Spanner, not evicted by the client pool. The Spanner service deletes idle sessions after 1 hour, which is the likely cause during low activity periods. Reference: https://cloud.google.com/spanner/docs/sessions",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The sessions exceeded the 7-day rotation period for multiplexed sessions. Disable multiplexed sessions to use regular session pooling.",
+          "explanation": "Incorrect. The 7-day rotation is automatic and handled by client libraries for multiplexed sessions. NOT_FOUND errors during low activity periods indicate sessions idle for more than 1 hour being deleted by Spanner. Reference: https://cloud.google.com/spanner/docs/sessions",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Design innovative, scalable, and highly available cloud database solutions"
+    },
+    {
+      "id": "f76a2a78",
+      "number": 4,
+      "question": "You are designing a Bigtable deployment for a financial services application that requires the highest possible availability SLA. The application can tolerate eventual consistency. You need to configure the instance and app profiles to maximize the availability SLA. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a Bigtable instance with clusters in two zones within a single region, and configure app profiles to use multi-cluster routing with row-affinity enabled.",
+          "explanation": "Incorrect. While this configuration provides automatic failover and a 99.99% SLA for instances with multi-cluster routing in fewer than three regions, it does not provide the highest possible availability SLA. For the maximum 99.999% SLA, you need clusters in three or more regions with multi-cluster routing. Reference: https://cloud.google.com/bigtable/sla",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create a Bigtable instance with clusters in three different zones within the same region, and configure app profiles to use single-cluster routing with manual failover.",
+          "explanation": "Incorrect. Single-cluster routing provides only a 99.9% SLA regardless of how many clusters are in the instance because automatic failover is not enabled. To achieve higher availability SLAs, you must use multi-cluster routing, which enables automatic failover between clusters. Reference: https://cloud.google.com/bigtable/sla",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create a Bigtable instance with clusters in two different regions, and configure app profiles to use cluster group routing to restrict traffic to the nearest cluster.",
+          "explanation": "Incorrect. While cluster group routing is a form of multi-cluster routing that provides automatic failover, having clusters in only two regions limits the SLA to 99.99%. For the maximum 99.999% SLA, you need clusters in three or more different regions with multi-cluster routing enabled. Reference: https://cloud.google.com/bigtable/sla",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Create a Bigtable instance with clusters in three or more different regions, and configure app profiles to use multi-cluster routing to all clusters.",
+          "explanation": "Correct. Bigtable instances with multi-cluster routing across three or more regions provide a 99.999% availability SLA. This is the highest availability tier offered by Bigtable. Multi-cluster routing enables automatic failover between clusters, and having clusters in multiple regions ensures continued availability even during a regional outage. Reference: https://cloud.google.com/bigtable/sla",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Migrate data solutions"
+    },
+    {
+      "id": "7f6e9548",
+      "number": 5,
+      "question": "You need to create an automated backup for a Cloud Spanner database using gcloud CLI and retain the backup for 30 days. The backup must complete asynchronously so the command returns immediately. Which gcloud command syntax is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "gcloud spanner databases backup DATABASE_ID --instance=INSTANCE_ID --backup-name=BACKUP_NAME --expiration-days=30 --async",
+          "explanation": "Incorrect. There is no gcloud spanner databases backup command. The correct command is gcloud spanner backups create. Additionally, --expiration-days is not a valid flag; use --retention-period with seconds or --expiration-date with a timestamp. Reference: https://cloud.google.com/spanner/docs/backup/gcloud",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "gcloud spanner backups create --name=BACKUP_NAME --instance=INSTANCE_ID --database=DATABASE_ID --expire-time=30d --async",
+          "explanation": "Incorrect. The backup name is a positional argument, not specified with --name flag. Additionally, --expire-time does not accept relative durations like 30d. You must use --retention-period with seconds or --expiration-date with an RFC 3339 timestamp. Reference: https://cloud.google.com/spanner/docs/backup/gcloud",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "gcloud spanner backups create BACKUP_NAME --instance=INSTANCE_ID --database=DATABASE_ID --retention-days=30 --background",
+          "explanation": "Incorrect. The flag --retention-days does not exist; you must use --retention-period with a duration in seconds (e.g., 2592000s for 30 days). Also, the flag for asynchronous execution is --async, not --background. Reference: https://cloud.google.com/spanner/docs/backup/gcloud",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "gcloud spanner backups create BACKUP_NAME --instance=INSTANCE_ID --database=DATABASE_ID --retention-period=2592000s --async",
+          "explanation": "Correct. This command creates a Spanner backup with the correct syntax. The --retention-period flag accepts duration in seconds (2592000s equals 30 days), and the --async flag ensures the command returns immediately without waiting for the backup operation to complete. The backup name must be unique within the instance. Reference: https://cloud.google.com/spanner/docs/backup/gcloud",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Manage a solution that can span multiple database technologies"
+    },
+    {
+      "id": "c7fce060",
+      "number": 6,
+      "question": "A development team needs to copy Firestore data from a production project to a test project located in a different region. The production Firestore database is in us-central1 and the test database is in europe-west1. What steps must be completed to successfully import the exported data?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Export the data directly to a Cloud Storage bucket in the destination project's region and use cross-project replication for automatic data synchronization.",
+          "explanation": "Incorrect. Firestore does not support cross-project replication. You must manually export data to Cloud Storage and then import it to the destination project, ensuring the bucket is in the same location as the destination database. Reference: https://cloud.google.com/firestore/docs/manage-data/move-data",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Import the data directly from the us-central1 bucket after granting the test project's Firestore service agent the Storage Admin role on the source bucket.",
+          "explanation": "Incorrect. Granting permissions alone is not sufficient. If the source bucket location differs from the Firestore location of the destination project, you must move the data files to a bucket in the same location as the destination project before importing. Reference: https://cloud.google.com/firestore/docs/manage-data/move-data",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Configure a dual-region Cloud Storage bucket spanning both us-central1 and europe-west1 to enable seamless import operations across regions.",
+          "explanation": "Incorrect. For import operations, the Cloud Storage bucket containing the export files must be in the same location as the destination Firestore database. A dual-region bucket does not satisfy this requirement for the import operation. Reference: https://cloud.google.com/firestore/docs/manage-data/move-data",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Move the export files to a Cloud Storage bucket in the same location as the destination Firestore database and grant the destination project's Firestore service agent access to that bucket.",
+          "explanation": "Correct. If the source bucket location is different from the Firestore location of the destination project, you must move the data files to a Cloud Storage bucket in the same location as the destination project. The destination project's Firestore service agent also needs access to the bucket. Reference: https://cloud.google.com/firestore/docs/manage-data/move-data",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Manage a solution that can span multiple database technologies"
+    },
+    {
+      "id": "d5c4615a",
+      "number": 7,
+      "question": "Your company is migrating a high-traffic IoT application to Bigtable with clusters in us-central1 and europe-west1. The application requires automatic failover with minimal downtime but can tolerate eventual consistency. Which app profile routing configuration should you use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure an app profile with multi-cluster routing and enable single-row transactions for data consistency.",
+          "explanation": "Incorrect. You cannot enable single-row transactions with multi-cluster routing because single-row transactions can cause data conflicts when using multi-cluster routing. Bigtable prevents this configuration. Reference: https://cloud.google.com/bigtable/docs/routing",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure an app profile with multi-cluster routing to route requests to any cluster in the instance.",
+          "explanation": "Correct. Multi-cluster routing routes requests to the nearest region with a cluster and provides automatic failover. When the nearest cluster becomes unhealthy, Bigtable automatically fails over to the nearest healthy cluster without any manual intervention. This configuration provides eventual consistency, which meets the requirement. Reference: https://cloud.google.com/bigtable/docs/routing",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Configure an app profile with single-cluster routing pointing to the us-central1 cluster for primary traffic.",
+          "explanation": "Incorrect. Single-cluster routing requires manual failover when the cluster becomes unavailable, which does not meet the requirement for automatic failover with minimal downtime. Reference: https://cloud.google.com/bigtable/docs/routing",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Configure separate app profiles with single-cluster routing for each region and implement application-level failover logic.",
+          "explanation": "Incorrect. While this provides failover capability, it requires manual intervention at the application level rather than providing the automatic failover that Bigtable offers natively with multi-cluster routing. Reference: https://cloud.google.com/bigtable/docs/managing-failovers",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Migrate data solutions"
+    },
+    {
+      "id": "816acc3f",
+      "number": 8,
+      "question": "Your organization runs BigQuery workloads that have variable demand throughout the day. You configured an Enterprise edition reservation with autoscaling enabled. A query runs for 10 seconds and scales up to 100 autoscaling slots. After the query completes, you notice the slots remain allocated. What is the expected behavior and billing impact?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The slots scale down immediately after the query completes, and you are billed only for the 10 seconds of actual slot usage at capacity compute pricing.",
+          "explanation": "Incorrect because BigQuery autoscaling has a minimum 60-second scale-down window. Autoscaled capacity is retained for at least 60 seconds before BigQuery can scale down, regardless of actual query duration. Reference: https://docs.cloud.google.com/bigquery/docs/slots#slot-autoscaling",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The slots remain allocated indefinitely until manually released, and you are billed at the on-demand per-TiB rate for the query.",
+          "explanation": "Incorrect because autoscaled slots automatically scale down after the 60-second minimum retention period when no longer needed. Additionally, capacity-based pricing charges per slot-hour, not per-TiB which is the on-demand model. Reference: https://docs.cloud.google.com/bigquery/docs/slots#slot-autoscaling",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The autoscaled slots are retained for at least 60 seconds before scaling down, and you are billed for the full 60 seconds of slot usage even though the query only ran for 10 seconds.",
+          "explanation": "Correct because BigQuery autoscaling has a 60-second scale-down window. Any autoscaled capacity is retained for at least 60 seconds to prevent rapid scaling oscillation. You are charged for the number of scaled slots (not slots used) during this period at capacity compute pricing for your edition. Reference: https://docs.cloud.google.com/bigquery/docs/slots#slot-autoscaling",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The slots scale down in 50-slot increments every 15 seconds, and you are billed proportionally for each increment.",
+          "explanation": "Incorrect because while BigQuery scales in 50-slot increments, the scale-down occurs only after the 60-second minimum retention window. After the window expires, BigQuery can scale down multiple times consecutively without requiring new windows. Reference: https://docs.cloud.google.com/bigquery/docs/slots#slot-autoscaling",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Deploy scalable and highly available databases in Google Cloud"
+    },
+    {
+      "id": "f4d5351c",
+      "number": 9,
+      "question": "Your data engineering team has configured a BigQuery reservation with Enterprise edition and autoscaling enabled. The reservation has 100 baseline slots and a max reservation size of 600 slots. During a load test, queries cause the reservation to scale up to 500 slots. After the queries complete, you observe that the scaled slots remain allocated for a period before scaling down. What explains this behavior and how should you account for it in capacity planning?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "BigQuery scales down in increments of 50 slots every 60 seconds until reaching the baseline, and you are only charged for slots that are actively processing queries.",
+          "explanation": "Incorrect. While BigQuery does scale in multiples of 50 slots, you are charged for the number of scaled slots, not the number of slots used. After the initial 60-second window, BigQuery can scale down multiple times consecutively without waiting additional 60-second periods. Reference: https://docs.cloud.google.com/bigquery/docs/slots#slot-autoscaling",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "BigQuery always scales down immediately when queries complete, and the observed delay is due to Cloud Monitoring metric collection latency rather than actual slot retention.",
+          "explanation": "Incorrect. BigQuery does not scale down immediately when queries complete. The autoscaled capacity is retained for at least 60 seconds (the scale-down window) before BigQuery begins scaling down. This is actual slot retention, not monitoring latency. Reference: https://docs.cloud.google.com/bigquery/docs/slots#slot-autoscaling",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "BigQuery retains autoscaled slots indefinitely until a manual scale-down operation is performed through the Reservations API or Console.",
+          "explanation": "Incorrect. BigQuery automatically scales down autoscaled slots when they are no longer needed, subject to the 60-second minimum retention period. No manual intervention is required for scale-down operations. Reference: https://docs.cloud.google.com/bigquery/docs/slots#slot-autoscaling",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "BigQuery retains autoscaled capacity for at least 60 seconds (the scale-down window) before scaling down, and you are charged for the scaled slots during this period regardless of actual usage.",
+          "explanation": "Correct. Any autoscaled capacity is retained for at least 60 seconds, called the scale-down window. You are charged for the number of scaled slots, not the number of slots actually used by queries. After the 60-second window ends, BigQuery can scale down multiple times consecutively without requiring a new scale-down window. Reference: https://docs.cloud.google.com/bigquery/docs/slots#slot-autoscaling",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Deploy scalable and highly available databases in Google Cloud"
+    },
+    {
+      "id": "cac6d6d5",
+      "number": 10,
+      "question": "Your organization wants to connect applications running in a VPC network to Cloud SQL instances using private IP addresses. The Cloud SQL instances will be created in a separate Google-managed VPC. What must be configured to enable private IP connectivity between your VPC and Cloud SQL?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a Cloud VPN tunnel between your VPC and Cloud SQL, specifying the instance connection name as the destination target.",
+          "explanation": "Incorrect. Cloud VPN is used for connecting on-premises networks to Google Cloud, not for connecting a VPC to Cloud SQL. Private services access through VPC peering is the required mechanism for Cloud SQL private IP connectivity. Reference: https://cloud.google.com/sql/docs/mysql/private-ip",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure private services access by allocating an IP address range and creating a VPC peering connection to the service producer network.",
+          "explanation": "Correct. Private services access is required for Cloud SQL private IP connectivity. It is implemented as a VPC peering connection between your VPC network and the underlying Google Cloud VPC network where Cloud SQL instances reside, enabling communication using internal IP addresses. Reference: https://cloud.google.com/sql/docs/mysql/configure-private-services-access",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Configure firewall rules to allow traffic from your VPC subnets to the Cloud SQL instance IP addresses over the standard database ports.",
+          "explanation": "Incorrect. While firewall rules manage traffic flow, they do not establish connectivity between VPCs. Private services access must be configured to create the underlying VPC peering connection that enables private IP communication. Reference: https://cloud.google.com/sql/docs/mysql/configure-private-services-access",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Enable VPC Network Peering directly between your VPC and the Cloud SQL instance VPC using the instance IP address as the peering target.",
+          "explanation": "Incorrect. You cannot directly peer with the Cloud SQL instance VPC. Private services access abstracts this by allocating an IP range and creating a managed peering connection with the service producer network through the servicenetworking.googleapis.com API. Reference: https://cloud.google.com/sql/docs/mysql/configure-private-services-access",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Design innovative, scalable, and highly available cloud database solutions"
+    }
+  ]
+}

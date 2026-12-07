@@ -1,0 +1,359 @@
+{
+  "provider": "azure",
+  "exam": "AZ-400",
+  "title": "DevOps Engineer Expert",
+  "url": "https://nex-arc-learning.com/azure/az-400",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "92776b37",
+      "number": 1,
+      "question": "You are configuring code coverage reporting for a .NET Core project in Azure Pipelines YAML. You need to publish Cobertura-format code coverage results to the pipeline and ensure the pipeline fails if no coverage data is found. Which task configuration should you use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "- task: PublishCodeCoverageResults@2 inputs: summaryFileLocation: '$(System.DefaultWorkingDirectory)/**/coverage.cobertura.xml' failIfCoverageEmpty: true",
+          "explanation": "PublishCodeCoverageResults@2 is the recommended task for publishing code coverage. The summaryFileLocation specifies the Cobertura XML file path, and failIfCoverageEmpty: true ensures the task fails if no coverage results are found. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-code-coverage-results-v2",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "- task: PublishCodeCoverageResults@1 inputs: codeCoverageTool: 'Cobertura' summaryFileLocation: '$(System.DefaultWorkingDirectory)/**/coverage.cobertura.xml' failIfCoverageEmpty: true",
+          "explanation": "PublishCodeCoverageResults@1 is deprecated and users should migrate to V2. The V2 task provides support for more coverage formats and additional features while maintaining all features of V1. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-code-coverage-results-v2",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "- task: PublishTestResults@2 inputs: testResultsFormat: 'Cobertura' testResultsFiles: '**/coverage.cobertura.xml' failTaskOnFailedTests: true",
+          "explanation": "PublishTestResults@2 is designed for publishing test results, not code coverage results. It supports test result formats like JUnit, NUnit, and VSTest, not Cobertura code coverage. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-test-results-v2",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "- task: VSTest@3 inputs: codeCoverageEnabled: true summaryFileLocation: '$(System.DefaultWorkingDirectory)/**/coverage.cobertura.xml'",
+          "explanation": "The VSTest task can collect code coverage but does not use summaryFileLocation input for Cobertura files. VSTest generates its own coverage format and requires separate configuration. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/vstest-v3",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Design and implement build and release pipelines"
+    },
+    {
+      "id": "d8ad903d",
+      "number": 2,
+      "question": "You develop a stateless microservice that is packaged with all of its runtime dependencies and must scale to zero when idle. You configure an Azure Pipelines release that deploys the microservice to Azure Container Apps. Which deployment artifact type should you use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "a database task",
+          "explanation": "A database task applies schema or data changes to a database during a release and does not deliver a microservice workload to Azure Container Apps. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/targets/azure-sqldb?view=azure-devops",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "a script",
+          "explanation": "A script artifact runs automation commands on an agent or host and does not represent the container image that Azure Container Apps needs to run the microservice. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/scripts/cross-platform-scripting?view=azure-devops",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "a container image",
+          "explanation": "Azure Container Apps runs workloads from container images, so packaging the stateless microservice and its dependencies as a container image is the correct artifact for this deployment. Reference: https://learn.microsoft.com/en-us/azure/container-apps/azure-pipelines",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "a binary",
+          "explanation": "A binary artifact delivers compiled application files to a host with a built-in runtime, but Azure Container Apps requires a container image rather than loose application files. Reference: https://learn.microsoft.com/en-us/azure/app-service/deploy-zip?tabs=cli",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design and implement build and release pipelines"
+    },
+    {
+      "id": "1f8d691c",
+      "number": 3,
+      "question": "You need to create a dashboard chart that displays the count of work items grouped by State for a specific team's current sprint. The chart must be based on a shared work item query and allow grouping by Tags. Which approach should you use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Add a Query Results widget to the dashboard and configure the chart visualization with Tag grouping",
+          "explanation": "The Query Results widget displays work item results in a list format and does not provide chart visualization capabilities. It shows query results as a list, not as pie, bar, or other chart types with grouping. Reference: https://learn.microsoft.com/en-us/azure/devops/report/dashboards/widget-catalog",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create a chart from the Queries > Charts page using a flat-list query and select Tags as the Group by field",
+          "explanation": "Query-based charts created from the Queries > Charts page do not support grouping by Tags. This limitation requires using the Chart for Work Items widget added directly to a dashboard to enable Tag grouping functionality. Reference: https://learn.microsoft.com/en-us/azure/devops/report/dashboards/configure-chart-work-items-widget",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Use a Cumulative Flow Diagram widget and filter by Tags to display work item counts by State",
+          "explanation": "The CFD widget shows work item counts by board columns over time, not grouped by Tags or State. It tracks flow through the development process and does not support Tag-based filtering or State grouping. Reference: https://learn.microsoft.com/en-us/azure/devops/report/dashboards/cumulative-flow",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Add a Chart for Work Items widget to the dashboard, select a shared flat-list query, and configure grouping by Tags",
+          "explanation": "The Chart for Work Items widget added directly to a dashboard supports grouping by Tags, which is not supported when creating charts from the Queries > Charts page. You must use a flat-list shared query and configure the widget from the dashboard. Reference: https://learn.microsoft.com/en-us/azure/devops/report/dashboards/configure-chart-work-items-widget",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Design and implement processes and communications"
+    },
+    {
+      "id": "b3b2490d",
+      "number": 4,
+      "question": "You plan to configure an Azure Pipelines service connection to access secrets stored in an Azure Key Vault. The Key Vault uses the Vault access policy permission model. You need to configure the minimum required permissions for the service connection to retrieve secrets from the Key Vault. Which secret permissions should you assign to the service principal?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Get only",
+          "explanation": "Get permission alone is insufficient. The Azure Key Vault task also requires List permission to enumerate the available secrets in the vault before downloading them. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/release/azure-key-vault",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Get and List",
+          "explanation": "The Azure Key Vault task requires Get and List secret management permissions on the Key Vault. Get permission is required to retrieve secret values, and List permission is required to enumerate the secrets in the vault. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/release/azure-key-vault",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "List only",
+          "explanation": "List permission alone allows enumerating secrets but does not provide the ability to retrieve the actual secret values, which requires Get permission. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/release/azure-key-vault",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Get, List, and Set",
+          "explanation": "Set permission allows creating or updating secrets in the Key Vault. This permission is not required for the pipeline to retrieve secrets and violates the principle of least privilege. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/release/azure-key-vault",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Develop a security and compliance plan"
+    },
+    {
+      "id": "102ce943",
+      "number": 5,
+      "question": "You are analyzing container performance data from an Azure Kubernetes Service (AKS) cluster that has Container Insights enabled. You need to write a KQL query to retrieve Prometheus metrics that were scraped and sent to a Log Analytics workspace using the legacy Container Insights configuration. Which Log Analytics table should you query?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Perf",
+          "explanation": "The Perf table stores performance counter data for nodes and containers with ObjectName values like K8SNode and K8SContainer, but it does not store the Prometheus metrics scraped through Container Insights configuration. Reference: https://learn.microsoft.com/en-us/azure/azure-monitor/containers/container-insights-log-query",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "InsightsMetrics",
+          "explanation": "The InsightsMetrics table stores metrics collected by Container Insights, including Prometheus metrics that were scraped using the legacy configuration. You can filter for Prometheus metrics by using 'where Namespace contains prometheus' in your query. Reference: https://learn.microsoft.com/en-us/azure/azure-monitor/containers/container-insights-log-query",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "KubePodInventory",
+          "explanation": "The KubePodInventory table stores inventory data about Kubernetes pods including their status, containers, and node assignments, but it does not store Prometheus metrics data. Reference: https://learn.microsoft.com/en-us/azure/azure-monitor/containers/container-insights-log-query",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "ContainerLog",
+          "explanation": "The ContainerLog table stores stdout and stderr logs from containers running in the cluster, not performance metrics or Prometheus data. Reference: https://learn.microsoft.com/en-us/azure/azure-monitor/containers/container-insights-log-query",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Implement an instrumentation strategy"
+    },
+    {
+      "id": "379ebaa1",
+      "number": 6,
+      "question": "You have a classic release pipeline in Azure DevOps with three stages: Dev, QA, and Production. Packages from Azure Artifacts are deployed to each stage. You need to ensure that a designated team lead approves deployment before packages are promoted from QA to Production. Which configuration should you implement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure pre-deployment gates on the Production stage with an Azure Function that sends approval requests",
+          "explanation": "Pre-deployment gates automatically collect health signals from external services but are designed for automated checks, not manual approvals. Manual approvals should use the pre-deployment approvals feature, not gates with custom functions. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/release/approvals/gates",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure a manual intervention task in the Production stage and add the team lead to the notification list",
+          "explanation": "Manual intervention tasks are used to pause a deployment within a stage to prompt for values or allow manual tasks. However, pre-deployment approvals are the standard mechanism for controlling whether a deployment to a stage should start. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/release/deploy-using-approvals",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Configure pre-deployment approvals on the Production stage and add the team lead as an approver",
+          "explanation": "Pre-deployment approvals in classic release pipelines ensure that deployment to a stage only happens after the designated user reviews and approves the changes. Configuring pre-deployment approvals on the Production stage will require the team lead to approve before the package deployment proceeds. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/release/approvals/approvals",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Configure post-deployment approvals on the QA stage and add the team lead as an approver",
+          "explanation": "Post-deployment approvals are executed after a release is deployed to a stage. While this would require approval after QA deployment completes, it does not directly control when Production deployment begins and creates a gap between approval and Production deployment. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/release/approvals/approvals",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design and implement build and release pipelines"
+    },
+    {
+      "id": "92383f9c",
+      "number": 7,
+      "question": "You are configuring a GitHub Actions workflow that must run automatically when code is pushed to the main branch, when a pull request targets the main branch, and also allow manual execution with user-specified inputs. Which combination of trigger events should you use in the workflow YAML file?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "push, pull_request, and repository_dispatch",
+          "explanation": "The repository_dispatch event is used for triggering workflows from external events via API calls from outside GitHub, not for manual execution with user inputs through the GitHub Actions UI. Reference: https://learn.microsoft.com/en-us/dotnet/devops/github-actions-overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "push, pull_request, and schedule",
+          "explanation": "The schedule event triggers workflows based on cron schedules at specific times, not manual execution with user-specified inputs through the GitHub UI. Reference: https://learn.microsoft.com/en-us/dotnet/devops/github-actions-overview",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "push, check_run, and workflow_dispatch",
+          "explanation": "The check_run event is triggered when check run activity occurs and is used for status checks, not for triggering workflows on pull request events targeting specific branches. Reference: https://learn.microsoft.com/en-us/dotnet/devops/github-actions-overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "push, pull_request, and workflow_dispatch",
+          "explanation": "The push trigger handles automatic execution on code pushes to branches, pull_request triggers on PR events targeting branches, and workflow_dispatch enables manual execution with optional user inputs through the GitHub Actions UI. Together they address all three requirements. Reference: https://learn.microsoft.com/en-us/dotnet/devops/github-actions-overview",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Design and implement build and release pipelines"
+    },
+    {
+      "id": "c917effd",
+      "number": 8,
+      "question": "You have an Azure Pipelines YAML pipeline that needs to install npm packages from GitHub Packages as part of a build process using custom npm scripts. You need to authenticate with GitHub Packages before running the npm install command. Which task should you use to provide authentication credentials to the npm client?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "npmAuthenticate@0",
+          "explanation": "The npmAuthenticate@0 task is a lightweight authentication task that appends authentication details to the .npmrc file for external registries like GitHub Packages. This enables subsequent npm commands and task runners to authenticate with private registries. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/npm-authenticate-v0",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "DownloadGitHubNpmPackage@1",
+          "explanation": "The DownloadGitHubNpmPackage@1 task is used to install specific npm packages directly from GitHub, not to provide authentication for custom npm scripts. For script-based workflows, npmAuthenticate@0 is the appropriate task. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/download-github-npm-package-v1",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "UseNode@1 with authentication enabled",
+          "explanation": "UseNode@1 is used to set up Node.js version on the agent but does not provide authentication functionality for package registries. A separate authentication task is required for GitHub Packages. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/ecosystems/customize-javascript",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Npm@1 with customRegistry set to useFeed",
+          "explanation": "The Npm@1 task with useFeed is designed for Azure Artifacts feeds, not external registries like GitHub Packages. For GitHub Packages, you need npmAuthenticate@0 with a service connection configured for the external registry. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/npm-v1",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Design and implement build and release pipelines"
+    },
+    {
+      "id": "cb477298",
+      "number": 9,
+      "question": "You have an Azure DevOps project that uses Azure Repos for source control. You create a YAML pipeline that runs automated tests. You need to ensure that the pipeline runs only when pull requests target the main branch. The pipeline should NOT run when changes are pushed directly to any branch. What should you configure?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure a pr trigger in the YAML file with branches include for main",
+          "explanation": "YAML PR triggers are supported only in GitHub and Bitbucket Cloud. If you use Azure Repos Git, you must configure a branch policy for build validation to trigger your build pipeline for pull request validation. YAML pr triggers will not work for Azure Repos. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/pr",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Add pr: none to the YAML file and configure a build validation policy on the main branch",
+          "explanation": "While the build validation policy is correct, adding pr: none to the YAML file is unnecessary for Azure Repos Git because YAML PR triggers are not supported for Azure Repos. The CI trigger would still cause the pipeline to run on pushes unless disabled with trigger: none. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/pr",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Add a trigger section with branches include for main only",
+          "explanation": "Adding a trigger section with branches include for main would cause the pipeline to run when changes are pushed to main, which contradicts the requirement that the pipeline should NOT run on direct pushes. This configures CI triggers, not PR validation. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/trigger",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Add trigger: none to the YAML file and configure a build validation policy on the main branch",
+          "explanation": "Adding trigger: none disables the default CI trigger that runs on pushes. For Azure Repos Git, YAML PR triggers are not supported, so you must configure a build validation branch policy to trigger the pipeline for pull request validation. This combination ensures the pipeline runs only for pull requests targeting main. Reference: https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/azure-repos-git",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Design and implement build and release pipelines"
+    },
+    {
+      "id": "6ff6f4f5",
+      "number": 10,
+      "question": "You manage an Azure DevOps project with multiple feature branches being merged to the main branch through pull requests. A build validation policy is configured on the main branch. Developers report that their pull requests show failed build status immediately after another developers pull request is merged, even though they have not pushed any new changes. You need to configure the policy to reduce this friction while still requiring builds to pass before merge. What should you configure for the build expiration setting?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Never",
+          "explanation": "This option never invalidates the build status when the target branch updates. While this eliminates friction entirely, it creates risk of introducing build breaks since stale PRs could complete despite not having been built against recent changes to the main branch. Reference: https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "After n hours if the main branch has been updated",
+          "explanation": "This option preserves the build status when the protected branch updates, setting an expiration time based on the original build completion. If the build is within the expiration window, developers are not forced to rebuild immediately when another PR is merged, reducing friction while ensuring builds are not too stale. Reference: https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Manual trigger only",
+          "explanation": "Manual trigger only is a trigger setting that requires manual initiation of builds rather than automatic triggering. This does not address the build expiration behavior when the target branch is updated and would not solve the friction issue. Reference: https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Immediately when the main branch is updated",
+          "explanation": "This option sets PR build policy status to failed whenever the target branch is updated and requeues a build. While this ensures the PR changes build successfully against the latest target, it causes the friction the developers are experiencing where all PRs must rebuild after any merge. Reference: https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Design and implement a source control strategy"
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "provider": "azure",
+  "exam": "AI-300",
+  "title": "ML Operations Engineer Associate",
+  "url": "https://nex-arc-learning.com/azure/ai-300",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "e291ac44",
+      "number": 1,
+      "question": "Your team can consume a frontier chat model either as a Microsoft Foundry serverless (pay-as-you-go) API or by self-hosting it. Traffic is spiky and often near zero overnight, and the team wants to pay only for the tokens actually processed, avoid any charge while the model sits idle, and manage no dedicated compute. Which deployment option should you choose?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Batch endpoint deployment",
+          "explanation": "A batch endpoint runs asynchronous scoring jobs over large files and has no low-latency requirement, so it can't serve interactive real-time chat traffic. It addresses throughput on bulk data, not the per-token, idle-cost concern described here. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-batch",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Provisioned throughput deployment",
+          "explanation": "Provisioned throughput reserves a fixed amount of model capacity billed as reserved units for predictable, sustained load; you pay for the reservation whether or not traffic arrives, so it doesn't meet the pay-only-for-tokens, zero-idle-cost requirement. Reference: https://learn.microsoft.com/en-us/azure/foundry/concepts/managed-compute-overview",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Managed compute deployment",
+          "explanation": "Managed compute hosts the model on dedicated compute in your subscription and bills you for compute uptime regardless of request volume, so an overnight-idle model keeps charging you for idle GPUs. It fits open and custom models with no serverless offering, not this cost goal. Reference: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/deployments-overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Serverless API deployment",
+          "explanation": "A serverless API deployment consumes the model as a pay-as-you-go API hosted in Microsoft-managed infrastructure, so you are billed per token and, once the endpoint is deleted, no further charges accrue; it also doesn't require compute quota from your subscription. That matches spiky, near-zero traffic where you want to pay only for tokens used. Reference: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/deploy-models-serverless",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Design and implement a GenAIOps infrastructure"
+    },
+    {
+      "id": "1eaaad9d",
+      "number": 2,
+      "question": "A model must generate predictions for a very large dataset split across thousands of files, and the team wants the work distributed across multiple compute nodes running in parallel so it finishes in a reasonable time, with no requirement for immediate responses. Which Azure Machine Learning inference option is designed to parallelize this file-based scoring across a compute cluster?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A standard serverless deployment",
+          "explanation": "Incorrect. A standard serverless deployment provides real-time inference for foundational catalog models; it isn't the mechanism for parallel bulk scoring of a large custom file dataset. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "A batch endpoint model deployment",
+          "explanation": "Correct. A batch endpoint model deployment operationalizes inference at scale, and Azure Machine Learning automatically parallelizes the inferencing across multiple nodes in a compute cluster for large file-based data with no low-latency requirement. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-batch",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "A Kubernetes online endpoint deployment",
+          "explanation": "Incorrect. A Kubernetes online endpoint deployment is also a real-time serving path on a self-managed cluster; it serves live requests rather than running parallel batch scoring over a file dataset. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "A managed online endpoint deployment",
+          "explanation": "Incorrect. A managed online endpoint deployment is built for real-time, low-latency requests and scales on request load; it doesn't distribute a large file dataset across cluster nodes as a parallel asynchronous job. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints-online",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Implement machine learning model lifecycle and operations"
+    },
+    {
+      "id": "d8418c5c",
+      "number": 3,
+      "question": "A university uses a trained binary classifier to shortlist scholarship applicants. Compute budget is tight and the model artifact is frozen, so retraining is not an option, yet a fairness review shows the selection rate differs across gender cohorts and must be brought into parity before the next admissions cycle. Which Fairlearn-based action should you take to close the gap?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Deploy the model to an online endpoint and track its scoring metrics in Azure Monitor.",
+          "explanation": "Deploying the model and tracking its scoring metrics in Azure Monitor only observes runtime behavior such as traffic and latency; it applies no fairness mitigation and does not even measure selection-rate disparity, so the gender gap stays open. Monitoring surfaces a problem but never closes it. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-monitor-online-endpoints",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Refit the model with Fairlearn's ExponentiatedGradient reduction, which reweights the data and retrains it.",
+          "explanation": "ExponentiatedGradient is a Fairlearn reduction algorithm that reweights the training data and generates retrained models. Because it retrains the estimator, it cannot be used when the model artifact is frozen and retraining is ruled out. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Run Fairlearn's GridSearch reduction to sweep reweightings and train a separate candidate model at each grid point.",
+          "explanation": "GridSearch is also a Fairlearn reduction algorithm; it trains a separate candidate model for each point on a grid of reweightings, producing a set of retrained models. That retraining is exactly what the frozen-model, limited-compute constraints prohibit. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Apply Fairlearn's postprocessing ThresholdOptimizer to remap the existing model's predictions per group.",
+          "explanation": "ThresholdOptimizer is Fairlearn's post-processing algorithm; it takes the existing trained classifier and the sensitive feature and derives a transformation of the predictions to enforce the parity constraint. Its biggest advantage is that it does not need to retrain the model, so it brings the selection rate into parity under the frozen-model, no-retrain, limited-compute constraints. References: https://learn.microsoft.com/en-us/azure/machine-learning/concept-fairness-ml and https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Implement machine learning model lifecycle and operations"
+    },
+    {
+      "id": "807efab6",
+      "number": 4,
+      "question": "You send a sample request to a managed online deployment in Azure Machine Learning, and the endpoint returns HTTP 424 with a model error, meaning the scoring container itself returned a non-success response. The deployment provisioned successfully and traffic is routed to it, so you must find why the model code is failing on the request. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Open Azure Monitor and inspect the endpoint's requests-per-minute traffic metric for the failing window.",
+          "explanation": "The requests-per-minute metric reports call volume, not the exception text from the scoring script, so it cannot tell you why the model code returned an error. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-monitor-online-endpoints",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Retrieve the deployment's container logs with get-logs and read the inference server output for the exception the scoring script raised.",
+          "explanation": "A 424 model error means the container returned a non-200 response, which points to an error in the scoring script such as a bad import, a syntax error, or a failing method; get-logs returns the inference server console output where that exception is recorded, so it is how you find the cause. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-troubleshoot-online-endpoints",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Move the deployment onto a larger virtual machine SKU so the model container has more compute for each request.",
+          "explanation": "More compute addresses capacity and latency pressure, not a model error raised by the scoring code; scaling up would keep returning the same 424 on larger hardware. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-deploy-online-endpoints",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Regenerate the endpoint's authentication keys and then resend the same sample request with the new key.",
+          "explanation": "Keys control authentication and would matter for a 401, not a 424 model error; rotating them does nothing about code that fails inside the container and could break existing clients. Reference: https://learn.microsoft.com/en-us/cli/azure/ml/online-endpoint",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Implement machine learning model lifecycle and operations"
+    },
+    {
+      "id": "819f3597",
+      "number": 5,
+      "question": "Your team already generates benign evaluation data with the Simulator, which needs no Azure AI project. You now want to add a red-team safety dataset by running the AdversarialSimulator against your deployed assistant, and it relies on a service-hosted model to craft the attack prompts. Which prerequisite must you satisfy that the benign Simulator did not require?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Provide an Azure AI Foundry project (azure_ai_project) for the AdversarialSimulator to run against",
+          "explanation": "Unlike the plain Simulator, which needs only a model configuration, the AdversarialSimulator is initialized with a project scope and requires an Azure AI Foundry project (azure_ai_project); the service-hosted adversarial model runs behind that project. References: https://learn.microsoft.com/en-us/python/api/azure-ai-evaluation/azure.ai.evaluation.simulator.adversarialsimulator and https://learn.microsoft.com/en-us/python/api/azure-ai-evaluation/azure.ai.evaluation.simulator.simulator",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Attach a custom content filter to the deployed assistant before running the simulator",
+          "explanation": "A content filter moderates the assistant's prompts and completions; it is not a prerequisite for the AdversarialSimulator and does not enable adversarial data generation, so it does not address the requirement. Reference: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/content-filters",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create and populate an Azure AI Search index to supply the adversarial prompts",
+          "explanation": "A search index is an optional grounding source for the benign Simulator; the AdversarialSimulator's attack prompts come from the service-hosted model, not from an index you build, so an index is not the missing prerequisite. Reference: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/simulator-interaction-data",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Provision a fixed-size Azure Machine Learning compute cluster to run the model that generates the adversarial prompts",
+          "explanation": "The adversarial model is hosted by the Azure AI safety service, so you do not stand up your own compute cluster to run it; the actual prerequisite is a Foundry project, not managed compute. Reference: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/simulator-interaction-data",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Implement generative AI quality assurance and observability"
+    },
+    {
+      "id": "f7e1e1b1",
+      "number": 6,
+      "question": "You are designing a RAG index in Azure AI Search that must hold tens of millions of document chunks. The vector storage budget is tight and p95 query latency must stay low, while moderate retrieval accuracy is acceptable. You want the lowest-footprint Azure OpenAI embedding model that still delivers current third-generation quality by default. Which embedding model should you choose?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "text-embedding-3-large",
+          "explanation": "text-embedding-3-large defaults to 3,072 dimensions, doubling vector storage and slowing search, which is the opposite of the low-footprint, low-latency requirement. Reference: https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-azure-openai-embedding",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "text-embedding-3-large at its default 3,072 dimensions",
+          "explanation": "Using 3-large at its full 3,072 dimensions maximizes storage and query cost, directly conflicting with the tight-budget, low-latency constraint. Reference: https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-azure-openai-embedding",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "text-embedding-3-small",
+          "explanation": "text-embedding-3-small outputs 1,536 dimensions by default, half the footprint of 3-large's 3,072, while retaining third-generation quality and the option to truncate further, making it the lowest-footprint v3 choice for a tight storage and latency budget. References: https://learn.microsoft.com/en-us/azure/search/cognitive-search-skill-azure-openai-embedding and https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/embeddings",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "text-embedding-ada-002",
+          "explanation": "text-embedding-ada-002 is also 1,536 dimensions but is the older generation with no dimensions parameter, so it cannot be truncated further and generally scores below 3-small at equal size. Reference: https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-truncate-dimensions",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Optimize generative AI systems and model performance"
+    },
+    {
+      "id": "5aa14d80",
+      "number": 7,
+      "question": "A new engineer wants to run a standard training job on a Microsoft-provided PyTorch runtime exactly as Azure Machine Learning ships it. They do not need to change anything about the packages and do not want to author, build, or register any environment of their own. What is the simplest supported way to use the curated runtime in the job?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Clone the curated environment into a new custom one before referencing it",
+          "explanation": "Cloning a curated environment into a custom one is only needed when you must change its definition, because any change to a curated environment creates a custom environment; since nothing needs changing here, cloning just creates an extra asset to manage. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/concept-environments",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Rebuild the curated environment from its Dockerfile and register it as a new custom environment first",
+          "explanation": "Rebuilding the image from its Dockerfile and registering a new custom environment recreates work Microsoft already did and produces a custom image whose patching becomes your responsibility, which is unnecessary when the curated environment can be referenced as is. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/concept-vulnerability-management",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Copy the curated environment's packages into a conda file and build a custom environment",
+          "explanation": "Copying the packages into your own conda file yields a separate custom environment that you must author and maintain, not the maintained curated one, adding effort the scenario explicitly rules out. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-environments-v2",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Reference the curated environment directly by its name and version from the job",
+          "explanation": "You can use curated environments out of the box for training or deployment by referencing a specific version (or the latest version) of the environment, with no need to author, build, or register anything of your own. That is the simplest supported way to run on the runtime as shipped. Reference: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-environments-v2",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Design and implement an MLOps infrastructure"
+    },
+    {
+      "id": "c7be68b2",
+      "number": 8,
+      "question": "Your platform team runs several Microsoft Foundry resources across development, test, and production, and wants all of them to authenticate to a shared Azure Key Vault by using one identity with a single, consistent set of role assignments. The compute behind these resources is recreated often, but the identity and its permissions must stay stable. Which identity approach should you use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enable a separate system-assigned managed identity on every resource and re-grant the same Key Vault roles each time a resource is recreated.",
+          "explanation": "A system-assigned managed identity cannot be shared; it is bound one-to-one to a single resource and is deleted with it, so you would maintain and re-grant separate identities and permissions for every resource, breaking the single consistent set of assignments. Reference: https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create one user-assigned managed identity and attach it to each Foundry resource that needs the shared access.",
+          "explanation": "A user-assigned managed identity is a standalone Azure resource with an independent lifecycle that can be attached to multiple resources, so one identity and one set of role assignments serve all environments and survive compute recreation. It is the recommended type for workloads that span several resources and share a single identity. Reference: https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Issue a separate API key for each resource and reuse a copy of that key across the other environments.",
+          "explanation": "An API key is a shared secret scoped to one resource and cannot be governed by consistent per-identity RBAC across environments, so reusing it defeats centralized, stable permissions. Reference: https://learn.microsoft.com/en-us/azure/foundry/concepts/authentication-authorization-foundry",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Store a Key Vault secret and distribute the same secret value to each resource's own configuration file.",
+          "explanation": "A distributed secret is a stored credential that must be rotated and copied to each resource, reintroducing the credential-management burden managed identities remove. Reference: https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/managed-identity",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Design and implement a GenAIOps infrastructure"
+    },
+    {
+      "id": "31c7f7e2",
+      "number": 9,
+      "question": "An Azure Machine Learning workflow checks out the repository and then runs azure/login with OpenID Connect. The job already declares contents: read so the checkout step can read the code, but the login step still fails because GitHub does not issue an OIDC token. Which additional job permission must you declare so azure/login can obtain the token?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "id-token: write",
+          "explanation": "Repository checkout only needs contents: read; obtaining the OIDC token additionally requires id-token: write, which the sample workflows declare alongside contents: read. Granting it lets GitHub issue the token azure/login exchanges for Azure access. Reference: https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-github-actions",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "id-token: read",
+          "explanation": "The OIDC token requires write access to the id-token permission; id-token: read does not let the job fetch the token, which is why the documented workflows set id-token: write. Reference: https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-github-actions",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "contents: write",
+          "explanation": "Raising contents from read to write grants the ability to modify repository files; it still does not authorize GitHub to issue an OIDC identity token, so the login continues to fail. Reference: https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-openid-connect",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "actions: read",
+          "explanation": "actions: read grants read access to workflow run metadata; it has nothing to do with issuing an OIDC token for Azure federation, so azure/login still cannot obtain a token. Reference: https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Design and implement an MLOps infrastructure"
+    },
+    {
+      "id": "5ee90dc5",
+      "number": 10,
+      "question": "A developer already holds the Contributor role on a Microsoft Foundry resource but receives 403 errors when creating an agent and calling a deployed model in a project. You determine the failure is a missing data-plane permission rather than a control-plane one. You must grant the least-privilege role that adds the required data-plane access so the developer can build and run inference. Which role should you assign?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Foundry User",
+          "explanation": "Creating or updating an agent and running model inference are data-plane (dataActions) operations that Owner and Contributor alone do not grant. Foundry User adds the project data-plane actions, so assigning it resolves the 403 with the least additional privilege. Reference: https://learn.microsoft.com/en-us/azure/foundry/concepts/administrator-guide",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Foundry Account Owner",
+          "explanation": "Foundry Account Owner adds full control-plane resource management but does not include the data-plane build-and-develop actions. Because the missing permission is data-plane, assigning Account Owner would not clear the 403. Reference: https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Azure AI Developer",
+          "explanation": "The Azure AI Developer role applies to Azure Machine Learning workspaces and Foundry hubs, not Foundry projects or hosted agents, so it does not grant the data-plane access this project requires. Reference: https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Reader",
+          "explanation": "Reader grants only control-plane read access and no dataActions, so it cannot supply the missing data-plane permission and the 403 errors would persist. Reference: https://learn.microsoft.com/en-us/azure/foundry/concepts/authentication-authorization-foundry",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Design and implement a GenAIOps infrastructure"
+    }
+  ]
+}

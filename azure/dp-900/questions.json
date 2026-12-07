@@ -1,0 +1,359 @@
+{
+  "provider": "azure",
+  "exam": "DP-900",
+  "title": "Data Fundamentals",
+  "url": "https://nex-arc-learning.com/azure/dp-900",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "29b00c22",
+      "number": 1,
+      "question": "Before sales data can be analyzed in Microsoft Fabric, someone must cleanse the incoming records by removing duplicate entries and correcting inconsistent values as part of the ingestion process. Which data role is responsible for this work?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Data analyst",
+          "explanation": "A data analyst works with data that has already been prepared, focusing on modeling and visualization rather than cleansing and transforming raw ingested records. Reference: https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Business analyst",
+          "explanation": "A business analyst interprets results to inform business decisions and does not build the technical data ingestion and cleansing processes. Reference: https://learn.microsoft.com/en-us/training/modules/understand-data-roles-services-products/",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Data engineer",
+          "explanation": "A data engineer designs and implements the pipelines that ingest, cleanse, and transform data so it is ready for downstream analysis in a platform such as Microsoft Fabric. Reference: https://learn.microsoft.com/en-us/fabric/get-started/microsoft-fabric-overview",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Database administrator",
+          "explanation": "A database administrator manages the availability, security, and performance of databases, but does not build the ingestion processes that cleanse incoming data.",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Describe core data concepts"
+    },
+    {
+      "id": "60e802c8",
+      "number": 2,
+      "question": "Your company needs to deploy a database solution for processing high volumes of customer orders, updating inventory in real-time, and maintaining referential integrity between related tables. Which type of workload does this scenario represent?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Online Analytical Processing (OLAP)",
+          "explanation": "OLAP workloads are designed for complex analytical queries across large volumes of historical data. Real-time order processing with referential integrity is not a typical OLAP scenario. Reference: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Stream processing",
+          "explanation": "Stream processing handles continuous data flows from sources like IoT devices. Order processing with referential integrity and inventory management requires structured transactional handling. Reference: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Batch processing",
+          "explanation": "Batch processing handles large volumes of data at scheduled intervals, not in real-time. Processing customer orders immediately as they arrive requires transactional processing, not batch operations. Reference: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Online Transaction Processing (OLTP)",
+          "explanation": "OLTP workloads process and store business transactions efficiently, making them immediately available in a consistent way. Order processing with real-time updates and referential integrity are classic characteristics of transactional workloads. Reference: https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-transaction-processing",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Describe core data concepts"
+    },
+    {
+      "id": "05f83901",
+      "number": 3,
+      "question": "A developer wants to store device readings as entities identified by a partition key and a row key for fast lookups in a non-relational store. Which Azure service meets this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Azure Cosmos DB for Apache Gremlin",
+          "explanation": "Azure Cosmos DB for Apache Gremlin is a graph database for highly connected data with nodes and edges, not a simple key/value entity store. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/gremlin/introduction",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Azure Blob storage",
+          "explanation": "Azure Blob storage stores objects in containers and addresses them by blob name, not by a combination of partition and row keys for entity records. Reference: https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Azure Table storage",
+          "explanation": "Azure Table storage organizes entities using a partition key and a row key that together uniquely identify each entity, enabling fast key-based retrieval of non-relational data. Reference: https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-overview",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Azure Files",
+          "explanation": "Azure Files provides shared file storage over SMB and NFS and does not identify data by partition and row keys. Reference: https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Describe considerations for working with non-relational data on Azure"
+    },
+    {
+      "id": "802c1615",
+      "number": 4,
+      "question": "A database administrator needs to ensure that orders cannot reference customers who do not exist in the Customers table. Which constraint type should be implemented in Azure SQL Managed Instance to enforce this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A primary key constraint on the CustomerID column in the Orders table.",
+          "explanation": "A primary key constraint enforces uniqueness within a single table but does not validate that values exist in another table. Primary keys ensure entity integrity, not referential integrity between tables. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/tables/primary-and-foreign-key-constraints",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "A foreign key constraint on the Orders table referencing the Customers table.",
+          "explanation": "A foreign key constraint establishes and enforces a link between tables to control data that can be stored. When a non-NULL value is entered into a foreign key column, the value must exist in the referenced column, preventing references to non-existent records. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/tables/create-foreign-key-relationships",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "A DEFAULT constraint on the CustomerID column in the Orders table.",
+          "explanation": "DEFAULT constraints provide a default value when no value is specified during an insert operation. They do not validate that values exist in referenced tables or enforce relationships between tables. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/tables/primary-and-foreign-key-constraints",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "A CHECK constraint on the Orders table to validate customer values.",
+          "explanation": "CHECK constraints validate data based on logical expressions within a single table but cannot reference columns in other tables. They cannot enforce referential integrity between the Orders and Customers tables. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/tables/primary-and-foreign-key-constraints",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Identify considerations for relational data on Azure"
+    },
+    {
+      "id": "930a5075",
+      "number": 5,
+      "question": "How is Azure Data Lake Storage Gen2 implemented within the Azure platform?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "as an add-on feature within Azure SQL Database",
+          "explanation": "Azure SQL Database is a relational database service. Data Lake Storage Gen2 is a file-based storage solution built on Azure Blob Storage for big data analytics workloads. Reference: https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "as a set of capabilities enabled on an Azure Blob Storage account",
+          "explanation": "Azure Data Lake Storage Gen2 is not a dedicated service or account type. It is implemented as a set of capabilities that you unlock by enabling the hierarchical namespace setting on an Azure Blob Storage account within Azure Storage. Reference: https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "as a premium tier within Azure Cosmos DB databases",
+          "explanation": "Azure Cosmos DB is a globally distributed NoSQL database service with different APIs. Data Lake Storage Gen2 is part of Azure Storage, not Azure Cosmos DB. Reference: https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "as a standalone Azure service separate from Azure Storage",
+          "explanation": "Data Lake Storage Gen2 is not a standalone service. It is built on Azure Blob Storage and shares the same infrastructure, providing both object storage and file system capabilities together. Reference: https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Describe core data concepts"
+    },
+    {
+      "id": "f3a5cf33",
+      "number": 6,
+      "question": "You must store large quantities of unstructured images and video as objects to serve as the foundation of an analytics data lake. Which Azure storage service should you use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Azure SQL Database",
+          "explanation": "Azure SQL Database is a relational database service for structured data and is not designed to store large quantities of unstructured images and video as objects. Reference: https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Azure Files",
+          "explanation": "Azure Files provides managed file shares accessed through SMB and NFS for mounting to machines, rather than object storage that forms the basis of an analytics data lake. Reference: https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Azure Blob storage",
+          "explanation": "Azure Blob storage is object storage optimized for massive amounts of unstructured data such as images and video, and it provides the foundation for building an analytics data lake. Reference: https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Azure Table storage",
+          "explanation": "Azure Table storage holds structured NoSQL key/value data and is not intended for storing large unstructured objects such as images and video. Reference: https://learn.microsoft.com/en-us/azure/storage/tables/table-storage-overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Describe an analytics workload on Azure"
+    },
+    {
+      "id": "b6a5b788",
+      "number": 7,
+      "question": "In Microsoft Fabric, which OneLake feature lets you reference data stored in an external location such as Azure Data Lake Storage Gen2 without physically copying or duplicating the data?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "dataflows",
+          "explanation": "Dataflows perform self-service data transformation using Power Query and load the results into a destination, so they transform and persist data rather than reference it without copying. Reference: https://learn.microsoft.com/en-us/fabric/data-factory/data-factory-overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "data pipelines",
+          "explanation": "Data pipelines orchestrate and copy data between sources and destinations as part of an ingestion process, which means they physically move data rather than reference it in place. Reference: https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-landing-page",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "semantic models",
+          "explanation": "A semantic model is a metadata layer of tables, relationships, and measures used for reporting, not a mechanism for referencing external storage locations in OneLake. Reference: https://learn.microsoft.com/en-us/fabric/data-warehouse/semantic-models",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "shortcuts",
+          "explanation": "OneLake shortcuts are references that point to data stored in other locations, including external storage, so the data can be used in Fabric without being copied or moved. Reference: https://learn.microsoft.com/en-us/fabric/onelake/onelake-shortcuts",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Describe an analytics workload on Azure"
+    },
+    {
+      "id": "dbf95e76",
+      "number": 8,
+      "question": "What is a key benefit of enabling hierarchical namespace in Azure Data Lake Storage Gen2?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Directory operations like rename and delete become single atomic operations.",
+          "explanation": "With a hierarchical namespace enabled, operations such as renaming or deleting a directory become single atomic metadata operations. There is no need to enumerate and process all objects that share the name prefix, which significantly improves performance for analytics workloads. Reference: https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-namespace",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Storage account capacity limits are automatically increased.",
+          "explanation": "Azure Data Lake Storage Gen2 already supports virtually unlimited storage capacity regardless of the hierarchical namespace setting. The benefit of the hierarchical namespace is enabling file system semantics and atomic directory operations, not increasing capacity limits. Reference: https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-namespace",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Data is automatically replicated to multiple geographic regions.",
+          "explanation": "Geographic replication is configured through redundancy options like GRS, not by enabling hierarchical namespace. The hierarchical namespace specifically enables file system semantics and atomic directory operations, not data replication features. Reference: https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-namespace",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Files are automatically compressed to reduce storage costs.",
+          "explanation": "Enabling hierarchical namespace does not automatically compress files. File compression must be handled separately by applications or data processing pipelines. The hierarchical namespace provides directory structure and atomic operations, not data compression. Reference: https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-namespace",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Describe considerations for working with non-relational data on Azure"
+    },
+    {
+      "id": "81414e2e",
+      "number": 9,
+      "question": "In Azure Stream Analytics, which language do you use to define the transformations and aggregations that are applied to streaming data?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Apache Spark Structured Streaming",
+          "explanation": "Spark Structured Streaming is used in Azure Databricks and Microsoft Fabric notebooks, not to author Azure Stream Analytics queries. Reference: https://learn.microsoft.com/en-us/azure/databricks/structured-streaming/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Kusto Query Language",
+          "explanation": "Kusto Query Language (KQL) is used to query data in Azure Data Explorer and Microsoft Fabric eventhouses, not to define Azure Stream Analytics jobs. Reference: https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/index",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "a SQL-based query language",
+          "explanation": "Azure Stream Analytics jobs are written in a SQL-based query language that is a subset of Transact-SQL, allowing you to filter, project, and aggregate streaming events with familiar SQL syntax. Reference: https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-stream-analytics-query-patterns",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Data Analysis Expressions",
+          "explanation": "Data Analysis Expressions (DAX) is a formula language used in Power BI and Analysis Services data models for calculations, not for Azure Stream Analytics jobs. Reference: https://learn.microsoft.com/en-us/dax/dax-overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Describe an analytics workload on Azure"
+    },
+    {
+      "id": "edf7cb2e",
+      "number": 10,
+      "question": "An organization needs to run SQL Server with a specific older version and edition that is no longer offered as a managed service, while controlling exactly when updates are applied. Which Azure deployment model meets these requirements?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SQL Server on Azure Virtual Machines",
+          "explanation": "SQL Server on Azure Virtual Machines lets you choose specific SQL Server versions and editions and gives you control over when operating system and SQL Server updates are applied, fulfilling these requirements. Reference: https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/sql-server-on-azure-vm-iaas-what-is-overview",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Azure SQL Managed Instance",
+          "explanation": "Azure SQL Managed Instance is evergreen and always runs the latest stable engine version, so it does not let you pin an older SQL Server version or control update timing at the OS level. Reference: https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Azure Database for MariaDB",
+          "explanation": "Azure Database for MariaDB is a managed open-source service that does not run the SQL Server engine and therefore cannot host a specific SQL Server version or edition. Reference: https://learn.microsoft.com/en-us/azure/mariadb/overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Azure SQL Database serverless",
+          "explanation": "Azure SQL Database serverless is a PaaS compute tier that is automatically updated by Microsoft and does not allow you to select an older engine version or control patching. Reference: https://learn.microsoft.com/en-us/azure/azure-sql/database/serverless-tier-overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Identify considerations for relational data on Azure"
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "provider": "cisco",
+  "exam": "300-410",
+  "title": "ENARSI – Adv Routing & Services",
+  "url": "https://nex-arc-learning.com/cisco/300-410",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "10ec715d",
+      "number": 1,
+      "question": "An engineer configures EIGRP named-mode authentication using a key chain with HMAC-SHA-256 on R1, but R2 is running classic EIGRP with ip authentication mode eigrp 100 md5 and ip authentication key-chain eigrp 100 KC1. Neighbors do not form. Which action resolves the adjacency failure?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure both routers with ip authentication key-chain eigrp 100 KC1 while keeping MD5 on R1 and HMAC-SHA-256 on R2",
+          "explanation": "Applying the same key chain name does not help if the cryptographic algorithms differ. EIGRP neighbors must use matching authentication algorithms; MD5 and HMAC-SHA-256 produce different digests and the packet validation will still fail. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-17/ire-xe-17-book.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Reconfigure R2 to use EIGRP named mode and apply HMAC-SHA-256 authentication with a matching key chain",
+          "explanation": "HMAC-SHA-256 authentication is only available in EIGRP named mode under the af-interface configuration. Because R2 is in classic mode, it can only use MD5. The two neighbors must use the same authentication algorithm, so R2 must be migrated to named mode and configured with the identical HMAC-SHA-256 key string to match R1. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/xe-17/ire-xe-17-book/ire-sha-256.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Add the key chain to R2 under the EIGRP classic process using the authentication mode md5 hmac-sha-256 command",
+          "explanation": "This is not a valid IOS command syntax. Authentication mode is configured on the interface (classic) or under af-interface (named), and the keywords md5 and hmac-sha-256 are mutually exclusive — they cannot be combined in a single statement. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Change R1 to classic mode and configure HMAC-SHA-256 under the interface using ip authentication mode eigrp 100 hmac-sha-256",
+          "explanation": "Classic EIGRP mode does not support HMAC-SHA-256 authentication. The hmac-sha-256 keyword is only accepted under the af-interface stanza of EIGRP named mode, so this command is rejected in classic mode. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/15-mt/ire-15-mt-book/ire-sha-256.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Infrastructure Security"
+    },
+    {
+      "id": "17d979f0",
+      "number": 2,
+      "question": "An engineer configures CoPP on a CSR 1000v with the following class-maps in a policy-map named COPP-IN: class MGMT (matches SSH and SNMP) with police 32000, class ROUTING (matches OSPF and BGP) with police 500000, and class-default with drop as the only action. After applying the policy, EIGRP neighbors immediately drop. What is the most likely cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "EIGRP requires the policy-map to be applied in the output direction to permit Hellos",
+          "explanation": "EIGRP Hellos received from neighbors are ingress control-plane traffic and are policed by an input service-policy. Output CoPP governs locally generated packets and would not allow inbound Hellos regardless of direction. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_plcshp/configuration/15-mt/qos-plcshp-15-mt-book/qos-plcshp-ctrl-pln-plc.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "CoPP policies applied on CSR 1000v do not support multicast routing protocol traffic",
+          "explanation": "CoPP on CSR 1000v fully supports multicast control-plane protocols including EIGRP and OSPF. There is no platform limitation that excludes multicast routing protocols from CoPP classification. Reference: https://www.cisco.com/c/en/us/td/docs/routers/csr1000/software/configuration/b_CSR1000v_Configuration_Guide.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The police rate of 500000 bps in the ROUTING class is too low for EIGRP Hellos",
+          "explanation": "EIGRP Hello traffic consumes only a few hundred bps per neighbor, well below a 500 kbps CIR. Rate sizing is not the issue because EIGRP never reaches the ROUTING class in the first place due to missing match criteria. Reference: https://www.cisco.com/c/en/us/support/docs/ip-routing/enhanced-interior-gateway-routing-protocol-eigrp/13673-14.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "EIGRP traffic is not matched by any user-defined class and is being dropped by class-default",
+          "explanation": "Class-map matching is evaluated sequentially, and any traffic that does not match an explicitly defined class falls into class-default. Because the ROUTING class matches only OSPF and BGP, EIGRP multicast Hellos (IP protocol 88 to 224.0.0.10) are caught by class-default with its drop action, immediately tearing down EIGRP adjacencies. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/qos_plcshp/configuration/15-mt/qos-plcshp-15-mt-book/qos-plcshp-ctrl-pln-plc.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Infrastructure Security"
+    },
+    {
+      "id": "64521cf1",
+      "number": 3,
+      "question": "A hub-and-spoke DMVPN deployment uses EIGRP over an mGRE tunnel on the hub. Spoke routers form adjacencies with the hub but cannot learn routes advertised by other spokes. Which action resolves this issue?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enable poison reverse on the hub's tunnel interface facing the spokes",
+          "explanation": "Poison reverse is a loop-prevention mechanism that advertises unreachable routes with infinite metric back toward the source of the update. Enabling it would not allow the hub to advertise spoke routes to other spokes and is unrelated to the split horizon suppression causing this issue. Reference: https://datatracker.ietf.org/doc/html/rfc7868",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Disable split horizon for the EIGRP process on the hub's tunnel interface",
+          "explanation": "EIGRP split horizon is enabled by default on tunnel interfaces, preventing the hub from re-advertising routes learned from one spoke back out the same multipoint interface to other spokes. Applying 'no ip split-horizon eigrp ' on the hub's mGRE tunnel interface allows routes learned from one spoke to be advertised to other spokes through the hub. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/15-mt/ire-15-mt-book.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Change the EIGRP network type to point-to-point on the hub tunnel interface",
+          "explanation": "EIGRP does not use OSPF-like network types on tunnel interfaces, so this command does not exist for EIGRP. The split horizon behavior on multipoint interfaces must be explicitly disabled under the EIGRP configuration rather than by changing an interface network-type attribute. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/15-mt/ire-15-mt-book.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Configure the hub as an EIGRP stub router with connected and summary routes",
+          "explanation": "Stub configuration restricts the types of routes a router advertises and limits query scope; it does not control split horizon behavior. Applying stub on the hub would actually worsen the problem by preventing the hub from advertising learned spoke routes to other spokes. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/15-mt/ire-15-mt-book.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Layer 3 Technologies"
+    },
+    {
+      "id": "8e76759a",
+      "number": 4,
+      "question": "An engineer must obtain accurate one-way source-to-destination and destination-to-source delay measurements from an IP SLA UDP Jitter operation used to diagnose voice quality issues over an enterprise WAN. Which prerequisite must be met for the one-way delay values to be valid?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The operation must be configured with the control disable option",
+          "explanation": "Disabling the control protocol ('control disable') is used when the responder port is preconfigured as a permanent port, but this does not provide the clock alignment needed for one-way delay calculation. It affects session establishment only, not timestamp accuracy. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipsla/configuration/xe-17/sla-xe-17-book/sla-udp-jitter.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "An IPsec tunnel must protect the probe traffic between endpoints",
+          "explanation": "IPsec is unrelated to timestamp accuracy and is not required for jitter or delay measurement. Wrapping probes in IPsec would actually add jitter and delay, skewing rather than improving measurement validity. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipsla/configuration/xe-17/sla-xe-17-book/sla-udp-jitter.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The source and responder clocks must be synchronized using NTP",
+          "explanation": "One-way delay is calculated by comparing timestamps placed into the probe by the sender with timestamps written by the responder when the packet arrives. If the two devices' clocks are not synchronized via NTP, the calculated SD and DS values are meaningless (often negative or extremely large). Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipsla/configuration/xe-17/sla-xe-17-book/sla-udp-jitter.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Cisco Express Forwarding must be disabled on the responder",
+          "explanation": "CEF is a packet forwarding mechanism that does not affect IP SLA probe timestamps. IP SLA operates normally with CEF enabled, which is the default and recommended state on Cisco routers. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipsla/configuration/xe-17/sla-xe-17-book/sla-udp-jitter.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Infrastructure Services"
+    },
+    {
+      "id": "fd738cee",
+      "number": 5,
+      "question": "An engineer configures an IP SLA UDP jitter operation between two branch routers to measure one-way delay for a voice application traversing the MPLS WAN. The operation reports valid round-trip delay but all one-way delay statistics show as zero. What is the most likely cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The sender and responder clocks are not synchronized with NTP",
+          "explanation": "The IP SLA UDP jitter operation reports one-way delay only when both the source and responder devices have their clocks precisely synchronized (typically within a few milliseconds) using NTP. Without NTP synchronization, one-way delay cannot be calculated accurately, so the router reports zeros for SD (source-to-destination) and DS (destination-to-source) delay even though round-trip statistics remain valid. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipsla/configuration/15-mt/sla-15-mt-book/sla_udp_jitter.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "The IP SLA responder is not configured on the destination router",
+          "explanation": "If the responder were missing, the operation itself would fail and return a timeout return code rather than valid round-trip data. Because round-trip metrics are being reported successfully, the responder is clearly active and processing probe packets. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipsla/configuration/15-mt/sla-15-mt-book/sla_udp_jitter.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The codec-type of g711alaw is unsupported on the responder platform",
+          "explanation": "Codec simulation affects the packet size and interval used for the synthetic stream but does not influence the ability to calculate one-way delay. All supported codecs rely on the same timestamp exchange mechanism that depends on synchronized clocks. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipsla/configuration/15-mt/sla-15-mt-book/sla_udp_jitter_voip.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Control protocol is disabled on the sender with ip sla responder disable",
+          "explanation": "Disabling the IP SLA control protocol prevents dynamic port negotiation, causing the entire UDP jitter operation to fail rather than returning valid round-trip measurements with zero one-way delay. The symptom described is inconsistent with a control protocol failure. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipsla/configuration/15-mt/sla-15-mt-book/sla_responder_cplane.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Infrastructure Services"
+    },
+    {
+      "id": "b5f412b8",
+      "number": 6,
+      "question": "A spoke router in a single-hub DMVPN Phase 3 network runs EIGRP over the tunnel and the hub has 'no ip next-hop-self eigrp 100' and 'no ip split-horizon eigrp 100' configured. Which command on the spoke verifies that prefixes advertised by other spokes are installed with the originating spoke's tunnel IP as the next hop?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "show ip eigrp topology summary",
+          "explanation": "The topology summary command provides counters for EIGRP topology-table entries (total prefixes, active routes, SIA counts) but does not display per-route next-hop information. It is used for high-level topology health rather than next-hop verification. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-s1.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "show ip nhrp traffic",
+          "explanation": "This command shows NHRP packet statistics such as resolution requests and replies sent and received on the tunnel. It does not display EIGRP routing information or verify next-hop preservation in the IP routing table. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_dmvpn/configuration/xe-16/sec-conn-dmvpn-xe-16-book/sec-conn-dmvpn-dmvpn.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "show ip eigrp neighbors detail",
+          "explanation": "This command displays neighbor adjacency information including hold timers, queue counts, and version details. It confirms EIGRP sessions are up but does not show routing-table next-hop values for learned prefixes. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/command/ire-cr-book/ire-s1.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "show ip route eigrp",
+          "explanation": "The 'show ip route eigrp' command on the spoke displays EIGRP-learned routes in the routing table along with their next-hop addresses. In a properly configured Phase 3 DMVPN with next-hop-self disabled on the hub, remote spoke prefixes appear with the originating spoke's tunnel IP as the next-hop, confirming correct EIGRP behavior. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_eigrp/configuration/15-mt/ire-15-mt-book/ire-enhanced-igrp.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "VPN Technologies"
+    },
+    {
+      "id": "c32eb87a",
+      "number": 7,
+      "question": "An engineer uses the modern multiprotocol VRF syntax ('vrf definition CUSTOMER-A') on a Cisco IOS-XE PE router. Which interface-level command binds a Layer 3 interface to that VRF so that its IPv4 traffic is forwarded in the CUSTOMER-A context?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "vrf definition CUSTOMER-A",
+          "explanation": "'vrf definition CUSTOMER-A' is a global configuration command used to create the VRF and enter VRF configuration mode. It does not bind an interface; interface membership must be set at the interface level. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "vrf forwarding CUSTOMER-A",
+          "explanation": "Under the multiprotocol 'vrf definition' syntax, the interface is placed into the VRF by entering 'vrf forwarding CUSTOMER-A' at the interface configuration level. Applying this command before assigning the IP address is required; otherwise the IPv4 address will be removed when the VRF is later attached. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-17/iri-xe-17-book.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "ip vrf CUSTOMER-A",
+          "explanation": "The command 'ip vrf CUSTOMER-A' is used in global configuration mode to create a legacy IPv4-only VRF, not to bind an interface. It is also incompatible with the newer 'vrf definition' syntax used for multiprotocol VRFs. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mp_l3_vpns/configuration/xe-17/mp-l3-vpns-xe-17-book.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "ip vrf forwarding CUSTOMER-A",
+          "explanation": "'ip vrf forwarding' is the legacy interface command used with the older 'ip vrf' definition syntax. When the VRF is created with 'vrf definition', the correct binding command is 'vrf forwarding' without the 'ip' keyword. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/xe-17/iri-xe-17-book.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "VPN Technologies"
+    },
+    {
+      "id": "08d468a7",
+      "number": 8,
+      "question": "A network engineer configures SNMPv3 informs from a Cisco router to a remote NMS. Polls work correctly, but informs are never received by the NMS. Which action must the engineer take to enable successful SNMPv3 inform delivery?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Change the security level of the inform user from authPriv to noAuthNoPriv because informs cannot be encrypted",
+          "explanation": "SNMPv3 informs fully support all three security levels, including authPriv with encryption. Downgrading security is not required and would weaken the deployment. The delivery issue with informs is caused by engineID localization requirements, not by encryption limitations. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-16/snmp-xe-16-book/nm-snmp-snmpv3.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure the remote NMS engineID on the router using the 'snmp-server engineID remote' command before creating the remote user",
+          "explanation": "Unlike traps and polls where the agent is authoritative, SNMPv3 informs require the router to know the authoritative engineID of the remote NMS so it can localize the authentication and privacy keys to match the receiver. The remote engineID must be configured first, and the remote user must then be tied to that engineID. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-16/snmp-xe-16-book/nm-snmp-snmpv3.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Enable 'snmp-server trap-source Loopback0' on the router to force the inform to originate from a routable interface",
+          "explanation": "Specifying a trap-source interface only changes the source IP of outgoing notifications. It does not resolve the USM key localization requirement that causes informs to be discarded at the receiver due to engineID mismatch. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-16/snmp-xe-16-book/nm-snmp-snmpv3.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Increase the inform retry count and timeout using 'snmp-server host informs retries 10 timeout 30'",
+          "explanation": "Retries and timeout only affect retransmission attempts when acknowledgements are not received. If the informs are being silently dropped due to engineID mismatch at the NMS, additional retries will not cause acceptance. The root cause is authoritative engineID localization, not transport timing. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/snmp/configuration/xe-16/snmp-xe-16-book/nm-snmp-snmpv3.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Infrastructure Services"
+    },
+    {
+      "id": "6230b7b1",
+      "number": 9,
+      "question": "An engineer configures two equal-cost static default routes, each tracked by an IP SLA object, to provide failover between two ISPs. After the primary ISP link fails, both routes remain in the routing table and traffic is load-balanced, sometimes creating asymmetric forwarding loops. What change ensures only one default route is active at a time?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Apply a route-map with set ip next-hop recursive on one of the static routes to deactivate it when the other is active",
+          "explanation": "Route-maps are not applied directly to static route definitions to control activation state. Tracking and administrative distance are the supported mechanisms for controlling which static route is active, not route-map next-hop manipulation. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/15-mt/iri-15-mt-book/iri-rte-map.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Replace the IP SLA icmp-echo probes with tcp-connect probes to the default gateways to force a single active path",
+          "explanation": "Changing the probe type affects how reachability is measured but not how the RIB selects between two equal-AD static routes. Both routes will still install as equal-cost paths when their tracks are up. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipsla/configuration/15-mt/sla-15-mt-book/sla_tcp_conn.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Assign a higher administrative distance to the secondary static route so it becomes a floating static backed by its own tracking object",
+          "explanation": "Making the secondary static default a floating static route (for example, AD 10 on primary, AD 20 on secondary) ensures only the primary installs when its tracked object is up; the secondary is installed only when the primary is withdrawn by track failure. This removes asymmetric forwarding that occurs with equal-cost paths. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/15-mt/iri-15-mt-book/iri-static-route.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Configure both static routes with the same administrative distance and rely on CEF per-destination load balancing to choose one path",
+          "explanation": "Equal AD static routes continue to load-balance when both tracked objects are up, which is the root cause of the problem. CEF per-destination hashing still uses both paths and does not enforce active/standby behavior. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipswitch/cef/configuration/15-mt/isw-cef-15-mt-book.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Layer 3 Technologies"
+    },
+    {
+      "id": "f1136b7a",
+      "number": 10,
+      "question": "Which command verifies that policy-based routing has been applied to a specific interface and displays the route-map name currently in use for PBR?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "show ip policy",
+          "explanation": "The 'show ip policy' command lists all interfaces that have PBR applied along with the corresponding route-map name. It is the primary verification command for confirming that 'ip policy route-map' has been configured and associated with the correct interface. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/configuration/15-mt/iri-15-mt-book/iri-pbr.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "show route-map",
+          "explanation": "The 'show route-map' command displays the content and match/set clauses of configured route-maps along with policy match counters, but it does not indicate on which interfaces the route-map has been applied for PBR purposes. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_pi/command/iri-cr-book/iri-s1.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "show ip interface brief",
+          "explanation": "The 'show ip interface brief' command lists interfaces with their IP addresses and operational status. It does not show PBR configuration, route-map names, or policy application details. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "show ip cef policy",
+          "explanation": "This is not a valid Cisco IOS command for verifying PBR interface application. CEF show commands display FIB entries and adjacencies but do not list PBR-enabled interfaces with their route-map names. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipswitch_cef/command/isw-cef-cr-book.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Layer 3 Technologies"
+    }
+  ]
+}

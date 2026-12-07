@@ -1,0 +1,359 @@
+{
+  "provider": "cisco",
+  "exam": "350-601",
+  "title": "DCCOR – Data Center Core",
+  "url": "https://nex-arc-learning.com/cisco/350-601",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "cf401152",
+      "number": 1,
+      "question": "An administrator creates a new VSAN 50 on a Cisco MDS 9710 switch using 'vsan database' and 'vsan 50 name Production'. Interface fc1/1, which was previously carrying traffic, is still listed under VSAN 1 when 'show vsan membership' is displayed. What is required to move fc1/1 into VSAN 50?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Issue 'switchport vsan 50' under interface fc1/1",
+          "explanation": "MDS NX-OS does not use 'switchport vsan' to assign a port to a VSAN. VSAN membership is configured under the vsan database using 'vsan <id> interface <if>', not at the interface level. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/mds9000/sw/9x/configuration/fabric/cisco-mds-9000-nx-os-fabric-configuration-guide-9x/configuring_and_managing_vsans.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Run 'vsan 50 interface fc1/1' under the vsan database configuration mode",
+          "explanation": "Port-to-VSAN assignment on MDS NX-OS is performed with 'vsan <id> interface <if>' inside 'vsan database'. Creating a VSAN does not automatically move any interfaces; existing ports remain in their current VSAN (default VSAN 1) until explicitly reassigned. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/mds9000/sw/9x/configuration/fabric/cisco-mds-9000-nx-os-fabric-configuration-guide-9x/configuring_and_managing_vsans.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Delete and re-create interface fc1/1 so it inherits the newly created VSAN",
+          "explanation": "Physical FC interfaces cannot be deleted and re-created to change VSAN membership. VSAN assignment is a logical configuration performed via 'vsan <id> interface <if>' under 'vsan database'. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/mds9000/sw/9x/configuration/fabric/cisco-mds-9000-nx-os-fabric-configuration-guide-9x/configuring_and_managing_vsans.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Reload the switch so the new VSAN takes effect on all previously configured interfaces",
+          "explanation": "VSAN creation is non-disruptive and takes effect immediately; a reload is not required. Ports remain in their existing VSAN until explicitly reassigned. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/mds9000/sw/9x/configuration/fabric/cisco-mds-9000-nx-os-fabric-configuration-guide-9x/configuring_and_managing_vsans.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Storage Network"
+    },
+    {
+      "id": "86305850",
+      "number": 2,
+      "question": "An administrator uses Nexus Dashboard Fabric Controller to upgrade four MDS 9148T fabric switches during a single maintenance window. The pre-install check reports that two switches will be 'non-disruptive' and two will be 'disruptive - reload required' because of FC module state. The administrator wants NDFC to proceed automatically on the nondisruptive switches but hold the disruptive ones for manual approval. Which NDFC capability supports this behavior?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use a single install job with 'Force Non-Disruptive' so NDFC converts disruptive upgrades automatically",
+          "explanation": "There is no NDFC option that converts a reload-required upgrade into a nondisruptive one. If the hardware or module state mandates a reload, the install must reload the switch. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/ndfc/121x/configuration/san/cisco-ndfc-san-controller-configuration-guide-121x.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure a POAP template that installs the new image only on nondisruptive switches at next boot",
+          "explanation": "POAP is for day-0 provisioning of factory-reset switches, not for controlled upgrades of live production MDS fabrics managed by NDFC.",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Enable the 'Skip Version Compatibility' flag on the install job to bypass the disruptive switches",
+          "explanation": "Skipping version compatibility disables pre-checks entirely; it does not selectively bypass specific switches and creates risk of a failed upgrade. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/ndfc/121x/configuration/san/cisco-ndfc-san-controller-configuration-guide-121x.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Create separate Image Management groups and schedule each group with its own install policy",
+          "explanation": "NDFC allows switches to be placed into Image Management (switch) groups and each group can be scheduled independently with distinct install options. The administrator can put the two nondisruptive switches in one group for automatic install and the disruptive switches in a second group held for manual activation during a later window. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/ndfc/121x/configuration/san/cisco-ndfc-san-controller-configuration-guide-121x.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Storage Network"
+    },
+    {
+      "id": "78dc528f",
+      "number": 3,
+      "question": "An organization migrating a UCSM B-Series domain to UCS-X in Intersight Managed Mode must deploy 16 identical stateless blades that share the same LAN, SAN, BIOS, and boot policies while drawing UUID, MAC, and WWPN identifiers from pools. The team wants to minimize per-server configuration drift and reproduce the consistency that UCSM Service Profile Templates provided. Which IMM approach best meets this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reuse the existing UCSM Service Profile Templates by importing them directly into Intersight, since IMM consumes UCSM templates natively",
+          "explanation": "IMM uses its own Server Profile Templates and policy model; UCSM Service Profile Templates are not imported and consumed natively, so configuration must be rebuilt as IMM constructs. Reference: https://www.cisco.com/c/en/us/td/docs/unified_computing/Intersight/b_Intersight_Managed_Mode_Configuration_Guide/b_intersight_managed_mode_guide/m_server_profiles.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create a Server Profile Template that references the required pools and policies, then derive Server Profiles from it for each blade",
+          "explanation": "In IMM, a Server Profile Template binds the pools (UUID, MAC, WWPN) and policies (BIOS, boot, LAN/SAN connectivity) once; derived Server Profiles inherit them, ensuring consistent stateless configuration at scale and preventing drift. Reference: https://www.cisco.com/c/en/us/td/docs/unified_computing/Intersight/b_Intersight_Managed_Mode_Configuration_Guide/b_intersight_managed_mode_guide/m_server_profiles.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Manually build one Server Profile with all LAN, SAN, boot, BIOS, and management policies, export it to XML, and import that file once per blade while editing the embedded pool references for each individual server",
+          "explanation": "IMM does not provision blades through manual XML import-and-edit workflows, and hand-editing pool references per server reintroduces exactly the drift the template model eliminates. Reference: https://www.cisco.com/c/en/us/td/docs/unified_computing/Intersight/b_Intersight_Managed_Mode_Configuration_Guide/b_intersight_managed_mode_guide/m_server_profiles.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Clone the first Server Profile individually for each blade and reassign pooled identifiers manually after cloning",
+          "explanation": "Cloning individual profiles and manually reassigning identifiers is error-prone and does not maintain a single source of truth; a template with derived profiles is the supported scalable method. Reference: https://www.cisco.com/c/en/us/td/docs/unified_computing/Intersight/b_Intersight_Managed_Mode_Configuration_Guide/b_intersight_managed_mode_guide/m_server_profiles.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Compute"
+    },
+    {
+      "id": "b58aab5e",
+      "number": 4,
+      "question": "A Cisco UCS C-Series server managed by UCS Manager boots from SAN over FCoE and presents two data vNICs to ESXi. The SAN boot policy lists boot devices for vHBAs named 'fc0' (primary) and 'fc1' (secondary), and the 'Enforce vNIC/vHBA Name' option is checked. The associated service profile defines vHBAs named 'vHBA-A' (Fabric A, VSAN 10) and 'vHBA-B' (Fabric B, VSAN 20) with correct target WWPNs and active zoning. After association the profile reports a configuration error and the host never reaches the boot LUN. Which change produces a profile that boots successfully?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Keep the names 'vHBA-A' and 'vHBA-B', recreate the boot policy targets under each VSAN, and swap the primary and secondary designations so the enforced names resolve dynamically at association time",
+          "explanation": "Recreating targets and swapping primary/secondary does not satisfy the enforce check, which compares vHBA names literally against the service-profile vHBAs. The names still differ, so the configuration error persists and no boot order is applied. Reference: https://www.cisco.com/c/en/us/support/docs/servers-unified-computing/unified-computing-system/222553-configure-boot-from-san-in-ucs-manager.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Change the boot mode from UEFI to Legacy so UCS Manager ignores the vHBA name mismatch during association",
+          "explanation": "Boot mode (UEFI versus Legacy) does not affect the 'Enforce vNIC/vHBA Name' validation. The name mismatch still produces a configuration error regardless of boot mode. Reference: https://www.cisco.com/c/en/us/support/docs/servers-unified-computing/unified-computing-system/222553-configure-boot-from-san-in-ucs-manager.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Rename the service-profile vHBAs to 'fc0' and 'fc1' so they exactly match the names referenced in the boot policy boot order",
+          "explanation": "With 'Enforce vNIC/vHBA Name' checked, UCS Manager raises a configuration error unless the vHBA names in the boot order exactly match the vHBAs defined in the service profile. Renaming the service-profile vHBAs to 'fc0' and 'fc1' resolves the mismatch and the boot order is programmed. Reference: https://www.cisco.com/c/en/us/support/docs/servers-unified-computing/unified-computing-system/222553-configure-boot-from-san-in-ucs-manager.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Disable the FCoE VLAN on Fabric B so only the primary 'fc0' name must be matched by the enforce check",
+          "explanation": "The enforce check validates every vHBA listed in the boot order, not just the primary, and disabling an FCoE VLAN removes a redundant path rather than fixing a name mismatch. The error remains for the unmatched names. Reference: https://www.cisco.com/c/en/us/support/docs/servers-unified-computing/unified-computing-system/222553-configure-boot-from-san-in-ucs-manager.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Compute"
+    },
+    {
+      "id": "e7c12347",
+      "number": 5,
+      "question": "A VXLAN EVPN leaf has Dynamic ARP Inspection and DHCP snooping enabled for untrusted server VLAN 30. Captures show that some malicious ARP frames still pass inspection because the Ethernet header source MAC does not match the sender hardware address carried inside the ARP body, a mismatch DAI does not check by default. The engineer wants to add validation so the leaf drops these crafted ARP packets. Which additional DAI validation should be enabled?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Source MAC validation, which compares the Ethernet header source MAC against the sender MAC in the ARP body and drops mismatches",
+          "explanation": "DAI optional validations are off by default. Enabling source-MAC validation makes the leaf compare the Layer 2 header source MAC with the sender hardware address inside the ARP payload, dropping the crafted frames described. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/security/cisco-nexus-9000-nx-os-security-configuration-guide-103x/m-configuring-dai.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Destination MAC validation, which checks the target MAC in ARP responses against the Ethernet destination",
+          "explanation": "Destination-MAC validation inspects only ARP responses against the Ethernet destination field; it does not address a mismatch between the Ethernet source MAC and the sender MAC in the ARP body. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/security/cisco-nexus-9000-nx-os-security-configuration-guide-103x/m-configuring-dai.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "IP address validation, which verifies the sender and target IP fields fall outside invalid ranges",
+          "explanation": "IP validation checks the ARP body's IP fields for invalid or unexpected addresses; it does not compare the Ethernet source MAC against the sender hardware address and so will not catch this attack. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/security/cisco-nexus-9000-nx-os-security-configuration-guide-103x/m-configuring-dai.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Disable DAI and instead deploy a permit-by-binding ARP access control list referencing the DHCP snooping table together with port security so that only learned MAC addresses can transmit any ARP frame on the untrusted VLAN",
+          "explanation": "ARP ACLs are intended for hosts with static addressing rather than DHCP clients, and port security limits MACs without inspecting ARP body fields; disabling DAI removes the very inspection needed, making this approach both excessive and ineffective for the described mismatch. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/103x/configuration/security/cisco-nexus-9000-nx-os-security-configuration-guide-103x/m-configuring-dai.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Security"
+    },
+    {
+      "id": "c1a46dbe",
+      "number": 6,
+      "question": "In an NDFC-managed Data Center VXLAN EVPN fabric, a network engineer logs into a leaf switch via SSH and manually adds a loopback interface. Shortly afterwards, NDFC marks the switch as 'Out-of-Sync'. What does the NDFC configuration compliance engine do when the engineer clicks 'Recalculate and Deploy' in the fabric?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It only reports the drift in the Pending Config view and requires the engineer to resolve the difference manually via CLI on the switch",
+          "explanation": "NDFC provides a Pending Config preview, but Deploy actually pushes the corrective commands automatically. The engineer does not need to log in to the switch to resolve the drift.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "It compares the switch running-configuration to the NDFC intended configuration and pushes CLI to remove the manually added loopback, restoring the switch to In-Sync",
+          "explanation": "NDFC's configuration compliance continuously compares the switch running-config against the intended configuration stored in NDFC. On Recalculate and Deploy, it generates a diff and pushes CLI (including 'no' commands) to make the switch match intent, which will remove the out-of-band loopback. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/ndfc/1222/configuration/fabric-controller/cisco-ndfc-fabric-controller-configuration-guide-1222.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "It imports the manually added loopback into the NDFC intended configuration and marks the switch as In-Sync",
+          "explanation": "NDFC does not automatically absorb out-of-band CLI changes into intent. Doing so would defeat the purpose of a single source of truth; manual changes appear as drift until the intent is updated through NDFC policies. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/ndfc/1222/configuration/fabric-controller/cisco-ndfc-fabric-controller-configuration-guide-1222.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "It reboots the switch so that the startup-config (intended) overwrites any running-config drift introduced by the CLI change",
+          "explanation": "Configuration compliance does not reload switches to resolve drift. It computes an incremental CLI diff and applies it in a non-disruptive manner during Deploy. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/ndfc/1222/configuration/fabric-controller/cisco-ndfc-fabric-controller-configuration-guide-1222.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Network"
+    },
+    {
+      "id": "49782547",
+      "number": 7,
+      "question": "A Nexus 9000 data center border leaf receives the same external prefix 203.0.113.0/24 from two eBGP peers. Path A has AS-Path length 3, LOCAL_PREF 100, MED 50, and originated via IGP. Path B has AS-Path length 4, LOCAL_PREF 200, MED 10, and originated via IGP. Both next-hops are reachable with equal IGP cost. Which path does NX-OS install as the BGP best path and why?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Path A, because its lower MED (50 vs 10 on Path B) makes it preferred for the exit point",
+          "explanation": "The MED comparison in this scenario would actually favor Path B (lower MED 10 is preferred), but MED is evaluated only after LOCAL_PREF and AS-Path. The best-path decision stops at LOCAL_PREF where Path B wins. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-104x.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Path B, because LOCAL_PREF is evaluated before AS-Path length in the BGP best-path algorithm",
+          "explanation": "NX-OS follows the standard BGP best-path order: Weight, LOCAL_PREF, locally originated, AS-Path length, Origin, MED, eBGP over iBGP, IGP cost, router ID. LOCAL_PREF (higher is better) is compared before AS-Path length, so Path B with LOCAL_PREF 200 wins regardless of its longer AS-Path. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-104x.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Path A, because shorter AS-Path length always wins over LOCAL_PREF for externally learned routes",
+          "explanation": "AS-Path length is evaluated only after LOCAL_PREF in the best-path algorithm. Since Path B has the higher LOCAL_PREF (200 vs 100), the algorithm selects Path B and never reaches the AS-Path comparison step. Reference: https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/unicast-routing/cisco-nexus-9000-series-nx-os-unicast-routing-configuration-guide-release-104x.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Path B, because the higher MED value always indicates a more preferred exit point in BGP",
+          "explanation": "Lower MED is preferred, not higher. Additionally, MED is not the deciding factor here because LOCAL_PREF is compared first and already resolves the decision in favor of Path B.",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Network"
+    },
+    {
+      "id": "8eef94e6",
+      "number": 8,
+      "question": "An administrator needs to perform disaster recovery of Cisco UCS Central after a catastrophic VM failure destroyed the appliance. A new UCS Central VM has been deployed at the same software version, and the administrator must restore all identities, logical configuration, and runtime state. Which backup type must be used for this restore?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Full State",
+          "explanation": "Full State is a binary snapshot of the entire UCS Central database, including logical configuration, identity pools, and runtime state. It is the only backup type that can rebuild a freshly deployed UCS Central VM to its previous operational state, and it must be restored to the same UCS Central software version. Reference: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/ucs-central/GUI-User-Guides/Administration/2-0/b_CiscoUCSCentral_AdministrationGuide-2-0.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Logical Configuration",
+          "explanation": "Logical Configuration exports only service profiles, templates, pools, and policies in XML. It omits system settings and runtime state, so it cannot fully restore a UCS Central appliance to production operation on its own. Reference: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/ucs-central/GUI-User-Guides/Administration/2-0/b_CiscoUCSCentral_AdministrationGuide-2-0.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "All Configuration",
+          "explanation": "All Configuration is an XML export containing logical and system configuration but excludes runtime state, assigned identities from pools, and historical data. It is suitable for configuration migration or import, not for rebuilding a failed UCS Central VM. Reference: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/ucs-central/GUI-User-Guides/Administration/2-0/b_CiscoUCSCentral_AdministrationGuide-2-0.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "System Configuration",
+          "explanation": "System Configuration exports only system-level settings such as users, roles, locales, and authentication. It does not contain logical configuration such as service profiles, pools, or domain group policies needed for full recovery. Reference: https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/ucs-central/GUI-User-Guides/Administration/2-0/b_CiscoUCSCentral_AdministrationGuide-2-0.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Compute"
+    },
+    {
+      "id": "deb482b2",
+      "number": 9,
+      "question": "An engineer wants to automate firmware upgrades of UCS C-Series standalone rack servers claimed in Cisco Intersight using REST API calls. After the target firmware bundle is already present as a firmware/Distributable, which object must be created to initiate the upgrade workflow?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "POST a firmware/Eulas acceptance object; once the EULA is accepted, Intersight automatically upgrades any server with stale firmware",
+          "explanation": "firmware/Eulas only records acceptance of the end-user license for firmware downloads and does not in itself trigger any upgrade. An explicit firmware/Upgrades MO is still required. Reference: https://intersight.com/apidocs/apirefs/firmware/Eulas/model/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "POST a firmware/Upgrades object referencing the target compute/RackUnit and the firmware/Distributable image Moid",
+          "explanation": "firmware/Upgrades is the MO that represents a firmware upgrade operation in Intersight. Creating it via POST with references to the target server and the Distributable image Moid schedules and triggers the upgrade workflow. Reference: https://intersight.com/apidocs/apirefs/firmware/Upgrades/model/",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "POST a firmware/Distributables object with the Action property set to 'Install' to push the existing image to the server",
+          "explanation": "firmware/Distributables represents the firmware image catalog entry; it does not have an Install action property that drives deployment. A separate firmware/Upgrades object is required to start an upgrade. Reference: https://intersight.com/apidocs/apirefs/firmware/Distributables/model/",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "PATCH the compute/RackUnits object with an Action of 'Upgrade' and a FirmwareVersion attribute set to the target release",
+          "explanation": "compute/RackUnits is the inventory MO for rack servers and does not expose an Upgrade action or a writable FirmwareVersion attribute. Firmware workflows are modeled separately under the firmware/ namespace. Reference: https://intersight.com/apidocs/apirefs/compute/RackUnits/model/",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Automation and Artificial Intelligence"
+    },
+    {
+      "id": "6747f22b",
+      "number": 10,
+      "question": "A PowerShell script must make several related Cisco UCS Manager configuration changes (VLAN create, vNIC template update, and service profile association) as a single atomic operation so that either all changes commit or none of them apply. Which UCS PowerTool construct must wrap the configuration cmdlets?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Start-UcsTransaction before the changes, followed by Complete-UcsTransaction after them",
+          "explanation": "UCS PowerTool provides transaction support through Start-UcsTransaction and Complete-UcsTransaction. Changes queued between these cmdlets are sent to UCSM as one XML transaction; if any fail, UCSM rolls back the entire set. Reference: https://developer.cisco.com/docs/ucs-dev-center-manager/cisco-ucs-powertool-suite-for-ucs-manager-cmdlet-reference/ Reference: https://www.cisco.com/c/en/us/support/servers-unified-computing/ucs-manager/series.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Set-UcsTransactional -Enable $true at the top of the script",
+          "explanation": "Set-UcsTransactional is not a valid PowerTool cmdlet. Transaction boundaries must be explicitly marked with Start-UcsTransaction and Complete-UcsTransaction. Reference: https://www.cisco.com/c/en/us/support/servers-unified-computing/ucs-c-series-rack-servers/series.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Invoke-UcsTransaction -ScriptBlock { ... } passing the cmdlets as a block",
+          "explanation": "PowerTool does not expose an Invoke-UcsTransaction wrapper cmdlet. The canonical pattern uses paired Start-UcsTransaction and Complete-UcsTransaction calls.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Begin-UcsCommit at the start of the script and End-UcsCommit at the end",
+          "explanation": "No such cmdlets exist in UCS PowerTool. Using them would throw 'command not found' errors and provide no atomicity.",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Automation and Artificial Intelligence"
+    }
+  ]
+}

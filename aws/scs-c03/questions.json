@@ -1,0 +1,359 @@
+{
+  "provider": "aws",
+  "exam": "SCS-C03",
+  "title": "Security – Specialty",
+  "url": "https://nex-arc-learning.com/aws/scs-c03",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "93132c5e",
+      "number": 1,
+      "question": "A company has deployed a fleet of Amazon EC2 instances running a sensitive financial application. The security policy requires that all administrative sessions must be encrypted using customer-managed AWS KMS keys, and session logs must be encrypted at rest using a separate KMS key. The instances are managed using AWS Systems Manager Session Manager. A security engineer needs to configure Session Manager to meet these encryption requirements. What should the engineer do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure the SSM-SessionManagerRunShell document with a kmsKeyId parameter for session data encryption and configure the S3 bucket or CloudWatch log group with a separate KMS key for log encryption.",
+          "explanation": "Correct. Session Manager supports two layers of encryption: in-transit encryption using a KMS key specified in the kmsKeyId parameter of the Session Manager preferences document, and encryption at rest for logs using KMS keys configured on the S3 bucket or CloudWatch log group. The instance profile must include kms:GenerateDataKey and kms:Decrypt permissions for the session encryption key. Reference: https://docs.aws.amazon.com/systems-manager/latest/userguide/getting-started-create-preferences-cli.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Enable the cloudWatchEncryptionEnabled setting in Session Manager preferences, which automatically encrypts both session data in transit and log data at rest using the default AWS managed key.",
+          "explanation": "Incorrect. The cloudWatchEncryptionEnabled setting only controls whether session logs sent to CloudWatch are encrypted using the log group's KMS key. It does not encrypt session data in transit between the client and the managed node. A separate kmsKeyId must be configured for in-transit encryption of session data. Reference: https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-logging-cloudwatch-logs.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Enable HTTPS enforcement on the VPC endpoints for Systems Manager and configure the endpoint policy to require encryption using the customer-managed KMS key.",
+          "explanation": "Incorrect. VPC endpoint policies control access to Systems Manager API operations but do not configure session encryption. Session Manager already uses TLS for communication with VPC endpoints. The kmsKeyId in Session Manager preferences is the correct mechanism to configure additional customer-managed KMS encryption for session data. Reference: https://docs.aws.amazon.com/systems-manager/latest/userguide/getting-started-configure-preferences-cli.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Configure an AWS Certificate Manager private certificate for each instance and specify the certificate ARN in the Session Manager preferences for end-to-end encryption.",
+          "explanation": "Incorrect. Session Manager does not use ACM certificates for session encryption. Session Manager uses TLS 1.3 by default for transport encryption, and you can configure an AWS KMS key in the Session Manager preferences document for additional encryption of session data. ACM certificates are not applicable to Session Manager encryption. Reference: https://docs.aws.amazon.com/systems-manager/latest/userguide/data-protection.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Infrastructure Security"
+    },
+    {
+      "id": "3eefc5a9",
+      "number": 2,
+      "question": "A company has deployed AWS Shield Advanced to protect their Amazon CloudFront distributions and Application Load Balancers. The security team wants the DDoS Response Team (DRT) to automatically contact them when a DDoS attack is detected and proactively apply mitigations. Which configuration is required to enable this capability?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enable proactive engagement in Shield Advanced and associate Route 53 health checks with each protected resource to enable automatic DRT contact during detected events.",
+          "explanation": "Correct. Proactive engagement requires Route 53 health checks to be associated with protected resources. The health checks allow Shield Advanced to correlate detected DDoS events with actual application health impact, enabling DRT to proactively reach out during significant attacks. Reference: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-srt-proactive-engagement.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Enable automatic application layer DDoS mitigation on the AWS WAF web ACLs associated with protected resources, which automatically notifies DRT when attacks exceed configured thresholds.",
+          "explanation": "Incorrect. Automatic application layer DDoS mitigation creates WAF rules automatically during attacks but does not enable proactive DRT engagement. Proactive engagement is a separate feature requiring explicit enablement and Route 53 health check associations. Reference: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-srt-proactive-engagement.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Configure AWS Shield Advanced event notifications through Amazon EventBridge with a rule that triggers an AWS Lambda function to create a support case automatically during attacks.",
+          "explanation": "Incorrect. While EventBridge can be used for Shield Advanced notifications, proactive engagement is a built-in feature that requires enabling the proactive engagement setting and associating Route 53 health checks with protected resources. A custom Lambda solution is not required. Reference: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-srt-proactive-engagement.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Enable proactive engagement in Shield Advanced and configure Amazon CloudWatch alarms for each protected resource with SNS notifications to the DRT email address.",
+          "explanation": "Incorrect. Proactive engagement does not use CloudWatch alarms or SNS notifications to DRT. It requires Route 53 health checks to be associated with protected resources. The health checks enable Shield to determine when a detected event is impacting resource health. Reference: https://docs.aws.amazon.com/waf/latest/developerguide/ddos-srt-proactive-engagement.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Infrastructure Security"
+    },
+    {
+      "id": "6827668a",
+      "number": 3,
+      "question": "A security team is implementing permission guardrails using AWS Organizations SCPs. They want to prevent member accounts from leaving the organization and block the modification of AWS Config rules, while still allowing a specific IAM role named 'SecurityAuditRole' in each account to manage Config rules for compliance purposes. The team plans to attach this SCP to the organization root. Which SCP configuration correctly implements these requirements?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use NotAction in a Deny statement to exclude organizations:LeaveOrganization and config:* actions, then attach an IAM policy to SecurityAuditRole granting config:* permissions.",
+          "explanation": "This configuration is incorrect. Using NotAction in a Deny statement would deny everything except the specified actions, which is the opposite of the intended behavior. This would effectively deny access to all AWS services except organizations:LeaveOrganization and config:* actions, blocking workloads from operating normally. The correct approach is to use explicit Deny with Action, not NotAction. Reference: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_syntax.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Use an Allow statement that permits only iam:* and ec2:* actions, which implicitly denies organizations:LeaveOrganization and config modification actions for all principals.",
+          "explanation": "This configuration is incorrect for multiple reasons. Using an allow list that only permits IAM and EC2 would block access to all other AWS services needed for workloads, not just the specific actions to be restricted. Additionally, this approach does not provide a mechanism to allow the SecurityAuditRole to manage Config rules. Allow list strategies are also more difficult to maintain as new services emerge. Reference: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Use a Deny statement for organizations:LeaveOrganization and config:Delete*/config:Put*/config:Stop* actions with a Condition using ArnNotLike for aws:PrincipalArn to exclude the SecurityAuditRole.",
+          "explanation": "This configuration correctly implements the requirements. The SCP uses explicit deny statements for both the organizations:LeaveOrganization action and the Config modification actions. The condition element with ArnNotLike for aws:PrincipalArn excludes the SecurityAuditRole from the deny, allowing that role to manage Config rules while preventing all other principals. This pattern of using deny statements with exceptions for specific roles is a recommended best practice for SCPs.",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Use a Deny statement for organizations:LeaveOrganization with no conditions, and create a separate Allow statement granting config:* permissions to the SecurityAuditRole using the aws:PrincipalArn condition.",
+          "explanation": "This configuration is incorrect because SCPs do not grant permissions. Allow statements in SCPs only define the maximum available permissions but do not actually grant access. Even with an Allow statement for config:* in an SCP, the SecurityAuditRole would still need IAM permissions to perform Config actions. The deny for Config modifications would still apply without proper exception conditions. Reference: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Security Foundations and Governance"
+    },
+    {
+      "id": "20222d64",
+      "number": 4,
+      "question": "A security architect is reviewing the SCP implementation for an AWS Organizations structure. The organization has SCPs attached at the root level that restrict certain high-risk actions. During testing, the architect discovers that the management account can still perform all restricted actions despite the SCPs being attached. What explains this behavior?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The management account requires a separate SCP to be attached directly to the account, as root-level SCPs are not automatically inherited by the management account.",
+          "explanation": "Incorrect. The reason the management account is unaffected is not due to inheritance issues. SCPs fundamentally do not apply to the management account by design, regardless of where they are attached. You cannot restrict the management account using SCPs. Reference: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The FullAWSAccess SCP attached to the management account overrides the deny policies attached at the root level of the organization.",
+          "explanation": "Incorrect. While FullAWSAccess is attached to accounts by default, this is not why the management account is unrestricted. The management account is exempt from all SCP restrictions by design. SCPs cannot restrict permissions in the management account regardless of what policies are attached. Reference: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "SCPs only apply to service-linked roles and do not restrict IAM users or custom IAM roles in any account including the management account.",
+          "explanation": "Incorrect. This is the opposite of actual behavior. SCPs affect IAM users and IAM roles in member accounts but do NOT affect service-linked roles. Service-linked roles are explicitly exempt from SCP restrictions because they enable AWS services to integrate with AWS Organizations. Reference: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "SCPs do not affect users or roles in the management account. They only affect the IAM users and roles in member accounts of the organization.",
+          "explanation": "Correct. By design, SCPs affect only the member accounts in an organization. SCPs do not affect users or roles in the management account, which means the management account retains full permissions regardless of any SCPs attached to the organization root or any OUs. This is a critical security consideration when designing AWS Organizations governance. Reference: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Identity and Access Management"
+    },
+    {
+      "id": "a45fcd17",
+      "number": 5,
+      "question": "A security architect at a healthcare company wants to ensure that command-and-control traffic and gradient updates exchanged between the ML compute instances of an Amazon SageMaker AI distributed training job are encrypted on the wire. The architect launches the job by calling the CreateTrainingJob API and sets EnableNetworkIsolation to true, but does not set any other parameter. The job runs successfully. During an internal audit, the auditor reports that traffic between the training cluster nodes is still not encrypted. Which action will resolve this finding?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "In the CreateTrainingJob request, set EnableInterContainerTrafficEncryption to true so that SageMaker AI uses TLS 1.2 for all inter-node communications inside the distributed training cluster.",
+          "explanation": "Correct. EnableInterContainerTrafficEncryption is the parameter that causes SageMaker AI to encrypt all communication between the ML compute instances in a distributed training job by using TLS 1.2. EnableNetworkIsolation only blocks the training containers from making outbound network calls and does not encrypt cluster traffic. Reference: https://docs.aws.amazon.com/sagemaker/latest/dg/train-encrypt.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Attach the training job to a VPC by configuring the VpcConfig parameter and rely on the security group rules to encrypt the traffic between the cluster nodes.",
+          "explanation": "Incorrect. Attaching a SageMaker AI training job to a VPC controls which subnets and security groups the elastic network interfaces use, but security groups are stateful Layer 3/4 traffic filters and do not provide cryptographic protection for traffic between the cluster nodes. Reference: https://docs.aws.amazon.com/sagemaker/latest/dg/train-vpc.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Provide a VolumeKmsKeyId in the ResourceConfig of the CreateTrainingJob request so that the AWS KMS key encrypts the traffic exchanged between the ML compute instances in the cluster.",
+          "explanation": "Incorrect. VolumeKmsKeyId is used to encrypt the Amazon EBS storage volumes that are attached to the training instances at rest. It does not encrypt traffic on the network between the ML compute instances of a distributed training job. Reference: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ResourceConfig.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Set EnableNetworkIsolation to true and also configure a customer managed AWS KMS key in OutputDataConfig.KmsKeyId so that the model artifacts and inter-node traffic are both encrypted with the key.",
+          "explanation": "Incorrect. OutputDataConfig.KmsKeyId encrypts the model artifacts that SageMaker AI uploads to Amazon S3 at the end of the job. Combined with EnableNetworkIsolation, it still does not encrypt the network traffic exchanged between ML compute instances during distributed training. Reference: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_OutputDataConfig.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Data Protection"
+    },
+    {
+      "id": "d20c915a",
+      "number": 6,
+      "question": "A security engineer receives an AWS Security Hub finding indicating that Amazon GuardDuty has detected suspicious runtime activity in an Amazon ECS task running on AWS Fargate. The task is using the awsvpc network mode. The engineer must immediately isolate the compromised task while preserving it for forensic analysis. Which action should the security engineer take to isolate the task?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Terminate the underlying Fargate infrastructure by forcing a service redeployment to prevent further malicious activity.",
+          "explanation": "Incorrect. Fargate infrastructure is managed by AWS and cannot be directly terminated. Forcing a redeployment would replace tasks with new instances, destroying the evidence needed for forensic analysis. The task should be isolated, not replaced, to preserve the forensic state. Reference: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-tasks-containers.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Modify the task's associated security group to deny all ingress and egress traffic by removing all existing rules and not adding any new rules.",
+          "explanation": "Correct. Tasks using awsvpc network mode have their own elastic network interface (ENI) with an associated security group. By modifying the security group to deny all traffic (removing all inbound and outbound rules), you can isolate the compromised task while keeping it running for forensic analysis. This severs all network connections to stop an active attack. Reference: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ecs.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Stop the ECS task immediately using the StopTask API and create a new task from a clean container image to replace the compromised workload.",
+          "explanation": "Incorrect. While stopping the task would contain the threat, it would destroy the running process state and volatile memory needed for forensic analysis. The requirement specifies preserving the task for analysis, so isolation rather than termination is the appropriate first response. Reference: https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_StopTask.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Modify the network ACLs on the subnet where the task is running to block all traffic to and from the task's private IP address.",
+          "explanation": "Incorrect. While network ACLs can block traffic at the subnet level, they are stateless and would affect all resources in the subnet sharing that IP range. Security groups provide more granular control for task-level isolation when using awsvpc network mode. Additionally, modifying NACLs could impact other legitimate workloads. Reference: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking-awsvpc.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Incident Response"
+    },
+    {
+      "id": "34afbf78",
+      "number": 7,
+      "question": "A security engineer deployed a new AWS Lambda function that processes security events. After invoking the function multiple times, the engineer notices that no log entries appear in Amazon CloudWatch Logs. The Lambda function was created with an execution role that has an attached custom policy allowing logs:PutLogEvents action on the log group resource. What is the MOST likely cause of this logging issue?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Lambda execution role trust policy does not include cloudwatch.amazonaws.com as a trusted principal for the AssumeRole action.",
+          "explanation": "Incorrect. The Lambda execution role trust policy must specify lambda.amazonaws.com as the trusted principal, not cloudwatch.amazonaws.com. Lambda assumes the execution role to perform actions including writing to CloudWatch Logs. The issue is with the permission policy, not the trust policy. Reference: https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The Lambda function timeout is too short, preventing CloudWatch Logs from receiving the log data before the function terminates its execution context.",
+          "explanation": "Incorrect. Lambda function timeout does not prevent logs from being written to CloudWatch Logs. Lambda automatically captures and sends logs during function execution, and even if the function times out, any logs generated before the timeout are still delivered. Logs may take 5-10 minutes to appear, but timeout is not the cause here. Reference: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The CloudWatch Logs service quota for the maximum number of log groups has been reached in the account, preventing new log group creation.",
+          "explanation": "Incorrect. While reaching the CloudWatch Logs service quota for log groups could theoretically prevent logging, this is uncommon and would generate specific error messages. The more likely cause given the scenario is missing IAM permissions. The default quota is 1,000,000 log groups per region. Reference: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The execution role is missing the logs:CreateLogGroup and logs:CreateLogStream permissions required to initialize the CloudWatch Logs resources before writing log events.",
+          "explanation": "Correct. Lambda requires logs:CreateLogGroup, logs:CreateLogStream, and logs:PutLogEvents permissions to send logs to CloudWatch Logs. By default, Lambda automatically creates a log group named /aws/lambda/<function-name> when the function is first invoked. Without logs:CreateLogGroup and logs:CreateLogStream permissions, Lambda cannot create the necessary log group and log streams, so log events cannot be written even with logs:PutLogEvents permission. The AWSLambdaBasicExecutionRole managed policy includes all three required permissions. Reference: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Detection"
+    },
+    {
+      "id": "4044c521",
+      "number": 8,
+      "question": "A security team is investigating a potential credential compromise after Amazon GuardDuty detected unusual API activity from an IAM role. The team needs to determine whether the IAM role has been used in impossible travel scenarios or has connected from known malicious IP addresses. The company has Amazon Detective enabled. Which Detective feature should the security team use to automatically analyze the IAM role for these indicators of compromise?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use the Detective finding groups feature to search for all findings related to the IAM role and manually correlate the geographic locations of API calls to identify impossible travel.",
+          "explanation": "Incorrect. While finding groups correlate related findings, they do not automatically analyze for indicators of compromise such as impossible travel or flagged IP addresses. Detective Investigation is the specific feature designed to automatically analyze IAM entities for these IoCs and generate investigation reports. Reference: https://docs.aws.amazon.com/detective/latest/userguide/investigations-about.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Run a Detective Investigation on the IAM role to automatically analyze for indicators of compromise including impossible travel logins, associations with flagged IP addresses, and TTPs aligned to the MITRE ATT&CK framework.",
+          "explanation": "Correct. Detective Investigation uses machine learning models and threat intelligence to automatically analyze IAM users and IAM roles for indicators of compromise (IOC). It identifies impossible travel logins, associations with known bad IP addresses, and TTPs that map to the MITRE ATT&CK framework. The investigation generates a report highlighting risks and anomalous behavior that indicates potential compromise. Reference: https://docs.aws.amazon.com/detective/latest/userguide/investigations-about.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Export the CloudTrail logs related to the IAM role to Amazon Security Lake and use Amazon Athena to query for impossible travel patterns by comparing geolocation timestamps.",
+          "explanation": "Incorrect. This approach requires significant manual effort to write SQL queries and analyze results for impossible travel scenarios. Detective Investigation provides automated analysis that identifies impossible travel logins and other indicators of compromise without requiring custom query development. Reference: https://docs.aws.amazon.com/detective/latest/userguide/investigations-about.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Navigate to the IAM role profile page in Detective and manually review the Newly observed geolocations panel to identify login attempts from unusual geographic locations.",
+          "explanation": "Incorrect. While the IAM role profile page provides valuable information including geolocation data, this approach requires manual analysis to identify impossible travel scenarios or malicious IP addresses. Detective Investigation automates this analysis and provides a comprehensive report on indicators of compromise without requiring manual correlation. Reference: https://docs.aws.amazon.com/detective/latest/userguide/investigations-about.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Detection"
+    },
+    {
+      "id": "20b1adc3",
+      "number": 9,
+      "question": "A company stores sensitive financial documents in an Amazon S3 bucket encrypted with AWS KMS using a customer managed key (CMK). The company needs to serve these documents through Amazon CloudFront to global users while ensuring the S3 bucket remains private and the encryption at rest is maintained. The solution must allow CloudFront to decrypt and serve the content without exposing the bucket directly to the internet. Which solution meets these requirements?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure CloudFront with an origin access control (OAC) that signs requests to S3. Update the S3 bucket policy to allow the CloudFront service principal to access the bucket. Add a statement to the KMS key policy granting the CloudFront service principal the kms:Decrypt permission.",
+          "explanation": "Correct. Origin access control (OAC) supports S3 buckets encrypted with SSE-KMS, unlike the legacy origin access identity (OAI). When you configure OAC with the 'Sign requests' option, CloudFront signs requests using SigV4 before sending them to S3. The KMS key policy must grant the CloudFront service principal (cloudfront.amazonaws.com) permission to decrypt objects. This ensures the bucket remains private while CloudFront can access and serve the encrypted content. Reference: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Configure CloudFront with an origin access identity (OAI). Update the S3 bucket policy to allow the OAI to access the bucket. Add a statement to the KMS key policy granting the OAI the kms:Decrypt permission.",
+          "explanation": "Incorrect. Origin access identity (OAI) does not support S3 server-side encryption with AWS KMS (SSE-KMS). OAI only supports SSE-S3 encryption. For buckets encrypted with SSE-KMS, you must use origin access control (OAC) which was launched to address this limitation. Reference: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create a Lambda@Edge function at the origin request event that signs requests with SigV4 using AWS credentials. Update the S3 bucket policy to allow the Lambda execution role to access the bucket and decrypt objects using the KMS key.",
+          "explanation": "Incorrect. While Lambda@Edge can be used to sign requests for SSE-KMS encrypted S3 buckets, this approach adds unnecessary complexity and latency when OAC provides native support for this use case. The OAC solution is simpler, more cost-effective, and is the AWS recommended approach for accessing SSE-KMS encrypted S3 origins. Reference: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Configure CloudFront with an origin access control (OAC) with the 'Do not sign requests' option. Make the S3 bucket public and rely on the KMS key policy to restrict access to the CloudFront service principal.",
+          "explanation": "Incorrect. The 'Do not sign requests' option does not provide authentication between CloudFront and S3. Making the S3 bucket public defeats the purpose of keeping the bucket private and secure. SSE-KMS requires signed requests to decrypt objects, so this configuration would fail to serve the encrypted content. Reference: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Data Protection"
+    },
+    {
+      "id": "58d97e61",
+      "number": 10,
+      "question": "A developer is using role chaining to access resources in a production AWS account. The developer first assumes RoleA using their IAM user credentials, then uses RoleA's temporary credentials to assume RoleB in the production account. The developer attempts to set the DurationSeconds parameter to 7200 seconds (2 hours) when assuming RoleB, but the AssumeRole call fails. What is causing this failure?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The trust policy on RoleB must include a condition allowing sessions longer than one hour, and this condition is missing from the current trust policy configuration.",
+          "explanation": "Incorrect. Trust policies do not have conditions that control session duration limits for role chaining. The one-hour limit for role chaining is enforced by AWS STS regardless of the trust policy configuration. No trust policy modification can extend the session duration when using role chaining. Reference: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "RoleA does not have permission to request extended session durations when assuming other roles, requiring an additional sts:SetSessionDuration permission in RoleA's policy.",
+          "explanation": "Incorrect. There is no sts:SetSessionDuration permission in IAM. The failure occurs because role chaining has an inherent one-hour maximum session duration limit enforced by AWS STS. This cannot be overridden by adding permissions to the calling role's policy. Reference: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage-assume.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Role chaining limits the session duration to a maximum of one hour, and providing a DurationSeconds value greater than 3600 seconds when using role chaining causes the operation to fail.",
+          "explanation": "Correct. Role chaining limits your AWS CLI or AWS API role session to a maximum of one hour. When you use the AssumeRole API operation to assume a role with role chaining, you can specify the duration of your role session with the DurationSeconds parameter. However, if you assume a role using role chaining and provide a DurationSeconds parameter value greater than one hour (3600 seconds), the operation fails. This limitation applies regardless of the maximum session duration setting configured on the role. Reference: https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The maximum session duration setting on RoleB is configured to only one hour, which overrides the DurationSeconds parameter specified in the AssumeRole request.",
+          "explanation": "Incorrect. While the maximum session duration setting does limit how long a session can be requested, the specific cause of failure in role chaining scenarios is different. Role chaining has a hardcoded one-hour limit that cannot be increased by changing the role's maximum session duration setting. The operation fails specifically because role chaining enforces a one-hour maximum. Reference: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_manage-assume.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Identity and Access Management"
+    }
+  ]
+}

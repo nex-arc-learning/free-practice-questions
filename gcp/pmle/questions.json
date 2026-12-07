@@ -1,0 +1,359 @@
+{
+  "provider": "gcp",
+  "exam": "PMLE",
+  "title": "Professional ML Engineer",
+  "url": "https://nex-arc-learning.com/gcp/pmle",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "59d48cb9",
+      "number": 1,
+      "question": "Your team runs the nightly skew comparison for three BigQuery ML models as a SQL query and keeps the result rows in a table. During incident calls the on-call engineer wants the interactive distribution charts and the run-over-run history that the platform-trained models already show in the Google Cloud console, and the team has said it will not take on a reporting layer of its own to get them. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Store each night's result rows in a table, and build a Data Studio report over that table with one page for each model.",
+          "explanation": "A report built over the result rows is exactly the reporting layer the team declined to own, and it reproduces charts the overview says Agent Platform already provides for registered models. Reference: https://docs.cloud.google.com/bigquery/docs/model-monitoring-overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Register each of the three models with Agent Platform, and ask the skew function for the visualization links in its output.",
+          "explanation": "The BigQuery ML monitoring overview states that monitoring visualization can only be used with models registered with Agent Platform, and that an existing model can be registered with the ALTER MODEL statement. It lists interactive exploration of distributions and historical tracking of results as what those visualizations provide; the skew function returns the links through its visualization argument. References: https://docs.cloud.google.com/bigquery/docs/model-monitoring-overview and https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-validate-data-skew",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Copy the three models into the project that holds the platform-trained models, and rerun the nightly comparison there.",
+          "explanation": "The overview conditions monitoring visualization on registration with Agent Platform, not on which project stores the model, so an unregistered copy returns no visualization link wherever it is run. Reference: https://docs.cloud.google.com/bigquery/docs/model-monitoring-overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Deploy each model to an online inference endpoint, and create a Model Monitoring job on each endpoint so that the console shows its feature histograms.",
+          "explanation": "Model Monitoring v1 is configured on Agent Platform endpoints, and its histograms are built from the inference requests logged at that endpoint. These models are compared by a nightly query in BigQuery, so this adds serving resources that produce no inferences. References: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview and https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/using-model-monitoring",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Monitoring AI solutions"
+    },
+    {
+      "id": "753554a2",
+      "number": 2,
+      "question": "Your data science team is building a linear regression model using BigQuery ML to predict customer lifetime value. The model uses numerical features that need standardization and categorical features that should be crossed. You need to ensure the same preprocessing is automatically applied during prediction without additional code maintenance. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use ML.STANDARD_SCALER() and ML.FEATURE_CROSS() in a WITH clause before the CREATE MODEL statement, then create a Cloud Run function to apply identical preprocessing before each ML.PREDICT call.",
+          "explanation": "Incorrect. Using preprocessing functions in a WITH clause does not capture the statistics within the model. A Cloud Run function adds unnecessary complexity and maintenance overhead, and may introduce inconsistencies between training and serving preprocessing. Reference: https://docs.cloud.google.com/bigquery/docs/manual-preprocessing",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create a materialized view with preprocessed features using ML.STANDARD_SCALER() and ML.FEATURE_CROSS(), then train the model on the view and manually apply the same transformations before calling ML.PREDICT.",
+          "explanation": "Incorrect. While this approach works for training, it requires manual replication of preprocessing during prediction, which increases maintenance complexity and introduces risk of training-serving skew if transformations are not exactly replicated. Reference: https://docs.cloud.google.com/bigquery/docs/bigqueryml-transform",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Use the TRANSFORM clause in the CREATE MODEL statement with ML.STANDARD_SCALER() OVER() for numerical features and ML.FEATURE_CROSS() for categorical features, then use ML.PREDICT directly on raw data.",
+          "explanation": "Correct. The TRANSFORM clause ensures that preprocessing transformations defined during training are automatically applied during prediction. ML.STANDARD_SCALER is an analytic function that requires OVER() clause, and statistics computed during training are automatically reused during prediction. This approach prevents training-serving skew while minimizing maintenance. Reference: https://docs.cloud.google.com/bigquery/docs/bigqueryml-transform",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Use BigQuery SQL STDDEV and AVG functions to manually standardize features in a subquery, combine categorical features using CONCAT, and include these in the CREATE MODEL SELECT statement for training.",
+          "explanation": "Incorrect. Manual standardization in a subquery does not preserve the computed statistics for reuse during prediction. This approach requires recalculating statistics on new data or manually storing and applying the original statistics, increasing complexity and risk of errors. Reference: https://docs.cloud.google.com/bigquery/docs/manual-preprocessing",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Architecting low-code AI solutions"
+    },
+    {
+      "id": "c00ed925",
+      "number": 3,
+      "question": "You are developing a deep learning model in an Agent Platform Workbench instance for image classification. Your current instance uses an e2-standard-4 machine type without GPU, but training is taking too long. You need to add a GPU to accelerate training while keeping costs manageable. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Stop the instance, attach an NVIDIA T4 GPU to the existing e2-standard-4 machine type, and restart the instance.",
+          "explanation": "Incorrect because E2 machine types do not support GPU attachments. Only N1, A2, or G2 machine types can be used with GPUs. You would need to change the machine type to N1 to attach a GPU. Reference: https://docs.cloud.google.com/compute/docs/gpus",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Stop the instance, change the machine type to n1-standard-4 with an NVIDIA T4 GPU attached, and restart the instance.",
+          "explanation": "Correct because N1 machine types support GPU attachments in Agent Platform Workbench. The NVIDIA T4 is a cost-effective GPU for training workloads. You must stop the instance to modify hardware configuration, then restart after making changes. Reference: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/change-machine-type",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Configure the instance metadata to enable automatic GPU attachment on next boot by setting accelerator-type to NVIDIA_TESLA_T4.",
+          "explanation": "Incorrect because GPU configuration cannot be enabled through metadata alone. GPU attachment requires changing the machine type to a GPU-compatible type like N1 and explicitly configuring the accelerator through the Notebooks API or console. Reference: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/change-machine-type",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Change the machine type from e2-standard-4 to g2-standard-4 while the instance is running to take advantage of the built-in L4 GPU.",
+          "explanation": "Incorrect because you cannot change between G2 and non-G2 machine types on an existing instance. Additionally, machine type changes require the instance to be stopped first. Reference: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/change-machine-type",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Scaling prototypes into ML models"
+    },
+    {
+      "id": "51e5bf9d",
+      "number": 4,
+      "question": "You are designing an event-driven ML inference pipeline where images uploaded to Cloud Storage should be classified and the results stored in BigQuery. The classification model is 200 MB and classification takes approximately 2 seconds per image. The upload volume varies significantly, with bursts of up to 100 images per minute during peak times and periods of no uploads lasting hours. You want to build a scalable, cost-effective solution with minimal operational overhead. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Deploy a Cloud Run function with a Cloud Storage trigger that loads the model in global scope, configure 2GB memory, and set concurrency to handle multiple requests per instance.",
+          "explanation": "Correct because Cloud Run functions with Cloud Storage triggers provide automatic event-driven invocation without manual infrastructure management. Loading the model in global scope and using concurrency (available in 2nd gen) allows a single instance to handle multiple concurrent requests efficiently, reducing cold starts and costs. Reference: https://docs.cloud.google.com/run/docs/triggering/storage-triggers",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Create a Dataflow streaming pipeline that monitors the Cloud Storage bucket and processes images using a custom DoFn that loads the model and performs classification.",
+          "explanation": "Incorrect because Dataflow streaming pipelines have minimum costs for always-running workers, making them less cost-effective for workloads with long periods of no activity. Cloud Run functions scale to zero and only charge for actual invocations. Reference: https://docs.cloud.google.com/run/docs/triggering/storage-triggers",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Deploy a Cloud Run function triggered by Cloud Storage events that sends each image to a Gemini Enterprise Agent Platform endpoint for classification, storing results in BigQuery.",
+          "explanation": "Incorrect because this adds unnecessary complexity and cost by using both Cloud Run functions and Gemini Enterprise Agent Platform endpoints. For a 200 MB model, Cloud Run functions can handle the inference directly without the additional network latency and cost of calling a separate endpoint. Reference: https://docs.cloud.google.com/run/docs/triggering/storage-triggers",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Create a Pub/Sub topic that receives notifications from Cloud Storage, and deploy the classification model on a Compute Engine managed instance group that scales based on Pub/Sub queue depth.",
+          "explanation": "Incorrect because using a managed instance group adds significant operational overhead compared to Cloud Run functions. Managing VM scaling, health checks, and instance lifecycle requires more effort than serverless alternatives for this event-driven workload. Reference: https://docs.cloud.google.com/run/docs/triggering/storage-triggers",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Serving and scaling models"
+    },
+    {
+      "id": "e8e7f839",
+      "number": 5,
+      "question": "An engineer reports that JupyterLab on a GPU-backed Agent Platform Workbench instance returns errors and will not open. On the instance's Health tab, the Docker service and the Docker reverse proxy agent both report a failure while the Jupyter API reports healthy. The instance holds conda environments and notebooks that exist nowhere else, and the support case you opened asks for the instance's logs and its installed package inventory. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Connect to the instance over SSH, run its built-in diagnostic tool with the repair option, and send the archive to support.",
+          "explanation": "The health-monitoring page documents a built-in diagnostic tool that verifies the four core services, checks whether the boot and data disks are used beyond an 85% threshold, collects the /var/log logs and Docker status, and runs pip freeze and conda list, compressing everything into a .tar.gz file. The same page lists a repair option that tries to restore failed core services status, and the troubleshooting guide points at the same tool for collecting a diagnostic file. References: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/monitor-health and https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/troubleshooting-workbench",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Open the instance's Monitoring tab, read its custom JupyterLab metrics, and send those charts to the support case.",
+          "explanation": "Those metrics only exist if the instance was created with custom metric reporting enabled, and the page describes them as JupyterLab counters. They contain none of the service logs or package inventory the case asks for. Reference: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/monitor-health",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Upgrade the instance's environment so that a newer image reinstalls the failed core services, and start the instance afterwards.",
+          "explanation": "The upgrade page states that Workbench can only upgrade instances while they are running, that the upgrade replaces the boot disk, and that backward compatibility isn't guaranteed and you should copy your data first. It is a version change, not a diagnostic step. Reference: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/upgrade",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Restore the instance's data disk from its most recent snapshot, and open JupyterLab again once the replacement disk has been attached.",
+          "explanation": "The snapshot page states that restoring deletes the existing data disk, builds a new one from the snapshot and attaches it, which discards work that exists nowhere else. It also targets the data disk, while the Docker service and its reverse proxy agent run from the boot disk image. References: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/restore-snapshot and https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/upgrade",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Collaborating within and across teams to manage data and models"
+    },
+    {
+      "id": "df855e72",
+      "number": 6,
+      "question": "Your team trains on a 32-host TPU v6e slice that is recreated from the Google-managed Ubuntu TPU image at the start of every run. A startup script then installs several gigabytes of Python packages and one compiled data-loading library on each host, which adds roughly twelve minutes before the first training step. A transient package-index failure occasionally leaves a single host on a different package set than its peers. You want every host to reach the first step quickly and identically. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Build a custom TPU OS image that carries the packages and the compiled library, and configure the TPU agents and drivers inside it.",
+          "explanation": "The TPU OS images page lists pre-loading custom software and libraries to reduce VM startup time as a documented reason to use a custom OS image on Compute Engine, which removes both the per-run installation and its dependence on a package index. That page also sets out the shared responsibility model for custom images: installing and configuring the TPU agents and drivers, plus compatibility and performance testing, become your responsibility rather than Google's. Reference: https://docs.cloud.google.com/tpu/docs/tpu-os-images",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Keep the Google-managed image, and wrap the package installation in a retry loop inside the startup script so that a failed package index is retried on the host.",
+          "explanation": "Retrying narrows the window in which one host ends up on a different package set, but it keeps the installation inside every run, so the twelve minutes of startup work stay. The TPU OS images page instead points at a custom image for exactly this case, because pre-loading the software is what reduces VM startup time. Reference: https://docs.cloud.google.com/tpu/docs/tpu-os-images",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Enlarge the boot disk on each TPU VM so that the package installation completes without competing for space with the runtime.",
+          "explanation": "The storage options page describes the TPU VM boot disk as holding the operating system, TPU drivers, and libraries, and it presents resizing or adding disks as the answer to running out of space rather than to a slow start. Nothing on that page ties boot disk capacity to how long a startup-time package installation takes or to whether a package index responds. Reference: https://docs.cloud.google.com/tpu/docs/storage-options",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Provision the slice from the Google-managed image published for an earlier TPU generation, and pin the package versions on top of it.",
+          "explanation": "The Google-managed images are published per TPU version, with one Ubuntu image family listed for TPU7x and a different one for v6e, v5p, and v5e, and the image family and its image project are named when the TPU VM is created. An image family built for another generation is therefore not the image for this slice, and pinning versions on top of it leaves the installation and its twelve-minute cost in the startup path. References: https://docs.cloud.google.com/tpu/docs/tpu-os-images and https://docs.cloud.google.com/tpu/docs/create-instance-compute",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Scaling prototypes into ML models"
+    },
+    {
+      "id": "aae5e832",
+      "number": 7,
+      "question": "Your team serves an open-weights language model from vLLM replicas on a GPU node pool in a GKE Standard cluster. The Deployment came from a manifest that GKE Inference Quickstart generated, and each replica downloads roughly 120 GiB of weights from Hugging Face when its container starts. The GPU nodes were created with the default boot disk. Every replica downloads for several minutes and is then evicted, and the kubelet records that the node was low on ephemeral-storage. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set the manifest's model cache directory to a path in the node's RAM-backed shared memory, so that the weights are held in memory rather than in the node's ephemeral storage.",
+          "explanation": "GKE Inference Quickstart documents this exact eviction: the model is cached on the node's boot disk, which is a form of ephemeral storage, whenever the generated manifest does not point the cache at a directory in the node's RAM, and the kubelet then evicts the Pod to reclaim ephemeral storage. The documented remedy is to use RAM for model caching by setting the cache directory to the node's shared-memory path. Reference: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/machine-learning/inference/inference-quickstart",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Turn on the cluster's capacity buffer feature so that spare GPU nodes are provisioned ahead of demand, which gives an evicted replica a node that still has room for its download.",
+          "explanation": "Incorrect because capacity buffers proactively declare active or standby spare capacity to cut Pod startup latency, so every fresh node they provide carries the same default boot disk and reproduces the eviction; the feature is also a pre-GA offering rather than a supported fix. Reference: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/capacity-buffer",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Declare an ephemeral-storage request on the inference container, so that the scheduler only places a replica on a node that can hold the download.",
+          "explanation": "Incorrect because every node in this pool carries the default boot disk, which GKE documents as leaving well under the size of these weights once the reserved system overhead is taken out, so no node can satisfy such a request and the replicas simply stay unscheduled. Reference: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/machine-learning/inference/inference-quickstart",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Add a pod disruption budget that keeps a minimum number of replicas available, so that a replica is not removed while its download is still running.",
+          "explanation": "Incorrect because a disruption budget constrains the cluster autoscaler when it considers deleting a node, as GKE states in its scale-down rules, and it does not govern a kubelet that is reclaiming ephemeral storage on the node the replica is already running on. Reference: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Serving and scaling models"
+    },
+    {
+      "id": "f1106743",
+      "number": 8,
+      "question": "You are building a Dataflow pipeline to preprocess raw transaction data stored in Cloud Storage for machine learning model training. The pipeline needs to join the transaction data with a 500 MB lookup table containing product category mappings that will be used multiple times throughout the pipeline for different transformation steps. You want to minimize shuffle operations and optimize pipeline performance. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Store the product category mappings in Cloud Bigtable and make external service calls from each DoFn transform that requires the lookup data.",
+          "explanation": "Incorrect. While external lookups to Bigtable can be useful for very large or frequently changing data, for a 500 MB static lookup table that fits in memory, this approach adds unnecessary latency and complexity compared to using side inputs. Reference: https://docs.cloud.google.com/dataflow/docs/guides/pipeline-best-practices",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Use a side input to load the lookup table and reference it from multiple ParDo transforms throughout the pipeline for the join operations.",
+          "explanation": "Correct. Side inputs provide a flexible way to solve common data processing problems such as data enrichment and keyed lookups. For lookup data that fits in memory and is used multiple times in the pipeline, creating a single side input that can be reused by multiple ParDo transforms is recommended instead of using multiple CoGroupByKey transforms. Reference: https://docs.cloud.google.com/dataflow/docs/guides/pipeline-best-practices",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Use CoGroupByKey transforms at each point in the pipeline where the transaction data needs to be joined with the product category mappings.",
+          "explanation": "Incorrect. Using multiple CoGroupByKey transforms for the same join operation increases shuffle operations and pipeline complexity. CoGroupByKey is more appropriate when joining large datasets that exceed worker memory, not for reusable lookups under 1GB. Reference: https://docs.cloud.google.com/dataflow/docs/guides/pipeline-best-practices",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Create separate batch pipelines for each transformation step that requires the product category mappings, writing intermediate results to Cloud Storage between steps.",
+          "explanation": "Incorrect. Splitting a pipeline into multiple separate pipelines for the same transformation workflow adds significant overhead and complexity. This approach increases cost due to additional I/O operations and pipeline management overhead. Reference: https://docs.cloud.google.com/dataflow/docs/guides/pipeline-best-practices",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Collaborating within and across teams to manage data and models"
+    },
+    {
+      "id": "10130494",
+      "number": 9,
+      "question": "Your Agent Platform Pipelines training run finishes with a model upload task and an evaluation report task. A colleague already added the Google Cloud Pipeline Components email notification task as the pipeline's exit handler, and the on-call rota receives a message from it every time the run ends. Only the training task sits inside the exit handler's body, because the upload and report tasks were written months later and were appended after it. Last week the upload task failed, the message the rota received still reported the run as succeeded, and the gap was found the next morning. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Make the upload task and the report task depend on the notification task's output, so the notification is produced only after both of them have finished.",
+          "explanation": "The exit handler's task is the one that runs when the pipeline exits, so ordering ordinary pipeline tasks after it inverts that relationship. Pipeline tasks are sequenced by routing one task's outputs into the next task's inputs, and building a dependency on the exit task does not make the exit report cover them. Reference: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Give the upload task a retry count with a growing delay, so the failure is retried before the run finishes and the rota is told about it.",
+          "explanation": "Retry settings control how many further attempts a failed task gets and how long the pipeline waits between them. The status the notification carries comes from the tasks inside the exit handler's body, so an upload that fails on every attempt still ends with a message reporting success. Reference: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/configure-retries Reference: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/email-notifications",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create the pipeline job with the fail-fast failure policy, so the run stops scheduling tasks as soon as the upload task fails and the message goes out sooner.",
+          "explanation": "The failure policy governs whether the pipeline keeps scheduling new tasks after a failure, while what the notification reports on is the set of tasks wrapped in the exit handler's body. The message would therefore still be produced from the training task alone and would still read as succeeded. Reference: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/configure-failure-policy Reference: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/email-notifications",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Move the upload task and the report task inside the exit handler's body, so the message reports the status of every task the run performs.",
+          "explanation": "The documented meaning of putting tasks in the body of the exit handler is that the notification component reports the status of those tasks when the pipeline exits, and the page gives the failing case directly: if a task within the exit handler's contents fails, the notification reports the status as failed. Tasks outside that body are therefore outside what the message describes, so bringing them inside is what makes a failed upload reach the rota. Reference: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/email-notifications",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Automating and orchestrating ML pipelines"
+    },
+    {
+      "id": "186fc3f2",
+      "number": 10,
+      "question": "You are configuring a Cloud Build pipeline that will build ML training containers, push them to Artifact Registry, and trigger Agent Platform custom training jobs. Following the principle of least privilege, you need to configure the appropriate service account permissions. The Cloud Build service account currently has only the default permissions. Which additional IAM roles should you grant to the Cloud Build service account?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Grant Cloud Build Service Account role and AI Platform Admin role for comprehensive ML pipeline access.",
+          "explanation": "Incorrect because the Cloud Build Service Account role is for the Cloud Build service account itself and does not grant permissions to external services. AI Platform Admin is overly permissive and includes permissions beyond what is needed for submitting training jobs. Reference: https://docs.cloud.google.com/build/docs/iam-roles-permissions",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Grant Project Editor role to ensure the service account has all necessary permissions for building and training.",
+          "explanation": "Incorrect because the Project Editor role is overly permissive and violates the principle of least privilege. It grants broad access to many resources beyond what is needed for this specific pipeline, increasing security risk. Reference: https://docs.cloud.google.com/build/docs/cloud-build-service-account",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Grant Artifact Registry Writer role for pushing images and Agent Platform User role for submitting training jobs.",
+          "explanation": "Correct because the Artifact Registry Writer role provides the minimum permissions needed to push container images to Artifact Registry, and the Agent Platform User role includes permissions to create and manage Gemini Enterprise Agent Platform training jobs. This follows the principle of least privilege by granting only the permissions necessary for the specific tasks. Reference: https://docs.cloud.google.com/build/docs/securing-builds/configure-access-for-cloud-build-service-account and https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Grant Storage Admin role for container storage and Compute Engine Admin role for training compute resources.",
+          "explanation": "Incorrect because these roles do not provide the correct permissions for Artifact Registry or Gemini Enterprise Agent Platform operations. Artifact Registry uses its own IAM roles separate from Cloud Storage, and Gemini Enterprise Agent Platform training requires Gemini Enterprise Agent Platform-specific roles rather than Compute Engine Admin. Reference: https://docs.cloud.google.com/artifact-registry/docs/access-control",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Automating and orchestrating ML pipelines"
+    }
+  ]
+}

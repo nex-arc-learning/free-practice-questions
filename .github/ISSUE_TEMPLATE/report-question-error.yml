@@ -1,0 +1,40 @@
+name: Report an error in a question
+description: Help correct a free practice question
+labels: ["question-error"]
+body:
+  - type: input
+    id: exam
+    attributes:
+      label: "Exam code"
+      description: "Exam code, e.g. SAA-C03"
+    validations:
+      required: true
+  - type: input
+    id: question
+    attributes:
+      label: "Question ID"
+      description: "ID shown next to the question number, e.g. 1a2b3c4d"
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: "Problem type"
+      description: "Choose the best match"
+      options: ["Wrong answer marked correct","Explanation is wrong or unclear","Question is ambiguous","Outdated (service or exam changed)","Typo or formatting","Other"]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "Details"
+      description: "Describe what is wrong and what it should be"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: "Source"
+      description: "Link to official documentation"
+    validations:
+      required: false

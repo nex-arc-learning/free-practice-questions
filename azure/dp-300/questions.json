@@ -1,0 +1,359 @@
+{
+  "provider": "azure",
+  "exam": "DP-300",
+  "title": "Database Administrator Associate",
+  "url": "https://nex-arc-learning.com/azure/dp-300",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "bc71f3b7",
+      "number": 1,
+      "question": "You have an Azure SQL Database named db1. After a firewall change, a branch office's clients can't connect for two hours, yet db1's Availability metric shows 100 percent for every minute because other clients connect successfully. You need to confirm the branch failures and identify their cause. What should you use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "System Errors split by Error",
+          "explanation": "Failed Connections : System Errors is a separate database metric that counts failures caused by internal service errors; firewall blocks are user-correctable errors. References: https://learn.microsoft.com/en-us/azure/azure-sql/database/monitoring-metrics-alerts and https://learn.microsoft.com/en-us/azure/azure-monitor/reference/supported-metrics/microsoft-sql-servers-databases-metrics",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The Availability metric itself",
+          "explanation": "Availability reports 100 percent whenever at least one connection succeeds or all failures are user errors, so it can't show the branch office's blocked connections. Reference: https://learn.microsoft.com/en-us/azure/azure-sql/database/monitoring-metrics-alerts",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "User Errors split by Error",
+          "explanation": "Availability is 100 percent for a minute if at least one connection succeeds, so it hides the branch failures; Failed Connections : User Errors counts user-correctable failures such as firewall blocks and can be split by the Error dimension. Reference: https://learn.microsoft.com/en-us/azure/azure-sql/database/monitoring-metrics-alerts",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Successful Connections by client driver",
+          "explanation": "Successful Connections counts connections that were established, so it can't show the attempts the firewall blocked; firewall issues are a common cause of connection errors to investigate. References: https://learn.microsoft.com/en-us/azure/azure-sql/database/monitoring-metrics-alerts and https://learn.microsoft.com/en-us/azure/azure-sql/database/troubleshoot-common-errors-issues",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Monitor, configure, and optimize database resources"
+    },
+    {
+      "id": "109c462d",
+      "number": 2,
+      "question": "You have an Azure SQL logical server named SQL1. An App Service app named App1 uses virtual network integration with Subnet3 of VNet3, and Allow Azure services and resources to access this server is ON. You need to configure network access to meet the following requirements: - App1 must reach SQL1 at a private IP address. - SQL1 must accept no public endpoint connections. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Keep the setting; add a database-level IP rule",
+          "explanation": "Allow Azure services admits Azure resources from any customer's subscription through the public endpoint, and IP rules are public endpoint allowances too. Reference: https://learn.microsoft.com/en-us/azure/azure-sql/database/firewall-configure",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Add a private endpoint; deny public access",
+          "explanation": "A private endpoint gives SQL1 a private IP address that VNet-integrated services such as App Service web apps can use, and Deny public network access then allows only private endpoint connections, which also ends the Allow Azure services path. References: https://learn.microsoft.com/en-us/azure/azure-sql/database/private-endpoint-overview and https://learn.microsoft.com/en-us/azure/azure-sql/database/connectivity-settings",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Turn the setting off; add App1's outbound IP rules",
+          "explanation": "IP firewall rules admit connections through the public endpoint, which the requirements forbid. References: https://learn.microsoft.com/en-us/azure/azure-sql/database/firewall-configure and https://learn.microsoft.com/en-us/azure/azure-sql/database/connectivity-settings",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Add a Subnet3 VNet rule; turn the setting off",
+          "explanation": "A virtual network rule admits a service endpoint subnet at the public endpoint and doesn't give SQL1 a private IP address. References: https://learn.microsoft.com/en-us/azure/azure-sql/database/vnet-service-endpoint-rule-overview and https://learn.microsoft.com/en-us/azure/azure-sql/database/private-endpoint-overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Implement a secure environment"
+    },
+    {
+      "id": "88c1875f",
+      "number": 3,
+      "question": "You have a SQL Server on Azure Virtual Machines instance named SQLVM1. You disabled a schedule named Sched1, which is attached to a job named Job1. Job1 has no other schedules. The job history shows that Job1 ran yesterday. What is a possible cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A disabled schedule still runs its first job",
+          "explanation": "When a job schedule is not enabled, the schedule is not enabled for any job that uses it, including the first job attached to it. Reference: https://learn.microsoft.com/en-us/ssms/agent/create-and-attach-schedules-to-jobs",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Disabled schedules apply after an Agent restart",
+          "explanation": "When a schedule is not enabled, it is not enabled for any job that uses it, and no restart is required for that state. Reference: https://learn.microsoft.com/en-us/ssms/agent/create-and-attach-schedules-to-jobs",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "An alert response or a user started Job1",
+          "explanation": "When a schedule is not enabled, the job can still run in response to an alert or when a user runs the job manually. The run_requested_source column in sp_help_jobactivity identifies schedule, alert, startup or user requests. References: https://learn.microsoft.com/en-us/ssms/agent/create-and-attach-schedules-to-jobs and https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-help-jobactivity-transact-sql",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Schedules can be disabled only by using sp_update_job",
+          "explanation": "Schedules have their own @enabled setting in sp_update_schedule. When it is 0, no jobs run on that schedule. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/system-stored-procedures/sp-update-schedule-transact-sql",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Configure and manage automation of tasks"
+    },
+    {
+      "id": "49defb7f",
+      "number": 4,
+      "question": "You have an Azure SQL Database named db1. An app named App3 uses Microsoft.Data.SqlClient to query a column encrypted with Always Encrypted. App3User holds both VIEW ANY key definition permissions, and App3's identity can use the column master key in its key vault. Queries return binary ciphertext, and parameterized inserts fail. You need App3 to work with plaintext values. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Grant ALTER ANY COLUMN MASTER KEY to App3",
+          "explanation": "Key management permissions aren't needed to query encrypted columns; App3 already holds the permissions that querying requires. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Set Column Encryption Setting=Enabled",
+          "explanation": "Always Encrypted is transparent only when the driver is enabled for it: the Always Encrypted-enabled driver encrypts parameters before sending them and decrypts query results, which SqlClient does when the connection string sets Column Encryption Setting=Enabled. References: https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine and https://learn.microsoft.com/en-us/sql/connect/ado-net/sql/sqlclient-support-always-encrypted",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Add the App3 user to the db_datareader role",
+          "explanation": "App3 can already read the column, because it receives ciphertext; the missing piece is client-side decryption by the driver. Reference: https://learn.microsoft.com/en-us/sql/connect/ado-net/sql/sqlclient-support-always-encrypted",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Turn on TDE with a customer-managed key",
+          "explanation": "TDE encrypts data at rest on the server and doesn't decrypt Always Encrypted values for a client. Reference: https://learn.microsoft.com/en-us/azure/azure-sql/database/transparent-data-encryption-tde-overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Implement a secure environment"
+    },
+    {
+      "id": "7d6f6be3",
+      "number": 5,
+      "question": "You have a SQL Server 2022 database at compatibility level 160 with Query Store in READ_WRITE mode. Several short, frequently repeated queries run in parallel and spend more time coordinating threads than working. You need the engine to test lower parallelism for those queries and keep only verified improvements. What should you enable?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "DOP_FEEDBACK = ON",
+          "explanation": "DOP feedback identifies parallelism inefficiencies for repeating queries and lowers the DOP for the next execution, keeping only verified feedback. It isn't enabled by default in SQL Server 2022; you enable the DOP_FEEDBACK database scoped configuration, and Query Store must be in read write state. References: https://learn.microsoft.com/en-us/sql/relational-databases/performance/intelligent-query-processing-degree-parallelism-feedback and https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-scoped-configuration-transact-sql",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "CE_FEEDBACK = ON",
+          "explanation": "CE feedback adjusts cardinality estimation model assumptions when estimates are wrong. It doesn't adjust the degree of parallelism. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/performance/intelligent-query-processing-cardinality-estimation-feedback",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "PARAMETER_SNIFFING = OFF",
+          "explanation": "Turning off parameter sniffing makes the optimizer use average density. It doesn't test lower DOP values. Reference: https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-scoped-configuration-transact-sql",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "ROW_MODE_MEMORY_GRANT_FEEDBACK = ON",
+          "explanation": "Memory grant feedback learns memory grant sizes. It doesn't change the degree of parallelism. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/performance/intelligent-query-processing-memory-grant-feedback",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Monitor, configure, and optimize database resources"
+    },
+    {
+      "id": "2cd69e23",
+      "number": 6,
+      "question": "You are scripting the creation of an Azure SQL Managed Instance named SQLMI2 by using az sql mi create. The script passes --subnet MISubnet, which is the subnet's name rather than its resource ID, and the subnet is in the virtual network VNet1. Validation fails. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Run az sql mi update after creation.",
+          "explanation": "az sql mi update modifies an existing instance; the create command still needs a resolvable subnet before the instance can exist. Reference: https://learn.microsoft.com/en-us/cli/azure/sql/mi",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Add --vnet-name VNet1 to the command.",
+          "explanation": "--subnet accepts the name or ID of the subnet; if a subnet name is provided, --vnet-name must also be provided so the instance can be placed in that subnet. Reference: https://learn.microsoft.com/en-us/cli/azure/sql/mi",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Add --location to match the VNet.",
+          "explanation": "The location doesn't resolve a subnet name; a subnet given by name requires --vnet-name, or you can pass the subnet's resource ID. References: https://learn.microsoft.com/en-us/cli/azure/sql/mi and https://learn.microsoft.com/en-us/azure/templates/microsoft.sql/managedinstances",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Add --instance-pool-name with the VNet name.",
+          "explanation": "--instance-pool-name places the instance in an instance pool; it doesn't identify the virtual network that contains the subnet. References: https://learn.microsoft.com/en-us/cli/azure/sql/mi and https://learn.microsoft.com/en-us/powershell/module/az.sql/new-azsqlinstance",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Configure and manage automation of tasks"
+    },
+    {
+      "id": "4bce6869",
+      "number": 7,
+      "question": "You manage a vCore-based elastic pool with 20 vCores. To guarantee resources for each tenant, you plan to set the per-database minimum to 2 vCores. You need to determine how many databases the pool will be able to hold after the change. What determines the maximum number of databases?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Always 500 databases per pool",
+          "explanation": "A pool has a maximum number of databases, but a per-database minimum above 0 lowers the number that fits because each database reserves its minimum. References: https://learn.microsoft.com/en-us/azure/azure-sql/database/resource-limits-vcore-elastic-pools and https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Total pool vCores divided by the per-database min",
+          "explanation": "A per-database minimum above 0 reserves resources for every database, which limits how many databases can be added. With a 2-vCore minimum in a 20-vCore pool, you can't add more than 10 databases. References: https://learn.microsoft.com/en-us/azure/azure-sql/database/resource-limits-vcore-elastic-pools and https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview and https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-manage",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "The pool's storage divided by 1 GB",
+          "explanation": "Pool storage limits the total data size of member databases, but the reserved minimum vCores determine how many databases can be added in this case. Reference: https://learn.microsoft.com/en-us/azure/azure-sql/database/resource-limits-vcore-elastic-pools",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Pool vCores divided by the per-database max",
+          "explanation": "The maximum caps how much one database can use; databases can share the pool up to that cap. It's the reserved minimum that limits the database count. References: https://learn.microsoft.com/en-us/azure/azure-sql/database/resource-limits-vcore-elastic-pools and https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Plan and implement data platform resources"
+    },
+    {
+      "id": "abcbc5d6",
+      "number": 8,
+      "question": "You have a SQL Server database named db1 that uses the full recovery model and has an unbroken chain of log backups. msdb.dbo.suspect_pages lists over 900 damaged pages, all in one data file whose disk logs hardware errors. Other files are on healthy disks. You need to recover the damaged data onto healthy storage while restoring as little of db1 as you can. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Restore that file to a new disk",
+          "explanation": "Page restore targets isolated damaged pages. When many pages in one file are damaged, and especially when they point to a failing device, Microsoft recommends restoring the file, possibly to another location, and then repairing the device. A file restore restores only that file, not the whole database. References: https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/restore-pages-sql-server and https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/file-restores-full-recovery-model and https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/restore-a-database-to-a-new-location-sql-server",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Restore each damaged page in place",
+          "explanation": "Page restore is for isolated pages; with more than a few damaged pages in a file, restoring the whole file is generally more efficient. Restoring the pages in place also keeps the data on the failing disk. References: https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/restore-pages-sql-server and https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/file-restores-full-recovery-model",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Restore the entire database WITH MOVE",
+          "explanation": "Restoring the whole database to new locations would work but restores far more than the single damaged file. A file restore recovers only the damaged file and can relocate it. References: https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/file-restores-full-recovery-model and https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/restore-a-database-to-a-new-location-sql-server",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Run DBCC CHECKDB with REPAIR_REBUILD",
+          "explanation": "REPAIR_REBUILD performs only repairs that have no possibility of data loss, such as rebuilding indexes, and requires single-user mode. It doesn't restore damaged data pages from backup or move them off the failing disk. References: https://learn.microsoft.com/en-us/sql/t-sql/database-console-commands/dbcc-checkdb-transact-sql and https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/restore-pages-sql-server",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Plan and configure a high availability and disaster recovery (HA/DR) environment"
+    },
+    {
+      "id": "4f3ebf39",
+      "number": 9,
+      "question": "You have two databases named SalesDb and RefDb in Azure SQL Database. A report uses three-part names to join SalesDb tables to RefDb tables. Company policy requires the databases to remain in Azure SQL Database. You need the report to query RefDb from SalesDb. What should you use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Service Broker",
+          "explanation": "Service Broker is a messaging feature that Azure SQL Database doesn't support, and it doesn't provide cross-database queries. Reference: https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Elastic query",
+          "explanation": "Azure SQL Database doesn't support cross-database or three-part-name queries and refers you to elastic queries, which let a T-SQL query span multiple databases. References: https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison and https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-query-overview",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "One elastic pool",
+          "explanation": "Placing both databases in an elastic pool shares compute and storage resources but doesn't enable three-part-name queries between them. References: https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview and https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "A linked server",
+          "explanation": "Linked servers aren't supported in Azure SQL Database; the feature comparison points to elastic query instead. References: https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison and https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-query-overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Plan and implement data platform resources"
+    },
+    {
+      "id": "ef56bbcf",
+      "number": 10,
+      "question": "db14 runs in an availability group on SQL Server VMs. It uses the FULL recovery model, with log backups every 10 minutes. At 14:32, a developer ran an UPDATE without a WHERE clause on dbo.Rates, and the change has reached every secondary replica. Rate changes made earlier today up to 14:31 must be preserved, and users must keep using db14. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Restore db14 in place to 14:31",
+          "explanation": "Restoring over db14 makes the production database unavailable to users during the restore. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/restore-a-sql-server-database-to-a-point-in-time-full-recovery-model",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Restore a copy of db14 to 14:31 with STOPAT",
+          "explanation": "Under the full recovery model, you can restore a database to a point in time from its full and log backups. Restore them as a new database with STOPAT set to 14:31; the new database holds the pre-update rates while db14 stays in use. References: https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/restore-a-sql-server-database-to-a-point-in-time-full-recovery-model and https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Restore this morning's full backup alone",
+          "explanation": "A point-in-time restore applies log backups after the full backup; the full backup alone doesn't contain the rate changes made after it was taken. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/restore-a-sql-server-database-to-a-point-in-time-full-recovery-model",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Restore a copy to 14:33 by using STOPAT",
+          "explanation": "STOPAT restores the database to the state it was in as of the specified time, so a 14:33 target includes the 14:32 update. Reference: https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-arguments-transact-sql",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Plan and configure a high availability and disaster recovery (HA/DR) environment"
+    }
+  ]
+}

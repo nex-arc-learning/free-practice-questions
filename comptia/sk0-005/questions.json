@@ -1,0 +1,359 @@
+{
+  "provider": "comptia",
+  "exam": "SK0-005",
+  "title": "Server+",
+  "url": "https://nex-arc-learning.com/comptia/sk0-005",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "fe08ef01",
+      "number": 1,
+      "question": "An administrator manages on-premises servers for an e-commerce application. During seasonal sales events, the on-premises environment reaches full capacity. The administrator needs to temporarily extend compute resources to the cloud while keeping the primary database on premises. Which of the following BEST describes this cloud strategy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Resource pooling in a community cloud",
+          "explanation": "Resource pooling in a community cloud shares infrastructure among multiple organizations with common concerns. This does not address a single organization's need to temporarily extend its own on-premises capacity to an external cloud environment during seasonal traffic spikes. Reference: https://csrc.nist.gov/pubs/sp/800/145/final",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Cloud bursting in a hybrid cloud",
+          "explanation": "Cloud bursting is a hybrid cloud technique where an application runs on premises under normal conditions but extends into the public cloud during peak demand periods. NIST SP 800-145 identifies cloud bursting as a characteristic example of hybrid cloud load balancing between clouds. Reference: https://csrc.nist.gov/pubs/sp/800/145/final",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Load balancing in a private cloud",
+          "explanation": "Load balancing in a private cloud distributes traffic across servers within the organization's own exclusive infrastructure. This does not extend capacity beyond the on-premises environment and cannot provide additional compute resources from an external cloud during peak demand. Reference: https://csrc.nist.gov/pubs/sp/800/145/final",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Auto-scaling in a public cloud",
+          "explanation": "Auto-scaling in a public cloud provisions additional resources within the same public cloud environment. However, this approach requires the entire application including the database to reside in the public cloud rather than maintaining the database on the on-premises infrastructure. Reference: https://csrc.nist.gov/pubs/sp/800/145/final",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Server Administration"
+    },
+    {
+      "id": "390bc713",
+      "number": 2,
+      "question": "An organization stores 20TB of virtual desktop images for 200 employees. Data analysis shows approximately 80% of the content is identical across images, and projections estimate a 25% increase in images over the next year. Which of the following technologies would provide the GREATEST reduction in physical storage consumption?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enabling data deduplication on the volume hosting the virtual desktop images",
+          "explanation": "Data deduplication identifies and eliminates redundant data blocks across files, replacing duplicates with references to a single unique copy. With 80% identical data across virtual desktop images, deduplication can achieve savings exceeding 80%, dramatically reducing the physical storage footprint both now and as additional images are added. Reference: https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/understand",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Implementing SSD-to-HDD storage tiering policies across the virtual desktop image volumes",
+          "explanation": "Storage tiering moves data between high-performance SSD and lower-cost HDD media based on access frequency, optimizing performance and cost. While it can reduce expenses, tiering does not eliminate duplicate data blocks and therefore does not reduce the total physical storage consumed by the images. Reference: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn789160(v=ws.11)",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Deploying thin-provisioned LUNs for the volume hosting the virtual desktop image storage",
+          "explanation": "Thin provisioning allocates physical storage on demand rather than pre-allocating the full volume size, improving utilization of unwritten capacity. However, since the virtual desktop images contain actual data that consumes physical space, thin provisioning does not reduce the footprint of the identical data stored across the images. Reference: https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/thin-provisioning",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Configuring RAID 5 parity striping to optimize disk utilization efficiency for the virtual desktop image files",
+          "explanation": "RAID 5 provides fault tolerance through distributed parity and offers better capacity utilization than mirroring, but it does not detect or eliminate duplicate data across files. The parity overhead would actually increase total raw storage requirements beyond the data footprint. Reference: https://www.comptia.org/certifications/server",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Server Hardware Installation and Management"
+    },
+    {
+      "id": "be014116",
+      "number": 3,
+      "question": "A server administrator is writing a Python script that pings a list of 15 server hostnames and records whether each one responds. Which of the following scripting constructs should the administrator use to process each hostname in the list?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A for loop that iterates over the hostname list",
+          "explanation": "A for loop is the correct Python construct for sequentially processing each item in a collection such as a list. When applied to a list of server hostnames, the for loop executes the same block of code for each hostname, making it the standard approach for repetitive server administration tasks. Reference: https://docs.python.org/3/tutorial/controlflow.html and https://www.comptia.org/certifications/server",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "An if/else statement that evaluates each hostname individually",
+          "explanation": "An if/else statement is a conditional construct that evaluates whether a condition is true or false and branches execution accordingly. It does not provide iteration capability and would require manually writing a separate conditional branch for each of the 15 hostnames, which is impractical and inefficient. Reference: https://docs.python.org/3/tutorial/controlflow.html and https://www.comptia.org/certifications/server",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A function definition that accepts a single hostname as input",
+          "explanation": "A function definition creates a reusable block of code that performs a specific task but does not by itself iterate over a list. While defining a function for the ping operation is good practice, a for loop is still required to call that function for each hostname in the list. Reference: https://docs.python.org/3/tutorial/controlflow.html and https://www.comptia.org/certifications/server",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "A variable assignment that stores all hostnames in one string",
+          "explanation": "Storing all hostnames in a single concatenated string variable makes the data accessible but does not provide a mechanism to process each hostname individually. Additional string parsing would be needed to separate and process each hostname, which is unnecessarily complex compared to iterating over a list. Reference: https://docs.python.org/3/tutorial/introduction.html and https://www.comptia.org/certifications/server",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Server Administration"
+    },
+    {
+      "id": "c88c5f4d",
+      "number": 4,
+      "question": "A healthcare organization is configuring retention schedules in the backup software for a file server that stores HIPAA compliance documentation, including security policies and audit logs. Which of the following minimum retention periods should the administrator configure to meet HIPAA requirements?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ten years from the date of initial document archival",
+          "explanation": "While retaining records longer than the HIPAA minimum is not a regulatory violation, a ten-year period significantly exceeds the six-year requirement and increases storage costs without a corresponding compliance benefit. The question asks for the minimum period mandated by HIPAA, which is six years. Reference: https://www.hhs.gov/hipaa/for-professionals/security/index.html and https://www.comptia.org/certifications/server",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Six years from creation or last effective date",
+          "explanation": "HIPAA requires that compliance-related documentation, including policies, procedures, and action plans, be retained for a minimum of six years from the date of creation or the date when the document was last in effect, as specified in CFR 164.316(b)(2)(i). Configuring a six-year retention schedule in the backup software ensures the organization meets this regulatory minimum. Reference: https://www.hhs.gov/hipaa/for-professionals/security/index.html and https://www.comptia.org/certifications/server",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Three years from the date of original document creation",
+          "explanation": "A three-year retention period does not correspond to any standard HIPAA documentation retention requirement. Configuring a three-year schedule would cause the backup software to purge compliance documentation three years before the six-year HIPAA minimum expires, creating a significant compliance gap during potential audits. Reference: https://www.hhs.gov/hipaa/for-professionals/security/index.html and https://www.comptia.org/certifications/server",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "One year from completion of the last compliance audit",
+          "explanation": "A one-year retention period aligns with PCI-DSS audit log retention requirements, not HIPAA documentation requirements. Retaining HIPAA compliance documentation for only one year would result in premature deletion and leave the organization non-compliant during the remaining five years of the mandatory retention window. Reference: https://www.hhs.gov/hipaa/for-professionals/security/index.html and https://www.comptia.org/certifications/server",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Security and Disaster Recovery"
+    },
+    {
+      "id": "8585f10b",
+      "number": 5,
+      "question": "A server administrator is reviewing disaster recovery metrics after three separate server outages occurred in the past quarter. The total downtime across all three incidents was 12 hours. Which of the following metrics represents the average time it took to restore services per incident?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MTTR",
+          "explanation": "Mean Time To Repair (MTTR) measures the average time required to restore a system to full functionality after a failure occurs. It is calculated by dividing total downtime by the number of repairs. In this scenario, MTTR equals 12 hours divided by 3 incidents, resulting in a 4-hour average restoration time per incident. Reference: https://csrc.nist.gov/pubs/sp/800/34/r1/final",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "RPO",
+          "explanation": "Recovery Point Objective (RPO) defines the maximum acceptable amount of data loss measured in time and determines how frequently data should be backed up to minimize loss. RPO does not measure how long a restore takes; it measures acceptable data loss since the last backup. Reference: https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "MTBF",
+          "explanation": "Mean Time Between Failures (MTBF) measures the average operational time between repairable failures of a system, indicating hardware reliability rather than recovery speed. MTBF is calculated by dividing total operational uptime by the number of failures, not total downtime. Reference: https://www.comptia.org/en-us/certifications/server/",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "RTO",
+          "explanation": "Recovery Time Objective (RTO) is a target metric that defines the maximum allowable duration within which a service must be restored after a disruption. RTO represents an organizational goal, whereas the scenario asks for the measured average of actual recovery times across incidents.",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Troubleshooting"
+    },
+    {
+      "id": "69723ff1",
+      "number": 6,
+      "question": "A security administrator is selecting an MFA method for server administrators who connect to servers remotely. The security policy requires phishing-resistant authentication for all privileged access. Which of the following BEST meets this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Knowledge-based security questions as a secondary verification",
+          "explanation": "Security questions are a knowledge-based factor, the same type as passwords. Combining two knowledge factors does not constitute true multi-factor authentication and offers no phishing resistance for securing privileged server accounts. Reference: https://csrc.nist.gov/glossary/term/multi_factor_authentication and https://www.comptia.org/certifications/server",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "SMS-based one-time password sent to a registered mobile device",
+          "explanation": "SMS-based OTP is considered the weakest common MFA method because messages can be intercepted through SIM-swapping attacks or SS7 protocol vulnerabilities. It provides no phishing resistance and is not recommended for privileged access. Reference: https://pages.nist.gov/800-63-3/sp800-63b.html and https://www.comptia.org/certifications/server",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Smart card with PKI certificate-based authentication",
+          "explanation": "PKI-based smart card authentication is phishing-resistant because it uses a cryptographic challenge-response protocol bound to the legitimate server identity. The private key never leaves the physical smart card and cannot be intercepted or relayed by an attacker through a phishing site. Reference: https://pages.nist.gov/800-63-3/sp800-63b.html and https://www.comptia.org/certifications/server",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "TOTP application generating time-based one-time passwords",
+          "explanation": "While TOTP is a strong second factor, it is not phishing-resistant because a user can be deceived into entering a valid code on a fraudulent website. The attacker can then relay the code to the legitimate server in real time to gain access. Reference: https://pages.nist.gov/800-63-3/sp800-63b.html and https://www.comptia.org/certifications/server",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Security and Disaster Recovery"
+    },
+    {
+      "id": "b7187692",
+      "number": 7,
+      "question": "A security team investigating a data breach discovers that an external attacker accessed an internal file server over port 445. A review of the firewall ACL reveals a rule permitting all TCP traffic from any source to any destination on all ports. Which of the following BEST describes the root cause of the breach?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Port 445 traffic is exempted from stateful firewall inspection by default on most firewalls.",
+          "explanation": "Port 445 is not exempted from firewall inspection by default. Standard firewall ACL processing applies equally to all port numbers unless explicitly configured otherwise. The traffic was permitted because of the overly broad allow rule in the ACL, not due to any port-specific firewall exemption. Reference: https://csrc.nist.gov/pubs/sp/800/41/r1/final",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "An overly permissive firewall rule allowed unrestricted inbound access to the server.",
+          "explanation": "A firewall ACL rule that permits all TCP traffic from any source to any destination on all ports effectively bypasses all port-based security controls. This type of overly permissive rule removes the firewall's ability to block unauthorized traffic, directly enabling the attacker to reach the SMB service on port 445 of the file server. Reference: https://csrc.nist.gov/pubs/sp/800/41/r1/final",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "The attacker exploited a zero-day vulnerability in the SMB protocol implementation.",
+          "explanation": "While SMB vulnerabilities exist, the question specifies that the ACL review found a rule permitting all TCP traffic. The root cause is the misconfigured firewall rule that allowed the traffic through, not a protocol-level exploit, since even a fully patched server would be exposed by this ACL. Reference: https://csrc.nist.gov/pubs/sp/800/41/r1/final",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The server host-based firewall was disabled during a recently scheduled maintenance window.",
+          "explanation": "A disabled host-based firewall would reduce defense in depth, but the primary root cause identified in the investigation is the network firewall ACL allowing all traffic. The network firewall should have blocked the external traffic regardless of the host-based firewall status on the server. Reference: https://csrc.nist.gov/pubs/sp/800/123/final",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Troubleshooting"
+    },
+    {
+      "id": "33009c5e",
+      "number": 8,
+      "question": "A server administrator writes a Python script to validate backup files across multiple remote servers. The script must continue checking remaining servers if one server is unreachable. Which of the following Python constructs should the administrator implement inside the loop?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "An if/else statement to check the server hostname first",
+          "explanation": "An if/else statement evaluates known conditions but cannot handle unexpected runtime exceptions such as network timeouts or connection refusals that occur when a remote server becomes unreachable during the backup validation attempt. Reference: https://docs.python.org/3/tutorial/controlflow.html#if-statements",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "A global variable that increments a failure count for each server",
+          "explanation": "A global variable can record failure counts for later reporting purposes, but it does not provide the exception handling mechanism needed to prevent the script from crashing when a connection error is raised. Reference: https://docs.python.org/3/faq/programming.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A try/except block to handle connection errors",
+          "explanation": "A try/except block catches runtime exceptions such as connection timeouts or refused connections, allowing the script to log the error for the unreachable server and continue processing the next server in the loop instead of terminating the entire script. Reference: https://docs.python.org/3/tutorial/errors.html#handling-exceptions",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "A sys.exit() call to stop the script when a failure occurs",
+          "explanation": "Using sys.exit() would halt the entire script upon encountering the first unreachable server, which directly contradicts the requirement to continue processing the remaining servers in the validation list. Reference: https://docs.python.org/3/library/sys.html#sys.exit",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Server Administration"
+    },
+    {
+      "id": "92d5e77e",
+      "number": 9,
+      "question": "A server administrator deploys a file server with a NIC team on a switch port configured as a trunk with native VLAN 1 and allowed VLANs 1 and 100. Servers on VLAN 100 report they cannot access the file server. The administrator uses a protocol analyzer and confirms all frames from the file server are leaving the NIC untagged. Which of the following is MOST likely the cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The protocol analyzer is unable to display VLAN tags when capturing traffic on a teamed interface.",
+          "explanation": "Protocol analyzers are fully capable of capturing and displaying 802.1Q VLAN tags on teamed NIC interfaces. If VLAN tags were present in the outgoing frames, the analyzer would show them. The absence of tags in the capture confirms the server is genuinely sending untagged traffic rather than a capture limitation. Reference: https://www.comptia.org/certifications/server and https://www.wireshark.org",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The trunk port is automatically pruning VLAN 100 because no active devices are connected to it.",
+          "explanation": "VLAN pruning prevents unnecessary traffic from crossing trunk links when no ports on the remote switch belong to that VLAN. However, the protocol analyzer confirms the file server itself is not generating any VLAN 100 tagged frames, meaning the root cause is the server-side VLAN configuration rather than trunk pruning behavior. Reference: https://www.comptia.org/certifications/server",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The NIC team is not configured with a VLAN ID, so traffic defaults to the native VLAN.",
+          "explanation": "When a NIC team does not have a VLAN ID configured, it sends all traffic without 802.1Q tags. On a trunk port, untagged frames are automatically assigned to the native VLAN, which is VLAN 1 in this scenario. Devices on VLAN 100 cannot reach the file server because it is operating on a different broadcast domain. Configuring VLAN 100 on the NIC team will resolve the issue. Reference: https://www.comptia.org/certifications/server and https://standards.ieee.org/ieee/802.1Q/6844/",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The NIC team failover configuration has disabled VLAN tagging on the current standby adapter.",
+          "explanation": "NIC team failover settings determine which adapter handles traffic during a link failure but do not affect VLAN tagging behavior. VLAN configuration is applied to the team interface as a whole and persists regardless of which physical adapter is currently active or in standby, so failover would not strip VLAN tags.",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Troubleshooting"
+    },
+    {
+      "id": "8d5b6ea6",
+      "number": 10,
+      "question": "A server administrator is sizing a UPS for a new rack with a total measured load of 1,800 watts. The available UPS units have a power factor of 0.9. Which of the following is the MINIMUM UPS volt-ampere (VA) rating required to support the load?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2,000 VA",
+          "explanation": "To convert watts to volt-amperes, divide the total wattage by the power factor: 1,800W divided by 0.9 equals 2,000 VA. The UPS must be rated at a minimum of 2,000 VA to adequately support the 1,800-watt load at the given power factor. Reference: https://www.comptia.org/certifications/server and https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "1,800 VA",
+          "explanation": "A rating of 1,800 VA equals the wattage but does not account for the power factor. Because VA ratings are higher than watts when the power factor is below 1.0, a 1,800 VA UPS would only deliver approximately 1,620 usable watts. Reference: https://www.comptia.org/certifications/server",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "2,700 VA",
+          "explanation": "While a higher-rated UPS provides additional headroom for future growth, this value exceeds the calculated minimum by 35% and does not reflect the correct formula of watts divided by the power factor for minimum capacity sizing. Reference: https://www.comptia.org/certifications/server",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "1,620 VA",
+          "explanation": "This value results from incorrectly multiplying watts by the power factor (1,800 x 0.9 = 1,620), which reverses the correct calculation and would significantly undersize the UPS, risking overload and potential shutdown during operation. Reference: https://www.comptia.org/certifications/server",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Server Hardware Installation and Management"
+    }
+  ]
+}

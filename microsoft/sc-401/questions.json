@@ -1,0 +1,359 @@
+{
+  "provider": "microsoft",
+  "exam": "SC-401",
+  "title": "Information Security Administrator Associate",
+  "url": "https://nex-arc-learning.com/microsoft/sc-401",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "064f4312",
+      "number": 1,
+      "question": "You have a Microsoft 365 E5 subscription. You are creating a custom sensitive information type with a new keyword list. It must detect the mixed Japanese and English phrase 極秘report. Users type it with and without a space between 極秘 and report. You need to configure the keyword list. What should you add?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Both 極秘report and 極秘 report",
+          "explanation": "To detect patterns that combine Chinese or Japanese characters with English, define two variants of the keyword, one with and one without a space, because Purview adds a space between double-byte words. Reference: https://learn.microsoft.com/en-us/purview/sit-create-a-custom-sensitive-information-type",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "極秘report in the English-only keyword list",
+          "explanation": "Creating one list for keywords with Chinese or Japanese characters and another for English-only keywords is recommended, and you still define two variants of the keyword. Reference: https://learn.microsoft.com/en-us/purview/sit-create-a-custom-sensitive-information-type",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "極秘report with word match",
+          "explanation": "Purview adds a space between double-byte words, so you define two variants of the keyword, and Microsoft recommends a string match instead of a word match in a keyword list. Reference: https://learn.microsoft.com/en-us/purview/sit-create-a-custom-sensitive-information-type",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "極秘、report as one term",
+          "explanation": "Double-byte special characters shouldn't be used in the keyword, and Purview removes special characters such as punctuation. Reference: https://learn.microsoft.com/en-us/purview/sit-create-a-custom-sensitive-information-type",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Implement information protection"
+    },
+    {
+      "id": "687e9fc8",
+      "number": 2,
+      "question": "You have a Microsoft 365 E5 subscription. Admin1 is a member of the Information Protection Admins role group. Admin1 must manage label policies only for users in France. Your organization has a Microsoft Entra administrative unit named AU-France that contains the French users. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Add AU-France to Label1 encryption settings",
+          "explanation": "Encryption settings assign usage rights to content and do not restrict which users an administrator can manage. Reference: https://learn.microsoft.com/en-us/purview/encryption-sensitivity-labels",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create a label policy scoped to France",
+          "explanation": "Scoping one policy to French users does not stop Admin1 from managing other users; administrative units must be assigned to Admin1 in the role group. Reference: https://learn.microsoft.com/en-us/purview/get-started-with-sensitivity-labels",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Move Admin1 to the Information Protection Readers group",
+          "explanation": "Information Protection Readers has view-only access, so Admin1 could no longer manage label policies at all. Reference: https://learn.microsoft.com/en-us/defender-office-365/scc-permissions",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Assign AU-France to Admin1 in the role group",
+          "explanation": "Edit the role group, select the individual member, and use Assign admin units; Admin1 is then restricted to managing just the users in AU-France. References: https://learn.microsoft.com/en-us/purview/get-started-with-sensitivity-labels and https://learn.microsoft.com/en-us/purview/purview-admin-units",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Implement information protection"
+    },
+    {
+      "id": "ada901fc",
+      "number": 3,
+      "question": "Your organization uses Microsoft Purview Data Loss Prevention (DLP). One DLP policy for OneDrive accounts must cover members of the Legal distribution group plus two interns, Kai and Noor, who belong to no group. Legal membership changes weekly, and new members must be covered without policy edits. No other users may be in scope. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "List every Legal member and intern individually",
+          "explanation": "OneDrive scope accepts accounts, and a users-only list is the union of the listed users, but someone who joins Legal later isn't in scope until the policy is edited. References: https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp and https://learn.microsoft.com/en-us/purview/dlp-policy-reference",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Include Kai's and Noor's accounts, then Legal",
+          "explanation": "DLP determines the scope by evaluating the union of groups, then the union of users, and then their intersection, so the interns remain outside the scope whichever is listed first. Reference: https://learn.microsoft.com/en-us/purview/dlp-policy-reference",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Include Legal plus Kai's and Noor's accounts",
+          "explanation": "When users and groups are mixed, DLP scopes the policy only to the intersection of the listed groups' members and the listed users, and Kai and Noor aren't Legal members. Reference: https://learn.microsoft.com/en-us/purview/dlp-policy-reference",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Put both interns in one group; include only groups",
+          "explanation": "For a policy that covers groups plus a few individuals outside them, the documented practice is to put those individuals into a group of their own. When only groups are listed, DLP adds all members of all the groups, and include options limit the location to those instances. References: https://learn.microsoft.com/en-us/purview/dlp-policy-reference and https://learn.microsoft.com/en-us/purview/dlp-create-deploy-policy",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Implement data loss prevention and retention"
+    },
+    {
+      "id": "c46003a3",
+      "number": 4,
+      "question": "You have a Microsoft 365 E5 subscription that uses Endpoint DLP on Windows 11 devices. You need one device rule that uses the File extension is condition to detect customer numbers in .dwg, .stp, and .igs engineering files. How should you enter the extensions in the condition?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "One extension per rule",
+          "explanation": "The File extension is condition takes the extensions you need, separated by commas, in a single rule, so separate rules aren't needed. Reference: https://learn.microsoft.com/en-us/purview/dlp-policy-reference",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Separated by semicolons",
+          "explanation": "The documented format for the File extension is condition is a list of file extensions separated by commas. Reference: https://learn.microsoft.com/en-us/purview/dlp-policy-reference",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Separated by commas",
+          "explanation": "To use the File extension is condition, add the file extensions you need to monitor, separated by commas, to a rule in your policy. Reference: https://learn.microsoft.com/en-us/purview/dlp-policy-reference",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "As a single wildcard pattern",
+          "explanation": "The File extension is condition takes the specific file extensions you need to monitor, separated by commas, rather than a pattern. Reference: https://learn.microsoft.com/en-us/purview/dlp-policy-reference",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Implement data loss prevention and retention"
+    },
+    {
+      "id": "6c2ffae4",
+      "number": 5,
+      "question": "You have a Microsoft 365 E5 subscription. An auto-apply retention label policy uses the U.S. Social Security Number (SSN) sensitive info type for a site named Site1. Site1 requires check-out, and several documents have only minor versions that were never published. Those documents aren't labeled, but published documents are. What is the cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Built-in SITs aren't supported here",
+          "explanation": "Auto-applying retention labels supports specific types of sensitive information, including built-in types; only EDM-based types and document fingerprinting are excluded. References: https://learn.microsoft.com/en-us/purview/retention and https://learn.microsoft.com/en-us/purview/apply-retention-labels-automatically",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Check-out disables all auto-labeling",
+          "explanation": "The published documents in the same site are labeled; the documented exclusion is specifically for draft or never-published items. Reference: https://learn.microsoft.com/en-us/purview/apply-retention-labels-automatically",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Site1 has no retention policy",
+          "explanation": "Retention policies apply to containers such as sites, while retention labels apply to individual items such as documents, so a site retention policy doesn't decide which documents get labels. Reference: https://learn.microsoft.com/en-us/purview/create-retention-labels-data-lifecycle-management",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "They have never been published",
+          "explanation": "SharePoint items that are in draft or that have never been published aren't supported when retention labels are auto-applied based on sensitive information, queries, or trainable classifiers. Reference: https://learn.microsoft.com/en-us/purview/apply-retention-labels-automatically",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Implement data loss prevention and retention"
+    },
+    {
+      "id": "8b1057ee",
+      "number": 6,
+      "question": "Your organization uses Microsoft Purview Data Loss Prevention (DLP). Admin5 is a member of the Information Protection Admins and Organization Management role groups and holds no Microsoft Entra roles. Admin5 must keep managing DLP policies but must no longer view, create, or modify role groups. Other administrators' permissions must not change. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Remove Admin5 from Information Protection Admins",
+          "explanation": "Organization Management includes both the DLP Compliance Management and Role Management roles by default, so Admin5 would keep managing DLP policies and could still modify role groups. Reference: https://learn.microsoft.com/en-us/defender-office-365/scc-permissions",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Add Admin5 to the Information Protection Readers role group",
+          "explanation": "Adding a role group membership grants that group's roles but doesn't remove Admin5 from Organization Management, so Admin5 keeps the Role Management role that allows modifying role groups. References: https://learn.microsoft.com/en-us/purview/purview-permissions and https://learn.microsoft.com/en-us/defender-office-365/scc-permissions",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Remove Admin5 from the Organization Management role group",
+          "explanation": "The Role Management role, which allows users to view, create, and modify role groups, is assigned to Organization Management and isn't a default role of Information Protection Admins. Information Protection Admins remains a role group that can create and deploy DLP policies. References: https://learn.microsoft.com/en-us/defender-office-365/scc-permissions and https://learn.microsoft.com/en-us/purview/dlp-create-deploy-policy",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Remove Role Management from Organization Management",
+          "explanation": "A role group is the set of roles that its members receive, so removing Role Management from Organization Management would also take that role away from the group's other members. Reference: https://learn.microsoft.com/en-us/purview/purview-permissions",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Implement data loss prevention and retention"
+    },
+    {
+      "id": "18825273",
+      "number": 7,
+      "question": "You have a Microsoft 365 E5 subscription. User1 applies the Confidential label, which encrypts content, to an email and attaches an unencrypted Excel workbook named Q3.xlsx. The email goes to a colleague in your tenant. At the moment the email is sent, what does Q3.xlsx receive?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Neither label nor encryption",
+          "explanation": "Unencrypted Office documents attached to an encrypted email automatically inherit the same encryption settings, and that inheritance can't be turned off with a setting. Reference: https://learn.microsoft.com/en-us/purview/encryption-sensitivity-labels",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The encryption, but not the label",
+          "explanation": "Unencrypted Office attachments inherit the email's encryption, but the email's sensitivity label isn't inherited; a label could later be applied by encryption-based label matching when a user in the tenant opens it. References: https://learn.microsoft.com/en-us/purview/encryption-sensitivity-labels and https://learn.microsoft.com/en-us/purview/sensitivity-labels-office-apps",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "The label and its encryption",
+          "explanation": "The attachment inherits the encryption settings, but any sensitivity label from the email isn't inherited by the attachment. Reference: https://learn.microsoft.com/en-us/purview/encryption-sensitivity-labels",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The label only, without the encryption",
+          "explanation": "Label inheritance doesn't happen at send time; the encryption is what attachments inherit. References: https://learn.microsoft.com/en-us/purview/encryption-sensitivity-labels and https://learn.microsoft.com/en-us/purview/rights-management-usage-rights",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Implement information protection"
+    },
+    {
+      "id": "be0abdfd",
+      "number": 8,
+      "question": "You have a Microsoft 365 E5 subscription. Several DLP alerts concern email messages that were later deleted. You need to identify which situation prevents you from downloading the email from within the DLP alert in the DLP Alerts dashboard. Which situation should you identify?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "An internal email deleted only by the sender",
+          "explanation": "For internal-to-internal email, download is unavailable only when both sender and recipient delete it; eDiscovery remains the evidence route when needed. References: https://learn.microsoft.com/en-us/purview/dlp-alerts-dashboard-get-started and https://learn.microsoft.com/en-us/purview/edisc",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "An internal-to-external email deleted by the recipient",
+          "explanation": "For internal-to-external email, the documented blocking case is deletion by the sender; deletion by the external recipient isn't a listed scenario that prevents download. DLP protects email shared outside the organization. References: https://learn.microsoft.com/en-us/purview/dlp-alerts-dashboard-get-started and https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "An external sender's email deleted by the internal recipient",
+          "explanation": "Emails can't be downloaded from a DLP alert when an external-to-internal message is deleted by the recipient, an internal-to-external message is deleted by the sender, or an internal message is deleted by both parties. Reference: https://learn.microsoft.com/en-us/purview/dlp-alerts-dashboard-get-started",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "An internal email deleted only by its internal recipient",
+          "explanation": "For internal-to-internal email, download is blocked only when both parties delete the message; one deletion leaves it downloadable. Reference: https://learn.microsoft.com/en-us/purview/dlp-alerts-dashboard-get-started",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Manage risks, alerts, and activities"
+    },
+    {
+      "id": "23fd2684",
+      "number": 9,
+      "question": "You have a Microsoft 365 E5 subscription. Last quarter, the Insider Risk Management alert volume was set to Fewer alerts. Investigators now report that no low-severity alerts appear in any policy. They want a balanced amount of medium and low alerts again, without the extra false positives of the highest setting. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Raise the File activity detection count.",
+          "explanation": "File activity detection sets the number of daily events required to boost the score for unusual downloads. It doesn't restore low-severity alerts. Reference: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-intelligent-detections",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Choose the highest alert volume.",
+          "explanation": "More alerts shows all medium and high alerts and most low alerts, which might result in more false positives. Reference: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-intelligent-detections#configure-alert-volume-levels",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Lower each policy's indicator thresholds.",
+          "explanation": "Indicator thresholds tune when individual policies score activity. Fewer alerts still excludes low-severity alerts for all policies. References: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-policy-indicators and https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-intelligent-detections#configure-alert-volume-levels",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Change the alert volume to Default volume.",
+          "explanation": "Default volume shows all high-severity alerts and a balanced amount of medium-severity and low-severity alerts. Fewer alerts shows no low-severity alerts, and More alerts might produce more false positives. Reference: https://learn.microsoft.com/en-us/purview/insider-risk-management-settings-intelligent-detections#configure-alert-volume-levels",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Manage risks, alerts, and activities"
+    },
+    {
+      "id": "b8b9f3bf",
+      "number": 10,
+      "question": "You have a Microsoft 365 E5 subscription. User4 is a contributor on Case1 and can manage that case. User4 now needs to confirm or dismiss insider risk alerts during triage but must not view forensic captures or Content explorer files. The solution must follow the principle of least privilege. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Assign User4 Role Management.",
+          "explanation": "The Role Management role lets a user view and manage role groups, which is what adding contributors requires. It does not grant alert triage. Reference: https://learn.microsoft.com/en-us/purview/purview-permissions",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Re-add User4 as a contributor.",
+          "explanation": "Contributors have all case management control except confirming or dismissing alerts and editing contributors. Re-adding User4 changes nothing. Reference: https://learn.microsoft.com/en-us/purview/insider-risk-management-cases",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Add User4 to the Analysts role group.",
+          "explanation": "Insider Risk Management Analysts can investigate alerts and cases. They cannot view forensic captures or the case Content explorer. Reference: https://learn.microsoft.com/en-us/purview/insider-risk-management-permissions",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Add User4 to the Investigators role group.",
+          "explanation": "Investigators can triage alerts, but they can also view forensic captures and Content explorer, which breaks the requirement. Reference: https://learn.microsoft.com/en-us/purview/insider-risk-management-permissions",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Manage risks, alerts, and activities"
+    }
+  ]
+}

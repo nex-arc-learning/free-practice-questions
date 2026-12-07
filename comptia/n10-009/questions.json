@@ -1,0 +1,359 @@
+{
+  "provider": "comptia",
+  "exam": "N10-009",
+  "title": "Network+",
+  "url": "https://nex-arc-learning.com/comptia/n10-009",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "7bd72a64",
+      "number": 1,
+      "question": "A company needs to establish a permanent encrypted connection between its headquarters and a remote branch office so that both networks can securely communicate over the internet. Which of the following VPN types should be implemented?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SSL/TLS portal VPN with web-based access",
+          "explanation": "An SSL portal VPN provides browser-based access to specific applications and resources for individual users. It does not create a network-to-network tunnel for permanent, full connectivity between two office sites. Reference: https://www.comptia.org/certifications/network and https://csrc.nist.gov/pubs/sp/800/113/final",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Client-to-site VPN with full tunneling",
+          "explanation": "A client-to-site VPN connects individual remote users to a corporate network, not entire networks to each other. It is designed for mobile or remote workers, not for establishing permanent connectivity between two office locations. Reference: https://www.comptia.org/certifications/network and https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "IPSec VPN configured in transport mode",
+          "explanation": "IPSec transport mode encrypts only the payload while leaving the original IP header intact, and is used for direct host-to-host communication. It does not encapsulate traffic for gateway-to-gateway network connectivity between offices. Reference: https://www.comptia.org/certifications/network and https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Site-to-site VPN",
+          "explanation": "A site-to-site VPN creates a permanent encrypted tunnel between two network gateways, such as at headquarters and a branch office, allowing entire networks to communicate securely over the public internet. This is the standard approach for connecting fixed office locations. Reference: https://www.comptia.org/certifications/network and https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Network Operations"
+    },
+    {
+      "id": "e98d366c",
+      "number": 2,
+      "question": "Which of the following describes the initial behavior of PIM Dense Mode when a new multicast source begins transmitting?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It delivers packets to the topologically nearest receiver node using standard unicast routing metrics",
+          "explanation": "Delivering packets to only the nearest node describes anycast behavior, not multicast; PIM Dense Mode delivers multicast traffic to all areas of the network, not just the closest receiver. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "It registers the source with a Rendezvous Point that builds a shared tree for group receivers",
+          "explanation": "This describes PIM Sparse Mode, where a Rendezvous Point serves as the root of a shared distribution tree and sources send Register messages to the RP, which then forwards data to receivers. Reference: https://www.rfc-editor.org/rfc/rfc7761",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "It sends IGMP queries to discover all receivers in the network before forwarding any multicast data",
+          "explanation": "IGMP queries are sent periodically by routers to maintain group membership state, but PIM Dense Mode does not wait for query responses before forwarding; it floods data immediately and prunes afterward. Reference: https://www.rfc-editor.org/rfc/rfc3973",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "It floods multicast datagrams to all network areas and prunes branches with no group members",
+          "explanation": "PIM Dense Mode assumes all downstream systems want multicast data, so it initially floods traffic everywhere and then uses prune messages to remove forwarding branches where no receivers exist, in a flood-and-prune cycle. Reference: https://www.rfc-editor.org/rfc/rfc3973 and https://www.comptia.org/certifications/network",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Networking Concepts"
+    },
+    {
+      "id": "68fe8857",
+      "number": 3,
+      "question": "A technician is reviewing the translation table on a border router configured for PAT. Which of the following combinations of information would the technician find in each table entry?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Private IP address, subnet mask, public IP address, and gateway",
+          "explanation": "Subnet masks and default gateways define network boundaries and routing, not session-level translations. The PAT translation table stores IP address and port mappings to differentiate individual sessions, not interface configuration parameters. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Private IP address, source port, public IP address, and translated port",
+          "explanation": "A PAT translation table records the private IP and source port mapped to the public IP and translated port for each session. This four-tuple mapping allows the router to translate outbound packets and route return traffic to the correct originating internal host. Reference: https://www.comptia.org/certifications/network and https://datatracker.ietf.org/doc/html/rfc3022",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Private IP address, MAC address, public IP address, and VLAN ID",
+          "explanation": "PAT translation tables do not store MAC addresses or VLAN IDs, as these are Layer 2 identifiers. PAT operates at Layers 3 and 4, mapping private IP addresses and port numbers to public IP addresses and translated port numbers. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Private IP address, TTL value, public IP address, and hop count",
+          "explanation": "TTL and hop count are IP header fields used to prevent routing loops and are modified during packet forwarding. They are not stored in the PAT translation table, which specifically tracks IP address and port number pairings for session translation. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Network Implementation"
+    },
+    {
+      "id": "c9bd8a80",
+      "number": 4,
+      "question": "A network engineer submits a request to modify firewall ACLs on a production network. According to change management best practices, which of the following should be performed before the modification is approved?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A penetration test of the firewall management interface",
+          "explanation": "A penetration test actively probes for exploitable vulnerabilities and is part of security assessment, not a standard prerequisite in the change management approval process for routine configuration modifications. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "A wireless site survey of the affected building",
+          "explanation": "A wireless site survey measures RF signal strength and coverage for wireless deployments. It is unrelated to evaluating the risk or impact of a firewall ACL modification on production network traffic flows. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A port utilization report from all connected network switches",
+          "explanation": "A port utilization report shows how many switch ports are in use and is relevant to capacity planning. It does not assess the risk or potential service disruption caused by modifying firewall ACL rules. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "A risk assessment to evaluate service impact",
+          "explanation": "Change management requires a risk assessment before approving modifications to production systems. This step determines how the proposed change could affect network services, users, and business operations, ensuring stakeholders understand and accept the risk before proceeding. Reference: https://www.comptia.org/certifications/network",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Network Operations"
+    },
+    {
+      "id": "088b7bfe",
+      "number": 5,
+      "question": "Which of the following security appliances is deployed directly in the network traffic path and can automatically drop packets that match known attack signatures?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Load balancer",
+          "explanation": "A load balancer distributes client requests across multiple backend servers to optimize resource utilization and availability; it does not inspect traffic for attack signatures or drop malicious packets. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "IDS",
+          "explanation": "An Intrusion Detection System typically operates in passive mode by monitoring a copy of traffic and generating alerts for security administrators; it does not sit inline to automatically drop packets. Reference: https://csrc.nist.gov/publications/detail/sp/800-94/final",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "IPS",
+          "explanation": "An Intrusion Prevention System is deployed inline with network traffic and actively inspects packets in real time, automatically dropping or blocking those that match known attack signatures without requiring manual intervention. Reference: https://csrc.nist.gov/publications/detail/sp/800-94/final",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Proxy server",
+          "explanation": "A proxy server acts as an intermediary for client requests to external resources and may cache or filter content, but it does not perform signature-based detection to automatically drop attack packets. Reference: https://csrc.nist.gov/pubs/sp/800/41/r1/final",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Networking Concepts"
+    },
+    {
+      "id": "de73ac76",
+      "number": 6,
+      "question": "A network administrator wants a core switch to automatically send an alert to the management station whenever an interface error counter exceeds a predefined threshold. Which of the following should the administrator configure on the switch?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SNMP trap",
+          "explanation": "An SNMP trap is an unsolicited notification sent from the SNMP agent on the switch to the management station over UDP port 162 when a predefined condition, such as an error threshold being exceeded, is met. Reference: https://www.comptia.org/certifications/network and https://www.rfc-editor.org/rfc/rfc3411",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Syslog facility",
+          "explanation": "A syslog facility is a classification field that categorizes log messages by source type such as kernel or daemon; it is not a mechanism for configuring threshold-based interface counter alerting. Reference: https://www.comptia.org/certifications/network and https://www.rfc-editor.org/rfc/rfc5424",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "SNMP community string",
+          "explanation": "An SNMP community string is an authentication credential used to control read or write access during SNMP communication; it does not define monitoring thresholds or trigger automatic notifications. Reference: https://www.comptia.org/certifications/network and https://www.cisa.gov/news-events/alerts/2017/06/05/reducing-risk-snmp-abuse",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "NetFlow export",
+          "explanation": "NetFlow export sends traffic flow records containing source, destination, and byte count data to a collector for bandwidth analysis, but it does not generate alerts based on interface error counter thresholds. Reference: https://www.comptia.org/certifications/network and https://www.rfc-editor.org/rfc/rfc3954",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Network Troubleshooting"
+    },
+    {
+      "id": "4081be55",
+      "number": 7,
+      "question": "A network administrator is creating separate SSIDs for corporate users and visitors. The corporate SSID requires authentication against Active Directory. The visitor SSID requires only usage policy acceptance. Which of the following combinations meets these requirements?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "802.1X/RADIUS for corporate and a captive portal for visitors",
+          "explanation": "802.1X with RADIUS authenticates corporate users individually against Active Directory, while a captive portal allows visitors to accept a usage policy through a web page without requiring enterprise credentials or complex configuration. Reference: https://www.comptia.org/certifications/network",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Open authentication for corporate and a pre-shared key for visitors",
+          "explanation": "Open authentication provides no security or user validation against Active Directory for corporate users. A pre-shared key for visitors does not present a mechanism for usage policy acceptance. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "MAC address filtering for corporate and EAP-TLS certificates for visitors",
+          "explanation": "MAC filtering does not authenticate users against Active Directory and can be bypassed through MAC spoofing. EAP-TLS for visitors requires installing certificates on each guest device, which is impractical. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "PSK authentication for corporate and 802.1X with RADIUS for visitors",
+          "explanation": "PSK does not authenticate individual users against Active Directory, failing the corporate requirement. Deploying 802.1X for visitors adds unnecessary infrastructure complexity when only policy acceptance is needed. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Network Implementation"
+    },
+    {
+      "id": "39ab571f",
+      "number": 8,
+      "question": "A network architect is designing a system to replicate EU personal data to a data center in a non-EU country. The European Commission has issued an adequacy decision for the destination country. Which of the following describes the impact on this data transfer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Data transfers must be routed through a GDPR-certified proxy server",
+          "explanation": "GDPR does not require data transfers to pass through any specific proxy or intermediary server; an adequacy decision itself provides the legal basis for the transfer without additional technical routing requirements. Reference: https://www.comptia.org/certifications/network and https://gdpr.eu/article-45-transfers-on-the-basis-of-an-adequacy-decision/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Data must be fully anonymized before leaving the EU network perimeter",
+          "explanation": "An adequacy decision means the destination country has sufficient protections; GDPR does not require anonymization of personal data before transfer to a country already covered by an adequacy decision. Reference: https://www.comptia.org/certifications/network and https://gdpr.eu/article-45-transfers-on-the-basis-of-an-adequacy-decision/",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Data can be transferred without additional safeguards",
+          "explanation": "An adequacy decision by the European Commission under GDPR Article 45 confirms that the destination country provides adequate data protection, allowing personal data to transfer freely without requiring additional mechanisms. Reference: https://www.comptia.org/certifications/network and https://gdpr.eu/article-45-transfers-on-the-basis-of-an-adequacy-decision/",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Data must only use encryption algorithms specifically approved by the EU Commission",
+          "explanation": "GDPR does not mandate the use of EU Commission-approved encryption algorithms for transfers to adequate countries; the adequacy decision itself provides the sufficient legal framework for the transfer. Reference: https://www.comptia.org/certifications/network and https://gdpr.eu/article-45-transfers-on-the-basis-of-an-adequacy-decision/",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Network Security"
+    },
+    {
+      "id": "d58e0297",
+      "number": 9,
+      "question": "A network technician has enabled DHCP snooping on a managed switch to build a binding database. Which of the following features should be enabled next to validate ARP packets and prevent ARP spoofing?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IP Source Guard",
+          "explanation": "IP Source Guard uses the DHCP snooping database to filter traffic based on source IP and MAC addresses in data packets. While it prevents IP address spoofing, it does not specifically inspect or validate ARP packets against the binding database. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Dynamic ARP inspection",
+          "explanation": "Dynamic ARP inspection (DAI) validates ARP packets by comparing sender MAC and IP addresses against entries in the DHCP snooping binding database. When an ARP packet does not match a valid binding, the switch drops it, preventing ARP cache poisoning. Reference: https://www.comptia.org/certifications/network",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "802.1X port-based authentication",
+          "explanation": "802.1X provides network access control by authenticating devices before granting port access to the network. While it restricts unauthorized devices from connecting, it does not inspect individual ARP packets or validate them against a snooping database. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Spanning tree BPDU guard",
+          "explanation": "BPDU guard disables switch ports that receive unexpected bridge protocol data units to protect the STP topology from rogue switches. It has no function related to ARP packet validation or preventing ARP spoofing on the network. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Network Security"
+    },
+    {
+      "id": "c9dea2a2",
+      "number": 10,
+      "question": "A network administrator reviews NetFlow data from a core router and discovers that 80% of the WAN bandwidth is consumed by flows with a destination port of 443 during peak hours. Which of the following conclusions is BEST supported by this data?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A DNS amplification attack is flooding the WAN link with large responses",
+          "explanation": "DNS traffic uses port 53, not port 443. NetFlow data clearly identifies the destination port as 443, which rules out a DNS amplification attack as the cause of the observed bandwidth consumption. Reference: https://www.comptia.org/certifications/network and https://datatracker.ietf.org/doc/html/rfc3954",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Spanning tree reconvergence is causing periodic broadcast storms",
+          "explanation": "Spanning tree reconvergence would manifest as Layer 2 broadcast traffic across multiple switch interfaces, not as consistent unidirectional flows to a specific destination port. NetFlow data showing sustained flows to port 443 does not indicate STP issues. Reference: https://www.comptia.org/certifications/network",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "HTTPS traffic is the primary contributor to WAN bandwidth saturation",
+          "explanation": "NetFlow records include source and destination IP addresses, port numbers, protocol type, and byte counts for each flow. Destination port 443 is the well-known port for HTTPS traffic. When 80% of bandwidth maps to this port, it clearly identifies HTTPS as the dominant bandwidth consumer on the WAN link. Reference: https://www.comptia.org/certifications/network and https://datatracker.ietf.org/doc/html/rfc3954",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "A misconfigured SNMP agent is generating excessive management traffic",
+          "explanation": "SNMP uses UDP ports 161 for queries and 162 for traps. The NetFlow data shows traffic to port 443, which has no association with SNMP management traffic and would not indicate an SNMP misconfiguration. Reference: https://www.comptia.org/certifications/network and https://datatracker.ietf.org/doc/html/rfc1157",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Network Troubleshooting"
+    }
+  ]
+}

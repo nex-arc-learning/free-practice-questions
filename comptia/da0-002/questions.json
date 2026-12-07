@@ -1,0 +1,359 @@
+{
+  "provider": "comptia",
+  "exam": "DA0-002",
+  "title": "Data+",
+  "url": "https://nex-arc-learning.com/comptia/da0-002",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "d852728a",
+      "number": 1,
+      "question": "Which of the following BEST explains why ABAC is considered more effective than RBAC at enforcing the principle of least privilege for data access?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ABAC creates a unique role for each user that is automatically tailored to their specific access needs.",
+          "explanation": "ABAC does not create individual roles for each user. Instead, it uses policies that evaluate attributes and conditions to determine access dynamically. Creating unique roles per user would be characteristic of an RBAC role explosion problem, not an ABAC advantage. Reference: https://csrc.nist.gov/projects/attribute-based-access-control",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "ABAC uses hierarchical role inheritance to automatically reduce permissions as users change departments.",
+          "explanation": "Hierarchical role inheritance is a feature of RBAC, not ABAC. In RBAC, higher-level roles can inherit permissions from lower-level roles. ABAC does not rely on role hierarchies but instead evaluates attributes and policies to determine access. Reference: https://csrc.nist.gov/projects/attribute-based-access-control",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "ABAC evaluates contextual and environmental conditions alongside user and resource attributes for fine-grained decisions.",
+          "explanation": "ABAC considers multiple attribute categories including user attributes, resource attributes, and environmental conditions such as time and location. This enables granular, dynamic access decisions that closely match the exact permissions a user needs at a specific moment. Reference: https://csrc.nist.gov/projects/attribute-based-access-control",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "ABAC restricts all access by default and requires manual administrator approval before granting each request.",
+          "explanation": "ABAC does not require manual approval for each request. It automates access decisions by evaluating policies against attributes in real time. Requiring manual approval for every request would be impractical and is not a characteristic of ABAC systems. Reference: https://csrc.nist.gov/projects/attribute-based-access-control",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Data Governance"
+    },
+    {
+      "id": "0eb34392",
+      "number": 2,
+      "question": "A data engineering team processes large datasets using Hadoop MapReduce but experiences slow processing times due to repeated disk operations between steps. Which of the following best explains how Apache Spark improves processing speed?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It utilizes in-memory caching to reduce disk I/O between processing steps.",
+          "explanation": "Apache Spark uses in-memory caching and optimized query execution for fast analytic queries. Unlike MapReduce, which reads data from disk, performs operations, and writes results back to disk at each step, Spark keeps intermediate data in memory to significantly reduce processing latency. Reference: https://aws.amazon.com/what-is/apache-spark/",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "It compresses data using columnar formats to minimize the total amount of query I/O.",
+          "explanation": "Columnar storage and data compression are optimization techniques used by cloud data warehouses like Amazon Redshift to reduce query I/O. These warehouse-specific techniques are not the primary mechanism by which Apache Spark achieves faster processing speeds compared to the Hadoop MapReduce framework. Reference: https://docs.aws.amazon.com/redshift/latest/dg/c_columnar_storage_disk_mem_mgmnt.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "It separates compute resources from storage to allow each to scale on demand.",
+          "explanation": "Separating compute from storage is an architectural feature of cloud data warehouses such as Snowflake and Amazon Redshift, not the primary speed advantage of Apache Spark over MapReduce. Spark improves processing speed through in-memory data processing rather than architectural separation of resources. Reference: https://docs.snowflake.com/en/user-guide/intro-key-concepts",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "It stores multiple replicas of data blocks across cluster nodes for parallel reads.",
+          "explanation": "Replicating data blocks across multiple nodes is the fault tolerance strategy of Hadoop HDFS, which creates copies of each data block on different servers for redundancy. Apache Spark uses Resilient Distributed Datasets with lineage tracking for fault tolerance rather than block-level data replication. Reference: https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Data Concepts and Environments"
+    },
+    {
+      "id": "c7e8f691",
+      "number": 3,
+      "question": "A data analyst is building a report for the board of directors that summarizes the organization's financial performance. Which of the following approaches best reflects audience-appropriate content for this report?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Data profiling output showing column-level statistics and null counts",
+          "explanation": "Data profiling output is a quality assessment tool used by data analysts to evaluate dataset completeness and accuracy. Including profiling statistics in a board report is inappropriate because it addresses data quality concerns rather than financial performance insights. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Raw line-item entries for every financial transaction in the period",
+          "explanation": "Line-item transaction data is far too granular for a board of directors audience. Executive-level reports should aggregate data to highlight key performance indicators and strategic trends rather than presenting individual transaction records. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "KPI cards showing aggregated metrics with trend indicators",
+          "explanation": "For a board of directors audience, KPI cards with aggregated metrics and trend indicators provide the appropriate level of detail. Executive audiences need high-level summaries that communicate strategic performance at a glance without requiring them to interpret raw or granular operational data. Reference: https://www.comptia.org/certifications/data",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Detailed SQL queries showing how each financial metric was derived",
+          "explanation": "SQL queries are technical artifacts relevant to data analysts or database administrators. Including query syntax in a board report is inappropriate because it provides technical implementation details rather than business-focused insights the board needs for strategic decisions. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Visualization and Reporting"
+    },
+    {
+      "id": "b00562fa",
+      "number": 4,
+      "question": "A sales director requests a reporting solution that automatically reflects the most current data and allows users to interact with filters and explore trends independently. Which of the following report types best meets these requirements?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dynamic dashboard",
+          "explanation": "A dynamic dashboard automatically updates as new data becomes available and includes interactive elements such as filters, drill-downs, and slicers that allow users to explore data independently. This makes it ideal for ongoing, interactive business monitoring. Reference: https://www.comptia.org/certifications/data",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Static report",
+          "explanation": "A static report is a fixed snapshot of data captured at a specific point in time. It does not automatically update with new data or provide interactive elements for users to filter or explore trends, making it unsuitable for ongoing interactive exploration requirements. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Recurring report",
+          "explanation": "A recurring report is a pre-built report automatically generated and delivered on a regular schedule such as daily or weekly. While it provides periodically updated data, it typically lacks the on-demand interactive exploration capabilities described in the scenario. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Ad-hoc report",
+          "explanation": "An ad-hoc report is a one-time report generated to answer a specific business question at a particular moment. While useful for targeted inquiries, it is not designed for ongoing automatically refreshed data exploration with persistent interactive features. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Visualization and Reporting"
+    },
+    {
+      "id": "f92db06c",
+      "number": 5,
+      "question": "A data analyst has a Sales table with columns: SalesRepID, Region, and Amount. The analyst needs to create a report showing total sales per region sorted from the highest total to the lowest. Which of the following queries should the analyst use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SELECT Region, SUM(Amount) AS TotalSales FROM Sales GROUP BY Region SORT BY TotalSales DESC",
+          "explanation": "SORT BY is not a valid SQL keyword for ordering query result sets. The correct SQL keyword for arranging output rows in a specified sequence is ORDER BY. Using SORT BY would cause the database engine to return a syntax error because the keyword is not recognized. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "SELECT Region, SUM(Amount) AS TotalSales FROM Sales ORDER BY TotalSales DESC GROUP BY Region",
+          "explanation": "In standard SQL syntax, the GROUP BY clause must appear before the ORDER BY clause. The required clause order is SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY. Placing ORDER BY before GROUP BY violates this sequence and would produce a syntax error in the database. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "SELECT Region, SUM(Amount) AS TotalSales FROM Sales GROUP BY Region ORDER BY Amount DESC",
+          "explanation": "The column Amount is not part of the GROUP BY clause and is not wrapped in an aggregate function within the ORDER BY clause. Referencing a non-grouped, non-aggregated column in ORDER BY when GROUP BY is active would produce an error in most database systems. The alias TotalSales should be used. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "SELECT Region, SUM(Amount) AS TotalSales FROM Sales GROUP BY Region ORDER BY TotalSales DESC",
+          "explanation": "This query groups rows by Region, calculates the sum of Amount for each group using the SUM() aggregate function, and sorts the results in descending order using the column alias TotalSales. The DESC keyword ensures the highest totals appear first in the output. The clause order follows correct SQL syntax. Reference: https://www.comptia.org/certifications/data",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Data Acquisition and Preparation"
+    },
+    {
+      "id": "33f38360",
+      "number": 6,
+      "question": "A data analyst needs to show the executive team how monthly revenue has trended over the past fiscal year using a Tableau dashboard. The executives prefer quick visual summaries over detailed data. Which of the following visualization types is the most appropriate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bubble chart",
+          "explanation": "A bubble chart shows relationships among three variables using horizontal position, vertical position, and circle size. While visually engaging, it is designed for multi-variable correlation analysis rather than for displaying sequential time-series revenue trends. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Pivot table",
+          "explanation": "A pivot table summarizes data in a grid format with rows, columns, and aggregated values for cross-tabulation. While useful for detailed numerical analysis, it presents information in a tabular format that is harder for executives to quickly interpret as a visual trend. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Box plot",
+          "explanation": "A box plot displays statistical distribution through quartiles, showing the median, interquartile range, and potential outliers. It is designed for analyzing data variability and spread, not for visualizing sequential directional trends across time periods. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Line chart",
+          "explanation": "A line chart connects data points along a continuous time axis and is the standard visualization for displaying trends over sequential periods. It provides executives with an intuitive visual summary of how monthly revenue has progressed throughout the fiscal year. Reference: https://www.comptia.org/certifications/data",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Data Analysis"
+    },
+    {
+      "id": "86b04fc0",
+      "number": 7,
+      "question": "A company needs a database to ingest real-time data from thousands of IoT sensors. The data volume is unpredictable and the system must scale by adding servers rather than upgrading existing hardware. Which of the following is a key reason to select a non-relational database?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It links data between tables using primary and foreign key constraints",
+          "explanation": "Using primary and foreign key constraints to link data between tables is a core feature of relational databases that enforces referential integrity. Non-relational databases do not typically use foreign key relationships to connect data across collections. Reference: https://aws.amazon.com/compare/the-difference-between-relational-and-non-relational-databases/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "It guarantees ACID compliance for all database transactions",
+          "explanation": "Guaranteeing strict ACID compliance for all transactions is a defining characteristic of relational databases. Non-relational databases typically follow the BASE model, prioritizing availability and partition tolerance over strict transactional consistency. Reference: https://aws.amazon.com/compare/the-difference-between-acid-and-base-database/",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "It requires a predefined schema to validate all incoming records",
+          "explanation": "Requiring a predefined schema is a characteristic of relational databases, which enforce fixed column definitions and data types before data can be stored. Non-relational databases use flexible schemas and do not impose this constraint, making this incorrect as a reason to select NoSQL. Reference: https://aws.amazon.com/relational-database/",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "It supports horizontal scaling by distributing data across nodes",
+          "explanation": "Non-relational databases are designed to scale out horizontally by partitioning and distributing data across multiple servers. This enables organizations to handle unpredictable and rapidly growing data volumes by adding more nodes to the cluster rather than upgrading a single server. Reference: https://aws.amazon.com/compare/the-difference-between-relational-and-non-relational-databases/",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Data Concepts and Environments"
+    },
+    {
+      "id": "0362ef7b",
+      "number": 8,
+      "question": "A data analyst is structuring a PowerPoint presentation to communicate inventory analysis findings to department managers. Which of the following best describes the recommended narrative structure for the data story?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "An executive summary followed by raw data tables and a detailed methodology appendix",
+          "explanation": "This structure resembles a formal research paper rather than a narrative data story. Providing raw data tables and a methodology appendix may overwhelm department managers who need clear, actionable insights rather than technical documentation about how the analysis was performed. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "A beginning with context, a middle presenting evidence, and a conclusion driving action",
+          "explanation": "An effective data story requires a beginning, middle, and conclusion. The beginning establishes context around the problem or question, the middle presents supporting data and evidence through visuals, and the conclusion provides a clear call to action. This narrative arc guides the audience logically toward informed decisions. Reference: https://www.comptia.org/certifications/data",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "A chronological walkthrough of every data transformation step taken during the analysis",
+          "explanation": "Presenting a step-by-step walkthrough of data preparation focuses on how the analysis was conducted rather than what the results mean. This approach lacks a narrative arc and does not help managers understand the business implications or recommended next steps. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "An introductory agenda slide, standalone charts with no narrative, and a contact slide",
+          "explanation": "Standalone charts without a connecting narrative leave the audience to interpret the data independently. Without context explaining why the data matters and a conclusion guiding next steps, the audience may misinterpret the findings or fail to act on them. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Data Analysis"
+    },
+    {
+      "id": "2ff04c1d",
+      "number": 9,
+      "question": "A data analyst should only be able to query sensitive financial datasets during business hours, from a corporate network, and while assigned to an active audit project. Which of the following access control models BEST supports enforcing all of these conditions simultaneously?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Discretionary access control (DAC)",
+          "explanation": "DAC allows resource owners to grant access to other users at their discretion. It does not provide a mechanism for enforcing dynamic conditions such as business hours or network location as part of an automated access decision. Reference: https://csrc.nist.gov/projects/attribute-based-access-control",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Attribute-based access control (ABAC)",
+          "explanation": "ABAC evaluates attributes of the user, the resource, and the environment to make dynamic authorization decisions. Conditions such as time of access, network location, and project assignment are evaluated together in real time, making ABAC ideal for enforcing multiple contextual factors simultaneously. Reference: https://csrc.nist.gov/projects/attribute-based-access-control",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Access control lists (ACLs)",
+          "explanation": "ACLs define specific permissions for individual users or groups on specific resources. They do not natively incorporate evaluation of environmental attributes such as time of day or geographic location as part of the access control decision. Reference: https://csrc.nist.gov/projects/attribute-based-access-control",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Role-based access control (RBAC)",
+          "explanation": "RBAC assigns permissions based on predefined roles aligned with job functions. While effective for static access needs, RBAC does not natively evaluate dynamic environmental conditions such as time of day or network location without creating numerous additional roles. Reference: https://csrc.nist.gov/projects/role-based-access-control",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Data Governance"
+    },
+    {
+      "id": "9ff6a6da",
+      "number": 10,
+      "question": "A data analyst creates a histogram of daily temperatures recorded by a sensor over one year and notices that the bin at exactly 0 degrees has an unusually tall bar compared to adjacent bins. Which of the following data quality issues should the analyst investigate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "An incorrect bin width setting distorting the frequency display",
+          "explanation": "Incorrect bin width can affect how data is grouped and displayed in a histogram, potentially making some bars appear taller or shorter. However, an isolated spike at a single round value like 0 degrees that dramatically exceeds adjacent bins is more indicative of a data quality problem than a binning configuration issue. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Default values substituted for missing sensor readings",
+          "explanation": "An unusually tall bar at exactly 0 degrees in a temperature histogram is a common indicator that missing or failed sensor readings were recorded as a default value of zero. During data exploration, histograms can reveal such placeholder values as unexpected spikes at specific values, alerting the analyst to clean the affected records. Reference: https://www.comptia.org/certifications/data",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "A bimodal distribution caused by seasonal temperature changes",
+          "explanation": "A bimodal distribution would appear as two distinct peaks in the histogram corresponding to different temperature ranges across seasons. A single isolated spike at exactly 0 degrees that is disproportionately tall compared to adjacent bins is more characteristic of a data entry issue than a natural seasonal pattern. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Outlier temperatures recorded during unusual weather events",
+          "explanation": "Outlier temperatures typically appear as isolated bars at the extreme ends of a histogram, far from the main distribution of values. A spike at exactly 0 degrees that dramatically exceeds surrounding bins is more consistent with a data quality issue such as default value substitution rather than genuine extreme weather. Reference: https://www.comptia.org/certifications/data",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Data Acquisition and Preparation"
+    }
+  ]
+}

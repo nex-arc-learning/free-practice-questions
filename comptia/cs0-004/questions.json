@@ -1,0 +1,359 @@
+{
+  "provider": "comptia",
+  "exam": "CS0-004",
+  "title": "CySA+",
+  "url": "https://nex-arc-learning.com/comptia/cs0-004",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "f4bf5595",
+      "number": 1,
+      "question": "An auditor finds that the SOC's data breach playbook was approved three years ago and has not changed since. The SOC manager responds that approval by the CISO proves the playbook works and that no review is needed. Which of the following best describes the flaw in this reasoning?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Systems and contacts may have changed since approval",
+          "explanation": "Correct. Initial approval does not show the procedure still matches current systems, response dependencies and contacts; it must be exercised and updated. NIST SP 800-61r3 (ID.IM-04) states incident response plans should be established, communicated, maintained and improved. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Playbooks must be approved by an external auditor",
+          "explanation": "Incorrect. No such requirement applies; internal ownership is normal. CISA recommends fine-tuning playbooks after responses, showing ongoing maintenance is expected. Reference: https://www.cisa.gov/news-events/news/lessons-cisas-cyber-incident",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Three-year-old documents cannot be stored",
+          "explanation": "Incorrect. Storage is irrelevant to whether the procedure still works. CISA's playbooks call for reviewing and updating roles, responsibilities and procedures after incidents. Reference: https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The CISO lacks authority to approve playbooks",
+          "explanation": "Incorrect. The approver's authority is not the issue; the procedure's currency is. NIST SP 800-84 says exercises should be held following organizational changes or updates to plans. Reference: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-84.pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Security Operations"
+    },
+    {
+      "id": "f22aa644",
+      "number": 2,
+      "question": "Network segmentation separates assets into zones and permits only defined traffic between them. A SIEM alert shows a print server in the office zone opening SQL connections to a host in the database zone. How should this traffic be assessed?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ignore it because the database uses encryption",
+          "explanation": "Incorrect. Encryption protects the session content and says nothing about whether the path is allowed. Reference: https://www.cisa.gov/sites/default/files/2025-07/ZT-Microsegmentation-Guidance-Part-One_508c.pdf",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Accept it since both zones use private IPs",
+          "explanation": "Incorrect. Private addressing is not a restriction and does not make the flow expected. Reference: https://attack.mitre.org/techniques/T1046/",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Treat it as normal since both are internal hosts",
+          "explanation": "Incorrect. Zero Trust grants no implicit trust to internal location, so internal origin proves nothing. Reference: https://csrc.nist.gov/pubs/sp/800/207/final",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Check it against the allowed paths between the zones",
+          "explanation": "Correct. Segmentation limits connections to defined zones, so the permitted paths determine whether cross-zone traffic is expected; unexpected flows can indicate lateral movement. References: https://www.cisa.gov/sites/default/files/2025-07/ZT-Microsegmentation-Guidance-Part-One_508c.pdf and https://csrc.nist.gov/pubs/sp/800/207/final",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Security Operations"
+    },
+    {
+      "id": "41c33209",
+      "number": 3,
+      "question": "An incoming analyst reads this handoff note: Case: IR-4471 | Host: FIN-WS-22 Evidence: memory image stored, hash recorded Actions: host isolated 21:40 Pending: decide whether to disable user jlee Which of the following critical items is missing from the note?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Who owns the pending decision",
+          "explanation": "Correct. The note records state, evidence and actions, but not who is responsible for the outstanding account decision, so it may be left unresolved. NIST SP 800-61r3 recommends tracking the status and expected time frame of each assigned action and considering an incident lead for each incident. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "A copy of the SOC's incident response policy",
+          "explanation": "Incorrect. The policy is available separately and does not assign the pending decision. NIST SP 800-61r3 lists roles and authorities in policy, while each incident's assignments are tracked in its record. References: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf and https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The host's full hardware specifications",
+          "explanation": "Incorrect. Hardware details are rarely needed to continue the case and are not a handoff essential. The Canadian Centre for Cyber Security advises defining use cases first and assessing how much data to collect from them. Reference: https://www.cyber.gc.ca/en/guidance/using-security-information-event-management-tools-manage-cyber-security-risks-itsm80024",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The analyst's favorite SIEM query",
+          "explanation": "Incorrect. Personal query preferences do not affect case continuity. CISA's playbooks focus handoff-relevant records on affected systems, activity and impact. Reference: https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Security Operations"
+    },
+    {
+      "id": "af348a67",
+      "number": 4,
+      "question": "A development team is building a payments microservice that will not have a deployable build for another six weeks. The security lead wants injection flaws found now, directly in the source code committed to the repository. Which of the following testing methods should the analyst recommend?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Dynamic scanning",
+          "explanation": "Incorrect. DAST tools scan a running web application from the outside; no deployable build exists yet to exercise. Reference: https://community.owasp.org/Vulnerability_Scanning_Tools",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Penetration testing",
+          "explanation": "Incorrect. Penetration testing attempts to defeat the security features of a working system, which does not exist yet. Reference: https://csrc.nist.gov/glossary/term/penetration_testing",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Static analysis",
+          "explanation": "Correct. Static application security testing analyzes source code or compiled code without a running application, so it can run during development before anything is deployable. Reference: https://community.owasp.org/Source_Code_Analysis_Tools",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Dependency scanning",
+          "explanation": "Incorrect. Software composition analysis checks third-party dependencies for known vulnerabilities; it does not analyze the team's own code for injection flaws. Reference: https://owasp.org/projects/dependency-check",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Vulnerability Management"
+    },
+    {
+      "id": "848788ca",
+      "number": 5,
+      "question": "An analyst needs connection records for a remote employee whose home router is personally owned and outside company control. The employee declined to provide access, and counsel confirms there is no basis to compel it. Which of the following should the analyst do next?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use the corporate VPN logs as an alternative source",
+          "explanation": "Correct. When direct collection is unavailable, consider authorized alternative sources; the organization controls its own VPN concentrator logs. NIST SP 800-86 recommends identifying alternate data sources. Incident handling also calls for coordination with legal departments. References: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf and https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf and https://www.cyber.gc.ca/en/guidance/cyber-security-privacy-risk-management/itsp10033/incident-response",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Close the investigation for lack of evidence",
+          "explanation": "Incorrect. Authorized alternative sources remain available, so closing is premature. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Log in to the router with its default password",
+          "explanation": "Incorrect. Accessing a personally owned device without authority is unauthorized access. Reference: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Take the router during a scheduled home visit",
+          "explanation": "Incorrect. Seizing personal property without authority repeats the same authority failure. Reference: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Incident Response and Management"
+    },
+    {
+      "id": "d56be31a",
+      "number": 6,
+      "question": "An analyst's fingerprinting tool reports that a host is \"Linux 3.x (78% confidence)\", but the asset owner says it is a network storage appliance. The analyst knows firewalls and administrators can alter how hosts respond. Which of the following conclusions is best supported?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The fingerprint is an uncertain inference to confirm with other evidence.",
+          "explanation": "Correct. Fingerprinting infers a device type from observed responses, and those responses can be shaped by filtering or deliberate configuration, so the result should be confirmed (for example with the owner or an authenticated check). NIST SP 800-115 states OS fingerprinting is not foolproof because firewalls block traffic and administrators can configure nonstandard responses. References: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf and https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "The fingerprint proves the host is Linux, so the owner is mistaken.",
+          "explanation": "Incorrect. A probabilistic fingerprint does not override other evidence; NIST SP 800-115 says OS fingerprinting is not foolproof. Reference: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Low confidence means removing the host from the inventory.",
+          "explanation": "Incorrect. Uncertainty about device type is a reason to reconcile, not to delete; NIST SP 800-53 CM-8 requires an inventory that accurately reflects the system. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The topology map should decide which operating system this host really runs.",
+          "explanation": "Incorrect. A topology map shows connectivity, not operating systems; NIST defines network mapping as producing a network map. Reference: https://csrc.nist.gov/glossary/term/network_mapping",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Vulnerability Management"
+    },
+    {
+      "id": "07b818a7",
+      "number": 7,
+      "question": "After a ransomware incident, the restore queue follows the order in which systems were imaged: 1 HR portal 2 ERP application servers 3 File server with user shares 4 Domain controllers and DNS The ERP application, the organization's most critical service, authenticates users through the directory. Which of the following should be restored first?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ERP application servers",
+          "explanation": "Incorrect. The ERP is the critical service, but restoring it before its authentication dependency delivers no usable function. Reference: https://www.cisa.gov/stopransomware/ransomware-guide",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The HR portal",
+          "explanation": "Incorrect. It is first only because it was imaged first; it is neither the most critical service nor a dependency. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Domain controllers and DNS",
+          "explanation": "Correct. Restoration is prioritized by critical services and the systems they depend on; the ERP cannot deliver a usable business function until directory and name services are back. CISA advises prioritizing restoration by a critical asset list that includes the systems those assets depend on. References: https://www.cisa.gov/stopransomware/ransomware-guide and https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The file server with user shares",
+          "explanation": "Incorrect. User shares matter, but they also depend on directory services and are less critical than the ERP. Reference: https://www.cisa.gov/stopransomware/ive-been-hit-ransomware",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Incident Response and Management"
+    },
+    {
+      "id": "6354ce51",
+      "number": 8,
+      "question": "During an approved weekend scan window, a WAN link to a remote branch saturates and the branch's VoIP calls drop. The scan targets all 900 branch hosts at once from the headquarters scanner. The weekend window cannot be changed. Which of the following is the best adjustment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Stop scanning the branch and rely on annual penetration tests there.",
+          "explanation": "Incorrect. Annual testing leaves long gaps in vulnerability visibility; CIS Control 7 calls for continuously assessing vulnerabilities on all enterprise assets. Reference: https://www.cisecurity.org/controls/continuous-vulnerability-management",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Split the branch into smaller scan batches with lower concurrency.",
+          "explanation": "Correct. The window is fixed and already off-peak, so the scan's volume over the WAN link must drop: split the 900 hosts into smaller batches and lower concurrency. NIST SP 800-115 notes network-based vulnerability scanning can harm network segments through which scanning traffic traverses, and that high-volume discovery can slow traffic or drop packets. References: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf and https://www.cisecurity.org/controls/continuous-vulnerability-management",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Run a deeper policy with more plugins so fewer weekends are needed.",
+          "explanation": "Incorrect. A deeper policy sends more checks per host and increases load on the saturated link; NIST SP 800-53 RA-5(3) distinguishes scan depth, which raises the work per component. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Move the unchanged all-hosts scan to Sunday night instead of Saturday.",
+          "explanation": "Incorrect. The same volume over the same link produces the same saturation on another night; NIST SP 800-115 attributes such impact to the amount of scanning traffic. Reference: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Vulnerability Management"
+    },
+    {
+      "id": "32faa27a",
+      "number": 9,
+      "question": "A SOC metric defines mean time to respond as the interval from an alert reaching the queue to an analyst's first containment action. The value rose from 20 minutes to 3 hours. Detection timestamps are unchanged, and the queue shows alerts waiting unassigned overnight. Which action targets the measured delay?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Add new detections",
+          "explanation": "Incorrect. Detection happens before the clock starts, so more coverage does not shorten the measured queue delay. NIST SP 800-55v1 says the implementation evidence should identify probable causes of unsatisfactory results. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-55v1.pdf",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Redefine the metric to start at triage",
+          "explanation": "Incorrect. Moving the start event hides the queue delay instead of fixing it. NIST SP 800-55v1 says keeping metrics consistent over time supports trend evaluation. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-55v1.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Fix overnight queue staffing",
+          "explanation": "Correct. The metric starts at notification, so the bottleneck is after detection, in assignment. The FISMA CIO metrics define a similar post-alert interval, time between receiving and investigating an alert, and NIST SP 800-61r3 (RS.MA-04 R1) calls for tracking status to spot incidents needing more resources. References: https://www.cisa.gov/sites/default/files/2026-09/fy26-fy27-fisma-cio-metrics-508.pdf and https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Shorten the log retention period",
+          "explanation": "Incorrect. Retention has no bearing on how quickly an analyst acts. NIST SP 800-55v1 says a measure's formula defines what is being assessed. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-55v1.pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Reporting and Communication"
+    },
+    {
+      "id": "3a76c7d4",
+      "number": 10,
+      "question": "Open high-severity findings by month: January 410, February 402, March 655 In March, the team switched every Windows server from unauthenticated to authenticated scanning. A director asks whether remediation performance got worse in March. Which of the following should the analyst do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Remove the authenticated-scan results from the March totals",
+          "explanation": "Incorrect. Discarding the more accurate data hides exposure that is now visible. The CISA guide says recorded vulnerability data provides historical information that may be used as part of measuring effectiveness. Reference: https://www.cisa.gov/sites/default/files/publications/CRR_Resource_Guide-VM_0.pdf",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Attribute the entire March increase to the new scanning method",
+          "explanation": "Incorrect. A method change makes a rise plausible but does not prove that every additional finding came from it; new vulnerabilities or slower remediation may coexist. NIST SP 800-115 notes that scanners also have high false negative rates, so neither period's count is a complete measure of what is present. Reference: https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-115.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Report that remediation performance declined sharply in March",
+          "explanation": "Incorrect. The measurement changed between February and March, so the rise cannot be read directly as a remediation decline. NIST SP 800-40 Rev. 4 warns that inaccurate low-level metrics give a misleading picture of the vulnerability management program. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Flag the method change and compare like-for-like data",
+          "explanation": "Correct. NIST SP 800-40 Rev. 4 notes that unauthenticated scans generally underreport vulnerabilities, so a switch in method can reveal findings that were present but invisible. The counts alone cannot say how much of the rise is new visibility, so the analyst should note the change and compare populations scanned the same way before drawing a conclusion. The CISA guide likewise treats newly introduced detection methodologies as a change that warrants review. References: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf and https://www.cisa.gov/sites/default/files/publications/CRR_Resource_Guide-VM_0.pdf",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Reporting and Communication"
+    }
+  ]
+}

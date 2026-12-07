@@ -1,0 +1,359 @@
+{
+  "provider": "aws",
+  "exam": "CLF-C02",
+  "title": "Cloud Practitioner",
+  "url": "https://nex-arc-learning.com/aws/clf-c02",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "bcba309e",
+      "number": 1,
+      "question": "A company archives large datasets that are retrieved only once or twice a year. On the rare occasion a dataset is needed, the team may require it back within minutes to a few hours. The company wants a low-cost archival storage class for this pattern. Which Amazon S3 storage class is MOST appropriate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Amazon S3 Glacier Deep Archive",
+          "explanation": "Incorrect. S3 Glacier Deep Archive is the lowest-cost class for data accessed less than once a year, but its retrieval times are measured in many hours and cannot return data within minutes. Reference: https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Amazon S3 Standard",
+          "explanation": "Incorrect. S3 Standard is built for frequently accessed data and is the most expensive option here, so it is not appropriate for data retrieved only once or twice a year. Reference: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Amazon S3 Glacier Flexible Retrieval",
+          "explanation": "Correct. S3 Glacier Flexible Retrieval is a low-cost archive class for data accessed once or twice a year, and it offers retrieval options ranging from minutes to several hours. Reference: https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Amazon S3 Standard-Infrequent Access (S3 Standard-IA)",
+          "explanation": "Incorrect. S3 Standard-IA is designed for infrequently accessed data that still requires immediate access, so it is more expensive than an archival class for data accessed only once or twice a year. Reference: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Cloud Technology and Services"
+    },
+    {
+      "id": "358208b1",
+      "number": 2,
+      "question": "A security team is reviewing access controls for an Amazon RDS database deployment. They need to understand which security configurations are their responsibility versus AWS responsibility. Which combination of tasks is correctly assigned as the customer's responsibility?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configuring network isolation within VPCs and managing automatic failure detection mechanisms for RDS instances.",
+          "explanation": "Incorrect. While customers configure VPC network isolation, automatic failure detection is an AWS responsibility. Amazon RDS manages automatic failure detection and recovery for database instances as part of the managed service offering. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configuring security groups to control network access and using IAM policies to manage who can administer RDS resources.",
+          "explanation": "Correct. Customers are responsible for configuring AWS security groups to control IP addresses and EC2 instances that can connect to databases. Customers must also create IAM policies to determine who can manage RDS resources like creating, modifying, or deleting DB instances. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Implementing encryption algorithms in the RDS service and managing AWS KMS service availability across regions.",
+          "explanation": "Incorrect. AWS implements and manages the encryption algorithms used by RDS, which uses the industry-standard AES-256 encryption. AWS is also responsible for KMS service availability. Customers choose to enable encryption and can select which KMS key to use. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Managing physical security of data centers and patching hypervisor software on database host servers.",
+          "explanation": "Incorrect. Physical security of data centers and hypervisor software patching are AWS responsibilities. Under the shared responsibility model, AWS manages the underlying infrastructure, including physical facilities and virtualization layer components. Reference: https://aws.amazon.com/compliance/shared-responsibility-model/",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Security and Compliance"
+    },
+    {
+      "id": "3083c237",
+      "number": 3,
+      "question": "A company is migrating from Amazon EC2-based applications to AWS Lambda. The operations team previously managed operating system patches on EC2 instances. How does the patching responsibility differ when using Lambda with managed runtimes compared to self-managed EC2 instances?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "AWS assumes responsibility for patching the operating system and managed runtimes, reducing the customer's operational burden",
+          "explanation": "Correct. With Lambda, AWS handles managing and patching the underlying servers, operating systems, and networking. AWS manages the application platform where code runs, including patching and updating managed language runtimes. This shifts more responsibility to AWS compared to EC2 where customers patch guest operating systems.",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Customers must use AWS Systems Manager Patch Manager to apply runtime patches to Lambda functions",
+          "explanation": "Incorrect. AWS Systems Manager Patch Manager is used for patching EC2 instances, not Lambda functions. AWS automatically manages runtime and OS patching for Lambda managed runtimes without customer intervention using patch management tools. Reference: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The patching responsibilities remain identical between Lambda and EC2 for compliance purposes",
+          "explanation": "Incorrect. The shared responsibility model differs significantly between Lambda and EC2. EC2 requires customers to manage guest OS patching, while Lambda shifts OS and runtime patching responsibilities to AWS. This difference is a key benefit of serverless computing. Reference: https://aws.amazon.com/compliance/shared-responsibility-model/",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Customers schedule maintenance windows for Lambda to apply security patches during low-traffic periods",
+          "explanation": "Incorrect. Lambda does not require customers to schedule maintenance windows for patching. AWS automatically applies security patches and updates to managed runtimes without customer scheduling or intervention. Reference: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Security and Compliance"
+    },
+    {
+      "id": "cbc5aa35",
+      "number": 4,
+      "question": "A company needs to migrate 200 on-premises servers to AWS with minimal changes to the applications. The company wants to reduce the cutover time and automate the migration process. Which AWS service should the company use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "AWS Application Migration Service",
+          "explanation": "Correct. AWS Application Migration Service (MGN) is a highly automated lift-and-shift (rehost) solution that simplifies, expedites, and reduces the cost of migrating applications to AWS. It automatically converts source servers from physical, virtual, or cloud infrastructure to run natively on AWS with minimal cutover windows measured in minutes. Reference: https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "AWS Transfer Family",
+          "explanation": "Incorrect. AWS Transfer Family is used for file transfer workflows using SFTP, FTPS, and FTP protocols. It does not provide server migration capabilities or automate the lift-and-shift process for on-premises servers to AWS. Reference: https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "AWS DataSync",
+          "explanation": "Incorrect. AWS DataSync is a data transfer service that simplifies moving large amounts of data between on-premises storage and AWS storage services. It is not designed for migrating complete server workloads with their operating systems and applications. Reference: https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "AWS Database Migration Service (AWS DMS)",
+          "explanation": "Incorrect. AWS DMS is designed specifically for migrating databases, not complete server workloads. While it supports database migration, it does not handle full server replication or application migration as required in this scenario. Reference: https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Cloud Concepts"
+    },
+    {
+      "id": "8a7a8898",
+      "number": 5,
+      "question": "A developer updates an image file on an Amazon S3 origin that is used with an Amazon CloudFront distribution. Users continue to see the old version of the image when accessing the website. What explains this behavior?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The CloudFront distribution must be recreated to serve updated content",
+          "explanation": "Incorrect. CloudFront distributions do not need to be recreated when origin content changes. The cached content will automatically refresh after the TTL expires, or you can use invalidation requests to remove content from edge caches before expiration. Reference: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Amazon S3 replication delays prevent CloudFront from accessing new files",
+          "explanation": "Incorrect. S3 replication is used for copying objects between buckets and does not affect how CloudFront serves cached content. The behavior is caused by edge locations serving cached content until the TTL expires. Reference: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "CloudFront cannot detect changes to files stored in Amazon S3 buckets",
+          "explanation": "Incorrect. CloudFront can detect changes when it checks the origin after the cached content expires. The issue is that cached content at edge locations is served until the TTL expires, not that CloudFront cannot detect S3 changes. Reference: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "CloudFront edge locations are still serving the cached version before its TTL expires",
+          "explanation": "Correct. CloudFront typically serves a file from an edge location until the cache duration (TTL) passes and the file expires. By default, each file stays in an edge location for 24 hours before it expires. After expiration, CloudFront forwards the request to the origin to verify if the cache contains the latest version. Reference: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Cloud Technology and Services"
+    },
+    {
+      "id": "983157bd",
+      "number": 6,
+      "question": "A company enabled MFA for their AWS account root user. The security team wants to ensure IAM users are also protected by MFA. Which statement accurately describes the relationship between root user MFA and IAM user MFA?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IAM users share MFA devices registered to the root user",
+          "explanation": "Incorrect. IAM users cannot share MFA devices with the root user. Each user must type a valid code from their own registered device, and codes from another user's device cannot be used for authentication. Reference: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "MFA for IAM users is managed through the root user console",
+          "explanation": "Incorrect. While IAM administrators can enable MFA for IAM users, the configuration is separate from the root user's MFA setup. IAM users can also manage their own MFA devices if granted the appropriate permissions. Reference: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "IAM users have separate MFA configurations from the root user",
+          "explanation": "Correct. When MFA is enabled for the root user, it affects only the root user credentials. IAM users in the account are distinct identities with their own credentials, and each identity has its own MFA configuration. MFA must be enabled separately for each IAM user. Reference: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Enabling MFA for root user automatically enables it for IAM users",
+          "explanation": "Incorrect. Enabling MFA for the root user does not automatically enable MFA for IAM users. Each IAM user has their own identity and credentials, requiring separate MFA configuration for each user. Reference: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Security and Compliance"
+    },
+    {
+      "id": "e9ac8795",
+      "number": 7,
+      "question": "An online retailer's web application experiences large, unpredictable traffic spikes during flash sales and is quiet overnight. The company uses AWS Auto Scaling to automatically add capacity when demand rises and remove it when demand falls. Which AWS Cloud advantage does this approach demonstrate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Disaster recovery",
+          "explanation": "Incorrect. Disaster recovery focuses on restoring a workload after a major outage or event. Scaling capacity up and down to follow demand is a description of elasticity, not disaster recovery. Reference: https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Fault tolerance",
+          "explanation": "Incorrect. Fault tolerance is the ability of a workload to keep operating when individual components fail. Auto Scaling here is matching capacity to demand, not maintaining operation despite a component failure. Reference: https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Elasticity",
+          "explanation": "Correct. Elasticity is the ability to acquire resources as you need them and release them when you no longer need them. AWS Auto Scaling automatically adjusts capacity to match changing demand, which is exactly what elasticity describes. Reference: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Agility",
+          "explanation": "Incorrect. Agility refers to being able to experiment, develop, and bring new ideas to market quickly. Automatically matching capacity to demand describes elasticity rather than the speed of innovation that agility provides. Reference: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Cloud Concepts"
+    },
+    {
+      "id": "221907fb",
+      "number": 8,
+      "question": "A company records customer service phone calls and wants to automatically convert the audio recordings into written text so analysts can review them. Which AWS service will meet this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Amazon Transcribe",
+          "explanation": "Correct. Amazon Transcribe uses machine learning to convert speech in audio files into written text. This capability is well suited for generating text transcripts of recorded customer service calls. Reference: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Amazon Comprehend",
+          "explanation": "Incorrect. Amazon Comprehend uses machine learning to find insights and relationships in text, such as sentiment and key phrases. It does not convert spoken audio into written text. Reference: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Amazon Polly",
+          "explanation": "Incorrect. Amazon Polly converts written text into lifelike speech. It performs the opposite task of what is described and cannot turn audio recordings into text. Reference: https://docs.aws.amazon.com/polly/latest/dg/what-is.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Amazon Translate",
+          "explanation": "Incorrect. Amazon Translate provides machine translation of text from one language to another language. It does not convert audio recordings into text. Reference: https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Cloud Technology and Services"
+    },
+    {
+      "id": "6ae27c4e",
+      "number": 9,
+      "question": "An operations team currently builds its environments by manually clicking through the console, which has led to inconsistent results and human error. The team wants to define its infrastructure as code so future deployments are repeatable and changes can be tracked and rolled back. Which AWS service supports this goal?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "AWS Management Console",
+          "explanation": "Incorrect. The console is the manual, point-and-click approach the team is trying to move away from; it does not provide code-based, version-controlled, repeatable provisioning. Reference: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-overview.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "AWS CloudFormation",
+          "explanation": "Correct. CloudFormation treats infrastructure as code, so you can use version control with your templates to track exactly what changed and revert to a previous version when needed, enabling repeatable deployments. Reference: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "AWS Trusted Advisor",
+          "explanation": "Incorrect. Trusted Advisor offers best-practice recommendations across cost, performance, and security. It does not define infrastructure as code or provide repeatable provisioning. Reference: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "AWS Health Dashboard",
+          "explanation": "Incorrect. The AWS Health Dashboard provides visibility into events that may affect your AWS resources and services. It does not provision infrastructure or support infrastructure as code. Reference: https://docs.aws.amazon.com/health/latest/ug/aws-health-dashboard-status.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Cloud Technology and Services"
+    },
+    {
+      "id": "61a7526b",
+      "number": 10,
+      "question": "An enterprise has negotiated custom pricing and contract terms directly with a third-party software vendor. The company wants to complete the purchase through one channel that places the cost on its AWS bill. Which AWS offering supports this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "AWS Marketplace",
+          "explanation": "Correct. AWS Marketplace supports custom, negotiated purchases between a buyer and a software vendor, and the resulting charges are consolidated onto the customer's AWS bill for streamlined procurement. Reference: https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-paying-for-products.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "AWS Cost Explorer",
+          "explanation": "Incorrect. AWS Cost Explorer helps customers visualize and analyze their AWS costs and usage over time. It is an analysis tool and cannot be used to procure third-party software. Reference: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "AWS Pricing Calculator",
+          "explanation": "Incorrect. AWS Pricing Calculator helps customers estimate the cost of AWS services before deployment. It does not process purchases of third-party software or place vendor charges on the AWS bill. Reference: https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "AWS License Manager",
+          "explanation": "Incorrect. AWS License Manager helps customers track and manage software licenses against agreed terms across AWS and on-premises environments. It does not serve as a purchasing channel for third-party software. Reference: https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Billing, Pricing, and Support"
+    }
+  ]
+}

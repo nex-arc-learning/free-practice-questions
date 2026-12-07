@@ -1,0 +1,359 @@
+{
+  "provider": "azure",
+  "exam": "AZ-305",
+  "title": "Solutions Architect Expert",
+  "url": "https://nex-arc-learning.com/azure/az-305",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "3318dbc5",
+      "number": 1,
+      "question": "You are designing a globally distributed application that uses Azure Cosmos DB for NoSQL. The application requires the highest level of data consistency to ensure users always read the most recent committed version of data.You plan to configure multiple write regions for near-zero downtime.What should you consider when implementing this solution?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Strong consistency works with multiple write regions when regions are within 2000 miles",
+          "explanation": "The 2000-mile distance applies to single-region write configurations only. Strong consistency is architecturally not supported with multiple write regions regardless of geographic proximity. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/cassandra/consistency-mapping",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Strong consistency with multiple write regions requires premium pricing tier",
+          "explanation": "There is no premium pricing tier that enables strong consistency with multiple write regions. This limitation is architectural and cannot be bypassed through pricing options. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Strong consistency is not supported with multiple write regions",
+          "explanation": "Azure Cosmos DB accounts with multiple write regions cannot use strong consistency because a distributed system with multi-region writes cannot provide both RPO of zero and RTO of zero. You must use single-region writes to achieve strong consistency. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Strong consistency requires configuring zone redundancy in each write region",
+          "explanation": "Zone redundancy enhances availability but does not enable strong consistency with multiple write regions. Strong consistency fundamentally requires synchronous replication which is incompatible with multi-region writes. Reference: https://learn.microsoft.com/en-us/azure/cosmos-db/high-availability",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design data storage solutions"
+    },
+    {
+      "id": "eba061f3",
+      "number": 2,
+      "question": "You are designing an Azure Front Door solution for a global e-commerce application. The application has backend servers in East US and West Europe regions. You need to ensure that user requests are routed to the backend with the lowest network latency while allowing failover to other backends if the primary becomes unavailable.Which traffic routing method should you configure for the origin group?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Weighted routing method",
+          "explanation": "Weighted routing distributes traffic based on specified weight ratios but does not consider network latency when routing requests. Reference: https://learn.microsoft.com/en-us/azure/frontdoor/routing-methods",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Latency routing method",
+          "explanation": "Latency routing is the default method that routes requests to origins within the latency measurement sensitivity range, ensuring users connect to the nearest origin while supporting failover. Reference: https://learn.microsoft.com/en-us/azure/frontdoor/routing-methods",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Priority routing method",
+          "explanation": "Priority routing designates primary and secondary origins for failover scenarios but does not optimize for lowest latency to the user's location. Reference: https://learn.microsoft.com/en-us/azure/frontdoor/routing-methods",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Geographic routing method",
+          "explanation": "Geographic routing is not a supported traffic routing method in Azure Front Door origin groups; the available methods are latency, priority, and weighted. Reference: https://learn.microsoft.com/en-us/azure/frontdoor/routing-methods",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Design infrastructure solutions"
+    },
+    {
+      "id": "139ea6d6",
+      "number": 3,
+      "question": "A company uses Microsoft Entra ID and wants to implement Conditional Access policies that use sign-in risk detection. The security team requires that users be prompted for multifactor authentication when medium or high sign-in risk is detected. Which license is required to include sign-in risk as a condition in Conditional Access policies?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Microsoft Entra ID Free",
+          "explanation": "Microsoft Entra ID Free tier does not include Conditional Access capabilities and cannot be used to create risk-based access policies. Reference: https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Microsoft Entra ID P2",
+          "explanation": "Microsoft Entra ID P2 is required to include Microsoft Entra ID Protection risk conditions, including sign-in risk and user risk, in Conditional Access policies. This license enables risk-based policy creation. Reference: https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Microsoft Entra ID P1",
+          "explanation": "Microsoft Entra ID P1 supports basic Conditional Access policies but does not include the Microsoft Entra ID Protection risk signals required for risk-based Conditional Access policies. Reference: https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Microsoft 365 Business Basic",
+          "explanation": "Microsoft 365 Business Basic does not include Microsoft Entra ID P1 or P2 licensing required for Conditional Access features and cannot use risk-based policies. Reference: https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Design identity, governance, and monitoring solutions"
+    },
+    {
+      "id": "5e5d98d0",
+      "number": 4,
+      "question": "You are a security administrator for a large enterprise with multiple Azure subscriptions. A team lead named UserA needs the ability to assign specific roles to team members within a resource group named RG-Project1. UserA should only be able to assign the Virtual Machine Contributor and Storage Blob Data Contributor roles, not any other roles. The solution must follow the principle of least privilege. Which role should you assign to UserA, and how should you configure it?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a custom role with only Microsoft.Authorization/roleAssignments/write permission without any conditions.",
+          "explanation": "Creating a custom role with roleAssignments/write permission without conditions would allow the user to assign any role, not just the two specified roles. This does not follow the principle of least privilege for the stated requirement. Reference: https://learn.microsoft.com/en-us/azure/role-based-access-control/delegate-role-assignments-portal",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Assign the User Access Administrator role with conditions that constrain role assignments to only Virtual Machine Contributor and Storage Blob Data Contributor.",
+          "explanation": "While User Access Administrator can assign roles and supports conditions, it has more permissions than Role Based Access Control Administrator. Using User Access Administrator when Role Based Access Control Administrator would suffice violates the principle of least privilege. Reference: https://learn.microsoft.com/en-us/azure/role-based-access-control/delegate-role-assignments-overview",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Assign the Owner role at the resource group scope with conditions limiting role assignments.",
+          "explanation": "The Owner role grants full access to all resources in the scope, including the ability to manage access, which far exceeds the requirement. This would not follow the principle of least privilege even with conditions applied. Reference: https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/privileged",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Assign the Role Based Access Control Administrator role with conditions that constrain role assignments to only Virtual Machine Contributor and Storage Blob Data Contributor.",
+          "explanation": "The Role Based Access Control Administrator role is designed specifically for delegating role assignment management to others with fewer permissions than User Access Administrator. By adding conditions that constrain which roles can be assigned, you limit UserA to only assign the specified roles, following least privilege best practices. Reference: https://learn.microsoft.com/en-us/azure/role-based-access-control/delegate-role-assignments-overview",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Design identity, governance, and monitoring solutions"
+    },
+    {
+      "id": "89f85dbf",
+      "number": 5,
+      "question": "You are creating a custom role that includes data plane actions for Azure Storage blobs. The role includes the DataActions permission Microsoft.Storage/storageAccounts/blobServices/containers/blobs/read. You need the custom role to be available for assignment across multiple subscriptions that belong to a single management group named Finance-MG. Where can this custom role be assigned?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "At the Finance-MG management group scope and all child scopes including subscriptions and resource groups",
+          "explanation": "Custom roles containing DataActions cannot be assigned at the management group scope. The role can only be assigned at subscription scope or below, even though Finance-MG is in AssignableScopes. Reference: https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Only at the individual storage account resource scope where blob data access is required",
+          "explanation": "While the role can be assigned at the resource scope, it is not limited to only that scope. The role can be assigned at any scope from subscription level down to resource level within the management group. Reference: https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "At the subscription, resource group, and resource scopes within Finance-MG, but not at the Finance-MG management group scope itself",
+          "explanation": "Custom roles with DataActions cannot be assigned at the management group scope. However, you can create a custom role with DataActions and include a management group in AssignableScopes, which allows the role to be assigned at subscription and lower scopes within that management group. Reference: https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The custom role cannot be created because DataActions are not supported when a management group is in AssignableScopes",
+          "explanation": "This is incorrect. You can create a custom role with DataActions and include a management group in AssignableScopes. The limitation is only that the role cannot be assigned at the management group scope itself. Reference: https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design identity, governance, and monitoring solutions"
+    },
+    {
+      "id": "535ff009",
+      "number": 6,
+      "question": "Your company has file servers at five branch offices with a total of 2 TB of data. Files are frequently accessed during the first two weeks after creation but rarely accessed afterward. You are designing an Azure File Sync deployment to centralize data while minimizing local storage costs at each branch. Which cloud tiering configuration should you recommend?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enable cloud tiering with only the volume free space policy set to 80 percent without configuring the date policy.",
+          "explanation": "While this would free up space, it does not consider the access pattern. Files may be tiered even if recently accessed, potentially causing unnecessary recall operations and egress costs. Reference: https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-policy",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Enable cloud tiering with a date policy set to 60 days and disable the volume free space policy completely.",
+          "explanation": "A 60-day date policy does not align with the two-week access pattern, keeping cold files local longer than necessary. Additionally, disabling volume free space policy could lead to disk space issues on local servers. Reference: https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-policy",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Enable cloud tiering with a date policy set to 14 days and a volume free space policy of 20 percent.",
+          "explanation": "The date policy tiers files not accessed within the specified days, which aligns with the two-week frequent access pattern. The volume free space policy ensures adequate local capacity for hot files and new file operations. Both policies work together optimally. Reference: https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-policy",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Disable cloud tiering and configure Azure Backup to archive files older than two weeks to minimize local storage consumption.",
+          "explanation": "Disabling cloud tiering means all data remains on the local servers, which does not minimize local storage costs. Azure Backup is for data protection, not for reducing local storage footprint. Reference: https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Design data storage solutions"
+    },
+    {
+      "id": "84422bc6",
+      "number": 7,
+      "question": "You are configuring an Azure Batch pool for a video transcoding application. The application binaries and supporting libraries total 500 MB and must be deployed to all compute nodes when they join the pool. You need to ensure that the application is automatically deployed without manually managing Azure Storage SAS URLs. What should you configure?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Custom images with pre-installed applications",
+          "explanation": "While custom images can include pre-installed applications, they require more maintenance effort when applications need updates and do not leverage the automatic deployment capabilities of application packages. Reference: https://learn.microsoft.com/en-us/azure/batch/batch-application-packages",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Application packages at the pool level",
+          "explanation": "Pool application packages are automatically deployed to all nodes when they join the pool and when nodes are rebooted or reimaged. Azure Batch handles storage integration automatically without requiring manual SAS URL management. Reference: https://learn.microsoft.com/en-us/azure/batch/batch-application-packages",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Resource files in the start task with SAS URLs",
+          "explanation": "Resource files with SAS URLs require manual management of storage access tokens and their expiration, which does not meet the requirement to avoid manual SAS URL management. Reference: https://learn.microsoft.com/en-us/azure/batch/batch-application-packages",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Task application packages only",
+          "explanation": "Task application packages are deployed only to nodes running specific tasks, not to all nodes in the pool. This would not ensure the application is available on all compute nodes. Reference: https://learn.microsoft.com/en-us/azure/batch/batch-application-packages",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Design infrastructure solutions"
+    },
+    {
+      "id": "784285b0",
+      "number": 8,
+      "question": "You are configuring Azure Traffic Manager to minimize RTO during a regional failover. The application requires the fastest possible detection of endpoint failures. What configuration should you recommend?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set the DNS TTL to 300 seconds and use TCP health probes",
+          "explanation": "Increasing DNS TTL to 300 seconds causes clients to cache DNS responses longer, which delays failover since clients continue using stale DNS records pointing to the failed endpoint. Reference: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-faqs",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure the Always serve traffic option for endpoints",
+          "explanation": "Always serve traffic disables health monitoring entirely, which prevents automatic failover and causes traffic to continue flowing to unhealthy endpoints during failures. Reference: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-monitoring",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Set the probing interval to 30 seconds and increase the tolerated number of failures",
+          "explanation": "Increasing the probing interval to 30 seconds and higher failure tolerance slows down failure detection, extending the time before Traffic Manager redirects traffic away from an unhealthy endpoint. Reference: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-monitoring",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Set the probing interval to 10 seconds and reduce the tolerated number of failures",
+          "explanation": "Fast probing with a 10-second interval and reduced tolerated failures enables the quickest detection of endpoint degradation. This allows Traffic Manager to mark an endpoint as unhealthy faster and redirect traffic to healthy endpoints more quickly. Reference: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-monitoring",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Design business continuity solutions"
+    },
+    {
+      "id": "48371303",
+      "number": 9,
+      "question": "You have an Azure App Service web app in the Standard tier. You need to configure the application for continuous deployment where code is automatically deployed to a staging environment and then automatically swapped to production after warming up. Auto swap must be used. What should you verify before implementing this solution?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The web app is running on Windows, as auto swap is not supported on Linux",
+          "explanation": "Auto swap streamlines continuous deployment scenarios with zero cold starts and zero downtime. However, auto swap is not supported in web apps on Linux and Web App for Containers. You must verify the web app runs on Windows before implementing auto swap. Reference: https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "The web app has at least 20 deployment slots available",
+          "explanation": "The Standard tier supports up to 5 deployment slots, and auto swap only requires one staging slot and one production slot. Having 20 slots is not a prerequisite and would require Premium tier. Reference: https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The web app is deployed across multiple regions with Traffic Manager",
+          "explanation": "Auto swap functionality is independent of multi-region deployment and Traffic Manager configuration. Auto swap operates between deployment slots within a single App Service app and does not require multi-region setup. Reference: https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The web app uses a custom health check endpoint configured in Traffic Manager",
+          "explanation": "Auto swap is configured at the App Service level between deployment slots and does not depend on Traffic Manager health checks. The warm-up process uses Application Initialization or custom warm-up, not Traffic Manager monitoring. Reference: https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Design business continuity solutions"
+    },
+    {
+      "id": "2b08f126",
+      "number": 10,
+      "question": "Your organization is planning to migrate 12,000 servers from a VMware environment to Azure. You plan to use Azure Migrate for discovery and assessment. You need to recommend an appliance deployment strategy that meets the discovery requirements for all servers. What should you recommend?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Deploy the Azure Migrate appliance on a physical server to increase discovery capacity",
+          "explanation": "Deploying the appliance as a physical server does not increase the discovery capacity. The same 10,000 server limit applies regardless of whether the appliance runs on a VM or physical server. Reference: https://learn.microsoft.com/en-us/azure/migrate/common-questions-appliance",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Deploy multiple Azure Migrate appliances, ensuring no overlap in discovered servers between appliances",
+          "explanation": "A single Azure Migrate appliance can discover up to 10,000 servers in a VMware environment. For 12,000 servers, multiple appliances are required, and overlap must be avoided to prevent duplicate discoveries that could cause replication issues. Reference: https://learn.microsoft.com/en-us/azure/migrate/common-questions-appliance",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Deploy a single Azure Migrate appliance connected to multiple vCenter Servers",
+          "explanation": "A single appliance has a maximum limit of 10,000 VMware servers, which is insufficient for 12,000 servers. While an appliance can connect to multiple vCenter Servers, the total server limit still applies. Reference: https://learn.microsoft.com/en-us/azure/migrate/common-questions-appliance",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Deploy the Azure Migrate appliance with the Premium SKU to support additional servers",
+          "explanation": "Azure Migrate appliances do not have SKU tiers. The appliance has fixed discovery limits regardless of configuration, and the limit for VMware environments is 10,000 servers per appliance. Reference: https://learn.microsoft.com/en-us/azure/migrate/common-questions-appliance",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Design infrastructure solutions"
+    }
+  ]
+}

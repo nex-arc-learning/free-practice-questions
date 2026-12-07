@@ -1,0 +1,359 @@
+{
+  "provider": "comptia",
+  "exam": "CV0-004",
+  "title": "Cloud+",
+  "url": "https://nex-arc-learning.com/comptia/cv0-004",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "87563ce0",
+      "number": 1,
+      "question": "A development team needs a protocol that provides user identity verification through ID tokens and delegated access to cloud APIs through access tokens for a new web application. Which of the following protocols meets both requirements?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "OAuth 2.0 authorization framework",
+          "explanation": "OAuth 2.0 provides delegated authorization through access tokens but does not include an authentication layer for verifying user identity. OpenID Connect was specifically created to add identity verification capabilities on top of the OAuth 2.0 framework to address this limitation. Reference: https://csrc.nist.gov/pubs/sp/800/210/final",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "SAML 2.0 federation protocol",
+          "explanation": "SAML 2.0 provides authentication and attribute assertions using XML but is not designed for lightweight delegated API access through access tokens. SAML is optimized for browser-based SSO rather than the modern token-based API authorization patterns needed by web applications.",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "LDAP directory access protocol",
+          "explanation": "LDAP is used for querying and modifying directory services such as user accounts and group memberships. It does not provide web-based single sign-on, token-based identity verification, or delegated API authorization capabilities required by cloud web applications.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "OpenID Connect (OIDC)",
+          "explanation": "OpenID Connect is an authentication protocol built on top of OAuth 2.0 that provides user identity verification through ID tokens and delegated API authorization through access tokens. OIDC combines both capabilities into a single protocol, making it ideal for modern cloud web applications. Reference: https://openid.net/developers/specs/ Reference: https://csrc.nist.gov/pubs/sp/800/63/3/final",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Security"
+    },
+    {
+      "id": "23f0012b",
+      "number": 2,
+      "question": "An organization subject to SOC 2 compliance must demonstrate to auditors that backup recoverability is regularly validated. Which of the following should the cloud administrator implement to provide the required evidence?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure cross-region replication for all backup vaults to ensure geographic redundancy",
+          "explanation": "Cross-region replication distributes backup copies geographically to improve disaster recovery posture but does not demonstrate that backups have been successfully restored and validated. Geographic redundancy addresses availability, not proof of recoverability. Reference: https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Enable audit reports that document restore test completion times and validation results",
+          "explanation": "SOC 2 requires documented evidence that controls operate effectively, including backup recoverability validation. Audit reports capturing restore test completion times and validation results provide the specific evidence auditors need to verify that backups are regularly tested and recoverable. Reference: https://csrc.nist.gov/pubs/sp/800/34/r1/final",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Increase the backup retention period to store recovery points for a minimum of seven years",
+          "explanation": "Extended retention ensures recovery points remain available longer but does not prove those backups can be successfully restored. Auditors need evidence of tested recoverability, not merely evidence that backups exist and are retained per lifecycle policy. Reference: https://csrc.nist.gov/pubs/sp/800/184/final",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Implement immutable vault locks on all backup vaults to prevent any unauthorized data deletion",
+          "explanation": "Immutable vault locks protect backups from unauthorized deletion or modification, which supports data protection policies. However, vault immutability alone does not demonstrate that backup data has been successfully restored and validated as compliance auditors require.",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Operations"
+    },
+    {
+      "id": "f5572574",
+      "number": 3,
+      "question": "A cloud engineer modifies application source code that is copied into a Docker image using a COPY instruction in the Dockerfile. When the engineer rebuilds the image, which of the following describes the impact on the Docker build cache?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The build cache is preserved entirely and source changes are applied as an incremental patch.",
+          "explanation": "Docker does not apply incremental patches to cached layers. When input to a layer changes, the layer is fully rebuilt rather than patched. Additionally, this invalidation cascades to all downstream layers, requiring them to rebuild as well. There is no partial or incremental update mechanism in the standard Docker build cache. Reference: https://docs.docker.com/build/cache/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The entire image is rebuilt from the base layer regardless of where the change occurred.",
+          "explanation": "Docker does not rebuild the entire image when a single layer changes. Layers before the modified layer remain cached and are reused. Only the changed layer and all layers after it are rebuilt. This behavior is why ordering Dockerfile instructions from least to most frequently changing is a best practice. Reference: https://docs.docker.com/build/building/best-practices/",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Only the COPY layer is rebuilt while all other layers continue to use the cache.",
+          "explanation": "Docker's layer caching mechanism does not allow downstream layers to use cached versions when an earlier layer has changed. Once a layer is invalidated, every subsequent layer is also invalidated and must be rebuilt, even if those layers would produce identical results. Reference: https://docs.docker.com/build/cache/",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The COPY layer and all subsequent layers in the Dockerfile are rebuilt.",
+          "explanation": "Docker's build cache tracks changes at each layer. When a layer is invalidated due to changed input files, all layers that follow it must also be rebuilt because they may depend on the output of the modified layer. This cascading invalidation ensures build consistency but means that instructions placed after a frequently changing layer cannot benefit from caching. Reference: https://docs.docker.com/build/cache/",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Cloud architecture"
+    },
+    {
+      "id": "785af6d2",
+      "number": 4,
+      "question": "A company manages cloud VMs across development, staging, and production environments using Ansible. The engineer needs to apply different configuration variables depending on the target environment. Which of the following is the most appropriate inventory approach?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a separate Ansible control node dedicated to each environment",
+          "explanation": "Deploying separate control nodes for each environment adds infrastructure complexity and management overhead. A single control node with properly structured inventory groups and group variables can efficiently manage multiple environments. Reference: https://docs.ansible.com/ansible/latest/tips_tricks/ansible_tips_tricks.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Use Ansible vault to encrypt all variable files regardless of environment",
+          "explanation": "Ansible Vault encrypts sensitive data but does not differentiate configurations by environment. While vault can protect secrets within group variable files, the environment separation itself requires properly defined inventory host groups. Reference: https://docs.ansible.com/ansible/latest/vault_guide/index.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Define host groups per environment and assign group-specific variables",
+          "explanation": "Ansible inventory supports organizing hosts into groups and assigning group-level variables through group_vars directories. This allows a single playbook to apply environment-specific configurations based on which host group is targeted during execution. Reference: https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Write individual playbooks with environment values hardcoded into each task",
+          "explanation": "Hardcoding environment-specific values into separate playbooks duplicates code and increases maintenance effort. Using inventory group variables with a single reusable playbook is the recommended Ansible best practice for managing environment differences. Reference: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Deployment"
+    },
+    {
+      "id": "19392439",
+      "number": 5,
+      "question": "A cloud administrator needs to provision persistent storage for a transactional database running on a cloud-hosted virtual machine. The workload requires consistent low latency and high IOPS performance. Which of the following cloud storage types should the administrator select?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "File storage with an NFS-based shared filesystem",
+          "explanation": "NFS-based file storage introduces network protocol overhead that adds latency compared to direct block-level access. While file storage supports shared access, it does not provide the lowest latency I/O path required by high-IOPS transactional databases. Reference: https://aws.amazon.com/compare/the-difference-between-block-file-object-storage/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Object storage with an infrequent access tier",
+          "explanation": "Infrequent access storage tiers are optimized for low-cost archival with higher retrieval latency and per-request retrieval charges. This tier is designed for rarely accessed data and is fundamentally incompatible with the high IOPS needs of transactional databases. Reference: https://cloud.google.com/discover/object-vs-block-vs-file-storage",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Block storage with SSD-backed volumes",
+          "explanation": "Block storage provides direct low-level access to storage blocks with minimal protocol overhead. SSD-backed block volumes deliver the consistent low latency and high IOPS that transactional database workloads require for read-write intensive operations. Reference: https://cloud.google.com/discover/object-vs-block-vs-file-storage",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Object storage with a standard access tier",
+          "explanation": "Object storage is designed for unstructured data accessed via API calls and uses a flat namespace with rich metadata. It introduces higher latency than block storage and is not suitable for transactional databases requiring direct disk-level I/O operations. Reference: https://cloud.google.com/discover/object-vs-block-vs-file-storage",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Deployment"
+    },
+    {
+      "id": "e400e7ba",
+      "number": 6,
+      "question": "A cloud administrator deploys Prometheus to monitor application performance in a cloud environment. After deployment no metrics are being collected. The administrator confirms the application exposes metrics at an HTTP endpoint but the Prometheus scrape_configs section does not include the application target. Which of the following explains why no metrics are being collected?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The application must install a Prometheus push agent to send metrics to the server periodically.",
+          "explanation": "Prometheus does not require push agents on monitored targets to send metrics. Its primary collection method is pull-based, where the Prometheus server scrapes HTTP endpoints exposed by targets at configured scrape intervals. Reference: https://prometheus.io/docs/introduction/overview/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The application must register itself with Prometheus through a service discovery sidecar proxy.",
+          "explanation": "While Prometheus supports various service discovery mechanisms, a sidecar proxy is not required for registration. The root cause here is the missing scrape_configs entry; Prometheus needs either static targets or a configured discovery mechanism to locate endpoints. Reference: https://prometheus.io/docs/introduction/overview/",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Prometheus uses a pull model and requires configured target endpoints to scrape.",
+          "explanation": "Prometheus collects metrics using a pull-based model where the server periodically sends HTTP requests to configured target endpoints. Without the application listed in scrape_configs, Prometheus has no targets to pull metrics from and cannot discover them automatically without explicit configuration. Reference: https://prometheus.io/docs/introduction/overview/",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Prometheus requires a message broker between itself and all monitored application endpoints.",
+          "explanation": "Prometheus does not use message brokers or intermediary queuing services for metric collection. It directly scrapes HTTP endpoints on monitored targets using its pull-based model at the defined scrape intervals. Reference: https://prometheus.io/docs/introduction/overview/",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Operations"
+    },
+    {
+      "id": "2363e05d",
+      "number": 7,
+      "question": "A cloud engineer deploys a Kubernetes pod containing an application container and a sidecar container for log collection. The sidecar needs to receive data from the application container over a network port. Which of the following correctly describes how these two containers communicate within the pod?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "They share the same network namespace and communicate over localhost",
+          "explanation": "All containers within a Kubernetes pod share the same network namespace, including the IP address and port space, allowing them to reach each other via localhost without requiring any external networking configuration or Service resources. Reference: https://kubernetes.io/docs/concepts/workloads/pods/",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "They exchange data through the Kubernetes API server acting as a network intermediary",
+          "explanation": "The Kubernetes API server manages cluster state and resource definitions; it does not relay network traffic between containers. Co-located containers communicate directly through their shared network namespace without any intermediary. Reference: https://kubernetes.io/docs/concepts/workloads/pods/",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Each container receives a separate pod IP address and communicates over the cluster network",
+          "explanation": "Containers within the same pod do not receive separate IP addresses; they share a single pod IP address and use localhost for inter-container communication since they operate within a shared network namespace. Reference: https://kubernetes.io/docs/concepts/workloads/pods/",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "They require a ClusterIP Service to route network traffic between them",
+          "explanation": "A ClusterIP Service provides discovery and load balancing between pods in a cluster, not between containers within the same pod; co-located containers already share networking and do not need a Service for intra-pod communication. Reference: https://kubernetes.io/docs/concepts/services-networking/service/",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "DevOps fundamentals"
+    },
+    {
+      "id": "3b3ce768",
+      "number": 8,
+      "question": "A cloud administrator provisions a relational database using a managed Database as a Service (DBaaS) offering. Under the shared responsibility model, which of the following remains the customer's responsibility?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Applying security patches and version updates to the database engine",
+          "explanation": "In a managed DBaaS, the cloud provider automatically handles patching and updating the database engine software, removing this operational task from the customer entirely. Reference: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Managing and maintaining the host operating system for the database",
+          "explanation": "With a managed DBaaS, the cloud provider is responsible for maintaining the underlying operating system, including all OS-level patching and configuration on the database host. Reference: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Provisioning and maintaining the underlying physical storage hardware",
+          "explanation": "Physical infrastructure provisioning and maintenance is always the cloud provider's responsibility regardless of whether the customer uses an IaaS, PaaS (DBaaS), or SaaS service model. Reference: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Configuring database access controls and user permissions",
+          "explanation": "Under the shared responsibility model, even when using a fully managed DBaaS (PaaS), the customer retains responsibility for configuring identity and access management, managing user permissions, and protecting data. The provider manages infrastructure, OS, and database engine maintenance. Reference: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Cloud architecture"
+    },
+    {
+      "id": "e6df723a",
+      "number": 9,
+      "question": "After a cloud administrator accidentally destroys a customer-managed encryption key in the key management service, users report they cannot access any objects in the associated storage bucket. Which of the following accurately describes the impact of this action?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The bucket automatically generates a replacement encryption key with the same identifier to maintain access.",
+          "explanation": "Key management services do not automatically generate replacement keys with the same cryptographic material. Each key version contains unique material that cannot be reproduced, so a destroyed key cannot be replaced even if a new key with the same name is created. Reference: https://csrc.nist.gov/publications/detail/sp/800-209/final",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The objects automatically re-encrypt using the provider's default managed key after a standard grace period.",
+          "explanation": "Objects encrypted with a customer-managed key do not automatically re-encrypt with provider-managed keys. There is no fallback mechanism or grace period that transitions objects to a different encryption key when the original CMEK is destroyed. Reference: https://csrc.nist.gov/publications/detail/sp/800-209/final",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The encrypted objects become permanently inaccessible since destroyed key material cannot be recovered.",
+          "explanation": "When a customer-managed encryption key is destroyed, the key material is permanently deleted. Any objects encrypted with that key become permanently inaccessible because decryption requires the original key material. This irreversible action is sometimes intentionally used for crypto-shredding to ensure data cannot be recovered. Reference: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The objects revert to an unencrypted state, allowing anyone with bucket-level read permissions to access them.",
+          "explanation": "Objects do not revert to an unencrypted state when their encryption key is destroyed. The data remains encrypted on disk but cannot be decrypted, resulting in permanent inaccessibility rather than data exposure through loss of encryption. Reference: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Troubleshooting"
+    },
+    {
+      "id": "d1366f77",
+      "number": 10,
+      "question": "Several cloud resources in a production environment no longer comply with the organization's security baseline. An investigation reveals that administrators applied emergency fixes and ad-hoc modifications directly through the cloud console over several months. Which of the following best describes this security concern?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Shadow IT",
+          "explanation": "Shadow IT refers to the use of unauthorized cloud services or applications provisioned without IT department approval, not to authorized administrators making direct manual changes to existing approved resources in the production environment.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Privilege escalation",
+          "explanation": "Privilege escalation involves a user gaining higher access levels than originally authorized through exploitation of vulnerabilities or misconfigurations, not the gradual divergence of resource configurations from their security baselines. Reference: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Configuration drift",
+          "explanation": "Configuration drift occurs when cloud resource configurations gradually deviate from established security baselines due to manual changes, emergency fixes, and unauthorized modifications applied outside of standard change management and IaC processes. Reference: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final Reference: https://csrc.nist.gov/pubs/sp/800/63/3/final",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Resource sprawl",
+          "explanation": "Resource sprawl describes the uncontrolled growth of underutilized or forgotten cloud resources that increases the attack surface, not the deviation of existing resource configurations from established security baselines.",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Security"
+    }
+  ]
+}

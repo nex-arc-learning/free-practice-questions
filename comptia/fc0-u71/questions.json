@@ -1,0 +1,359 @@
+{
+  "provider": "comptia",
+  "exam": "FC0-U71",
+  "title": "Tech+",
+  "url": "https://nex-arc-learning.com/comptia/fc0-u71",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "dd85ba9d",
+      "number": 1,
+      "question": "Which of the following best describes an array in programming?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A named value that remains unchanged throughout program execution",
+          "explanation": "This describes a constant, not an array. Constants store a single fixed value that cannot be modified during program execution, while arrays store multiple values that can be individually accessed and modified by index. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "A control structure that repeats instructions until a condition is met",
+          "explanation": "This describes a loop, not an array. Loops are control structures used to repeat code execution and are often used alongside arrays to iterate through their elements, but loops are not data structures themselves. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A data structure that stores multiple values accessible by index",
+          "explanation": "An array is a fundamental data structure that holds multiple values of the same type in a single named structure, with each element accessible by a numerical index position. Arrays are ideal for organizing collections of related data such as lists of names or test scores. Reference: https://www.comptia.org/certifications/tech",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "A reusable block of code that returns a result when it is called",
+          "explanation": "This describes a function, not an array. Functions are reusable code blocks that perform specific tasks and may return values when invoked, whereas arrays are data structures used to store and organize collections of values. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Software development concepts"
+    },
+    {
+      "id": "132ec72f",
+      "number": 2,
+      "question": "A company wants to control which types of internet traffic can reach its internal network based on predefined security policies. Which of the following devices is designed for this purpose?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Wireless access point",
+          "explanation": "A wireless access point provides wireless connectivity to devices within a network. While it enables devices to connect wirelessly, it does not inspect or control which types of internet traffic are permitted to enter the internal network. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Firewall",
+          "explanation": "A firewall is a network security device specifically designed to control the flow of traffic between networks with differing security postures. It uses predefined rules to permit or deny traffic at the network boundary, making it the correct device for enforcing access controls on internet traffic. Reference: https://www.comptia.org/certifications/tech",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Network switch",
+          "explanation": "A network switch connects devices within a local area network and forwards traffic based on MAC addresses. It is designed for internal network traffic delivery, not for filtering or controlling traffic between an internal network and the internet based on security policies. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Network hub",
+          "explanation": "A network hub is a basic networking device that broadcasts all incoming data to every connected port without any filtering or inspection capabilities. It cannot evaluate or control traffic based on security policies and is not designed for perimeter network security. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Infrastructure"
+    },
+    {
+      "id": "cf0dc4a8",
+      "number": 3,
+      "question": "A technician installs DDR4 3200 MHz RAM into a laptop that supports a maximum memory speed of 2666 MHz. Which of the following will most likely occur?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The RAM will alternate between running at 2666 MHz and 3200 MHz speeds",
+          "explanation": "RAM operates at a single consistent clock speed determined by the memory controller during system startup. It does not dynamically alternate between different frequency ratings during normal operation. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The RAM module will be physically incompatible and will not fit the slot",
+          "explanation": "DDR4 RAM modules share the same physical form factor and pin configuration regardless of their clock speed rating. A DDR4 3200 MHz module will physically fit into any standard DDR4 memory slot. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The system will automatically overclock the memory bus to 3200 MHz",
+          "explanation": "The motherboard and CPU memory controller enforce a maximum supported memory speed. The system will not automatically overclock beyond its rated specifications to accommodate a faster RAM module. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The RAM will operate at the supported speed of 2666 MHz",
+          "explanation": "When RAM rated faster than the system's maximum supported speed is installed, the memory controller automatically downclocks the RAM to the highest speed the motherboard and CPU support. The 3200 MHz module will function reliably at 2666 MHz. Reference: https://www.comptia.org/certifications/tech",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Tech concepts and terminology"
+    },
+    {
+      "id": "e23119ea",
+      "number": 4,
+      "question": "Which of the following is a key advantage of NTFS over FAT32 on a Windows desktop computer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Support for file-level security permissions",
+          "explanation": "NTFS supports file-level and folder-level security permissions, allowing administrators to control which users can read, write, or execute specific files. FAT32 does not provide any user-level permission controls. Reference: https://www.comptia.org/certifications/tech",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Reduced disk space overhead on smaller storage volumes",
+          "explanation": "NTFS uses more disk overhead than FAT32 due to its advanced features such as journaling, security descriptors, and the Master File Table. FAT32 has less overhead and can be more efficient on smaller volumes. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Broader compatibility across different operating systems",
+          "explanation": "FAT32 actually offers broader cross-platform compatibility than NTFS. FAT32 is natively readable by Windows, macOS, and Linux, whereas NTFS may require additional drivers on non-Windows operating systems. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "A maximum individual file size limit of 4 GB",
+          "explanation": "A 4 GB maximum file size is a well-known limitation of FAT32, not a feature of NTFS. NTFS supports individual files far exceeding 4 GB, which is one of its primary advantages over the FAT32 file system. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Applications and software"
+    },
+    {
+      "id": "c6bcd84b",
+      "number": 5,
+      "question": "Which of the following connector types is standard for wired Ethernet network cabling?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "USB-C",
+          "explanation": "USB-C is a reversible connector used for data transfer, device charging, and video output on modern devices. While USB-to-Ethernet adapters exist, USB-C itself is not the standard connector for Ethernet cabling. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "HDMI",
+          "explanation": "HDMI (High-Definition Multimedia Interface) is a connector used for transmitting audio and video signals between devices such as computers and displays. It is not a connector type used for Ethernet networking. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "RJ-45",
+          "explanation": "RJ-45 is the standard 8-pin modular connector used on Ethernet twisted-pair cables such as Cat5e and Cat6. It provides the physical interface for wired LAN connections between network devices and equipment. Reference: https://www.comptia.org/certifications/tech",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "RJ-11",
+          "explanation": "RJ-11 is a smaller 6-pin modular connector used primarily for telephone lines and dial-up connections. Although physically similar to RJ-45, it has fewer pins and is not used for Ethernet networking. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Infrastructure"
+    },
+    {
+      "id": "edf9c115",
+      "number": 6,
+      "question": "A user asks a generative AI chatbot to provide references for a research topic. Several of the citations provided by the AI appear legitimate but do not actually exist. Which of the following BEST describes this AI behavior?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hallucination",
+          "explanation": "A hallucination occurs when a generative AI produces content that appears plausible and convincing but is factually incorrect or entirely fabricated. Generating fake citations that look authentic is a well-documented example of AI hallucination, where the model produces ungrounded content not based on verified data. Ref: CompTIA Tech+ (FC0-U71) Exam Objectives Domain 3.0 - Applications and Software. Reference: https://www.comptia.org/certifications/tech",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Spoofing",
+          "explanation": "Spoofing involves impersonating a trusted entity to gain unauthorized access or deceive a target. The AI chatbot is not disguising its identity or pretending to be another source; it is generating plausible but incorrect content, which is characteristic of a hallucination rather than spoofing. Ref: CompTIA Tech+ (FC0-U71) Exam Objectives Domain 3.0 - Applications and Software. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Data mining",
+          "explanation": "Data mining is the process of analyzing large datasets to discover patterns and extract useful information for decision-making. The AI chatbot is not performing data analysis; it is generating fabricated output that does not correspond to any real sources, which defines a hallucination. Ref: CompTIA Tech+ (FC0-U71) Exam Objectives Domain 3.0 - Applications and Software. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Phishing",
+          "explanation": "Phishing is a social engineering attack in which a malicious actor sends fraudulent communications to trick individuals into revealing sensitive information. The AI chatbot is not attempting to deceive the user for malicious purposes; rather, it is producing inaccurate output due to its probabilistic nature, which defines a hallucination. Ref: CompTIA Tech+ (FC0-U71) Exam Objectives Domain 3.0 - Applications and Software. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Applications and software"
+    },
+    {
+      "id": "95656594",
+      "number": 7,
+      "question": "A developer declares a value named 'total' inside a function. When the developer tries to use 'total' from a different part of the program, an error occurs. Which of the following best explains this behavior?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The value was assigned a data type that restricts where it can be used.",
+          "explanation": "Data types define what kind of data a value can hold, such as integer, string, or Boolean. Data types do not restrict where in a program a variable can be accessed; accessibility is determined by the variable's scope within the code. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The value was stored as a constant, preventing access from other functions.",
+          "explanation": "Declaring a value as a constant restricts it from being modified after initial assignment, but it does not prevent the value from being accessed in other locations. The error in the scenario is caused by scope limitations, not by constant behavior. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The value was overwritten by another variable before it could be accessed.",
+          "explanation": "Overwriting occurs when a new value is assigned to a storage element, replacing the previous one. This would not cause an access error from a different part of the program; the element would simply contain the newly assigned value instead. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The value's scope is limited to the function where it was declared.",
+          "explanation": "Scope determines where in a program a variable can be accessed. A value declared inside a function has local scope, meaning it exists only within that function and cannot be referenced from other parts of the program. Reference: https://www.comptia.org/certifications/tech",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Software development concepts"
+    },
+    {
+      "id": "34941a72",
+      "number": 8,
+      "question": "An organization performs a full backup every Sunday and wants to use the least total storage space for daily backups during the week. Which of the following backup types best meets this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Differential",
+          "explanation": "Differential backups copy all data that has changed since the last full backup. As the week progresses, each differential backup grows larger because it accumulates all changes since Sunday, using significantly more storage space than incremental backups. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Incremental",
+          "explanation": "Incremental backups copy only the data that has changed since the last backup of any type, including prior incremental backups. Because each daily backup captures only that day's changes, incremental backups consume the least storage space over time compared to other backup strategies. Reference: https://www.comptia.org/certifications/tech",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "System image",
+          "explanation": "A system image captures the entire state of a drive including the operating system, applications, and all files. Creating a daily system image would use far more storage than any file-level backup strategy and does not minimize space usage. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Full",
+          "explanation": "A full backup copies the entire dataset each time it runs, regardless of what has changed. Performing a full backup every day would consume the most storage space of all backup types and would be the least efficient option. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Data and database fundamentals"
+    },
+    {
+      "id": "a3be23d5",
+      "number": 9,
+      "question": "A user connects a smartphone to a public Wi-Fi network at a coffee shop to check a bank account. Which of the following best protects the user's data during this session?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Verifying the network name matches the coffee shop's posted SSID",
+          "explanation": "Verifying the SSID helps a user avoid connecting to a rogue access point with a deceptive name. However, even a legitimate public Wi-Fi network can be monitored by attackers on the same network. SSID verification alone does not encrypt data in transit or protect sensitive information from interception. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Using a VPN to encrypt the network traffic",
+          "explanation": "A VPN (Virtual Private Network) creates an encrypted tunnel between the user's device and a remote VPN server, protecting all data in transit from eavesdropping by attackers on the same public network. This is the recommended best practice for securing sensitive communications on untrusted public Wi-Fi networks. Reference: https://www.comptia.org/certifications/tech",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Clearing the browser history and cache after the session ends",
+          "explanation": "Clearing browser history and cache removes locally stored browsing data from the device after the session. While this is a good privacy practice, it does not encrypt data during transmission and cannot prevent an attacker from intercepting the user's traffic while the session is active. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Enabling device encryption in the smartphone settings",
+          "explanation": "Device encryption protects data stored locally on the smartphone (data at rest) by converting it into an unreadable format. However, it does not encrypt data being transmitted over a network connection and would not protect banking data as it travels across the public Wi-Fi network. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Security"
+    },
+    {
+      "id": "1207813c",
+      "number": 10,
+      "question": "A user's anti-malware software detects a suspicious file and moves it to quarantine. Which of the following best describes what happens to the file?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The file is encrypted and uploaded to a remote cloud server for vendor analysis.",
+          "explanation": "Quarantine stores detected threats locally in an isolated area on the device itself. It does not automatically encrypt or upload files to a remote cloud server for vendor analysis, though some software may offer optional threat submission features. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The file is permanently removed from the system with no option to recover it.",
+          "explanation": "Quarantine does not permanently delete files. Instead, it isolates them so they can be reviewed at a later time. Permanent deletion is a separate action that the user or anti-malware software can take after reviewing the quarantined item. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The file is compressed into an archive format and placed in the recycle bin.",
+          "explanation": "Quarantine does not place files in the recycle bin, which is an unprotected location where files can still be accessed and accidentally restored by the user. Quarantine uses a dedicated, protected storage area to ensure the threat cannot execute. Reference: https://www.comptia.org/certifications/tech",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The file is moved to a secure location where it cannot execute or spread.",
+          "explanation": "Quarantine isolates detected threats by moving them to a protected storage area on the device where they cannot run or interact with the rest of the system. This allows the user or administrator to review the threat and decide whether to permanently delete or restore the file. Reference: https://www.comptia.org/certifications/tech",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Security"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Errata and corrections
+    url: "https://nex-arc-learning.com/errata"
+    about: Known corrections to our practice questions

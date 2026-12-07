@@ -1,0 +1,359 @@
+{
+  "provider": "gcp",
+  "exam": "PCA",
+  "title": "Professional Cloud Architect",
+  "url": "https://nex-arc-learning.com/gcp/pca",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "7c4ff3cd",
+      "number": 1,
+      "question": "Cymbal Retail operates 50 Google Cloud projects across development, staging, and production environments. The operations team wants to view metrics from all projects in a single unified dashboard without duplicating alerting policies. They need to see CPU utilization, memory usage, and custom application metrics from Compute Engine VMs across all environments. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Install the Ops Agent on all VMs and configure each agent to send metrics directly to a central project using cross-project service accounts.",
+          "explanation": "Incorrect because the Ops Agent sends metrics to the project where the VM resides. Metrics scopes are the proper mechanism for cross-project visibility rather than reconfiguring agents. Reference: https://cloud.google.com/monitoring/agent/ops-agent/troubleshooting",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create a Cloud Monitoring dashboard in each project and use Monitoring query language to join metrics across all projects.",
+          "explanation": "Incorrect because Cloud Monitoring dashboards within a project can only access metrics within their metrics scope. You cannot query metrics from other projects without first adding them to the metrics scope. Reference: https://cloud.google.com/monitoring/settings",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create a dedicated scoping project, add all 50 projects to its metrics scope, and create dashboards and alerting policies in the scoping project.",
+          "explanation": "Correct because a scoping project hosts a metrics scope that defines the set of resource containers whose time-series data the project can chart and monitor. By adding all 50 projects to the metrics scope of a dedicated scoping project, you can view metrics from all projects in a single view and centrally manage alerting policies and dashboards. Reference: https://cloud.google.com/monitoring/settings",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Export all metrics from the 50 projects to BigQuery, then create Looker Studio dashboards to visualize the aggregated metrics data.",
+          "explanation": "Incorrect because while BigQuery can store metrics data, this approach adds complexity, increases costs, and doesn't provide real-time monitoring capabilities. It also doesn't allow centralized alerting policy management. Reference: https://cloud.google.com/monitoring/settings",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Analyzing and optimizing technical and business processes"
+    },
+    {
+      "id": "9d8e38cc",
+      "number": 2,
+      "question": "Your financial services company requires that all sensitive financial documents stored in Cloud Storage cannot be deleted or modified for at least 7 years to comply with regulatory requirements. The compliance team needs assurance that these retention periods cannot be changed once set. You need to configure the Cloud Storage bucket to meet these requirements. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set a retention policy on the bucket with a 7-year retention period and enable Object Versioning to preserve all versions.",
+          "explanation": "Incorrect because while Object Versioning preserves historical versions of objects, it does not prevent deletion of those versions. Without locking the retention policy, the policy can still be modified or removed, failing to meet the compliance requirement for immutable retention. Reference: https://cloud.google.com/storage/docs/bucket-lock",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure an organization policy constraint to require 7-year retention periods on all buckets in the project.",
+          "explanation": "Incorrect because organization policy constraints can require retention policies but do not lock them. Without locking the retention policy, it can still be modified or removed by users with appropriate permissions, failing to meet the compliance requirement. Reference: https://cloud.google.com/storage/docs/bucket-lock",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Enable Object Retention Lock on the bucket and set individual 7-year retention configurations on each object uploaded.",
+          "explanation": "Incorrect because setting retention configurations on individual objects is operationally complex and does not provide bucket-level enforcement. Additionally, without locking the bucket retention policy, administrators could still remove or shorten object retention unless each is individually locked. Reference: https://cloud.google.com/storage/docs/object-lock",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Set a retention policy on the bucket with a 7-year retention period, then lock the retention policy using Bucket Lock.",
+          "explanation": "Correct because locking a retention policy with Bucket Lock permanently prevents the retention period from being shortened or removed. A locked retention policy ensures objects cannot be deleted or overwritten until they reach the specified age, meeting regulatory compliance requirements for immutable storage. Reference: https://cloud.google.com/storage/docs/bucket-lock",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Managing and provisioning a cloud solution infrastructure"
+    },
+    {
+      "id": "24877267",
+      "number": 3,
+      "question": "Your company aggregates logs from multiple Google Cloud projects into a centralized log bucket using log sinks. You need to create a log-based metric that tracks error rates per source project. Which approach should you use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a single project-scoped log-based metric in the destination project and configure it to read logs from all source projects.",
+          "explanation": "Incorrect because project-scoped log-based metrics only evaluate log entries in the project where they are defined. They cannot access log entries in the centralized bucket that were routed from other projects. Reference: https://cloud.google.com/logging/docs/logs-based-metrics/troubleshooting",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create project-scoped log-based metrics in each source project and aggregate the results using a Cloud Monitoring dashboard with cross-project queries.",
+          "explanation": "Incorrect because this approach requires creating and maintaining separate metrics in each project, which does not scale well. Bucket-scoped metrics provide a centralized solution for logs aggregated from multiple projects. Reference: https://cloud.google.com/logging/docs/logs-based-metrics",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create a bucket-scoped log-based metric in the project containing the centralized log bucket and use the source_resource_container label to identify the originating project.",
+          "explanation": "Correct because bucket-scoped log-based metrics evaluate all log entries routed to the bucket regardless of source project. The logging_bucket monitored resource type includes the source_resource_container label that identifies the project, folder, or organization from which log entries originated. Reference: https://cloud.google.com/logging/docs/logs-based-metrics/bucket-lbm",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Create log-based metrics at the organization level to capture logs from all projects in the organization hierarchy.",
+          "explanation": "Incorrect because log-based metrics cannot be created at the organization or folder level. They can only be created at the project level (project-scoped) or for a specific log bucket (bucket-scoped). Reference: https://cloud.google.com/logging/docs/logs-based-metrics/troubleshooting",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Ensuring solution and operations excellence"
+    },
+    {
+      "id": "0c0c0f99",
+      "number": 4,
+      "question": "You are designing a VPC network architecture for Altostrat Media's production workloads. The security team requires precise control over IP address allocation, needs to prevent automatic subnet creation in new regions, and plans to implement IPv6 addressing for select subnets. What type of VPC network should you create?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a legacy network and manually configure subnets with the required IPv6 address ranges for the production workloads.",
+          "explanation": "Incorrect. Legacy networks are not recommended and cannot be created anymore. They do not support VPC features like IPv6, custom subnet ranges, or VPC Network Peering. Custom mode VPC networks are the appropriate choice for production workloads. Reference: https://cloud.google.com/vpc/docs/vpc#legacy-networks",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create an auto mode VPC network and convert it to custom mode after deployment, then add IPv6 ranges to the existing subnets.",
+          "explanation": "Incorrect. While you can convert auto mode to custom mode, this introduces unnecessary complexity. You should directly create a custom mode VPC for production environments requiring fine-grained control. Auto mode subnets also use predefined ranges that may conflict with existing on-premises IP schemes. Reference: https://cloud.google.com/vpc/docs/create-modify-vpc-networks",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create a custom mode VPC network and define subnets manually with specific IP ranges for each required region.",
+          "explanation": "Correct. Custom mode VPC networks provide full control over subnet creation and IP address ranges. They do not automatically create subnets when new regions are introduced, and they support IPv6 address ranges on subnets, unlike auto mode networks. This is the recommended approach for production workloads requiring precise IP address management. Reference: https://cloud.google.com/vpc/docs/vpc#subnet-ranges",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Create an auto mode VPC network and modify the automatically created subnets to use custom IP address ranges.",
+          "explanation": "Incorrect. Auto mode VPC networks use predetermined IP address ranges from 10.128.0.0/9 that cannot be customized. Additionally, auto mode networks do not support IPv6 address ranges on subnets, and they automatically create new subnets when Google Cloud adds new regions. Reference: https://cloud.google.com/vpc/docs/vpc#auto-mode-considerations",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Designing and planning a cloud solution architecture"
+    },
+    {
+      "id": "9f7fe123",
+      "number": 5,
+      "question": "Your company is planning to implement VPC Service Controls to protect sensitive data in BigQuery and Cloud Storage. Before enforcing the perimeter, you want to evaluate the potential impact on existing applications without disrupting production workloads. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enable VPC Service Controls audit logging and create alerts for policy violations before creating any perimeter configurations.",
+          "explanation": "Incorrect because audit logging alone without a perimeter configuration does not simulate what would be blocked. Dry run mode specifically logs what would be blocked if the perimeter were enforced. Reference: https://cloud.google.com/vpc-service-controls/docs/dry-run-mode",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Deploy a duplicate set of BigQuery and Cloud Storage resources in a test project and apply an enforced perimeter to the test environment only.",
+          "explanation": "Incorrect because this approach requires duplicating data and resources, which adds complexity and cost. Dry run mode provides a simpler way to test perimeter impact on actual production resources without blocking access. Reference: https://cloud.google.com/vpc-service-controls/docs/dry-run-mode",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create a service perimeter in dry run mode to log violations without blocking access, then analyze the logs before enforcement.",
+          "explanation": "Correct because dry run mode logs violations as if the perimeter were enforced but does not prevent access to restricted services. This allows you to understand the impact before actual enforcement. Reference: https://cloud.google.com/vpc-service-controls/docs/dry-run-mode",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Apply an enforced perimeter during off-peak hours and immediately remove it after collecting violation data from audit logs.",
+          "explanation": "Incorrect because enforcing a perimeter in production, even temporarily, can disrupt legitimate workloads. Dry run mode allows continuous monitoring without any risk of blocking legitimate traffic. Reference: https://cloud.google.com/vpc-service-controls/docs/dry-run-mode",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Designing for security and compliance"
+    },
+    {
+      "id": "6ce485f2",
+      "number": 6,
+      "question": "A DevOps engineer is setting up a CI/CD pipeline using GitHub Actions to deploy infrastructure to Google Cloud. The pipeline needs to authenticate to Google Cloud using a service account to run gcloud and Terraform commands. Following Google Cloud security best practices, what authentication method should the engineer implement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Store the service account credentials in the repository's environment variables and reference them directly in gcloud commands.",
+          "explanation": "Incorrect because storing credentials in environment variables or repository configurations is insecure and violates security best practices. Credentials could be exposed in logs or to unauthorized users. Google explicitly recommends against this approach. Reference: https://cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure Workload Identity Federation to allow GitHub Actions to impersonate a Google Cloud service account, eliminating the need for service account keys.",
+          "explanation": "Correct because Workload Identity Federation allows deployment pipelines to obtain OpenID Connect-compliant tokens that can be exchanged for Google Cloud credentials. This approach eliminates the maintenance and security burden associated with service account keys. Reference: https://cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Create a service account key, store it as a GitHub Actions secret, and use 'gcloud auth activate-service-account' with the key file in the pipeline.",
+          "explanation": "Incorrect because service account keys are a security risk and Google recommends avoiding them whenever possible. Keys can be leaked through logs, compromised repositories, or mishandled secrets, and they don't expire by default. Reference: https://cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Use the default Compute Engine service account attached to GitHub-hosted runners for automatic authentication.",
+          "explanation": "Incorrect because GitHub Actions runners are not Google Cloud resources and do not have access to Compute Engine metadata servers or attached service accounts. This approach only works for workloads running on Google Cloud compute resources. Reference: https://cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Managing implementation"
+    },
+    {
+      "id": "1894383a",
+      "number": 7,
+      "question": "Your organization uses Cloud KMS to manage encryption keys for multiple applications. After completing a key rotation, you want to reduce costs by destroying old key versions that are no longer needed. However, you need to ensure there is adequate time to restore key versions if they are accidentally scheduled for destruction. What organization policy constraint should you configure to enforce a minimum delay before key versions are permanently destroyed?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure the constraints/cloudkms.disableBeforeDestroy organization policy to require keys be disabled before destruction scheduling.",
+          "explanation": "Incorrect because while this constraint adds a safety check by requiring keys to be disabled first, it does not configure the minimum duration for the scheduled for destruction period. It addresses a different aspect of key destruction control. Reference: https://cloud.google.com/kms/docs/control-key-destruction",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure the constraints/cloudkms.minimumDestroyScheduledDuration organization policy to set a minimum length for the scheduled for destruction duration.",
+          "explanation": "Correct because this organization policy constraint sets a minimum length for the scheduled for destruction duration for new keys within the organization. By default, keys spend 30 days in the scheduled for destruction state, and this policy allows you to enforce longer periods to allow time for recovery if needed. Reference: https://cloud.google.com/kms/docs/control-key-destruction",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Configure a key retention policy at the key ring level to specify the minimum destruction delay for all keys in the ring.",
+          "explanation": "Incorrect because Cloud KMS does not have a key retention policy at the key ring level. The scheduled for destruction duration is configured per key or enforced through organization policies at the organization, folder, or project level. Reference: https://cloud.google.com/kms/docs/destroy-restore",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Configure the constraints/iam.allowedPolicyMemberDomains organization policy to restrict who can schedule key destruction.",
+          "explanation": "Incorrect because this organization policy constraint is used to restrict the set of identities allowed in IAM policies, not to control the destruction delay period for Cloud KMS keys. Reference: https://docs.cloud.google.com/organization-policy/restrict-domains",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Designing for security and compliance"
+    },
+    {
+      "id": "db2a0623",
+      "number": 8,
+      "question": "EHR Healthcare operates a mission-critical medical records system that must remain available even during a complete regional outage. They currently use regional Persistent Disk for high availability within a single region. To meet new regulatory requirements for cross-region disaster recovery with sub-1-minute RPO, they need to extend their data protection strategy. What should you recommend?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Replace the regional Persistent Disk with a zonal disk and configure database-level replication to another region.",
+          "explanation": "Incorrect because replacing regional Persistent Disk with zonal disk would remove the existing zonal high availability. Database-level replication adds application complexity and may not achieve the same sub-1-minute RPO that infrastructure-level async replication provides. Reference: https://cloud.google.com/compute/docs/disks/high-availability-regional-persistent-disk",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create a multi-regional snapshot schedule that stores snapshots in two regions simultaneously for disaster recovery.",
+          "explanation": "Incorrect because snapshots are point-in-time backups with RPO limited by snapshot frequency (minimum of hourly recommended). Multi-regional snapshot storage improves durability but does not reduce RPO to sub-1-minute as required. Reference: https://cloud.google.com/compute/docs/disks/snapshot-best-practices",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Configure Persistent Disk Asynchronous Replication from the regional Persistent Disk in the primary region to a secondary disk in a different region.",
+          "explanation": "Correct because Asynchronous Replication provides cross-region block storage replication with sub-1-minute RPO for disaster recovery. Regional Persistent Disks can be used as primary disks, and replication continues even if one zone in the primary region fails. This meets the cross-region DR requirement while maintaining existing HA within the region. Reference: https://cloud.google.com/compute/docs/disks/async-pd/about",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Deploy additional regional Persistent Disks in another region and use application-level synchronous writes to both regions.",
+          "explanation": "Incorrect because regional Persistent Disk only provides synchronous replication within a single region between two zones. Application-level synchronous cross-region writes would introduce significant latency and complexity. Asynchronous Replication is the appropriate solution for cross-region DR. Reference: https://cloud.google.com/compute/docs/disks/regional-persistent-disk",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Designing and planning a cloud solution architecture"
+    },
+    {
+      "id": "4802de72",
+      "number": 9,
+      "question": "A data analytics company needs to select the appropriate Persistent Disk type for their Compute Engine workloads. They have two use cases: a Hadoop cluster processing large sequential datasets with cost as the primary concern, and an OLTP database requiring low latency and high random IOPS. Which disk types should they use for each workload?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Balanced Persistent Disk for both the Hadoop cluster and the OLTP database.",
+          "explanation": "Incorrect because while balanced Persistent Disk offers good price-performance for general workloads, it is not the most cost-effective option for sequential I/O workloads like Hadoop. Standard Persistent Disk provides lower cost for such use cases while meeting sequential throughput needs. Reference: https://cloud.google.com/compute/docs/disks/persistent-disks",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Local SSD for the Hadoop cluster and balanced Persistent Disk for the OLTP database.",
+          "explanation": "Incorrect because Local SSD is ephemeral storage that loses data when the VM stops, making it unsuitable for Hadoop data processing requiring data persistence. Balanced Persistent Disk has lower IOPS per GiB than SSD Persistent Disk, making SSD a better choice for the OLTP database requiring maximum IOPS. Reference: https://cloud.google.com/compute/docs/disks/local-ssd",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Standard Persistent Disk for the Hadoop cluster and SSD Persistent Disk for the OLTP database.",
+          "explanation": "Correct because standard Persistent Disk (pd-standard) uses HDD and is designed for large data processing workloads with sequential I/O at the lowest cost. SSD Persistent Disk (pd-ssd) uses solid-state drives and is suitable for enterprise applications and databases requiring low latency and high random IOPS performance. Reference: https://cloud.google.com/compute/docs/disks/performance",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "SSD Persistent Disk for the Hadoop cluster and Extreme Persistent Disk for the OLTP database.",
+          "explanation": "Incorrect because SSD Persistent Disk is unnecessarily expensive for sequential data processing workloads where standard Persistent Disk performs adequately. Extreme Persistent Disk is designed for high-end database workloads requiring more than standard SSD performance, which may exceed the OLTP requirements and increase costs unnecessarily. Reference: https://cloud.google.com/compute/docs/disks/performance",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Designing and planning a cloud solution architecture"
+    },
+    {
+      "id": "9ba52c44",
+      "number": 10,
+      "question": "Your organization wants to configure an active-passive HA VPN deployment where traffic prefers the primary tunnel but fails over to a secondary tunnel if the primary becomes unavailable. You have two VPN tunnels with BGP sessions configured. How should you configure the advertised route priority to achieve this active-passive behavior?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use different ASN values on each Cloud Router to control which tunnel is preferred based on AS path length.",
+          "explanation": "Incorrect because each Cloud Router uses the same ASN for all its BGP sessions, and you cannot change the ASN after creating the router. Additionally, AS path length would not change between two tunnels from the same Cloud Router. The correct approach is to use MED values to influence route preference. Reference: https://cloud.google.com/network-connectivity/docs/vpn/how-to/creating-ha-vpn",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Set the advertised route priority to 0 on the primary tunnel and disable route advertisements entirely on the secondary tunnel.",
+          "explanation": "Incorrect because disabling route advertisements on the secondary tunnel would prevent failover from working. Both tunnels must advertise routes for failover to function properly. The secondary tunnel should have a higher MED value, not have advertisements disabled. Reference: https://cloud.google.com/network-connectivity/docs/router/how-to/updating-priority",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Configure the primary tunnel with a higher advertised route priority value and the secondary tunnel with a lower value for proper failover.",
+          "explanation": "Incorrect because this is backwards. In BGP, a lower MED value indicates higher preference. Setting a higher advertised route priority on the primary would make it less preferred than the secondary, creating the opposite of the desired active-passive behavior. Reference: https://cloud.google.com/network-connectivity/docs/router/how-to/updating-priority",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Set a lower advertised route priority (MED) value on the primary tunnel BGP session and a higher value on the secondary tunnel BGP session.",
+          "explanation": "Correct because the advertised route priority is implemented as the MED (multi-exit discriminator) value. A lower MED value indicates higher priority, so routes advertised with a lower MED will be preferred by the on-premises router. Setting a higher MED on the secondary tunnel ensures it is only used when the primary is unavailable. Reference: https://cloud.google.com/network-connectivity/docs/router/how-to/updating-priority",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Managing and provisioning a cloud solution infrastructure"
+    }
+  ]
+}

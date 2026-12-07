@@ -1,0 +1,359 @@
+{
+  "provider": "comptia",
+  "exam": "DS0-001",
+  "title": "DataSys+",
+  "url": "https://nex-arc-learning.com/comptia/ds0-001",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "f22d7fbc",
+      "number": 1,
+      "question": "During a promotion, a migration script is interrupted midway by a dropped connection, leaving an environment in an unknown partial state. The team wants future migration scripts authored so that re-running them after such an interruption will neither fail nor create duplicate objects, supporting reliable reproducibility. Which characteristic should the migration scripts incorporate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sequential version numbering alone, which by itself guarantees that any script can be safely executed repeatedly without side effects.",
+          "explanation": "Version numbering controls ordering and tracks which scripts have run, but it does not make an individual script safe to re-execute; idempotency is a property of the statements themselves. Reference: https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Hard-coded DROP statements at the top of each script that remove all existing objects before recreating them on every execution.",
+          "explanation": "Unconditional DROP-and-recreate destroys existing objects and any data they hold on each run, which is not safe re-execution and can cause data loss rather than idempotent behavior. Reference: https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/managing",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Conditional logic that first restores the environment from the latest full backup at the start of every run and then reapplies all pending schema changes from scratch each time.",
+          "explanation": "Embedding a full restore in every migration run is destructive and impractical, discards committed data, and is far heavier than the targeted, repeatable behavior idempotent statements provide. Reference: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Idempotent statements that check whether each object already exists, producing the same result whether the script runs once or several times.",
+          "explanation": "Idempotent migration scripts test for existing objects before acting, so re-running them after a partial failure safely converges on the intended state without errors or duplicates, supporting reproducible recovery. Reference: https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Database deployment"
+    },
+    {
+      "id": "f582bdf6",
+      "number": 2,
+      "question": "Analysts can run ad hoc queries and export result sets to files that are uploaded to external collaboration tools. PANs are already tokenized in the core tables, but full card numbers occasionally appear in legacy free-text notes fields. The security team needs to detect and stop result sets and uploads that contain PAN data from leaving the network. Which of the following controls best addresses this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tokenize the legacy notes field so that any value exported from it contains only surrogate tokens rather than real card numbers",
+          "explanation": "Tokenizing one field reduces stored exposure there but provides no monitoring or control over the exfiltration channel itself; newly entered PANs or card numbers from other sources could still be exported and uploaded undetected. Reference: https://docs-prv.pcisecuritystandards.org/Guidance%20Document/Tokenization/Tokenization-Product-Security-Guidelines.pdf",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Apply masking to all query interfaces so result sets reveal only the last four digits of any detected card number, and rely on analysts to manually remove sensitive content before uploading files to external collaboration tools",
+          "explanation": "Masking is a display control and the manual-removal step depends on human diligence; it neither inspects outbound transfers nor automatically blocks PAN data leaving the network, leaving the exfiltration risk unaddressed. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/security/dynamic-data-masking",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Deploy content-inspection DLP rules that scan outbound exports, uploads, and network traffic for PAN patterns and block or quarantine any transfer containing card-number data",
+          "explanation": "DLP performs content inspection on egress channels, recognizing PAN patterns in files and traffic regardless of which field they originated from, and blocking or quarantining the transfer — directly preventing exfiltration through the export and upload paths described. Reference: https://learn.microsoft.com/en-us/purview/dlp-policy-design",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Encrypt the notes column at rest so stored card numbers are unreadable, relying on the application to decrypt the values for authorized analysts",
+          "explanation": "Encryption at rest protects stored data, but once an authorized analyst decrypts and exports the values, no control inspects or blocks the outbound transfer, so it does not prevent leakage through the export channel. Reference: https://csrc.nist.gov/pubs/sp/800/111/final",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Data and database security"
+    },
+    {
+      "id": "3ffe5792",
+      "number": 3,
+      "question": "A data warehouse table is loaded by nightly processes, and the team disabled automatic statistics updates to limit overhead. After months of incremental UPDATE operations that shifted the distribution of values in an indexed column, several reports now run with poor execution plans. A fragmentation check shows the relevant index is only 3 percent fragmented. The administrator must restore efficient plans using the least disruptive action. Which action is most appropriate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Reorganize the index online to compact its leaf-level pages and improve the execution plans.",
+          "explanation": "At 3 percent fragmentation reorganizing is unnecessary and below the recommended threshold; it also does not update statistics, so it would not correct the optimizer's stale estimates. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/indexes/reorganize-and-rebuild-indexes",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Lower the index fill factor so additional free space accommodates the shifted values.",
+          "explanation": "Adjusting fill factor only changes page free space for future writes and requires a rebuild to apply; it does not refresh statistics or fix the cardinality estimates driving the bad plans.",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Update the statistics on the index so the optimizer reflects the changed data distribution.",
+          "explanation": "With fragmentation at only 3 percent, the physical structure is healthy; the degraded plans stem from stale statistics caused by the distribution shift and disabled auto-update, so refreshing statistics is the targeted, least disruptive fix. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/statistics/statistics",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Rebuild the index offline to fully recreate its pages, regenerate statistics, and schedule a recurring weekly full rebuild job to prevent any future plan degradation across the reporting workload.",
+          "explanation": "An offline rebuild imposes downtime and is wasteful for a 3 percent fragmented index, and committing to recurring weekly rebuilds adds ongoing overhead well beyond what a simple statistics update requires. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/indexes/reorganize-and-rebuild-indexes",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Database management and maintenance"
+    },
+    {
+      "id": "1258b54f",
+      "number": 4,
+      "question": "A NoSQL document database is scheduled to go live for a high-traffic mobile app. Operations has verified replication is healthy and that the app can open connections to each node. Leadership wants proof that when request volume spikes far above the projected peak of 8,000 concurrent connections, the cluster will reach a predictable saturation limit instead of cascading into an outage. Which validation activity should the DBA prioritize before approving go-live?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Connectivity testing",
+          "explanation": "Connectivity testing confirms only that the application can reach and authenticate to each cluster node, which has already been verified; it imposes no load and cannot reveal a saturation threshold. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ConnectToInstance.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Stress testing",
+          "explanation": "Stress testing pushes request volume past the projected 8,000 concurrent connections to find the cluster's saturation point and confirm it fails predictably rather than cascading into an outage. It is the only listed activity that exposes the capacity limit under saturation. Reference: https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Load testing",
+          "explanation": "Load testing reproduces the projected peak to confirm acceptable performance under expected demand, but it deliberately avoids exceeding capacity and therefore cannot demonstrate how the cluster behaves when traffic surges well beyond the forecast. Reference: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_testing_resiliency_test_non_functional.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Schema validation",
+          "explanation": "Schema validation checks that document structures and indexes conform to the intended data model, an organizational correctness check that provides no information about how the cluster responds to traffic far above its projected peak. Reference: https://learn.microsoft.com/en-us/sql/ssdt/how-to-use-schema-compare-to-compare-different-database-definitions",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Database deployment"
+    },
+    {
+      "id": "3a280bad",
+      "number": 5,
+      "question": "A DBA suspects that a Hibernate-based application is generating an excessive number of SQL queries that degrade database server performance. Which of the following Hibernate configuration approaches would best help quantify the total number of queries and identify the source of the problem?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Increasing hibernate.jdbc.batch_size to reduce the total number of roundtrips for write operations",
+          "explanation": "The hibernate.jdbc.batch_size property groups multiple INSERT, UPDATE, or DELETE statements into batches for more efficient execution of write operations. While this improves write performance by reducing roundtrips, it does not help identify or quantify excessive SELECT query counts that characterize N+1 read problems. Reference: https://docs.jboss.org/hibernate/orm/6.4/userguide/html_single/Hibernate_User_Guide.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Enabling hibernate.generate_statistics to collect query counts and session metrics",
+          "explanation": "Setting hibernate.generate_statistics to true enables Hibernate's internal statistics engine, which tracks metrics such as the total number of SQL statements executed, entity load counts, collection fetch counts, and cache hit ratios. These metrics help pinpoint whether N+1 queries or other patterns are causing excessive database load. Reference: https://docs.jboss.org/hibernate/orm/6.4/userguide/html_single/Hibernate_User_Guide.html and https://www.comptia.org/certifications/datasys",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Configuring hibernate.hbm2ddl.auto to validate the database schema against entity mappings",
+          "explanation": "The hibernate.hbm2ddl.auto property controls schema generation behavior such as creating, updating, or validating database tables at application startup. Setting it to 'validate' checks that entity mappings match the existing database schema but does not monitor runtime query execution counts or collect performance data. Reference: https://docs.jboss.org/hibernate/orm/6.4/userguide/html_single/Hibernate_User_Guide.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Setting hibernate.format_sql to true to improve the readability of generated SQL statements",
+          "explanation": "The hibernate.format_sql property adds formatting such as indentation and line breaks to logged SQL statements for easier visual inspection. While this helps with reading individual queries, it does not collect or report aggregate query execution counts or provide quantitative performance metrics for analysis. Reference: https://docs.jboss.org/hibernate/orm/6.4/userguide/html_single/Hibernate_User_Guide.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Database fundamentals"
+    },
+    {
+      "id": "48b758c2",
+      "number": 6,
+      "question": "A high-change OLTP database must meet a 10-minute recovery point objective and a strict recovery time objective that demands the fastest possible restore. The nightly maintenance window and backup storage are both generous, so backup size is not a limiting factor. The administrator is finalizing the backup design. Which combination best satisfies both the tight restore-time and the short data-loss requirements?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Use the full recovery model with periodic full and differential backups plus transaction log backups every few minutes, so a restore applies few files and the recent logs limit data loss.",
+          "explanation": "The full recovery model enables frequent log backups that bound data loss to the log interval, meeting the short RPO. Pairing the full with a differential keeps the restore to a full, one differential, and recent logs — the fewest files — which best satisfies the tight RTO. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/recovery-models-sql-server",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Use the simple recovery model with hourly full backups and frequent differential backups throughout the day, accepting that the database can be restored only to the most recent backup but gaining very fast restores because no transaction logs must be replayed.",
+          "explanation": "Simple recovery offers no log backups, so the best achievable RPO is the gap to the last data backup — far short of 10 minutes — and hourly fulls plus frequent differentials only approximate, never guarantee, the objective while wasting resources. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/recovery-models-sql-server",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Use the full recovery model with nightly full backups followed by a long chain of incremental backups plus transaction log backups every few minutes.",
+          "explanation": "Frequent log backups would meet the RPO, but recovering through a long ordered chain of incrementals adds many restore steps and lengthens restore time, conflicting with the requirement for the fastest possible restore. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/full-database-backups-sql-server",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Use the simple recovery model with a nightly full backup and transaction log backups every few minutes to satisfy the short recovery point objective.",
+          "explanation": "This is technically impossible: the simple recovery model does not permit transaction log backups because the log is automatically truncated. Without log backups the design cannot achieve a 10-minute RPO. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/recovery-models-sql-server",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Business continuity"
+    },
+    {
+      "id": "94993e2b",
+      "number": 7,
+      "question": "An application uses an ORM to load Customer entities and their related Order records. Monitoring shows that for every customer returned by a list operation, the ORM issues a separate follow-up query to fetch that customer's orders, producing hundreds of small round-trips and high database server load. The team wants to retrieve customers together with their orders while minimizing the number of generated queries. Which approach best meets this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure eager loading so the ORM retrieves customers and their related orders together in a single join query.",
+          "explanation": "Eager loading instructs the ORM to fetch related entities in the same query as the parent, typically by generating a join. This collapses the many per-customer follow-up queries into one statement, eliminating the N+1 round-trip pattern and reducing server load during list operations. Reference: https://learn.microsoft.com/en-us/ef/core/querying/related-data/eager",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Keep lazy loading enabled but raise the connection pool size and add more database server memory so the many individual order queries each complete faster and the overall volume of round-trips becomes less noticeable.",
+          "explanation": "This leaves the N+1 query pattern in place and only attempts to make each of the many queries faster; the root cause is the number of generated queries, which extra memory and connections do not reduce, so the server still processes hundreds of statements. Reference: https://learn.microsoft.com/en-us/ef/core/performance/modeling-for-performance",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Disable change tracking on the ORM context so each order query returns its results more quickly.",
+          "explanation": "Disabling change tracking can reduce per-query overhead for read-only work, but it does not change how many queries the ORM issues. The N+1 pattern of one follow-up query per customer remains, so the round-trip volume and server load are unchanged. Reference: https://learn.microsoft.com/en-us/ef/core/querying/related-data/eager",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Switch the entities to a table-per-hierarchy mapping so orders are stored in the same table as customers.",
+          "explanation": "Table-per-hierarchy is an inheritance mapping for subtypes of one class, not a way to model a parent-child relationship between distinct Customer and Order entities; merging unrelated entities into one table is incorrect and would not resolve the N+1 query behavior. Reference: https://learn.microsoft.com/en-us/ef/core/modeling/inheritance",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Database fundamentals"
+    },
+    {
+      "id": "60d462a9",
+      "number": 8,
+      "question": "A database administrator needs to provide SELECT and INSERT access on the Invoices table to all members of the accounting department. Which of the following approaches best implements Role-Based Access Control?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a separate database role for each accounting user and grant SELECT and INSERT to each role",
+          "explanation": "Creating a separate role for each individual user defeats the purpose of RBAC, which groups users with shared job functions into common roles. This approach provides no centralization benefit and results in the same administrative overhead as granting permissions directly to each user. Reference: https://csrc.nist.gov/projects/role-based-access-control",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create a database role, grant SELECT and INSERT on Invoices to the role, and add each accounting user to the role",
+          "explanation": "In RBAC, permissions are assigned to roles representing job functions, and users are added to roles to inherit those permissions. This approach centralizes permission management, simplifies administration when staff changes occur, and follows the NIST RBAC model where all access is mediated through roles. Reference: https://csrc.nist.gov/projects/role-based-access-control",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Grant SELECT and INSERT on the Invoices table to the public database role for universal access",
+          "explanation": "Granting permissions to the public role makes them available to every database user, not just accounting personnel. This violates the principle of least privilege by providing unnecessary access to users who do not require it for their job function. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/database-level-roles",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Grant SELECT and INSERT on Invoices directly to each accounting user account without using roles",
+          "explanation": "Granting permissions directly to individual user accounts bypasses role-based management and significantly increases administrative overhead. This approach does not follow RBAC because permissions are not organized through roles based on job functions, making auditing and maintenance more difficult. Reference: https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/database-level-roles",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Data and database security"
+    },
+    {
+      "id": "d10e7171",
+      "number": 9,
+      "question": "A web application begins generating timeout errors during peak hours with the message: 'The timeout period elapsed prior to obtaining a connection from the pool. All pooled connections were in use and max pool size was reached.' Which of the following is the most likely cause of this error?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The database server storage subsystem lacks sufficient IOPS to process the authentication handshake for each incoming connection request",
+          "explanation": "Insufficient storage IOPS would cause slow query execution and potentially server-side connection timeouts, but the error message specifically references the client-side connection pool being exhausted. This indicates a client connection management problem rather than a server-side storage performance bottleneck. Reference: https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/sql-server-connection-pooling",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Application code is not closing database connections after use, causing the pool to fill with leaked connections",
+          "explanation": "When application code opens database connections but fails to explicitly close or dispose of them, those connections remain checked out of the pool indefinitely. As more connections leak, the pool reaches its maximum size and new requests time out waiting for an available connection. The recommended permanent fix is ensuring all connections are properly closed after use. Reference: https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/sql-server-connection-pooling",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "The TLS encryption configuration on the database server is incompatible with the connection pool settings defined in the application",
+          "explanation": "TLS encryption mismatches would cause connection establishment failures or SSL handshake errors during the initial connection attempt rather than pool exhaustion timeouts. Encryption issues prevent new connections from being created rather than causing all existing pooled connections to become unavailable. Reference: https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/sql-server-connection-pooling",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The database server firewall is intermittently blocking inbound connections from the application during periods of peak traffic",
+          "explanation": "A firewall blocking connections would produce network-level errors such as connection refused or host unreachable rather than a pool exhaustion timeout. The error message specifically indicates that all pooled connections are in use, pointing to a client-side connection management issue rather than a network access control problem. Reference: https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/sql-server-connection-pooling",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Database management and maintenance"
+    },
+    {
+      "id": "6f076fa8",
+      "number": 10,
+      "question": "A database administrator executes an ALTER TABLE statement to add a new nullable column to a production table. Which of the following actions should the administrator take next to maintain documentation accuracy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Increase the frequency of differential database backup operations",
+          "explanation": "Adjusting backup frequency is a business continuity decision based on data change rates and recovery objectives. Adding a single column does not inherently change the organization's recovery requirements and does not address the need to document the schema modification. Reference: https://www.comptia.org/certifications/datasys",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Rebuild all table indexes to accommodate the schema change",
+          "explanation": "Rebuilding indexes is a performance maintenance task triggered by index fragmentation, not a required documentation step after adding a column. Existing indexes are unaffected unless the new column is explicitly added to an index definition, and this action does not address documentation accuracy. Reference: https://www.comptia.org/certifications/datasys",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Reconfigure the database authentication method and access controls",
+          "explanation": "Authentication and access control configuration manages who can connect to the database and with what privileges. A schema change that adds a new column does not require modifications to authentication methods or login credentials and is unrelated to documentation maintenance. Reference: https://www.comptia.org/certifications/datasys",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Update the data dictionary with the new column details",
+          "explanation": "When a schema change such as adding a new column is applied, the data dictionary must be updated to reflect the column's name, data type, nullability, default value, and business purpose. Maintaining the data dictionary after every schema modification ensures it remains an accurate metadata reference for all database stakeholders. Reference: https://www.comptia.org/certifications/datasys",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Database management and maintenance"
+    }
+  ]
+}

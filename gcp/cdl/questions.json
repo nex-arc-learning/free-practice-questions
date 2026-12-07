@@ -1,0 +1,359 @@
+{
+  "provider": "gcp",
+  "exam": "CDL",
+  "title": "Cloud Digital Leader",
+  "url": "https://nex-arc-learning.com/gcp/cdl",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "057fec28",
+      "number": 1,
+      "question": "An organization is implementing site reliability engineering practices and needs to measure the performance of their service. They want to track the ratio of successful HTTP responses to total requests. Which Service Monitoring component does this measurement represent?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Compliance period",
+          "explanation": "Incorrect because a compliance period is the time window over which SLI performance is measured against the SLO goal, not a performance measurement. Reference: https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Service-level objective (SLO)",
+          "explanation": "Incorrect because an SLO is a target value for an SLI measured over a period of time, not the performance measurement itself. Reference: https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Error budget",
+          "explanation": "Incorrect because the error budget is derived from the SLO and represents acceptable failures, not the actual performance measurement. Reference: https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Service-level indicator (SLI)",
+          "explanation": "Correct because an SLI is a measurement of performance for the service. The ratio of successful HTTP responses to total requests is a common availability SLI used in Service Monitoring. Reference: https://cloud.google.com/stackdriver/docs/solutions/slo-monitoring",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Scaling with Google Cloud Operations"
+    },
+    {
+      "id": "d1aada09",
+      "number": 2,
+      "question": "A company is using Cloud SQL to run a critical MySQL database. According to Google Cloud's shared responsibility model, which security task is Google's responsibility?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Managing and tuning database performance based on workload requirements",
+          "explanation": "Incorrect because the customer is responsible for managing, tuning, and optimizing the database performance based on the workload and instance configuration. Reference: https://cloud.google.com/sql/docs/mysql/shared-responsibility",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Installing and maintaining the database software and applying security patches",
+          "explanation": "Correct because Google's responsibility for Cloud SQL includes installing and maintaining the database software, which encompasses security updates and patches. Reference: https://cloud.google.com/sql/docs/mysql/shared-responsibility",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Configuring the Cloud SQL instance for high availability and disaster recovery",
+          "explanation": "Incorrect because the customer is responsible for configuring the Cloud SQL instance for high availability and zonal/regional disaster recovery based on their requirements. Reference: https://cloud.google.com/sql/docs/mysql/shared-responsibility",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Securing access, authentication, and authorization using appropriate controls",
+          "explanation": "Incorrect because the customer is responsible for securing access, authentication, and authorization using appropriate controls for their Cloud SQL instances. Reference: https://cloud.google.com/sql/docs/mysql/shared-responsibility",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Digital Transformation with Google Cloud"
+    },
+    {
+      "id": "f6c8927e",
+      "number": 3,
+      "question": "An online retailer is concerned that attackers could flood its public-facing web application with traffic to make it unavailable to legitimate customers. Which Google Cloud service should they use to defend against this type of attack?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cloud Interconnect",
+          "explanation": "Incorrect because Cloud Interconnect provides a dedicated connection between an on-premises network and Google Cloud, and does not defend against denial-of-service attacks. Reference: https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Google Cloud Armor",
+          "explanation": "Correct because Google Cloud Armor helps protect applications and services from volumetric distributed denial-of-service (DDoS) attacks, keeping the application available to legitimate customers. Reference: https://docs.cloud.google.com/armor/docs/cloud-armor-overview",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Cloud DNS",
+          "explanation": "Incorrect because Cloud DNS is a managed domain name system service for translating names to IP addresses, and is not designed to mitigate denial-of-service attacks. Reference: https://docs.cloud.google.com/dns/docs/overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Cloud Storage",
+          "explanation": "Incorrect because Cloud Storage is an object storage service for data and does not protect web applications from traffic-based attacks. Reference: https://docs.cloud.google.com/storage/docs/introduction",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Trust and Security with Google Cloud"
+    },
+    {
+      "id": "29494af7",
+      "number": 4,
+      "question": "An organization wants to deploy containerized applications at scale but does not have deep Kubernetes expertise in-house. They want to minimize time spent managing infrastructure. Which Google Cloud solution should the organization use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Google Kubernetes Engine in Autopilot mode",
+          "explanation": "Correct because GKE Autopilot is a fully managed Kubernetes experience that manages the cluster infrastructure, control plane, and nodes, allowing organizations to focus on their software without requiring deep Kubernetes expertise. Reference: https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Google Kubernetes Engine in Standard mode with manually configured node pools",
+          "explanation": "Incorrect because GKE Standard mode requires organizations to manually manage and configure their node pools, which requires more Kubernetes expertise and time spent on infrastructure management. Reference: https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Compute Engine with custom VM configurations for each container",
+          "explanation": "Incorrect because running containers directly on Compute Engine VMs without orchestration requires significant manual management and does not provide the benefits of Kubernetes automation. Reference: https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Cloud Run functions for all containerized workloads",
+          "explanation": "Incorrect because Cloud Run functions is designed for event-driven, single-purpose functions, not for running general containerized applications at scale that require orchestration. Reference: https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Digital Transformation with Google Cloud"
+    },
+    {
+      "id": "b6838205",
+      "number": 5,
+      "question": "An organization wants their Cloud Billing budget to do more than send email alerts; they want spending events to automatically trigger a script that can take action when a threshold is reached. How should they configure the budget?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Connect the budget to a Pub/Sub topic to receive programmatic notifications that can trigger automated responses.",
+          "explanation": "Correct because connecting a budget to a Pub/Sub topic publishes programmatic notifications that downstream services, such as Cloud Run functions, can act on to automate cost-control responses. Reference: https://cloud.google.com/billing/docs/how-to/notify",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Replace the budget with a resource quota policy, since quotas can run scripts when limits are hit.",
+          "explanation": "Incorrect because resource quotas enforce hard consumption limits but do not publish events or trigger custom scripts. Reference: https://cloud.google.com/docs/quotas/overview",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Increase the budget threshold percentage so that the alert email is sent earlier to the team.",
+          "explanation": "Incorrect because changing the threshold only affects when an email is sent and does not enable any automated action. Reference: https://cloud.google.com/billing/docs/how-to/budgets",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Rely on the default budget email alerts and have an administrator manually run the script when an alert arrives.",
+          "explanation": "Incorrect because manual action based on emails is reactive and not automated, which is exactly what the organization is trying to avoid. Reference: https://cloud.google.com/billing/docs/how-to/budgets",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Scaling with Google Cloud Operations"
+    },
+    {
+      "id": "6c63c7ae",
+      "number": 6,
+      "question": "A data analytics team uses dashboards to report on last quarter's sales figures. The business now wants to predict which customers are likely to cancel their subscriptions next quarter. How does this new goal differ from their current work?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Predicting future cancellations requires machine learning, whereas reporting on past sales is traditional data analytics.",
+          "explanation": "Correct because traditional data analytics and business intelligence describe what has already happened, while machine learning uses data to predict future outcomes such as customer churn. Reference: https://cloud.google.com/learn/what-is-machine-learning",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Both goals are forms of machine learning because they each involve analyzing customer information in dashboards.",
+          "explanation": "Incorrect because reporting historical figures in dashboards is descriptive analytics, not machine learning. Reference: https://cloud.google.com/learn/what-is-machine-learning",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Predicting future cancellations is business intelligence, whereas reporting on past sales requires machine learning.",
+          "explanation": "Incorrect because business intelligence focuses on describing historical data, and predicting outcomes is a machine learning task, so the two are reversed here. Reference: https://cloud.google.com/learn/what-is-business-intelligence",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Both goals are forms of business intelligence because they each rely on the same historical sales data.",
+          "explanation": "Incorrect because predicting future events is a machine learning task and goes beyond business intelligence, even when both use historical data. Reference: https://cloud.google.com/learn/what-is-business-intelligence",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Innovating with Google Cloud Artificial Intelligence"
+    },
+    {
+      "id": "402f4d52",
+      "number": 7,
+      "question": "A sales manager wants to automatically receive a key Looker dashboard built on BigQuery data by email every Monday morning without having to log in and run it manually. Which Looker capability best meets this need?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Scheduled deliveries, which send dashboards to recipients automatically on a recurring basis.",
+          "explanation": "Correct because the Looker Scheduler delivers dashboards and looks to recipients on a defined recurring schedule, removing the need to log in and run reports manually. Reference: https://docs.cloud.google.com/looker/docs/scheduling",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Explores, which let users ask ad hoc questions of governed data without writing SQL.",
+          "explanation": "Incorrect because Explores support interactive self-service analysis but do not automatically distribute a dashboard on a schedule. Reference: https://docs.cloud.google.com/looker/docs/exploring-self-service",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Looker alerts, which trigger only when a monitored value crosses a set threshold.",
+          "explanation": "Incorrect because alerts are condition-based notifications, not a regular time-based delivery of a full dashboard. Reference: https://docs.cloud.google.com/looker/docs/alerts-overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Embedded analytics, which place Looker content inside an external application.",
+          "explanation": "Incorrect because embedded analytics integrates content into other applications rather than emailing a dashboard on a recurring schedule. Reference: https://docs.cloud.google.com/looker/docs/embed-overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Exploring Data Transformation with Google Cloud"
+    },
+    {
+      "id": "b3bea2e8",
+      "number": 8,
+      "question": "An organization wants to automate the building of container images whenever developers push code changes to their GitHub repository. They want a solution that requires no infrastructure management. Which Google Cloud service should they use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cloud Run",
+          "explanation": "Incorrect because Cloud Run is a serverless container deployment platform for running applications, not for building container images from source code. Reference: https://cloud.google.com/run/docs",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Compute Engine",
+          "explanation": "Incorrect because Compute Engine provides virtual machines that require infrastructure management, and does not provide built-in CI/CD automation for building container images. Reference: https://cloud.google.com/compute/docs",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Google Kubernetes Engine",
+          "explanation": "Incorrect because GKE is a managed Kubernetes service for running containerized workloads, not for building container images automatically from source code. Reference: https://cloud.google.com/kubernetes-engine/docs",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Cloud Build",
+          "explanation": "Correct because Cloud Build is a fully managed serverless CI/CD platform that can automatically build container images in response to code changes using build triggers. It requires no infrastructure to set up, upgrade, or scale and integrates with GitHub and other source repositories. Reference: https://cloud.google.com/build/docs/overview",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Modernize Infrastructure and Applications with Google Cloud"
+    },
+    {
+      "id": "0c01a7ed",
+      "number": 9,
+      "question": "An application running on Compute Engine needs to authenticate to BigQuery to run queries without relying on any individual employee's username and password. Which Cloud IAM feature provides an identity for this non-human workload?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A service account",
+          "explanation": "Correct because a service account is a special kind of identity used by applications and workloads, rather than people, to authenticate themselves and access Google Cloud resources securely. Reference: https://cloud.google.com/iam/docs/service-account-overview",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Cloud Audit Logs",
+          "explanation": "Incorrect because Cloud Audit Logs records who did what and when for auditing purposes, but it does not provide an identity that a workload can use to authenticate. Reference: https://cloud.google.com/logging/docs/audit/understanding-audit-logs",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A custom IAM role",
+          "explanation": "Incorrect because a custom IAM role is a bundle of permissions used for authorization, defining what an identity may do rather than providing the identity itself. Reference: https://cloud.google.com/iam/docs/creating-custom-roles",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Two-step verification",
+          "explanation": "Incorrect because two-step verification is a method to strengthen the authentication of human users at sign-in, and is not used to give applications an identity.",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Trust and Security with Google Cloud"
+    },
+    {
+      "id": "0608be5a",
+      "number": 10,
+      "question": "A regulated company runs GKE Enterprise clusters on-premises and in two public clouds. They must enforce the same security and configuration policies across every cluster. Which approach does GKE Enterprise provide to achieve this?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A requirement to rewrite each application as a serverless function before any security policy can be applied to the workload.",
+          "explanation": "Incorrect because applying consistent policies does not require rewriting applications as serverless functions. Reference: https://cloud.google.com/kubernetes-engine/enterprise/config-sync/docs/overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Centralized configuration and policy management, which applies the same rules consistently to every cluster in the fleet from a single source.",
+          "explanation": "Correct because GKE Enterprise enables centralized configuration and policy management so consistent rules are applied across all clusters from one source of truth. Reference: https://cloud.google.com/kubernetes-engine/enterprise/config-sync/docs/overview",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Manual configuration of each cluster individually by separate teams that are responsible for each on-premises and cloud environment.",
+          "explanation": "Incorrect because configuring each cluster manually is error-prone and inconsistent, which is precisely what centralized policy management is designed to avoid. Reference: https://cloud.google.com/kubernetes-engine/enterprise/config-sync/docs/overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Automatic deletion of any cluster that runs outside of Google Cloud, in order to keep all policies within a single provider.",
+          "explanation": "Incorrect because GKE Enterprise is built to manage clusters across multiple environments, not to delete clusters running outside Google Cloud. Reference: https://cloud.google.com/kubernetes-engine/enterprise/docs/concepts/overview",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Modernize Infrastructure and Applications with Google Cloud"
+    }
+  ]
+}

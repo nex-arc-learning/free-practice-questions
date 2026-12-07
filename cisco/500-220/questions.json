@@ -1,0 +1,359 @@
+{
+  "provider": "cisco",
+  "exam": "500-220",
+  "title": "ECMS – Meraki Solutions",
+  "url": "https://nex-arc-learning.com/cisco/500-220",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "f4a2deeb",
+      "number": 1,
+      "question": "The change board requires that all stakeholders receive advance written warning before the scheduled maintenance-night firmware upgrade touches the warm-spare MX pair, the MS stack, and the MR access points, so that the reboots surprise no one. The engineer prefers to rely on the Meraki Dashboard's built-in behavior rather than send manual calendar invitations to every team. Which Dashboard capability satisfies this advance-warning requirement for an upcoming scheduled firmware upgrade?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The Dashboard requires each administrator to subscribe to a per-device syslog stream and a NetFlow collector, which together emit a pre-upgrade record to every stakeholder a fixed number of hours before the scheduled reboot begins.",
+          "explanation": "Syslog and NetFlow export traffic and event data but are not the mechanism for advance firmware-upgrade warnings; the Dashboard handles that with built-in email notifications. Reference: https://documentation.meraki.com/General_Administration/Firmware_Upgrades/Managing_Firmware_Upgrades",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The Dashboard posts a webhook only after the upgrade completes, which stakeholders must poll to learn that the change occurred.",
+          "explanation": "A post-completion webhook would not provide advance warning, and the Dashboard already issues advance email notice for scheduled upgrades. Reference: https://documentation.meraki.com/General_Administration/Firmware_Upgrades/Managing_Firmware_Upgrades",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The Dashboard automatically sends administrators email notifications in advance of an upcoming scheduled firmware upgrade.",
+          "explanation": "When a firmware upgrade is scheduled, the Dashboard notifies administrators by email ahead of the change so they are aware of the planned reboot window before it executes. Reference: https://documentation.meraki.com/General_Administration/Firmware_Upgrades/Managing_Firmware_Upgrades",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The Dashboard relies on SNMPv3 traps generated the moment each device begins its reboot during the window.",
+          "explanation": "A trap at reboot time is not advance notice, and SNMP is used for monitoring rather than firmware-change announcements. Reference: https://documentation.meraki.com/General_Administration/Firmware_Upgrades/Managing_Firmware_Upgrades",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Monitoring and Troubleshooting"
+    },
+    {
+      "id": "2d9ed110",
+      "number": 2,
+      "question": "Why can a Cisco Meraki administrator manage MX, MS, and MR devices at a remote branch from anywhere on the internet without a site-to-site or admin VPN into that branch?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Each device exposes its management interface on a public IP that the Dashboard reverse-proxies for administrators",
+          "explanation": "Meraki devices do not require or expose a public management interface; the cloud controller model relies on outbound connectivity from the device, not inbound access. Reference: https://documentation.meraki.com/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Meraki_Cloud_Architecture",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Administrators must first connect to a regional Meraki point-of-presence over SSL VPN before the Dashboard exposes the devices",
+          "explanation": "No customer-side SSL VPN to a Meraki POP is required; Dashboard is reached as a normal HTTPS web application and proxies management actions to the device through its outbound tunnel. Reference: https://documentation.meraki.com/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Meraki_Cloud_Architecture",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Devices automatically join the customer's corporate IPsec VPN so administrators reach them through that overlay",
+          "explanation": "Administrative reachability does not depend on the customer's IPsec or Auto VPN overlay; even before any VPN is configured, a claimed device is manageable via Dashboard through its cloud tunnel. Reference: https://documentation.meraki.com/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Meraki_Cloud_Architecture",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Each device maintains an outbound encrypted tunnel to the cloud controller, so administrators reach devices indirectly through the Dashboard",
+          "explanation": "Because every Meraki device initiates an outbound, AES-encrypted management tunnel to the cloud, administrative changes flow from Dashboard down through that tunnel to the device, eliminating the need for inbound reachability or a separate admin VPN. Reference: https://documentation.meraki.com/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Meraki_Cloud_Architecture",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Cisco Meraki Cloud Management"
+    },
+    {
+      "id": "61bed931",
+      "number": 3,
+      "question": "After staged testing, the engineer establishes that rolling back MR firmware on one affected access point did not restore DHCP, while correcting the bridge-mode SSID's client VLAN tag immediately restored leases; the organization Change log shows that VLAN tag value changed at the moment the network was rebound to the per-network template, hours before the firmware upgrade ran. Which root-cause conclusion is best supported by this evidence?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Both the firmware upgrade and the template rebind independently broke DHCP and each requires a separate fix",
+          "explanation": "Only the VLAN correction restored service and firmware rollback did nothing, so the firmware did not independently break DHCP and a dual root cause is unsupported. Reference: https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Organizations_and_Networks/Managing_Multiple_Networks_with_Configuration_Templates",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The template rebind introduced VLAN drift that broke the bridged DHCP path, and the firmware upgrade was coincidental",
+          "explanation": "The single-variable tests show firmware rollback had no effect while the VLAN correction fixed it, and the Change log ties the VLAN change to the rebind preceding the upgrade, so template-induced VLAN drift is the cause and the firmware timing was coincidental. Reference: https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Organizations_and_Networks/Managing_Multiple_Networks_with_Configuration_Templates",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "A rogue DHCP server appeared on the client VLAN at the same time as the upgrade",
+          "explanation": "The fix was correcting the SSID's own VLAN tag, and the adjacent SSID on the same VLAN never failed, which is inconsistent with a rogue server poisoning that VLAN. Reference: https://documentation.meraki.com/Wireless/Design_and_Configure/Configuration_Guides/Client_Addressing_and_Bridging/SSID_Modes_for_Client_IP_Assignment",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The MR firmware upgrade regressed the access point's DHCP handling and the VLAN change merely masked the underlying defect that should still be escalated to TAC for a code-level fix and a fleet-wide downgrade scheduled during the next maintenance window",
+          "explanation": "Firmware rollback on an affected access point produced no change, which directly contradicts a firmware regression, so attributing the outage to a code defect is not supported by the evidence.",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Monitoring and Troubleshooting"
+    },
+    {
+      "id": "0fa495f8",
+      "number": 4,
+      "question": "The connection log shows a poorly roaming client associating with healthy signal strength on all three MR access points and 802.1X always succeeding, yet throughput collapses whenever the client roams into the zone served by the middle access point. Because the signal is reported as healthy, the specialist suspects RF but must separate a true low-signal coverage gap from heavy co-channel interference saturating that zone. Which Dashboard metric best makes this distinction?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The location heatmap of estimated client positions in that coverage zone.",
+          "explanation": "The heatmap estimates where clients are, not how busy or noisy the channel is, so it cannot tell heavy interference apart from a low-signal gap. Reference: https://documentation.meraki.com/General_Administration/Cross-Platform_Content/Meraki_Health_Overview/Meraki_Health_-_MR_Access_Point_Details",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Received signal strength (RSSI) reported on its own for the client on the client details page.",
+          "explanation": "RSSI is already reported as healthy, so signal strength alone cannot explain the throughput loss; interference consumes airtime even when RSSI is strong, which RSSI does not capture. Reference: https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Signal-to-Noise_Ratio_(SNR)_and_Wireless_Signal_Strength",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The Security Center threat timeline, which correlates intrusion events, blocked URLs, and malware detections against the moments the client lost throughput in that part of the floor.",
+          "explanation": "Security Center analyzes security threats such as IPS hits and malware, none of which explains airtime contention or signal coverage, so it is the wrong tool for separating interference from a coverage gap. Reference: https://documentation.meraki.com/General_Administration/Cross-Platform_Content/Meraki_Health_Overview/Meraki_Health_-_MR_Access_Point_Details",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Channel utilization on the middle access point's radio, which shows how much airtime is consumed by Wi-Fi traffic and non-Wi-Fi interference.",
+          "explanation": "Because signal strength is already healthy, a coverage gap is unlikely; high channel utilization driven by Wi-Fi and non-Wi-Fi sources reveals airtime saturation and interference, which is the metric that distinguishes a congested cell from a weak-signal dead zone. Reference: https://documentation.meraki.com/General_Administration/Cross-Platform_Content/Meraki_Health_Overview/Meraki_Health_-_MR_Access_Point_Details",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Monitoring and Troubleshooting"
+    },
+    {
+      "id": "87094920",
+      "number": 5,
+      "question": "The corporate SSID design specifies that every individual user must be capped at a fixed download and upload rate regardless of how many users are associated, rather than sharing a single aggregate ceiling spread across the whole SSID. Which traffic-shaping setting on the SSID meets this per-user requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A global per-network bandwidth limit set in the organization-wide shaping policy",
+          "explanation": "A network-wide limit constrains total usage across the network and is not a per-user cap, so individual users would still contend for a shared ceiling. Reference: https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Global_Bandwidth_Limit_Considerations",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "A custom traffic-shaping rule that matches all Layer 7 application categories and assigns them to a shared priority queue with DSCP tagging applied uniformly across every client on the SSID",
+          "explanation": "Per-application shaping with shared queuing and DSCP marking prioritizes traffic types but does not impose a fixed bandwidth ceiling on each individual user. Reference: https://documentation.meraki.com/Wireless/Operate_and_Maintain/How_Tos/Firewall_and_Traffic_Shaping/Traffic_and_Bandwidth_Shaping",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A per-SSID bandwidth limit configured under the SSID's traffic shaping",
+          "explanation": "A per-SSID limit caps the aggregate throughput of all clients combined, so each user's share falls as more clients associate - the opposite of a fixed per-user cap. Reference: https://documentation.meraki.com/Platform_Management/Dashboard_Administration/Design_and_Configure/Architectures_and_Best_Practices/Cisco_Meraki_Best_Practice_Design/Global_Bandwidth_Limit_Considerations",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "A per-client bandwidth limit applied to the SSID or through its group policy",
+          "explanation": "A per-client bandwidth limit enforces the same fixed rate cap on each associated user independently, so the limit does not shrink as more users join - exactly the per-user behavior the design requires. Reference: https://documentation.meraki.com/Wireless/Operate_and_Maintain/How_Tos/Firewall_and_Traffic_Shaping/Traffic_and_Bandwidth_Shaping",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Design"
+    },
+    {
+      "id": "a156f964",
+      "number": 6,
+      "question": "A network architect coming from a Cisco IOS background wants to design a 'floating static' on a branch MX where a backup static route to 10.90.0.0/16 stays inactive until the primary route fails, using a higher administrative distance on the backup. What is the correct design approach on the MX?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set the backup static route's administrative distance to 250 in the Dashboard under Security & SD-WAN > Addressing & VLANs so that it is preferred only when the primary AD-1 route is withdrawn.",
+          "explanation": "The Dashboard does not provide a per-route administrative distance setting on the MX; this control simply does not exist in the MX configuration model. Reference: https://documentation.meraki.com/MX/Networks_and_Routing/MX_Addressing_and_VLANs",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure both routes with the same next hop and rely on the MX to automatically prefer the route with the lowest configured metric value, which defaults to 1 for the primary and 100 for backup routes.",
+          "explanation": "Static routes on the MX have no user-visible metric field, and there is no automatic primary-versus-backup metric assignment based on route order. Reference: https://documentation.meraki.com/MX/Networks_and_Routing/MX_Addressing_and_VLANs",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Mark the backup route as 'Advertised via VPN' so it is hidden from the local RIB until Auto VPN signals that the primary path is down across the overlay.",
+          "explanation": "The 'Advertised via VPN' (VPN mode) toggle controls whether a prefix is shared into Auto VPN; it does not hide a route from the local RIB or implement a floating-static failover. Reference: https://documentation.meraki.com/MX/Networks_and_Routing/MX_Addressing_and_VLANs",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The MX has no configurable administrative distance or metric on static routes; the architect must instead enable next-hop tracking on the primary route so it is removed from the routing table when the next hop stops responding.",
+          "explanation": "Meraki MX static routes do not expose a configurable AD or metric, so classic IOS-style floating static behavior is not available; failover between paths to the same destination is achieved by enabling 'Active as long as a device on the other side responds to ping' on the primary, which withdraws the route from the RIB on failure and lets the alternate path forward traffic. Reference: https://documentation.meraki.com/MX/Networks_and_Routing/MX_Addressing_and_VLANs",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Design"
+    },
+    {
+      "id": "2bbc4f78",
+      "number": 7,
+      "question": "An administrator builds a group policy with a custom 50 Mbps per-client limit and manually applies it from the Clients list to one executive laptop on a WPA2-Enterprise SSID that already enforces a 20 Mbps per-client limit under Wireless > Firewall & Traffic Shaping. The administrator needs to confirm the rate the Dashboard will actually enforce for that single client and how the two configured per-client limits interact once the policy takes effect. Which outcome correctly describes the result for the executive's laptop on that SSID?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The client is limited to 20 Mbps because when several per-client limits apply to the same client the Dashboard always enforces the lowest configured value as the most restrictive ceiling.",
+          "explanation": "The Dashboard resolves conflicting per-client limits by specificity, not by selecting the numerically lowest value, so the more specific group policy wins even when its value is higher.",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The client is limited to 70 Mbps because the SSID limit and the group-policy limit are summed together.",
+          "explanation": "Per-client bandwidth limits are not additive; only one effective limit applies to a client, determined by the most specific policy rather than by summation. Reference: https://documentation.meraki.com/General_Administration/Cross-Platform_Content/Creating_and_Applying_Group_Policies",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The client is limited to 20 Mbps because the SSID-wide limit applies to every associated client regardless of policy.",
+          "explanation": "The SSID per-client limit is only the default applied when no more specific policy exists; a manually applied group policy supersedes it for the matched client. Reference: https://documentation.meraki.com/MR/Encryption_and_Authentication",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The client is limited to 50 Mbps because the manually applied group policy overrides the SSID per-client limit.",
+          "explanation": "A manually applied group policy is the most specific layer in the Meraki bandwidth hierarchy and fully replaces the SSID/network per-client limit for matched clients, so the custom 50 Mbps value is enforced regardless of whether it is higher or lower than the SSID value. Reference: https://documentation.meraki.com/MR",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Implementation"
+    },
+    {
+      "id": "b9f56d58",
+      "number": 8,
+      "question": "A company is provisioning 500 new corporate-owned iPads with supervised Systems Manager enrollment using Apple Automated Device Enrollment (ADE). Which sequence of steps describes the correct onboarding workflow?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The administrator tethers each iPad to a Mac running Apple Configurator and pushes the Meraki enrollment profile and supervision identity individually to every device.",
+          "explanation": "Apple Configurator is a valid supervision path but it is the manual alternative to ADE; the scenario explicitly specifies ADE, which uses ABM assignment and Setup Assistant rather than per-device tethering. Reference: https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Install_and_Get_Started/Device_Enrollment/Enrolling_and_Supervising_iOS_Devices_using_Apple_Configurator_2.5_or_Later",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Each user downloads the Systems Manager app from the App Store, signs in with corporate credentials, and accepts the supervision payload that appears in Settings.",
+          "explanation": "iOS does not permit elevating an unsupervised, App-Store-enrolled device to supervised mode after the fact; supervision must be applied during initial setup via ADE or Apple Configurator. Reference: https://documentation.meraki.com/Platform_Management/SM_-_Endpoint_Management/Install_and_Get_Started/Device_Enrollment/iOS_Enrollment",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The administrator manually claims each iPad serial in the Systems Manager dashboard, emails an enrollment link, and the user installs the supervision profile through Safari.",
+          "explanation": "Email/URL enrollment cannot mark a device as supervised; supervision through ADE requires the ABM-to-MDM assignment plus Setup Assistant flow, not a Safari-installed profile.",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Device serials are added to Apple Business Manager, assigned to the Meraki MDM server token, and the user completes supervised enrollment via the Setup Assistant on first power-on.",
+          "explanation": "Apple ADE relies on serial numbers being registered to the organization in Apple Business Manager and assigned to a specific MDM server token; on first boot the iPad contacts Apple, downloads the assigned MDM enrollment URL, and is supervised through the built-in Setup Assistant. Reference: https://documentation.meraki.com/SM",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Cisco Meraki Cloud Management"
+    },
+    {
+      "id": "821649fe",
+      "number": 9,
+      "question": "To move the overloaded auditorium MR off a congested channel during events, an engineer opens that single access point's radio settings and manually assigns a specific 5 GHz channel, while the rest of the campus continues to share one RF profile configured for automatic channel assignment. What is the effect of this per-AP manual channel override?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The override is rejected unless the access point is first removed from the network-wide RF profile and placed into its own RF profile",
+          "explanation": "Per-AP channel overrides can be set directly on the radio without first creating or reassigning an RF profile. Reference: https://documentation.meraki.com/Wireless/Operate_and_Maintain/User_Guides/Radio_Settings/RF_Profiles",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Only that radio stops participating in automatic channel selection; all other access points keep receiving automatic channel assignments from the RF profile",
+          "explanation": "A manual per-AP channel assignment pins that one radio and removes it from automatic channel selection, but it does not change behavior on any other AP, which continue to be optimized automatically under the shared RF profile. Reference: https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Channel_Planning_Best_Practices",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Every access point sharing the RF profile switches to manual channel assignment and stops using automatic channel selection",
+          "explanation": "A per-AP override is scoped to that single radio and does not flip the entire profile or other APs into manual mode. Reference: https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Channel_Planning_Best_Practices",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The manual channel is treated only as a preferred hint that automatic channel selection may replace at the next optimization run if it computes a lower-interference channel for that radio, so persistence is not guaranteed",
+          "explanation": "A manual channel assignment is authoritative for that radio and is not overridden by automatic optimization; it persists until an administrator removes it. Reference: https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Channel_Planning_Best_Practices",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Implementation"
+    },
+    {
+      "id": "5c17dfbe",
+      "number": 10,
+      "question": "After pinning the outbound Direct Internet Access video traffic to the higher-capacity WAN1 with a flow preference, a designer is concerned that the inbound return packets could arrive on WAN2 and create asymmetric routing. Which statement correctly describes the return-path behavior for this internet flow?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Return traffic arrives on WAN1 automatically, because the outbound flow is source-NATed to WAN1's public IP and the remote server replies to that address.",
+          "explanation": "For Direct Internet Access, each uplink applies source NAT using its own public address, so a session that egresses WAN1 is seen by the server as originating from WAN1 and the reply returns on WAN1, preserving symmetry without extra configuration. Reference: https://documentation.meraki.com/MX/Site-to-site_VPN/Meraki_Auto_VPN_-_Configuration_and_Troubleshooting",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Return traffic is chosen by the upstream ISP and cannot be made symmetric on the MX.",
+          "explanation": "Symmetry is determined by which public IP the flow is NATed to, which the MX controls through the egress uplink, not by the ISP. Reference: https://documentation.meraki.com/SASE_and_SD-WAN/MX/Design_and_Configure/Configuration_Guides/Firewall_and_Traffic_Shaping/MX_Load_Balancing_and_Flow_Preferences",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The designer must create a mirrored inbound flow preference and a matching 1:1 NAT mapping on WAN2 so that return packets are explicitly redirected back to WAN1, otherwise the MX will accept the asymmetric reply and break the stateful session.",
+          "explanation": "Inbound return symmetry is handled by source NAT, not by mirrored preferences or 1:1 NAT mappings, so this elaborate configuration is unnecessary and does not reflect how the MX steers DIA return traffic. Reference: https://documentation.meraki.com/MX/Site-to-site_VPN",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Return traffic can arrive on either uplink, so a static route on WAN1 is required to force the replies back symmetrically.",
+          "explanation": "Static routes do not control inbound internet replies; the source NAT address on the egress uplink already dictates the return path.",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Design"
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "provider": "gcp",
+  "exam": "PSOE",
+  "title": "Professional Security Operations Engineer",
+  "url": "https://nex-arc-learning.com/gcp/psoe",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "9f9ad328",
+      "number": 1,
+      "question": "Your threat intelligence team has identified new IOCs associated with an advanced persistent threat (APT) campaign. You need to determine if these IOCs were present in your environment over the past 30 days using Google Security Operations (SecOps). You have created a YARA-L detection rule that matches these IOCs. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Export all UDM events from the past 30 days to BigQuery and run SQL queries matching the IOCs against the exported data.",
+          "explanation": "Incorrect because while Google SecOps supports BigQuery integration, using retrohunt directly within the platform is the recommended and more efficient approach for searching historical data with YARA-L rules without requiring data export. Reference: https://cloud.google.com/chronicle/docs/detection/run-rule-historical-data",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Use UDM Search with the IOC values as search terms and manually review the results for the past 30 days.",
+          "explanation": "Incorrect because while UDM Search can find specific values, it does not provide the detection context, correlation capabilities, or outcome variables that a YARA-L rule provides. Retrohunt with the rule ensures consistent detection logic is applied to historical data. Reference: https://cloud.google.com/chronicle/docs/detection/run-rule-historical-data",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Enable the detection rule as a live rule and wait for it to process the historical data backlog automatically within 24 hours.",
+          "explanation": "Incorrect because live rules only process new incoming events from the time they are enabled. They do not automatically scan historical data. Retrohunt must be explicitly initiated to search through historical events. Reference: https://cloud.google.com/chronicle/docs/detection/run-rule-live-data",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Run a retrohunt using the new detection rule against the past 30 days of historical data to search for matches in previously ingested events.",
+          "explanation": "Correct because retrohunt is designed to run detection rules against historical data in Google SecOps. It allows you to search for IOCs across previously ingested events to determine if the threat was present before the rule was created. Retrohunts can search data within the retention period. Reference: https://cloud.google.com/chronicle/docs/detection/run-rule-historical-data",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Detection engineering"
+    },
+    {
+      "id": "072d96b3",
+      "number": 2,
+      "question": "Your security team needs to perform ad-hoc threat hunting by joining your organization's firewall logs with a threat intelligence table containing known malicious IP addresses. The firewall logs are stored in a Cloud Logging log bucket that has been upgraded to use Log Analytics. You want to use BigQuery to run SQL queries that join the logs with your threat intelligence data stored in a separate BigQuery dataset. What should you do first?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Configure Log Analytics to automatically perform IOC matching with the threat intelligence table.",
+          "explanation": "Incorrect because Log Analytics does not have built-in functionality to automatically match IOCs with external threat intelligence tables. You must write SQL queries to join the data, which requires a linked BigQuery dataset for cross-dataset joins. Reference: https://cloud.google.com/logging/docs/analyze/query-and-view",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Route the logs to a separate BigQuery dataset using a log sink to enable IOC matching.",
+          "explanation": "Incorrect because routing logs to BigQuery creates a separate copy of the data, which incurs storage and ingestion costs and is not necessary when Log Analytics is already enabled. A linked dataset provides read access to the log bucket data without duplication. Reference: https://cloud.google.com/logging/docs/log-analytics",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create a linked BigQuery dataset for the log bucket to enable BigQuery to read the log data.",
+          "explanation": "Correct because when you create a linked BigQuery dataset for a log bucket, you enable BigQuery to read the log data stored in the bucket. This allows you to join log data with other BigQuery datasets, such as threat intelligence tables, without needing to ingest or duplicate the data into BigQuery. Reference: https://cloud.google.com/logging/docs/analyze/query-linked-dataset",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Enable the BigQuery API and grant the Cloud Logging service account the BigQuery Data Editor role.",
+          "explanation": "Incorrect because the BigQuery Data Editor role provides write access, which is not needed for read-only threat hunting queries. Creating a linked dataset is the correct approach, which does not require the Data Editor role on the log data. Reference: https://cloud.google.com/logging/docs/log-analytics",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Threat hunting"
+    },
+    {
+      "id": "943d81ed",
+      "number": 3,
+      "question": "You are configuring an automated threat hunting pipeline where a Cloud Run function is triggered whenever new threat intelligence indicators are published to a Pub/Sub topic. The Cloud Run function must invoke the Google SecOps ingestion API to add new IOCs for retroactive analysis. You need to configure the Eventarc trigger with the appropriate service account. Which IAM role must be granted to the Eventarc trigger's service account?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Grant the roles/cloudfunctions.admin role to the service account to provide full administrative access for managing and invoking the Cloud Run function.",
+          "explanation": "Incorrect because the cloudfunctions.admin role provides administrative permissions for managing functions, not for triggering them via events. This role is overly permissive for an Eventarc trigger identity and violates the principle of least privilege. Reference: https://cloud.google.com/functions/docs/reference/iam/roles",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Grant the roles/iam.serviceAccountTokenCreator role to the service account to allow it to generate authentication tokens for invoking the Cloud Run function.",
+          "explanation": "Incorrect because while serviceAccountTokenCreator is sometimes needed by the Pub/Sub service agent for authenticated push requests, it is not the primary role required for the Eventarc trigger's service account identity. The eventarc.eventReceiver and run.invoker roles are required. Reference: https://cloud.google.com/pubsub/docs/authenticate-push-subscriptions",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Grant the roles/eventarc.eventReceiver role to the service account to allow it to receive events from Pub/Sub, and grant the roles/run.invoker role to allow it to invoke the Cloud Run function.",
+          "explanation": "Correct because the Eventarc trigger's service account needs the eventarc.eventReceiver role to receive events from event providers like Pub/Sub. Additionally, it needs the run.invoker role (or equivalent Cloud Run functions invoker permission) to invoke the function when events occur. Reference: https://cloud.google.com/run/docs/tutorials/pubsub-eventdriven",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Grant the roles/pubsub.subscriber role to the service account to allow it to read messages from the Pub/Sub subscription and forward them to the Cloud Run function.",
+          "explanation": "Incorrect because while the pubsub.subscriber role allows reading messages, it is not sufficient for Eventarc triggers. Eventarc requires the eventarc.eventReceiver role for the trigger identity and requires invoker permissions on the target function. Reference: https://docs.cloud.google.com/run/docs/triggering/pubsub-triggers",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Threat hunting"
+    },
+    {
+      "id": "5fbcb83f",
+      "number": 4,
+      "question": "Your organization uses Cloud Identity to manage user identities and wants to detect potential privilege escalation attempts by monitoring when users are added to privileged Google Groups that have IAM role bindings. You want to create a baseline of normal group membership changes and alert on suspicious additions. Which log type should you prioritize for this detection use case?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cloud Audit Logs Data Access audit logs for the IAM API service",
+          "explanation": "Incorrect because Data Access audit logs for IAM record API calls that read IAM configuration, not group membership changes. Group membership modifications occur at the Cloud Identity/Google Workspace level and are tracked in Admin audit logs, not IAM Data Access logs. Reference: https://cloud.google.com/iam/docs/audit-logging",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Cloud Identity Admin audit logs filtered for Groups-related events showing membership modifications",
+          "explanation": "Correct because Admin audit logs track actions performed in the Google Admin Console, including when administrators add users to groups. Since Google Groups are the recommended way to grant access to Google Cloud resources through IAM policies, monitoring these logs for membership changes provides visibility into potential privilege escalation through group-based access control. Reference: https://cloud.google.com/blog/products/identity-security/logs-based-security-alerting-in-google-cloud",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Access Transparency logs filtered for IAM policy modifications by Google personnel",
+          "explanation": "Incorrect because Access Transparency logs record actions by Google personnel accessing your data, not administrative actions by your organization's users. Group membership changes made by your administrators would not appear in Access Transparency logs. Reference: https://cloud.google.com/assured-workloads/access-transparency/docs/overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Google Workspace Login Audit logs filtered for authentication to privileged applications",
+          "explanation": "Incorrect because Login Audit logs track user sign-in events, not group membership changes. While these logs help establish authentication baselines, they would not detect when users are added to privileged groups that grant elevated IAM permissions. Reference: https://cloud.google.com/logging/docs/audit/gsuite-audit-logging",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Data management"
+    },
+    {
+      "id": "26f6c467",
+      "number": 5,
+      "question": "You have configured a VPC Service Controls perimeter protecting Cloud Storage and BigQuery. Users inside the perimeter report that they cannot access some Google Cloud APIs from VM instances within the protected VPC network, even though those APIs are not restricted by the perimeter. You want to resolve this issue while maintaining security controls. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create an egress rule that allows VMs within the perimeter to access the required APIs outside the perimeter boundary using service account identities.",
+          "explanation": "Incorrect because the issue is about accessing Google Cloud APIs that are not part of the perimeter restriction. Egress rules control access to resources outside the perimeter, but VPC accessible services controls which services can be accessed from within the perimeter. Reference: https://cloud.google.com/vpc-service-controls/docs/ingress-egress-rules",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Configure VPC accessible services in the perimeter to allow access to the required services by setting it to 'All restricted services' or adding specific services to the allowed list.",
+          "explanation": "Correct because VPC accessible services controls which services can be accessed from network endpoints inside the perimeter. By default, if VPC accessible services is enabled, only explicitly allowed services can be accessed from within the perimeter. Reference: https://cloud.google.com/vpc-service-controls/docs/create-service-perimeters",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Add the required APIs to the restricted services list in the perimeter configuration to enable VMs inside the perimeter to access them.",
+          "explanation": "Incorrect because adding services to the restricted services list protects those services from external access; it does not enable access to them from inside the perimeter. This could actually restrict additional services rather than enabling access. Reference: https://cloud.google.com/vpc-service-controls/docs/service-perimeters",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Disable the VPC Service Controls perimeter temporarily and configure firewall rules to control API access at the network level instead of using service perimeters.",
+          "explanation": "Incorrect because disabling the perimeter removes all VPC Service Controls protections. Firewall rules operate at the network layer and cannot provide the same API-level protection that VPC Service Controls offers. The correct solution is to configure VPC accessible services. Reference: https://cloud.google.com/vpc-service-controls/docs/service-perimeters",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Platform operations"
+    },
+    {
+      "id": "92e08328",
+      "number": 6,
+      "question": "You are configuring Security Command Center to monitor threats across your Google Cloud organization. Your team wants to reduce alert fatigue by hiding low-priority findings for test environments while maintaining full visibility for production workloads. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Disable Event Threat Detection modules for all projects designated as test environments to prevent findings from being generated.",
+          "explanation": "Incorrect because disabling detectors stops scanning entirely and prevents visibility into potential security issues in test environments. Muting findings is preferred because it maintains scanning while reducing noise in the findings view. Reference: https://cloud.google.com/security-command-center/docs/how-to-mute-findings",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Modify the continuous export filter to exclude test environment findings from being sent to your notification topic.",
+          "explanation": "Incorrect because this only affects external notifications and does not reduce the number of findings displayed in the Security Command Center console. Mute rules provide a more comprehensive solution by hiding findings across all views. Reference: https://cloud.google.com/security-command-center/docs/how-to-mute-findings",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Configure separate Security Command Center activations for test and production environments with different alerting thresholds.",
+          "explanation": "Incorrect because Security Command Center does not support multiple activations within the same organization. The recommended approach is to use mute rules to filter findings based on project or folder membership while maintaining unified visibility. Reference: https://cloud.google.com/security-command-center/docs/how-to-mute-findings",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Create a dynamic mute rule with a filter that matches findings for resources in test project IDs and specifies the finding severities to mute.",
+          "explanation": "Correct because mute rules allow you to hide findings based on custom filters without disabling detectors. Dynamic mute rules automatically apply to new and existing findings that match the filter criteria, and muted findings remain accessible for review if needed. Reference: https://cloud.google.com/security-command-center/docs/how-to-mute-findings",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Platform operations"
+    },
+    {
+      "id": "7fbd5a04",
+      "number": 7,
+      "question": "Your security team has discovered that Web Security Scanner identified an XSS vulnerability in a GKE-hosted application. You want to validate and reproduce the finding to understand the exploitation technique before implementing remediation. How should you proceed?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Run a custom scan against the same application with increased QPS settings to generate more detailed findings about the exploitation technique.",
+          "explanation": "Incorrect because increasing QPS does not provide more details about exploitation techniques. The original finding already contains the reproduction information needed. Running additional scans would not provide the reproduction capability built into the finding. Reference: https://cloud.google.com/security-command-center/docs/how-to-web-security-scanner-custom-scans",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Export the finding to Google Security Operations (SecOps) and use retrohunt to search for historical exploitation of this vulnerability in production logs.",
+          "explanation": "Incorrect because retrohunt is used to search historical logs for IOCs, not to reproduce or validate Web Security Scanner vulnerability findings. Reproduction requires using the specific URL provided by the scanner. Reference: https://cloud.google.com/security-command-center/docs/how-to-remediate-web-security-scanner-findings",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Configure Google Threat Intelligence (GTI) to correlate the finding with known XSS attack patterns and generate a detailed exploitation report.",
+          "explanation": "Incorrect because GTI provides threat intelligence context for IOCs and attack campaigns, not for reproducing or validating specific vulnerability findings from Web Security Scanner. The reproduction capability is built into the finding itself. Reference: https://cloud.google.com/security-command-center/docs/how-to-remediate-web-security-scanner-findings",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Follow the Reproduction URL link provided in the finding details in Security Command Center, which directly demonstrates the vulnerability by injecting a test string.",
+          "explanation": "Correct because Web Security Scanner findings include a Reproduction URL that directly demonstrates the vulnerability. For XSS findings, following this URL will either open an alert dialog or inject the string 'XSSDETECTED' to prove that the attack can execute code, allowing you to validate the finding. Reference: https://cloud.google.com/security-command-center/docs/how-to-remediate-web-security-scanner-findings",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Detection engineering"
+    },
+    {
+      "id": "46e93194",
+      "number": 8,
+      "question": "During incident response, your team needs to isolate a group of GKE nodes that have been compromised by malware. The nodes are running critical workloads and you cannot immediately terminate them. You want to use IAM-governed tags to apply containment firewall rules without impacting legitimate workloads on other nodes. What is the correct sequence of actions?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Update the GKE node pool configuration to add custom network tags, then create a hierarchical firewall policy rule that blocks traffic to tagged instances.",
+          "explanation": "Incorrect because hierarchical firewall policy rules do not support network tags to define targets—you must use target VPC networks or target service accounts instead. Secure tags (IAM-governed tags) would be needed for this scenario. Reference: https://cloud.google.com/firewall/docs/using-firewall-policies",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create a VPC Service Controls perimeter around the compromised nodes' project and configure ingress/egress rules to deny all traffic.",
+          "explanation": "Incorrect because VPC Service Controls cannot target specific VMs or GKE nodes—they operate at the project and Google Cloud service API level. This approach would affect all resources in the project, not just the compromised nodes. Reference: https://cloud.google.com/vpc-service-controls/docs/overview",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Add a network tag to the compromised nodes, create a VPC firewall deny rule targeting that network tag, then remove compute.instances.setTags permission from node pool service accounts.",
+          "explanation": "Incorrect because network tags lack IAM access controls, meaning any user with Compute Instance Admin role can add or remove network tags. Also, modifying service account permissions during an active incident adds unnecessary complexity and may have unintended side effects. Reference: https://cloud.google.com/firewall/docs/tags-firewalls-overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Create a network firewall policy with deny rules targeting a specific secure tag value, bind the secure tag to the compromised nodes, then associate the policy with the VPC network.",
+          "explanation": "Correct because IAM-governed secure tags provide controlled access through IAM permissions, preventing unauthorized users from removing containment tags from VMs. Network firewall policies with secure tags can be quickly applied to specific nodes without affecting other workloads. Binding tags to nodes applies immediately and triggers the firewall policy enforcement. Reference: https://cloud.google.com/firewall/docs/tags-firewalls-overview",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Incident response"
+    },
+    {
+      "id": "46f2f646",
+      "number": 9,
+      "question": "Your organization has configured Security Command Center to export findings to BigQuery for historical analysis. The security team now requires a real-time dashboard in Looker Studio to visualize critical and high severity findings for executive stakeholders who do not have direct BigQuery access. You need to configure the data source to enable secure visualization while minimizing query costs. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create an embedded data source in the report with Viewer's credentials so each stakeholder can access findings relevant to their permissions.",
+          "explanation": "Incorrect because using Viewer's credentials requires each stakeholder to have direct access to the underlying BigQuery dataset. This would be problematic for executives who do not have BigQuery access. Additionally, Viewer's credentials result in each user having their own data freshness settings, which increases query costs. Reference: https://cloud.google.com/looker-studio/docs/about-connectors-data-sources-and-credentials",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create a separate BigQuery view for each stakeholder and configure individual Looker Studio data sources with Viewer's credentials.",
+          "explanation": "Incorrect because this approach is unnecessarily complex and does not solve the core requirement. Creating separate views and data sources for each stakeholder increases maintenance overhead, and using Viewer's credentials still requires each stakeholder to have BigQuery access, which does not meet the requirement. Reference: https://cloud.google.com/looker-studio/docs/about-connectors-data-sources-and-credentials",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create a reusable Looker Studio data source connected to the BigQuery findings table and configure Owner's credentials to share access with stakeholders.",
+          "explanation": "Correct because reusable data sources let you create and share a consistent data model across the organization. Using Owner's credentials allows stakeholders to view the dashboard without requiring them to have direct access to the underlying BigQuery dataset. This also maximizes caching efficiency since all viewers share the same data freshness settings, which helps minimize query costs. Reference: https://cloud.google.com/looker-studio/docs/about-connectors-data-sources-and-credentials",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Configure a direct connection from Looker Studio to the Security Command Center API to pull findings in real-time without BigQuery.",
+          "explanation": "Incorrect because Looker Studio does not support direct native connections to the Security Command Center API. The recommended approach is to export SCC findings to BigQuery and then connect Looker Studio to the BigQuery dataset for visualization. Reference: https://cloud.google.com/security-command-center/docs/how-to-analyze-findings-in-big-query",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Observability"
+    },
+    {
+      "id": "93de99df",
+      "number": 10,
+      "question": "A Tier 1 analyst has completed initial triage on a suspicious case in Google Security Operations SOAR and determines it requires deeper investigation by the Tier 2 team. The analyst needs to update the case to reflect this escalation and ensure the Tier 2 team sees it in their queue. What is the most efficient way to accomplish this?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Add a comment to the case wall mentioning the Tier 2 team and mark the case as 'Incident' to increase its visibility and priority.",
+          "explanation": "Incorrect because marking a case as 'Incident' is the final stage for critical events and cannot be changed afterward. This stage should be reserved for confirmed critical security events, not routine escalations. Reference: https://cloud.google.com/chronicle/docs/soar/investigate/working-with-cases/what-actions-can-you-take-on-a-case",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Create a new case and copy the alert data from the original case, then assign the new case to Tier 2 while closing the original.",
+          "explanation": "Incorrect because this approach breaks case continuity, loses the audit trail from the original triage work, and creates unnecessary duplication. Proper escalation maintains the original case with updated stage and assignment. Reference: https://cloud.google.com/chronicle/docs/soar/investigate/working-with-cases/what-actions-can-you-take-on-a-case",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Use Case Actions to change the case stage from 'Triage' to 'Assessment' and reassign the case to the Tier 2 SOC role.",
+          "explanation": "Correct because changing the case stage to 'Assessment' indicates the case is escalated to the next tier for evaluation. Reassigning to the Tier 2 role ensures the case appears in their queue. Both actions properly document the escalation in the case history. Reference: https://cloud.google.com/chronicle/docs/soar/investigate/working-with-cases/what-actions-can-you-take-on-a-case",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Change the case priority to 'Critical' so that it automatically routes to Tier 2 analysts based on their configured access permissions.",
+          "explanation": "Incorrect because changing case priority does not automatically route cases to different analyst tiers. Priority changes affect visual indicators and potential SLA treatment but do not modify case assignment or SOC role routing. Reference: https://cloud.google.com/chronicle/docs/soar/investigate/working-with-cases/what-actions-can-you-take-on-a-case",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Incident response"
+    }
+  ]
+}

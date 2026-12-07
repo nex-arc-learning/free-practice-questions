@@ -1,0 +1,359 @@
+{
+  "provider": "cisco",
+  "exam": "200-301",
+  "title": "CCNA",
+  "url": "https://nex-arc-learning.com/cisco/200-301",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "2f078349",
+      "number": 1,
+      "question": "A network engineer configures the following on a Cisco ISR 4000 router: router ospf 1 ; network 10.10.10.0 0.0.0.255 area 0 ; passive-interface GigabitEthernet0/1. Interface GigabitEthernet0/1 has IP address 10.10.10.1/24. What is the effect of the passive-interface command on this OSPF-enabled interface?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "OSPF advertises the 10.10.10.0/24 subnet in LSAs but suppresses Hello packets on GigabitEthernet0/1, preventing neighbor formation.",
+          "explanation": "The passive-interface command stops OSPF Hello packet transmission on the specified interface while still including the interface subnet in the router LSA advertisements. Because no Hellos are sent, no neighbor adjacency can form on that interface, making it appropriate for networks connected to end hosts or other non-OSPF segments. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book/iro-cfg.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "OSPF advertises the 10.10.10.0/24 subnet and forms neighbor adjacencies normally but blocks LSA flooding through that interface.",
+          "explanation": "This describes route filtering behavior, not passive-interface functionality. A passive interface prevents adjacency formation entirely by suppressing Hello packets. It does not allow adjacencies to form while restricting LSA exchange through the link. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book/iro-cfg.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "OSPF continues sending Hello packets on GigabitEthernet0/1 but filters all incoming OSPF protocol packets from neighboring routers.",
+          "explanation": "A passive interface completely suppresses outgoing Hello packet transmission rather than selectively filtering incoming packets. There is no one-directional filtering behavior with the passive-interface command; it fully prevents the Hello exchange needed for neighbor discovery on that interface. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book/iro-cfg.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "OSPF removes GigabitEthernet0/1 from the OSPF process entirely, and the 10.10.10.0/24 subnet is no longer advertised in any LSA.",
+          "explanation": "The passive-interface command does not remove the interface from the OSPF process or stop prefix advertisement. The network statement still matches the interface and its subnet continues to appear as a stub network in the router type 1 LSA. Only the Hello protocol operation is suppressed on that interface. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book/iro-cfg.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "IP Connectivity"
+    },
+    {
+      "id": "a438f69d",
+      "number": 2,
+      "question": "In the show interfaces command output on a Cisco Catalyst switch, what does the 'runts' counter represent?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Frames dropped because the interface input hardware buffer was full when they arrived at the port",
+          "explanation": "Frames dropped due to input buffer exhaustion are tracked by the 'overrun' and 'no buffer' counters, not the runts counter. Overruns occur when the interface receives frames faster than the hardware can process them, while no buffer indicates system-level buffer exhaustion, both independent of frame size. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s2.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Received frames with a valid length between 64 and 1518 bytes but with a failed Frame Check Sequence",
+          "explanation": "Frames that are correctly sized but fail the FCS/CRC check are counted by the 'CRC' counter, not the 'runts' counter. The CRC counter specifically tracks frames that pass size validation but have corrupted data detected through the cyclic redundancy check calculation. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s2.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Received frames smaller than the IEEE 802.3 minimum of 64 bytes",
+          "explanation": "In Cisco IOS, the runts counter counts received frames that are smaller than the minimum Ethernet frame size of 64 bytes. Common causes include collision fragments from half-duplex links, a duplex mismatch where the full-duplex side receives truncated frames, or a malfunctioning NIC on the sending device. The runts counter is included in the total input errors sum. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s2.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Received frames exceeding the maximum 1518-byte standard Ethernet frame size",
+          "explanation": "Frames exceeding the maximum Ethernet frame size of 1518 bytes (or 1522 with an 802.1Q tag) are counted by the 'giants' counter, not the 'runts' counter. Runts and giants represent opposite size violations: runts are undersized frames below 64 bytes, while giants are oversized frames above the maximum allowed size. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s2.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Network Fundamentals"
+    },
+    {
+      "id": "edbd1c0d",
+      "number": 3,
+      "question": "A network engineer enables LAG on a Cisco WLC connecting to a Catalyst 9300 switch using four Gigabit Ethernet links. What must be configured on the Catalyst switch to support this connection?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A port-channel configured as an 802.1Q trunk with the four interfaces as members",
+          "explanation": "When LAG is enabled on the WLC, the connecting switch must have a corresponding port-channel bundle configured with matching member ports. The port-channel interface must also be set as an 802.1Q trunk to carry tagged VLAN traffic for the WLC management and WLAN dynamic interfaces. Reference: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17.6/configuration_guide/lag/b_176_lag_9300_cg.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Four separate trunk ports operating independently without any port-channel bundling configuration",
+          "explanation": "Although individual trunks can carry multiple VLANs, four independent trunks without a port-channel bundle do not match the LAG on the WLC side. Both the switch and WLC must agree on port-channel membership for the aggregation to form and operate correctly. Reference: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17.6/configuration_guide/lag/b_176_lag_9300_cg.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "A port-channel bundle using PAgP desirable mode for automatic negotiation with the WLC LAG interface",
+          "explanation": "PAgP is a Cisco-proprietary EtherChannel negotiation protocol designed for switch-to-switch links. Cisco WLCs do not support PAgP; the Catalyst 9800 uses standard LACP for negotiation, while AireOS WLCs require static on mode on the switch side. Reference: https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-6/config-guide/b_wl_17_6_cg/m-lag.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Four independent access ports each assigned to the WLC management VLAN",
+          "explanation": "Individual access ports do not form a logical aggregate channel and each carries only a single VLAN. This configuration fails to match the LAG bundle on the WLC, causes port-channel negotiation failures, and prevents multi-VLAN traffic from reaching the controller. Reference: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17.6/configuration_guide/lag/b_176_lag_9300_cg.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Network Access"
+    },
+    {
+      "id": "68456afe",
+      "number": 4,
+      "question": "Which statement correctly describes the Cisco Meraki cloud-managed wireless architecture?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Meraki APs are configured and monitored through a cloud-hosted Dashboard without requiring an on-premises wireless LAN controller.",
+          "explanation": "In the Cisco Meraki architecture, all devices are managed through a cloud-hosted software platform known as the Meraki Dashboard, which provides centralized configuration, monitoring, and troubleshooting through a single pane of glass. No on-premises WLC is needed because the cloud Dashboard serves as the management platform. Reference: https://documentation.meraki.com/Wireless",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Meraki APs use CAPWAP tunnels to forward both management and client data traffic to the cloud Dashboard for centralized processing and switching.",
+          "explanation": "Meraki APs do not use CAPWAP; that protocol is specific to lightweight APs communicating with WLCs. Additionally, Meraki client data traffic is switched locally by the AP rather than being tunneled to the cloud. Only management plane traffic communicates with the Meraki cloud Dashboard. Reference: https://documentation.meraki.com/Wireless",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Meraki APs require a locally installed Cisco Catalyst 9800 WLC to translate cloud Dashboard policies into device-specific wireless configurations.",
+          "explanation": "Meraki APs communicate directly with the Meraki cloud Dashboard and do not require any on-premises wireless LAN controller for policy translation. The Cisco Catalyst 9800 WLC is part of a separate controller-based architecture that uses CAPWAP with lightweight APs, not Meraki devices. Reference: https://www.cisco.com/c/en/us/products/wireless/catalyst-9800-series-wireless-controllers/index.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Meraki APs function as autonomous access points that independently manage their own configuration without any centralized management platform or external connectivity.",
+          "explanation": "This describes the autonomous AP model, not Meraki. Autonomous APs are self-contained with locally managed configurations. Meraki APs specifically rely on the cloud-hosted Meraki Dashboard for centralized configuration delivery and ongoing management, requiring internet connectivity for management functions. Reference: https://documentation.meraki.com/Wireless",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Network Access"
+    },
+    {
+      "id": "70f2a617",
+      "number": 5,
+      "question": "An engineer uses the command 'copy tftp: flash:' to download an IOS image to a Cisco Catalyst 9200 switch over a WAN link. Although TFTP uses connectionless UDP as its transport, the file transfers completely. How does TFTP ensure reliable delivery?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "TFTP relies solely on the UDP checksum field to detect errors and provides no retransmission capability for lost datagrams",
+          "explanation": "While UDP checksums detect corruption within individual datagrams, TFTP also implements its own acknowledgment and retransmission mechanism at the application layer. Without this stop-and-wait scheme, any lost datagrams during an IOS image transfer would result in an incomplete or corrupted file on the switch. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sys-image-mgmt/configuration/xe-17/sysimgmgmt-xe-17-book.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "TFTP uses a lock-step acknowledgment where each data block must be acknowledged before the next is sent",
+          "explanation": "Although TFTP uses connectionless UDP, it implements its own application-layer reliability through a stop-and-wait (lock-step) mechanism defined in RFC 1350. Each 512-byte data block requires an acknowledgment before the next block is transmitted, and unacknowledged blocks are retransmitted after a timeout. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sys-image-mgmt/configuration/xe-17/sysimgmgmt-xe-17-book.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "TFTP transparently switches from UDP to TCP after the initial connection is established on UDP port 69 to guarantee delivery",
+          "explanation": "TFTP does not switch to TCP at any point during the file transfer. The entire transfer process, from the initial request on UDP port 69 through all subsequent data and acknowledgment exchanges on dynamically assigned UDP ports, remains exclusively over UDP throughout. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sys-image-mgmt/configuration/xe-17/sysimgmgmt-xe-17-book.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "TFTP implements a sliding window protocol at the application layer that allows multiple unacknowledged blocks to be in transit simultaneously",
+          "explanation": "TFTP does not use a sliding window mechanism. Its stop-and-wait (lock-step) design permits only one outstanding unacknowledged data block at a time. While this makes TFTP slower than protocols using sliding windows, it greatly simplifies the implementation since no packet reordering is required. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sys-image-mgmt/configuration/xe-17/sysimgmgmt-xe-17-book.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Network Fundamentals"
+    },
+    {
+      "id": "f1781a21",
+      "number": 6,
+      "question": "Which statement correctly describes the role of a crypto map in a Cisco IOS site-to-site IPsec VPN configuration?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It configures the ESP encapsulation mode as either tunnel or transport and defines the outer IP header addressing",
+          "explanation": "The ESP encapsulation mode defaults to tunnel and can be changed within the transform set configuration using the 'mode' subcommand, not within the crypto map itself. The crypto map does not directly configure ESP encapsulation modes or outer header addressing. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_vpnips/configuration/xe-16/sec-sec-for-vpns-w-ipsec-xe-16-book.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "It associates the IPsec peer, transform set, and traffic-matching ACL, and is applied to an interface",
+          "explanation": "A crypto map entry combines the remote peer address (set peer), the Phase 2 algorithms (set transform-set), and the ACL identifying interesting traffic (match address). The completed crypto map is applied to the outgoing physical interface to activate IPsec processing for matching traffic flows. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_vpnips/configuration/xe-16/sec-sec-for-vpns-w-ipsec-xe-16-book.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "It generates the Diffie-Hellman public and private key pair required for the IKE key exchange process",
+          "explanation": "Diffie-Hellman key pairs are generated dynamically during the IKE negotiation process based on the DH group specified in the ISAKMP policy. The crypto map does not generate cryptographic keys; it links configuration elements needed for IPsec tunnel establishment. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_ikevpn/configuration/xe-16/sec-ike-for-ipsec-vpns-xe-16-book.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "It defines the IKE Phase 1 encryption, hash, DH group, and authentication method for ISAKMP negotiation",
+          "explanation": "Phase 1 ISAKMP parameters such as encryption, hash, DH group, and authentication method are configured under the 'crypto isakmp policy' command, not the crypto map. The crypto map is responsible for Phase 2 associations including peer, transform set, and traffic selectors. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_ikevpn/configuration/xe-16/sec-ike-for-ipsec-vpns-xe-16-book.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Security Fundamentals"
+    },
+    {
+      "id": "4a3bd0e8",
+      "number": 7,
+      "question": "Which statement best describes why network switches and routers in an enterprise should be installed in locked wiring closets with restricted badge access?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Badge access to wiring closets is required only to prevent theft of the physical equipment for its resale value",
+          "explanation": "While equipment theft is a concern, the greater risk from unsecured wiring closets is unauthorized network access. An attacker can connect rogue devices to switch ports, access console ports for password recovery, or capture traffic, all without removing any equipment from the facility. Reference: https://www.cisco.com/c/en/us/support/docs/routers/2800-series-integrated-services-routers/112033-c2900-password-recovery-00.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Physical security of network devices is only necessary in data centers and not in branch office wiring closets",
+          "explanation": "All locations housing network infrastructure equipment require physical access controls regardless of size. Branch office wiring closets contain switches and routers that provide network access and could be exploited by an attacker who gains physical access, just as in a data center environment. Reference: https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Security/Baseline_Security/securitytopology.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Locked wiring closets primarily prevent electromagnetic interference from degrading network performance",
+          "explanation": "While proper environmental controls in wiring closets can reduce interference, the primary security purpose of locking wiring closets and restricting badge access is to prevent unauthorized personnel from physically interacting with network infrastructure devices, not to mitigate EMI. Reference: https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Security/Baseline_Security/securitytopology.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Physical access to devices enables console port connections that can bypass logical security controls such as passwords",
+          "explanation": "An attacker with physical access to a network device can connect to the console port and initiate password recovery procedures to gain full administrative control, completely bypassing enable secrets, SSH authentication, and AAA configurations. Locked wiring closets with badge access prevent this by restricting who can physically reach the equipment. Reference: https://www.cisco.com/c/en/us/support/docs/routers/2800-series-integrated-services-routers/112033-c2900-password-recovery-00.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Security Fundamentals"
+    },
+    {
+      "id": "e2883f64",
+      "number": 8,
+      "question": "What is the primary purpose of the HSRP virtual IP address configured on a standby group?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It is used as the source IP address in HSRP hello messages between group members",
+          "explanation": "HSRP routers use their real physical interface IP addresses as the source address for hello messages, not the virtual IP address. Using real addresses allows HSRP peers to uniquely identify each other and compare priorities during the election process. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-17/fhp-xe-17-book/fhp-hsrp.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "It identifies the HSRP group number within the VLAN for multicast communication",
+          "explanation": "The HSRP group number is a separate numeric identifier configured in the standby command and encoded in the hello message header. The virtual IP address identifies the logical gateway, not the group membership or multicast communication channel. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-17/fhp-xe-17-book/fhp-hsrp.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "It replaces the physical IP addresses on both the active and standby routers",
+          "explanation": "The virtual IP address does not replace the physical interface IP addresses. Each HSRP router retains its own unique interface IP address for routing and management purposes while sharing the virtual IP that only the active router responds to for gateway traffic. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-17/fhp-xe-17-book/fhp-hsrp.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "It serves as the default gateway address for hosts on the LAN segment",
+          "explanation": "Hosts configure the HSRP virtual IP address as their default gateway. This address is shared between the active and standby routers, allowing transparent failover because hosts do not need to change their gateway configuration when the active router fails. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-17/fhp-xe-17-book/fhp-hsrp.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "IP Connectivity"
+    },
+    {
+      "id": "61d81897",
+      "number": 9,
+      "question": "A Cisco IOS router is configured with 'logging facility local6'. When the router generates a Warning-level syslog message, what decimal priority value is included in the syslog packet header sent to the remote server?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "52",
+          "explanation": "A value of 52 results from incorrectly using the digit 6 from the name 'local6' as the facility code: (6 x 8) + 4 = 52. The actual syslog facility code for local6 is 22, as local use facilities range from 16 (local0) through 23 (local7) per RFC 5424. Reference: https://datatracker.ietf.org/doc/html/rfc5424",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "188",
+          "explanation": "A value of 188 results from using facility code 23 (local7) instead of 22 (local6) in the calculation: (23 x 8) + 4 = 188. While local7 is the default Cisco IOS facility, the question states the facility was explicitly changed to local6 (code 22). Reference: https://datatracker.ietf.org/doc/html/rfc5424",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "180",
+          "explanation": "The syslog priority value is calculated as (facility code x 8) + severity per RFC 5424. Local6 has facility code 22, and Warning is severity 4. Therefore the priority value is (22 x 8) + 4 = 176 + 4 = 180, which appears in the PRI field of the syslog packet. Reference: https://datatracker.ietf.org/doc/html/rfc5424",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "176",
+          "explanation": "A value of 176 results from computing only the facility portion (22 x 8 = 176) without adding the severity value. The complete syslog priority calculation requires multiplying the facility code by 8 and then adding the numerical severity: (22 x 8) + 4 = 180. Reference: https://datatracker.ietf.org/doc/html/rfc5424",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "IP Services"
+    },
+    {
+      "id": "c2f5defd",
+      "number": 10,
+      "question": "A network engineer receives the following JSON response from a RESTCONF GET request to an IOS XE router: {\"ietf-interfaces:interface\": {\"name\": \"GigabitEthernet1\", \"enabled\": true, \"mtu\": 1500}}. Which statement correctly identifies the JSON data types of the 'enabled' and 'mtu' values?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The 'enabled' value is a JSON boolean and 'mtu' is a JSON string",
+          "explanation": "The value 1500 appears without quotes, identifying it as a JSON number. If mtu were a JSON string, it would appear as \"1500\" with enclosing quotes. YANG integer types such as uint16 and uint32 are encoded as unquoted JSON numbers per RFC 7951 encoding rules. Reference: https://www.rfc-editor.org/rfc/rfc7951",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The 'enabled' value is a JSON string and 'mtu' is a JSON string",
+          "explanation": "Neither value uses enclosing quotes in the response. Without quotes, true is a JSON boolean literal and 1500 is a JSON number. JSON string values always require enclosing double quotes, which are absent for both of these values in the RESTCONF response. Reference: https://www.rfc-editor.org/rfc/rfc7951",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The 'enabled' value is a JSON boolean and 'mtu' is a JSON number",
+          "explanation": "In YANG-modeled JSON per RFC 7951, a YANG boolean type maps to the unquoted JSON literals true or false, and YANG numeric types such as uint16 map to unquoted JSON numbers. The value true without quotes is a boolean literal, and 1500 without quotes is a number, both correctly identified by their lack of enclosing quotes. Reference: https://www.rfc-editor.org/rfc/rfc7951",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The 'enabled' value is a JSON string and 'mtu' is a JSON number",
+          "explanation": "A JSON string value must be enclosed in double quotes. The value true appears without quotes in the response, making it a JSON boolean literal, not a string. Per RFC 7951, a YANG boolean type always maps to the JSON boolean literal true or false without quotes. Reference: https://www.rfc-editor.org/rfc/rfc7951",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Automation and Programmability"
+    }
+  ]
+}
