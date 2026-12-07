@@ -2,7 +2,7 @@
 
 # AWS CLF-C02: Cloud Practitioner — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/clf-c02>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/clf-c02>)
 
 ## <a id="q-bcba309e"></a>Question 1
 

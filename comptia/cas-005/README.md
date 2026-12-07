@@ -2,7 +2,7 @@
 
 # CompTIA CAS-005: SecurityX — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cas-005>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cas-005>)
 
 ## <a id="q-96a824d2"></a>Question 1
 

@@ -2,7 +2,7 @@
 
 # GCP PDE: Professional Data Engineer — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pde>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pde>)
 
 ## <a id="q-e7678601"></a>Question 1
 

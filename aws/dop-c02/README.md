@@ -2,7 +2,7 @@
 
 # AWS DOP-C02: DevOps Engineer – Professional — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/dop-c02>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/dop-c02>)
 
 ## <a id="q-47a27df1"></a>Question 1
 

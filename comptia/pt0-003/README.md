@@ -2,7 +2,7 @@
 
 # CompTIA PT0-003: PenTest+ — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/pt0-003>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/pt0-003>)
 
 ## <a id="q-5293b931"></a>Question 1
 

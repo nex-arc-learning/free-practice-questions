@@ -2,7 +2,7 @@
 
 # CompTIA CNX-001: CloudNetX — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cnx-001>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cnx-001>)
 
 ## <a id="q-a681f89f"></a>Question 1
 

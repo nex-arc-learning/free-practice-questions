@@ -2,7 +2,7 @@
 
 # Azure AI-200: Developing AI Cloud Solutions on Azure — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/ai-200>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/ai-200>)
 
 ## <a id="q-3e6f0c89"></a>Question 1
 

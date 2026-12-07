@@ -2,7 +2,7 @@
 
 # Cisco 350-501: SPCOR – Service Provider Core — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/350-501>)
+10 sample questions from our full practice exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/350-501>)
 
 ## <a id="q-6e0e2443"></a>Question 1
 

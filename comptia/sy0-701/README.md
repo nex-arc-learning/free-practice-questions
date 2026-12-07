@@ -2,7 +2,7 @@
 
 # CompTIA SY0-701: Security+ — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/sy0-701>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/sy0-701>)
 
 ## <a id="q-72f79833"></a>Question 1
 

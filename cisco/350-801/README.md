@@ -2,7 +2,7 @@
 
 # Cisco 350-801: CLCOR – Collaboration Core — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/350-801>)
+10 sample questions from our full practice exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/350-801>)
 
 ## <a id="q-3de16f7b"></a>Question 1
 

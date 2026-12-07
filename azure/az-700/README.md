@@ -2,7 +2,7 @@
 
 # Azure AZ-700: Network Engineer Associate — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/az-700>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/az-700>)
 
 ## <a id="q-865d8c2e"></a>Question 1
 

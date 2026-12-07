@@ -2,7 +2,7 @@
 
 # Microsoft SC-900: Security, Compliance &amp; Identity — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/sc-900>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/sc-900>)
 
 ## <a id="q-a3c99e50"></a>Question 1
 

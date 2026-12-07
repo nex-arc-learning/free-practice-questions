@@ -2,7 +2,7 @@
 
 # Cisco 300-410: ENARSI – Adv Routing &amp; Services — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-410>)
+10 sample questions from our full practice exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-410>)
 
 ## <a id="q-10ec715d"></a>Question 1
 

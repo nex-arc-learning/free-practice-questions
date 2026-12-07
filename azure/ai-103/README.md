@@ -2,7 +2,7 @@
 
 # Azure AI-103: Developing AI Apps and Agents on Azure — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/ai-103>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/ai-103>)
 
 ## <a id="q-fa0aca80"></a>Question 1
 

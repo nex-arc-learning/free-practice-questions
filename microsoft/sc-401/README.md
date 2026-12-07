@@ -2,7 +2,7 @@
 
 # Microsoft SC-401: Information Security Administrator Associate — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/sc-401>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/sc-401>)
 
 ## <a id="q-064f4312"></a>Question 1
 

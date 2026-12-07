@@ -2,7 +2,7 @@
 
 # Cisco 810-110: AITECH – AI Technical Practitioner — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/810-110>)
+10 sample questions from our full practice exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/810-110>)
 
 ## <a id="q-9353b67f"></a>Question 1
 

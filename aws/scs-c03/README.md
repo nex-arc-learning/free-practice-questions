@@ -2,7 +2,7 @@
 
 # AWS SCS-C03: Security – Specialty — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/scs-c03>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/scs-c03>)
 
 ## <a id="q-93132c5e"></a>Question 1
 

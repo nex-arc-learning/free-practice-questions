@@ -2,7 +2,7 @@
 
 # GCP PCA: Professional Cloud Architect — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pca>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pca>)
 
 ## <a id="q-7c4ff3cd"></a>Question 1
 

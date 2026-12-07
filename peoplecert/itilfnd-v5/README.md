@@ -2,7 +2,7 @@
 
 # PeopleCert ITILFND-V5: ITIL Foundation (Version 5) — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/peoplecert/itilfnd-v5>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/peoplecert/itilfnd-v5>)
 
 ## <a id="q-7888972d"></a>Question 1
 

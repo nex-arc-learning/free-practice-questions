@@ -2,7 +2,7 @@
 
 # Azure DP-300: Database Administrator Associate — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/dp-300>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/dp-300>)
 
 ## <a id="q-bc71f3b7"></a>Question 1
 

@@ -2,7 +2,7 @@
 
 # Cisco 300-715: SISE – Identity Services Engine — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-715>)
+10 sample questions from our full practice exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-715>)
 
 ## <a id="q-34cd4769"></a>Question 1
 

@@ -2,7 +2,7 @@
 
 # CompTIA DA0-002: Data+ — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/da0-002>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/da0-002>)
 
 ## <a id="q-d852728a"></a>Question 1
 

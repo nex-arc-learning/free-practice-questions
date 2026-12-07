@@ -2,7 +2,7 @@
 
 # Cisco 300-820: CLHCT – Hybrid &amp; Cloud Collab — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-820>)
+10 sample questions from our full practice exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-820>)
 
 ## <a id="q-0dd647fb"></a>Question 1
 

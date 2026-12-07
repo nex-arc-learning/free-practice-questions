@@ -2,7 +2,7 @@
 
 # AWS AIP-C01: Generative AI Developer – Professional — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/aip-c01>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/aip-c01>)
 
 ## <a id="q-f59fe0e1"></a>Question 1
 

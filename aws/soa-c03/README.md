@@ -2,7 +2,7 @@
 
 # AWS SOA-C03: CloudOps Engineer – Associate — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/soa-c03>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/soa-c03>)
 
 ## <a id="q-c34f58db"></a>Question 1
 

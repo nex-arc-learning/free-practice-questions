@@ -2,7 +2,7 @@
 
 # GCP CDL: Cloud Digital Leader — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/cdl>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/cdl>)
 
 ## <a id="q-057fec28"></a>Question 1
 

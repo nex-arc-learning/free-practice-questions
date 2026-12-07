@@ -2,7 +2,7 @@
 
 # Microsoft AB-410: Intelligent Apps Builder Associate — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/ab-410>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/ab-410>)
 
 ## <a id="q-4c999d61"></a>Question 1
 

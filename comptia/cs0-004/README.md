@@ -2,7 +2,7 @@
 
 # CompTIA CS0-004: CySA+ — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cs0-004>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cs0-004>)
 
 ## <a id="q-f4bf5595"></a>Question 1
 

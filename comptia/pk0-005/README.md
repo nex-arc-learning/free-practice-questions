@@ -2,7 +2,7 @@
 
 # CompTIA PK0-005: Project+ — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/pk0-005>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/pk0-005>)
 
 ## <a id="q-40179a19"></a>Question 1
 

@@ -2,7 +2,7 @@
 
 # GCP GWA: Workspace Administrator — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/gwa>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/gwa>)
 
 ## <a id="q-54d525b1"></a>Question 1
 

@@ -2,7 +2,7 @@
 
 # Azure AZ-104: Administrator Associate — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/az-104>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/az-104>)
 
 ## <a id="q-4c541ff9"></a>Question 1
 

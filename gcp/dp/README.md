@@ -2,7 +2,7 @@
 
 # GCP DP: Associate Data Practitioner — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/dp>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/dp>)
 
 ## <a id="q-7f9aed62"></a>Question 1
 

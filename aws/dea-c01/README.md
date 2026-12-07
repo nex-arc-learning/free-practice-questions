@@ -2,7 +2,7 @@
 
 # AWS DEA-C01: Data Engineer – Associate — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/dea-c01>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/dea-c01>)
 
 ## <a id="q-22d9ac69"></a>Question 1
 

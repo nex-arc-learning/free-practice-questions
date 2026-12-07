@@ -2,7 +2,7 @@
 
 # Microsoft AB-100: Agentic AI Business Solutions Architect — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/ab-100>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/ab-100>)
 
 ## <a id="q-51a48be6"></a>Question 1
 

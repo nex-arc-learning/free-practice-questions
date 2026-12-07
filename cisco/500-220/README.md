@@ -2,7 +2,7 @@
 
 # Cisco 500-220: ECMS – Meraki Solutions — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/500-220>)
+10 sample questions from our full practice exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/500-220>)
 
 ## <a id="q-f4a2deeb"></a>Question 1
 

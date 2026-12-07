@@ -2,7 +2,7 @@
 
 # AWS SAA-C03: Solutions Architect – Associate — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/saa-c03>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/saa-c03>)
 
 ## <a id="q-da7bb429"></a>Question 1
 

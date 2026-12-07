@@ -2,7 +2,7 @@
 
 # Cisco 300-635: DCAUTO – Data Center Automation — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-635>)
+10 sample questions from our full practice exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-635>)
 
 ## <a id="q-b2b8efba"></a>Question 1
 

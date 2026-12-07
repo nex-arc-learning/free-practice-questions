@@ -2,7 +2,7 @@
 
 # Azure AI-901: Azure AI Fundamentals — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/ai-901>)
+10 sample questions from our full practice exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/ai-901>)
 
 ## <a id="q-79501692"></a>Question 1
 

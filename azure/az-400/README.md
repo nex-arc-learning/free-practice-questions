@@ -2,7 +2,7 @@
 
 # Azure AZ-400: DevOps Engineer Expert — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/az-400>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/az-400>)
 
 ## <a id="q-92776b37"></a>Question 1
 

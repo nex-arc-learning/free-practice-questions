@@ -2,7 +2,7 @@
 
 # AWS AIF-C01: AI Practitioner — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/aif-c01>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/aif-c01>)
 
 ## <a id="q-13d7a650"></a>Question 1
 

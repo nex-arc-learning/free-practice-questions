@@ -2,7 +2,7 @@
 
 # GCP PCDOE: Professional DevOps Engineer — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pcdoe>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pcdoe>)
 
 ## <a id="q-f980c72b"></a>Question 1
 

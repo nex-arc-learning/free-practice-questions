@@ -2,7 +2,7 @@
 
 # Cisco 300-120: WLSI – Wireless Implementation — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-120>)
+10 sample questions from our full practice exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-120>)
 
 ## <a id="q-93b638b4"></a>Question 1
 

@@ -2,7 +2,7 @@
 
 # CompTIA N10-009: Network+ — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/n10-009>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/n10-009>)
 
 ## <a id="q-7bd72a64"></a>Question 1
 

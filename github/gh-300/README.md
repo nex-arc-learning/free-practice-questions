@@ -2,7 +2,7 @@
 
 # GitHub GH-300: GitHub Copilot — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/github/gh-300>)
+10 sample questions from our full practice exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/github/gh-300>)
 
 ## <a id="q-f092ba28"></a>Question 1
 

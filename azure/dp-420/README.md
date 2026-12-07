@@ -2,7 +2,7 @@
 
 # Azure DP-420: Cosmos DB AI Developer Associate — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/dp-420>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/dp-420>)
 
 ## <a id="q-1608035e"></a>Question 1
 

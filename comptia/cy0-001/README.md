@@ -2,7 +2,7 @@
 
 # CompTIA CY0-001: SecAI+ — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cy0-001>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cy0-001>)
 
 ## <a id="q-d97b77d8"></a>Question 1
 

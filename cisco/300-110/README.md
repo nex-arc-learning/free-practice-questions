@@ -2,7 +2,7 @@
 
 # Cisco 300-110: WLSD – Wireless Design — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-110>)
+10 sample questions from our full practice exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-110>)
 
 ## <a id="q-b86112c4"></a>Question 1
 

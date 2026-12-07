@@ -2,7 +2,7 @@
 
 # AWS DVA-C03: Developer – Associate — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/dva-c03>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/dva-c03>)
 
 ## <a id="q-3e1689fd"></a>Question 1
 

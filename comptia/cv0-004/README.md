@@ -2,7 +2,7 @@
 
 # CompTIA CV0-004: Cloud+ — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cv0-004>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cv0-004>)
 
 ## <a id="q-87563ce0"></a>Question 1
 

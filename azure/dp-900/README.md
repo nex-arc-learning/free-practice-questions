@@ -2,7 +2,7 @@
 
 # Azure DP-900: Data Fundamentals — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/dp-900>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/dp-900>)
 
 ## <a id="q-29b00c22"></a>Question 1
 

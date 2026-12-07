@@ -2,7 +2,7 @@
 
 # GCP PCDE: Professional Database Engineer — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pcde>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pcde>)
 
 ## <a id="q-57e16c51"></a>Question 1
 

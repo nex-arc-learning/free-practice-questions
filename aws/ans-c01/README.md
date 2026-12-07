@@ -2,7 +2,7 @@
 
 # AWS ANS-C01: Advanced Networking – Specialty — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/ans-c01>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/ans-c01>)
 
 ## <a id="q-662d26c9"></a>Question 1
 

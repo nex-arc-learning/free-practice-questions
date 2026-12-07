@@ -2,7 +2,7 @@
 
 # PMI PMP: Project Management Professional — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/pmi/pmp>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/pmi/pmp>)
 
 ## <a id="q-c01e98bf"></a>Question 1
 

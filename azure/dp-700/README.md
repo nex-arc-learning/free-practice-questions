@@ -2,7 +2,7 @@
 
 # Azure DP-700: Fabric Data Engineer Associate — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/dp-700>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/dp-700>)
 
 ## <a id="q-5bf7893b"></a>Question 1
 

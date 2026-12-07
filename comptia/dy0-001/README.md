@@ -2,7 +2,7 @@
 
 # CompTIA DY0-001: DataAI — Free Practice Questions
 
-10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/dy0-001>)
+10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/dy0-001>)
 
 ## <a id="q-6d7056d1"></a>Question 1
 
