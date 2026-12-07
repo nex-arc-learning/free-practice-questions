@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/gwa>)
 
-## <a id="q-54d525b1"></a>Question 1 · ID 54d525b1
+## <a id="q-54d525b1"></a>Question 1
 
 *Domain: Managing core Workspace services*
 
@@ -29,7 +29,7 @@ Your organization wants to prevent data leakage through file sharing in Google C
 
 </details>
 
-## <a id="q-5cf85826"></a>Question 2 · ID 5cf85826
+## <a id="q-5cf85826"></a>Question 2
 
 *Domain: Monitoring and troubleshooting common issues*
 
@@ -54,7 +54,7 @@ Your organization uses automated monitoring tools and you want to receive progra
 
 </details>
 
-## <a id="q-09b18ec6"></a>Question 3 · ID 09b18ec6
+## <a id="q-09b18ec6"></a>Question 3
 
 *Domain: Managing core Workspace services*
 
@@ -79,7 +79,7 @@ An employee left your company, and you need to transfer all files from a Shared 
 
 </details>
 
-## <a id="q-313b2839"></a>Question 4 · ID 313b2839
+## <a id="q-313b2839"></a>Question 4
 
 *Domain: Managing security policies and access controls*
 
@@ -104,7 +104,7 @@ Your security team is concerned about the number of third-party applications tha
 
 </details>
 
-## <a id="q-249720f9"></a>Question 5 · ID 249720f9
+## <a id="q-249720f9"></a>Question 5
 
 *Domain: Managing user accounts, domains, and Directory*
 
@@ -129,7 +129,7 @@ You are designing an OU structure for a multinational company with offices in th
 
 </details>
 
-## <a id="q-47505e68"></a>Question 6 · ID 47505e68
+## <a id="q-47505e68"></a>Question 6
 
 *Domain: Managing user accounts, domains, and Directory*
 
@@ -154,7 +154,7 @@ Your company has expanded to three new office buildings across different cities.
 
 </details>
 
-## <a id="q-6e3c8920"></a>Question 7 · ID 6e3c8920
+## <a id="q-6e3c8920"></a>Question 7
 
 *Domain: Managing data governance and compliance*
 
@@ -179,7 +179,7 @@ Your organization's legal department requires that all outbound emails containin
 
 </details>
 
-## <a id="q-d5edb960"></a>Question 8 · ID d5edb960
+## <a id="q-d5edb960"></a>Question 8
 
 *Domain: Managing security policies and access controls*
 
@@ -204,7 +204,7 @@ You are deploying phishing-resistant 2-Step Verification for your entire organiz
 
 </details>
 
-## <a id="q-781a2b3c"></a>Question 9 · ID 781a2b3c
+## <a id="q-781a2b3c"></a>Question 9
 
 *Domain: Managing browsers and endpoints*
 
@@ -229,7 +229,7 @@ An employee has left your organization and you need to offboard their company-ow
 
 </details>
 
-## <a id="q-017b8ef6"></a>Question 10 · ID 017b8ef6
+## <a id="q-017b8ef6"></a>Question 10
 
 *Domain: Managing data governance and compliance*
 

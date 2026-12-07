@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/ab-620>)
 
-## <a id="q-ad94e649"></a>Question 1 · ID ad94e649
+## <a id="q-ad94e649"></a>Question 1
 
 *Domain: Plan and configure agent solutions*
 
@@ -29,7 +29,7 @@ A Microsoft Copilot Studio topic calls an agent flow that submits a purchase req
 
 </details>
 
-## <a id="q-d94c5bb0"></a>Question 2 · ID d94c5bb0
+## <a id="q-d94c5bb0"></a>Question 2
 
 *Domain: Plan and configure agent solutions*
 
@@ -54,7 +54,7 @@ A Microsoft Copilot Studio topic calls an agent flow that queries an inventory A
 
 </details>
 
-## <a id="q-cfe30015"></a>Question 3 · ID cfe30015
+## <a id="q-cfe30015"></a>Question 3
 
 *Domain: Integrate and extend agents in Copilot Studio*
 
@@ -79,7 +79,7 @@ A maker adds a REST API tool to a Microsoft Copilot Studio agent that uses gener
 
 </details>
 
-## <a id="q-304d7f7d"></a>Question 4 · ID 304d7f7d
+## <a id="q-304d7f7d"></a>Question 4
 
 *Domain: Integrate and extend agents in Copilot Studio*
 
@@ -104,7 +104,7 @@ A maker must extend a Copilot Studio main agent with a Microsoft Fabric data age
 
 </details>
 
-## <a id="q-7de2f487"></a>Question 5 · ID 7de2f487
+## <a id="q-7de2f487"></a>Question 5
 
 *Domain: Test and manage agents*
 
@@ -129,7 +129,7 @@ A team imports a custom solution containing an agent into the production environ
 
 </details>
 
-## <a id="q-60326fd9"></a>Question 6 · ID 60326fd9
+## <a id="q-60326fd9"></a>Question 6
 
 *Domain: Integrate and extend agents in Copilot Studio*
 
@@ -154,7 +154,7 @@ A maker tests a newly configured computer use tool in Microsoft Copilot Studio. 
 
 </details>
 
-## <a id="q-5a60b8c9"></a>Question 7 · ID 5a60b8c9
+## <a id="q-5a60b8c9"></a>Question 7
 
 *Domain: Integrate and extend agents in Copilot Studio*
 
@@ -179,7 +179,7 @@ A maker inherits an agent in Microsoft Copilot Studio that responds only by matc
 
 </details>
 
-## <a id="q-e0e605fa"></a>Question 8 · ID e0e605fa
+## <a id="q-e0e605fa"></a>Question 8
 
 *Domain: Plan and configure agent solutions*
 
@@ -204,7 +204,7 @@ Litware runs a Microsoft Copilot Studio agent on its public website, and the age
 
 </details>
 
-## <a id="q-c4136a8c"></a>Question 9 · ID c4136a8c
+## <a id="q-c4136a8c"></a>Question 9
 
 *Domain: Plan and configure agent solutions*
 
@@ -229,7 +229,7 @@ A managed Power Platform environment sends its flow telemetry to an Application 
 
 </details>
 
-## <a id="q-2818dbc5"></a>Question 10 · ID 2818dbc5
+## <a id="q-2818dbc5"></a>Question 10
 
 *Domain: Test and manage agents*
 

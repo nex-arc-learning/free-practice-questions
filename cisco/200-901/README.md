@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/200-901>)
 
-## <a id="q-cb7e4a1d"></a>Question 1 · ID cb7e4a1d
+## <a id="q-cb7e4a1d"></a>Question 1
 
 *Domain: Software Development and Design*
 
@@ -29,7 +29,7 @@ Which statement best distinguishes test-driven development from a traditional te
 
 </details>
 
-## <a id="q-b3499f69"></a>Question 2 · ID b3499f69
+## <a id="q-b3499f69"></a>Question 2
 
 *Domain: Cisco Platforms and Development*
 
@@ -54,7 +54,7 @@ A network engineer wants to validate the impact of a service change in Cisco NSO
 
 </details>
 
-## <a id="q-901d535a"></a>Question 3 · ID 901d535a
+## <a id="q-901d535a"></a>Question 3
 
 *Domain: Understanding and Using APIs*
 
@@ -79,7 +79,7 @@ In the Cisco Meraki Dashboard, where does an administrator generate the API key 
 
 </details>
 
-## <a id="q-26687bff"></a>Question 4 · ID 26687bff
+## <a id="q-26687bff"></a>Question 4
 
 *Domain: Network Fundamentals*
 
@@ -104,7 +104,7 @@ In a Cisco IOS XE router, a packet for destination 192.0.2.50 arrives on Gigabit
 
 </details>
 
-## <a id="q-9bcaff10"></a>Question 5 · ID 9bcaff10
+## <a id="q-9bcaff10"></a>Question 5
 
 *Domain: Cisco Platforms and Development*
 
@@ -129,7 +129,7 @@ A Python script triggers a SDA provisioning intent API through the Catalyst Cent
 
 </details>
 
-## <a id="q-31a6ce82"></a>Question 6 · ID 31a6ce82
+## <a id="q-31a6ce82"></a>Question 6
 
 *Domain: Understanding and Using APIs*
 
@@ -154,7 +154,7 @@ A long-running Python script repeatedly calls Cisco Catalyst Center REST APIs us
 
 </details>
 
-## <a id="q-17a97dc8"></a>Question 7 · ID 17a97dc8
+## <a id="q-17a97dc8"></a>Question 7
 
 *Domain: Infrastructure and Automation*
 
@@ -179,7 +179,7 @@ Which language is used to write Ansible playbooks?
 
 </details>
 
-## <a id="q-ab9cd16a"></a>Question 8 · ID ab9cd16a
+## <a id="q-ab9cd16a"></a>Question 8
 
 *Domain: Infrastructure and Automation*
 
@@ -204,7 +204,7 @@ A sequence diagram of a Meraki location analytics pipeline shows: (1) Engineer -
 
 </details>
 
-## <a id="q-9c8a091d"></a>Question 9 · ID 9c8a091d
+## <a id="q-9c8a091d"></a>Question 9
 
 *Domain: Software Development and Design*
 
@@ -229,7 +229,7 @@ A developer is evaluating how XML, JSON, and YAML represent the hierarchy of a C
 
 </details>
 
-## <a id="q-710b3dbe"></a>Question 10 · ID 710b3dbe
+## <a id="q-710b3dbe"></a>Question 10
 
 *Domain: Application Deployment and Security*
 

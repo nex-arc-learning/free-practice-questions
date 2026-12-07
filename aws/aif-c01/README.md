@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/aif-c01>)
 
-## <a id="q-13d7a650"></a>Question 1 · ID 13d7a650
+## <a id="q-13d7a650"></a>Question 1
 
 *Domain: Security, Compliance, and Governance for AI Solutions*
 
@@ -29,7 +29,7 @@ A healthcare company with 40 AWS accounts in AWS Organizations plans to process 
 
 </details>
 
-## <a id="q-c9356674"></a>Question 2 · ID c9356674
+## <a id="q-c9356674"></a>Question 2
 
 *Domain: Applications of Foundation Models*
 
@@ -54,7 +54,7 @@ An analytics application already has its own code to run and log SQL queries. It
 
 </details>
 
-## <a id="q-6793ffac"></a>Question 3 · ID 6793ffac
+## <a id="q-6793ffac"></a>Question 3
 
 *Domain: Applications of Foundation Models*
 
@@ -79,7 +79,7 @@ A designer using Amazon Nova Canvas writes 'a modern office with large windows' 
 
 </details>
 
-## <a id="q-e0042405"></a>Question 4 · ID e0042405
+## <a id="q-e0042405"></a>Question 4
 
 *Domain: Applications of Foundation Models*
 
@@ -104,7 +104,7 @@ A company wants to use Amazon Bedrock LLM-as-a-judge evaluation to score respons
 
 </details>
 
-## <a id="q-d2525ebc"></a>Question 5 · ID d2525ebc
+## <a id="q-d2525ebc"></a>Question 5
 
 *Domain: Fundamentals of GenAI*
 
@@ -129,7 +129,7 @@ A business case for an agentic AI claims system counts 6,000 released staff hour
 
 </details>
 
-## <a id="q-d0c3ef63"></a>Question 6 · ID d0c3ef63
+## <a id="q-d0c3ef63"></a>Question 6
 
 *Domain: Guidelines for Responsible AI*
 
@@ -154,7 +154,7 @@ An HR screening model rejects qualified applicants with career gaps far more oft
 
 </details>
 
-## <a id="q-14c85d2d"></a>Question 7 · ID 14c85d2d
+## <a id="q-14c85d2d"></a>Question 7
 
 *Domain: Fundamentals of GenAI*
 
@@ -179,7 +179,7 @@ A developer is reviewing how a transformer-based LLM processes the sentence "The
 
 </details>
 
-## <a id="q-1c7d8f33"></a>Question 8 · ID 1c7d8f33
+## <a id="q-1c7d8f33"></a>Question 8
 
 *Domain: Fundamentals of AI and ML*
 
@@ -204,7 +204,7 @@ A machine learning lead explains experiment tracking to a new team member. The t
 
 </details>
 
-## <a id="q-63244bba"></a>Question 9 · ID 63244bba
+## <a id="q-63244bba"></a>Question 9
 
 *Domain: Fundamentals of AI and ML*
 
@@ -229,7 +229,7 @@ Business analysts at an insurer must clean, transform, and featurize claims data
 
 </details>
 
-## <a id="q-89d0cdf6"></a>Question 10 · ID 89d0cdf6
+## <a id="q-89d0cdf6"></a>Question 10
 
 *Domain: Guidelines for Responsible AI*
 

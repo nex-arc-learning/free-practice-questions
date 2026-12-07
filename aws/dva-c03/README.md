@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/dva-c03>)
 
-## <a id="q-3e1689fd"></a>Question 1 · ID 3e1689fd
+## <a id="q-3e1689fd"></a>Question 1
 
 *Domain: Development with AWS Services*
 
@@ -29,7 +29,7 @@ A company sends inventory updates to an Amazon SQS FIFO queue that invokes an AW
 
 </details>
 
-## <a id="q-6f44abb0"></a>Question 2 · ID 6f44abb0
+## <a id="q-6f44abb0"></a>Question 2
 
 *Domain: Development with AWS Services*
 
@@ -54,7 +54,7 @@ A developer configured 50 units of provisioned concurrency on a Lambda function'
 
 </details>
 
-## <a id="q-910431f7"></a>Question 3 · ID 910431f7
+## <a id="q-910431f7"></a>Question 3
 
 *Domain: Development with AWS Services*
 
@@ -79,7 +79,7 @@ A company runs a web application on Amazon EC2 instances in an Auto Scaling grou
 
 </details>
 
-## <a id="q-daa78506"></a>Question 4 · ID daa78506
+## <a id="q-daa78506"></a>Question 4
 
 *Domain: Troubleshooting and Optimization*
 
@@ -104,7 +104,7 @@ A checkout service on Amazon ECS calls an internal recommendations service, and 
 
 </details>
 
-## <a id="q-6b4606fd"></a>Question 5 · ID 6b4606fd
+## <a id="q-6b4606fd"></a>Question 5
 
 *Domain: Testing and Deployment*
 
@@ -129,7 +129,7 @@ A developer's build phase starts a local test database container, runs integrati
 
 </details>
 
-## <a id="q-56f2b4ef"></a>Question 6 · ID 56f2b4ef
+## <a id="q-56f2b4ef"></a>Question 6
 
 *Domain: Testing and Deployment*
 
@@ -154,7 +154,7 @@ A developer manages an application that AWS CodeDeploy deploys to Amazon EC2 ins
 
 </details>
 
-## <a id="q-a81c27b6"></a>Question 7 · ID a81c27b6
+## <a id="q-a81c27b6"></a>Question 7
 
 *Domain: Security*
 
@@ -179,7 +179,7 @@ A banking app's API validates Amazon Cognito access tokens offline with a cached
 
 </details>
 
-## <a id="q-304c9713"></a>Question 8 · ID 304c9713
+## <a id="q-304c9713"></a>Question 8
 
 *Domain: Security*
 
@@ -204,7 +204,7 @@ A developer runs an application on Amazon ECS tasks in private subnets in us-wes
 
 </details>
 
-## <a id="q-a6595bd1"></a>Question 9 · ID a6595bd1
+## <a id="q-a6595bd1"></a>Question 9
 
 *Domain: Security*
 
@@ -229,7 +229,7 @@ A company stores millions of customer records in Amazon DynamoDB. The applicatio
 
 </details>
 
-## <a id="q-b8c5c532"></a>Question 10 · ID b8c5c532
+## <a id="q-b8c5c532"></a>Question 10
 
 *Domain: Troubleshooting and Optimization*
 

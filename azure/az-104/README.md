@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/az-104>)
 
-## <a id="q-4c541ff9"></a>Question 1 · ID 4c541ff9
+## <a id="q-4c541ff9"></a>Question 1
 
 *Domain: Deploy and manage Azure compute resources*
 
@@ -29,7 +29,7 @@ You create an app named Web5 in Azure Container Apps with external ingress. You 
 
 </details>
 
-## <a id="q-ef4b3e2d"></a>Question 2 · ID ef4b3e2d
+## <a id="q-ef4b3e2d"></a>Question 2
 
 *Domain: Manage Azure identities and governance*
 
@@ -54,7 +54,7 @@ You have a storage account named storage1 that contains containers named logs an
 
 </details>
 
-## <a id="q-d20c976e"></a>Question 3 · ID d20c976e
+## <a id="q-d20c976e"></a>Question 3
 
 *Domain: Monitor and maintain Azure resources*
 
@@ -79,7 +79,7 @@ You have an Azure subscription that contains a GRS Recovery Services vault named
 
 </details>
 
-## <a id="q-b51d0625"></a>Question 4 · ID b51d0625
+## <a id="q-b51d0625"></a>Question 4
 
 *Domain: Implement and manage virtual networking*
 
@@ -104,7 +104,7 @@ You have an Azure subscription that contains a Standard public load balancer nam
 
 </details>
 
-## <a id="q-eeee5ba9"></a>Question 5 · ID eeee5ba9
+## <a id="q-eeee5ba9"></a>Question 5
 
 *Domain: Manage Azure identities and governance*
 
@@ -129,7 +129,7 @@ You have a pay-as-you-go Azure subscription named Sub1, and you are a Contributo
 
 </details>
 
-## <a id="q-98f88827"></a>Question 6 · ID 98f88827
+## <a id="q-98f88827"></a>Question 6
 
 *Domain: Deploy and manage Azure compute resources*
 
@@ -154,7 +154,7 @@ You deploy a Bicep file in a Bash shell by using az deployment group create. The
 
 </details>
 
-## <a id="q-8c78d302"></a>Question 7 · ID 8c78d302
+## <a id="q-8c78d302"></a>Question 7
 
 *Domain: Monitor and maintain Azure resources*
 
@@ -179,7 +179,7 @@ You have an Azure subscription that contains a virtual machine named VM1 that yo
 
 </details>
 
-## <a id="q-bdff3c87"></a>Question 8 · ID bdff3c87
+## <a id="q-bdff3c87"></a>Question 8
 
 *Domain: Implement and manage virtual networking*
 
@@ -204,7 +204,7 @@ You have NSG1 with rules that use application security groups named ASG-Web and 
 
 </details>
 
-## <a id="q-c9ae167b"></a>Question 9 · ID c9ae167b
+## <a id="q-c9ae167b"></a>Question 9
 
 *Domain: Implement and manage storage*
 
@@ -229,7 +229,7 @@ Storage1 uses on-premises AD DS authentication, and users are hybrid identities.
 
 </details>
 
-## <a id="q-c7a05eda"></a>Question 10 · ID c7a05eda
+## <a id="q-c7a05eda"></a>Question 10
 
 *Domain: Implement and manage storage*
 

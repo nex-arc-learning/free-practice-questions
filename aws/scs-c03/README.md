@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/scs-c03>)
 
-## <a id="q-93132c5e"></a>Question 1 · ID 93132c5e
+## <a id="q-93132c5e"></a>Question 1
 
 *Domain: Infrastructure Security*
 
@@ -29,7 +29,7 @@ A company has deployed a fleet of Amazon EC2 instances running a sensitive finan
 
 </details>
 
-## <a id="q-3eefc5a9"></a>Question 2 · ID 3eefc5a9
+## <a id="q-3eefc5a9"></a>Question 2
 
 *Domain: Infrastructure Security*
 
@@ -54,7 +54,7 @@ A company has deployed AWS Shield Advanced to protect their Amazon CloudFront di
 
 </details>
 
-## <a id="q-6827668a"></a>Question 3 · ID 6827668a
+## <a id="q-6827668a"></a>Question 3
 
 *Domain: Security Foundations and Governance*
 
@@ -79,7 +79,7 @@ A security team is implementing permission guardrails using AWS Organizations SC
 
 </details>
 
-## <a id="q-20222d64"></a>Question 4 · ID 20222d64
+## <a id="q-20222d64"></a>Question 4
 
 *Domain: Identity and Access Management*
 
@@ -104,7 +104,7 @@ A security architect is reviewing the SCP implementation for an AWS Organization
 
 </details>
 
-## <a id="q-a45fcd17"></a>Question 5 · ID a45fcd17
+## <a id="q-a45fcd17"></a>Question 5
 
 *Domain: Data Protection*
 
@@ -129,7 +129,7 @@ A security architect at a healthcare company wants to ensure that command-and-co
 
 </details>
 
-## <a id="q-d20c915a"></a>Question 6 · ID d20c915a
+## <a id="q-d20c915a"></a>Question 6
 
 *Domain: Incident Response*
 
@@ -154,7 +154,7 @@ A security engineer receives an AWS Security Hub finding indicating that Amazon 
 
 </details>
 
-## <a id="q-34afbf78"></a>Question 7 · ID 34afbf78
+## <a id="q-34afbf78"></a>Question 7
 
 *Domain: Detection*
 
@@ -179,7 +179,7 @@ A security engineer deployed a new AWS Lambda function that processes security e
 
 </details>
 
-## <a id="q-4044c521"></a>Question 8 · ID 4044c521
+## <a id="q-4044c521"></a>Question 8
 
 *Domain: Detection*
 
@@ -204,7 +204,7 @@ A security team is investigating a potential credential compromise after Amazon 
 
 </details>
 
-## <a id="q-20b1adc3"></a>Question 9 · ID 20b1adc3
+## <a id="q-20b1adc3"></a>Question 9
 
 *Domain: Data Protection*
 
@@ -229,7 +229,7 @@ A company stores sensitive financial documents in an Amazon S3 bucket encrypted 
 
 </details>
 
-## <a id="q-58d97e61"></a>Question 10 · ID 58d97e61
+## <a id="q-58d97e61"></a>Question 10
 
 *Domain: Identity and Access Management*
 

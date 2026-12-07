@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/hashicorp/ta-004>)
 
-## <a id="q-70173bd9"></a>Question 1 · ID 70173bd9
+## <a id="q-70173bd9"></a>Question 1
 
 *Domain: Terraform modules*
 
@@ -29,7 +29,7 @@ Inside a child module you see the expression `var.bucket_name`. A new engineer a
 
 </details>
 
-## <a id="q-13d7151f"></a>Question 2 · ID 13d7151f
+## <a id="q-13d7151f"></a>Question 2
 
 *Domain: Terraform configuration*
 
@@ -54,7 +54,7 @@ To reduce exposure, an engineer marks the output that surfaces a Vault-sourced p
 
 </details>
 
-## <a id="q-fa888c2f"></a>Question 3 · ID fa888c2f
+## <a id="q-fa888c2f"></a>Question 3
 
 *Domain: Terraform configuration*
 
@@ -79,7 +79,7 @@ An engineer has a variable `var.ports` that holds a list of port numbers and nee
 
 </details>
 
-## <a id="q-7ad21458"></a>Question 4 · ID 7ad21458
+## <a id="q-7ad21458"></a>Question 4
 
 *Domain: Core Terraform workflow*
 
@@ -104,7 +104,7 @@ A developer opening a pull request proposes adding `.terraform.lock.hcl` to the 
 
 </details>
 
-## <a id="q-3d47f293"></a>Question 5 · ID 3d47f293
+## <a id="q-3d47f293"></a>Question 5
 
 *Domain: Maintain infrastructure with Terraform*
 
@@ -129,7 +129,7 @@ During a `terraform apply`, an engineer sees a resource being created with an at
 
 </details>
 
-## <a id="q-fc6e42a3"></a>Question 6 · ID fc6e42a3
+## <a id="q-fc6e42a3"></a>Question 6
 
 *Domain: HCP Terraform*
 
@@ -154,7 +154,7 @@ An engineer accustomed to CLI workspaces, where every workspace in a directory r
 
 </details>
 
-## <a id="q-1055c340"></a>Question 7 · ID 1055c340
+## <a id="q-1055c340"></a>Question 7
 
 *Domain: Core Terraform workflow*
 
@@ -179,7 +179,7 @@ In an unattended nightly deployment job an engineer runs `terraform apply -auto-
 
 </details>
 
-## <a id="q-9dab22fc"></a>Question 8 · ID 9dab22fc
+## <a id="q-9dab22fc"></a>Question 8
 
 *Domain: Terraform fundamentals*
 
@@ -204,7 +204,7 @@ A team needs Terraform to manage a niche SaaS platform that HashiCorp does not m
 
 </details>
 
-## <a id="q-d38d6d97"></a>Question 9 · ID d38d6d97
+## <a id="q-d38d6d97"></a>Question 9
 
 *Domain: Terraform state management*
 
@@ -229,7 +229,7 @@ An engineer already ran `terraform state rm aws_instance.legacy` yesterday to ha
 
 </details>
 
-## <a id="q-98815400"></a>Question 10 · ID 98815400
+## <a id="q-98815400"></a>Question 10
 
 *Domain: Infrastructure as Code (IaC) with Terraform*
 

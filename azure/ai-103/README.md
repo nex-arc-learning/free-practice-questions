@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/ai-103>)
 
-## <a id="q-fa0aca80"></a>Question 1 · ID fa0aca80
+## <a id="q-fa0aca80"></a>Question 1
 
 *Domain: Implement text analysis solutions*
 
@@ -29,7 +29,7 @@ You define a function tool for a Foundry chat completion so the model's generate
 
 </details>
 
-## <a id="q-b95a261e"></a>Question 2 · ID b95a261e
+## <a id="q-b95a261e"></a>Question 2
 
 *Domain: Implement generative AI and agentic solutions*
 
@@ -54,7 +54,7 @@ Your team's Foundry agent grounds answers with the file search tool over an uplo
 
 </details>
 
-## <a id="q-42e5fb49"></a>Question 3 · ID 42e5fb49
+## <a id="q-42e5fb49"></a>Question 3
 
 *Domain: Implement generative AI and agentic solutions*
 
@@ -79,7 +79,7 @@ A Microsoft Foundry workflow asks the customer how many licenses they need and s
 
 </details>
 
-## <a id="q-2f97198c"></a>Question 4 · ID 2f97198c
+## <a id="q-2f97198c"></a>Question 4
 
 *Domain: Implement information extraction solutions*
 
@@ -104,7 +104,7 @@ Your team ingests product-specification PDFs into an Azure AI Search index for a
 
 </details>
 
-## <a id="q-6e89b3a6"></a>Question 5 · ID 6e89b3a6
+## <a id="q-6e89b3a6"></a>Question 5
 
 *Domain: Implement generative AI and agentic solutions*
 
@@ -129,7 +129,7 @@ Over the past month the average Time to Last Byte on Contoso's Foundry summariza
 
 </details>
 
-## <a id="q-e3b6d8eb"></a>Question 6 · ID e3b6d8eb
+## <a id="q-e3b6d8eb"></a>Question 6
 
 *Domain: Plan and manage an Azure AI solution*
 
@@ -154,7 +154,7 @@ Your Foundry Agent Service procurement agent submits purchase orders through an 
 
 </details>
 
-## <a id="q-5532e55d"></a>Question 7 · ID 5532e55d
+## <a id="q-5532e55d"></a>Question 7
 
 *Domain: Plan and manage an Azure AI solution*
 
@@ -179,7 +179,7 @@ Your Microsoft Foundry chat application concatenates retrieved web pages into th
 
 </details>
 
-## <a id="q-3e16728b"></a>Question 8 · ID 3e16728b
+## <a id="q-3e16728b"></a>Question 8
 
 *Domain: Implement computer vision solutions*
 
@@ -204,7 +204,7 @@ You are editing an approved product photo with the gpt-image-1 image edits endpo
 
 </details>
 
-## <a id="q-37aed322"></a>Question 9 · ID 37aed322
+## <a id="q-37aed322"></a>Question 9
 
 *Domain: Plan and manage an Azure AI solution*
 
@@ -229,7 +229,7 @@ You are planning recurring AI Red Teaming Agent scans against a Foundry hosted a
 
 </details>
 
-## <a id="q-86b3860e"></a>Question 10 · ID 86b3860e
+## <a id="q-86b3860e"></a>Question 10
 
 *Domain: Implement generative AI and agentic solutions*
 

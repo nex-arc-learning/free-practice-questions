@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-110>)
 
-## <a id="q-b86112c4"></a>Question 1 · ID b86112c4
+## <a id="q-b86112c4"></a>Question 1
 
 *Domain: Wired and Wireless Infrastructure*
 
@@ -29,7 +29,7 @@ A designer is enabling Catalyst Center RRM with DCA on a Catalyst 9800 controlle
 
 </details>
 
-## <a id="q-e821d65c"></a>Question 2 · ID e821d65c
+## <a id="q-e821d65c"></a>Question 2
 
 *Domain: WLAN High Availability*
 
@@ -54,7 +54,7 @@ In a Cisco Embedded Wireless Controller (EWC) deployment with an HA SKU standby 
 
 </details>
 
-## <a id="q-1c477b5f"></a>Question 3 · ID 1c477b5f
+## <a id="q-1c477b5f"></a>Question 3
 
 *Domain: Mobility*
 
@@ -79,7 +79,7 @@ An engineer is bringing up a mobility tunnel between a Cisco Catalyst 9800-40 ha
 
 </details>
 
-## <a id="q-9dae292f"></a>Question 4 · ID 9dae292f
+## <a id="q-9dae292f"></a>Question 4
 
 *Domain: WLAN High Availability*
 
@@ -104,7 +104,7 @@ In a Cisco Catalyst Center AP HA design, an architect wants APs onboarded throug
 
 </details>
 
-## <a id="q-5a9633b0"></a>Question 5 · ID 5a9633b0
+## <a id="q-5a9633b0"></a>Question 5
 
 *Domain: Wired and Wireless Infrastructure*
 
@@ -129,7 +129,7 @@ An engineer designing a high-density auditorium managed by Catalyst Center wants
 
 </details>
 
-## <a id="q-a97f8b7a"></a>Question 6 · ID a97f8b7a
+## <a id="q-a97f8b7a"></a>Question 6
 
 *Domain: Wireless Site Survey*
 
@@ -154,7 +154,7 @@ During a post-deployment Layer 1 survey of a hospital cafeteria, Chanalyzer repo
 
 </details>
 
-## <a id="q-b9539480"></a>Question 7 · ID b9539480
+## <a id="q-b9539480"></a>Question 7
 
 *Domain: Wired and Wireless Infrastructure*
 
@@ -179,7 +179,7 @@ An engineer is finalizing licensing for a Catalyst 9800-80 controller managed by
 
 </details>
 
-## <a id="q-03cdc5ac"></a>Question 8 · ID 03cdc5ac
+## <a id="q-03cdc5ac"></a>Question 8
 
 *Domain: Wireless Site Survey*
 
@@ -204,7 +204,7 @@ An engineer compares an Ekahau Pro predictive heatmap to a post-deployment passi
 
 </details>
 
-## <a id="q-4b09105c"></a>Question 9 · ID 4b09105c
+## <a id="q-4b09105c"></a>Question 9
 
 *Domain: Mobility*
 
@@ -229,7 +229,7 @@ In a Cisco Catalyst 9800 guest-access design, APs join an internal foreign contr
 
 </details>
 
-## <a id="q-daebc903"></a>Question 10 · ID daebc903
+## <a id="q-daebc903"></a>Question 10
 
 *Domain: Mobility*
 

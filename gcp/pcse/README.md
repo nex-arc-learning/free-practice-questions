@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pcse>)
 
-## <a id="q-45247a1b"></a>Question 1 · ID 45247a1b
+## <a id="q-45247a1b"></a>Question 1
 
 *Domain: Ensuring data protection*
 
@@ -29,7 +29,7 @@ You are investigating a security incident where a model was unexpectedly deleted
 
 </details>
 
-## <a id="q-6fcde3c0"></a>Question 2 · ID 6fcde3c0
+## <a id="q-6fcde3c0"></a>Question 2
 
 *Domain: Ensuring data protection*
 
@@ -54,7 +54,7 @@ Your organization uses Cloud External Key Manager (Cloud EKM) with Vertex AI to 
 
 </details>
 
-## <a id="q-d22507ee"></a>Question 3 · ID d22507ee
+## <a id="q-d22507ee"></a>Question 3
 
 *Domain: Supporting compliance requirements*
 
@@ -79,7 +79,7 @@ Your organization must store encryption keys that meet FIPS 140-2 Level 3 compli
 
 </details>
 
-## <a id="q-e8f3552d"></a>Question 4 · ID e8f3552d
+## <a id="q-e8f3552d"></a>Question 4
 
 *Domain: Configuring access*
 
@@ -104,7 +104,7 @@ You need to remove a custom organization policy from a project so that it revert
 
 </details>
 
-## <a id="q-fe66ba57"></a>Question 5 · ID fe66ba57
+## <a id="q-fe66ba57"></a>Question 5
 
 *Domain: Securing communications and establishing boundary protection*
 
@@ -129,7 +129,7 @@ You are configuring a Partner Interconnect connection. After creating the VLAN a
 
 </details>
 
-## <a id="q-84df2f0f"></a>Question 6 · ID 84df2f0f
+## <a id="q-84df2f0f"></a>Question 6
 
 *Domain: Securing communications and establishing boundary protection*
 
@@ -154,7 +154,7 @@ Your organization has deployed hierarchical firewall policies at both the organi
 
 </details>
 
-## <a id="q-e5df1851"></a>Question 7 · ID e5df1851
+## <a id="q-e5df1851"></a>Question 7
 
 *Domain: Configuring access*
 
@@ -179,7 +179,7 @@ Your organization is implementing Workforce Identity Federation to allow employe
 
 </details>
 
-## <a id="q-6dabb01b"></a>Question 8 · ID 6dabb01b
+## <a id="q-6dabb01b"></a>Question 8
 
 *Domain: Managing operations*
 
@@ -204,7 +204,7 @@ A critical production incident requires immediate deployment of a hotfix contain
 
 </details>
 
-## <a id="q-c2091cb8"></a>Question 9 · ID c2091cb8
+## <a id="q-c2091cb8"></a>Question 9
 
 *Domain: Configuring access*
 
@@ -229,7 +229,7 @@ You are an organization policy administrator responsible for managing policies a
 
 </details>
 
-## <a id="q-323f77fa"></a>Question 10 · ID 323f77fa
+## <a id="q-323f77fa"></a>Question 10
 
 *Domain: Managing operations*
 

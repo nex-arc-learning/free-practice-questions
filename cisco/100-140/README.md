@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/100-140>)
 
-## <a id="q-536b51c5"></a>Question 1 · ID 536b51c5
+## <a id="q-536b51c5"></a>Question 1
 
 *Domain: Common Threats and Preventions*
 
@@ -29,7 +29,7 @@ To protect confidential customer data managed through Webex Control Hub, an orga
 
 </details>
 
-## <a id="q-d6fb3174"></a>Question 2 · ID d6fb3174
+## <a id="q-d6fb3174"></a>Question 2
 
 *Domain: Operating System and Application Issues*
 
@@ -54,7 +54,7 @@ A user successfully completes Cisco ISE BYOD onboarding on a personal Android ph
 
 </details>
 
-## <a id="q-7e12c119"></a>Question 3 · ID 7e12c119
+## <a id="q-7e12c119"></a>Question 3
 
 *Domain: Common Threats and Preventions*
 
@@ -79,7 +79,7 @@ A help desk technician is reviewing a suspicious email's From header and notices
 
 </details>
 
-## <a id="q-249039b7"></a>Question 4 · ID 249039b7
+## <a id="q-249039b7"></a>Question 4
 
 *Domain: Job Tools*
 
@@ -104,7 +104,7 @@ When a help desk technician opens a TAC case in Cisco Support Case Manager (SCM)
 
 </details>
 
-## <a id="q-b3c0c8cc"></a>Question 5 · ID b3c0c8cc
+## <a id="q-b3c0c8cc"></a>Question 5
 
 *Domain: IT Support Job Tasks and Responsibilities*
 
@@ -129,7 +129,7 @@ In the Knowledge-Centered Service (KCS) methodology used by many help desks that
 
 </details>
 
-## <a id="q-10833783"></a>Question 6 · ID 10833783
+## <a id="q-10833783"></a>Question 6
 
 *Domain: Connectivity and Resource Access Issues*
 
@@ -154,7 +154,7 @@ A small organization has just created a new Microsoft Entra ID tenant. The IT ad
 
 </details>
 
-## <a id="q-d3c2f6df"></a>Question 7 · ID d3c2f6df
+## <a id="q-d3c2f6df"></a>Question 7
 
 *Domain: IT Support Job Tasks and Responsibilities*
 
@@ -179,7 +179,7 @@ A help desk technician is finalizing a ticket after replacing a faulty docking s
 
 </details>
 
-## <a id="q-61fdf4f3"></a>Question 8 · ID 61fdf4f3
+## <a id="q-61fdf4f3"></a>Question 8
 
 *Domain: Hardware Issues*
 
@@ -204,7 +204,7 @@ A user is trying to install a 3D modeling application that requires 20 GB of fre
 
 </details>
 
-## <a id="q-d64c430c"></a>Question 9 · ID d64c430c
+## <a id="q-d64c430c"></a>Question 9
 
 *Domain: Job Tools*
 
@@ -229,7 +229,7 @@ A help desk technician uses Cisco Webex to start a screen-sharing session with a
 
 </details>
 
-## <a id="q-783add5f"></a>Question 10 · ID 783add5f
+## <a id="q-783add5f"></a>Question 10
 
 *Domain: Connectivity and Resource Access Issues*
 

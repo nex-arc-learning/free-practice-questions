@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/az-305>)
 
-## <a id="q-3318dbc5"></a>Question 1 · ID 3318dbc5
+## <a id="q-3318dbc5"></a>Question 1
 
 *Domain: Design data storage solutions*
 
@@ -29,7 +29,7 @@ You are designing a globally distributed application that uses Azure Cosmos DB f
 
 </details>
 
-## <a id="q-eba061f3"></a>Question 2 · ID eba061f3
+## <a id="q-eba061f3"></a>Question 2
 
 *Domain: Design infrastructure solutions*
 
@@ -54,7 +54,7 @@ You are designing an Azure Front Door solution for a global e-commerce applicati
 
 </details>
 
-## <a id="q-139ea6d6"></a>Question 3 · ID 139ea6d6
+## <a id="q-139ea6d6"></a>Question 3
 
 *Domain: Design identity, governance, and monitoring solutions*
 
@@ -79,7 +79,7 @@ A company uses Microsoft Entra ID and wants to implement Conditional Access poli
 
 </details>
 
-## <a id="q-5e5d98d0"></a>Question 4 · ID 5e5d98d0
+## <a id="q-5e5d98d0"></a>Question 4
 
 *Domain: Design identity, governance, and monitoring solutions*
 
@@ -104,7 +104,7 @@ You are a security administrator for a large enterprise with multiple Azure subs
 
 </details>
 
-## <a id="q-89f85dbf"></a>Question 5 · ID 89f85dbf
+## <a id="q-89f85dbf"></a>Question 5
 
 *Domain: Design identity, governance, and monitoring solutions*
 
@@ -129,7 +129,7 @@ You are creating a custom role that includes data plane actions for Azure Storag
 
 </details>
 
-## <a id="q-535ff009"></a>Question 6 · ID 535ff009
+## <a id="q-535ff009"></a>Question 6
 
 *Domain: Design data storage solutions*
 
@@ -154,7 +154,7 @@ Your company has file servers at five branch offices with a total of 2 TB of dat
 
 </details>
 
-## <a id="q-84422bc6"></a>Question 7 · ID 84422bc6
+## <a id="q-84422bc6"></a>Question 7
 
 *Domain: Design infrastructure solutions*
 
@@ -179,7 +179,7 @@ You are configuring an Azure Batch pool for a video transcoding application. The
 
 </details>
 
-## <a id="q-784285b0"></a>Question 8 · ID 784285b0
+## <a id="q-784285b0"></a>Question 8
 
 *Domain: Design business continuity solutions*
 
@@ -204,7 +204,7 @@ You are configuring Azure Traffic Manager to minimize RTO during a regional fail
 
 </details>
 
-## <a id="q-48371303"></a>Question 9 · ID 48371303
+## <a id="q-48371303"></a>Question 9
 
 *Domain: Design business continuity solutions*
 
@@ -229,7 +229,7 @@ You have an Azure App Service web app in the Standard tier. You need to configur
 
 </details>
 
-## <a id="q-2b08f126"></a>Question 10 · ID 2b08f126
+## <a id="q-2b08f126"></a>Question 10
 
 *Domain: Design infrastructure solutions*
 

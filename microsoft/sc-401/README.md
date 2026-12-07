@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/sc-401>)
 
-## <a id="q-064f4312"></a>Question 1 · ID 064f4312
+## <a id="q-064f4312"></a>Question 1
 
 *Domain: Implement information protection*
 
@@ -29,7 +29,7 @@ You have a Microsoft 365 E5 subscription. You are creating a custom sensitive in
 
 </details>
 
-## <a id="q-687e9fc8"></a>Question 2 · ID 687e9fc8
+## <a id="q-687e9fc8"></a>Question 2
 
 *Domain: Implement information protection*
 
@@ -54,7 +54,7 @@ You have a Microsoft 365 E5 subscription. Admin1 is a member of the Information 
 
 </details>
 
-## <a id="q-ada901fc"></a>Question 3 · ID ada901fc
+## <a id="q-ada901fc"></a>Question 3
 
 *Domain: Implement data loss prevention and retention*
 
@@ -79,7 +79,7 @@ Your organization uses Microsoft Purview Data Loss Prevention (DLP). One DLP pol
 
 </details>
 
-## <a id="q-c46003a3"></a>Question 4 · ID c46003a3
+## <a id="q-c46003a3"></a>Question 4
 
 *Domain: Implement data loss prevention and retention*
 
@@ -104,7 +104,7 @@ You have a Microsoft 365 E5 subscription that uses Endpoint DLP on Windows 11 de
 
 </details>
 
-## <a id="q-6c2ffae4"></a>Question 5 · ID 6c2ffae4
+## <a id="q-6c2ffae4"></a>Question 5
 
 *Domain: Implement data loss prevention and retention*
 
@@ -129,7 +129,7 @@ You have a Microsoft 365 E5 subscription. An auto-apply retention label policy u
 
 </details>
 
-## <a id="q-8b1057ee"></a>Question 6 · ID 8b1057ee
+## <a id="q-8b1057ee"></a>Question 6
 
 *Domain: Implement data loss prevention and retention*
 
@@ -154,7 +154,7 @@ Your organization uses Microsoft Purview Data Loss Prevention (DLP). Admin5 is a
 
 </details>
 
-## <a id="q-18825273"></a>Question 7 · ID 18825273
+## <a id="q-18825273"></a>Question 7
 
 *Domain: Implement information protection*
 
@@ -179,7 +179,7 @@ You have a Microsoft 365 E5 subscription. User1 applies the Confidential label, 
 
 </details>
 
-## <a id="q-be0abdfd"></a>Question 8 · ID be0abdfd
+## <a id="q-be0abdfd"></a>Question 8
 
 *Domain: Manage risks, alerts, and activities*
 
@@ -204,7 +204,7 @@ You have a Microsoft 365 E5 subscription. Several DLP alerts concern email messa
 
 </details>
 
-## <a id="q-23fd2684"></a>Question 9 · ID 23fd2684
+## <a id="q-23fd2684"></a>Question 9
 
 *Domain: Manage risks, alerts, and activities*
 
@@ -229,7 +229,7 @@ You have a Microsoft 365 E5 subscription. Last quarter, the Insider Risk Managem
 
 </details>
 
-## <a id="q-b8b9f3bf"></a>Question 10 · ID b8b9f3bf
+## <a id="q-b8b9f3bf"></a>Question 10
 
 *Domain: Manage risks, alerts, and activities*
 

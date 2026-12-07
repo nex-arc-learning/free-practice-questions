@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-820>)
 
-## <a id="q-0dd647fb"></a>Question 1 · ID 0dd647fb
+## <a id="q-0dd647fb"></a>Question 1
 
 *Domain: Security*
 
@@ -29,7 +29,7 @@ A compliance officer purges a space and all of its messages and files using the 
 
 </details>
 
-## <a id="q-fc89d878"></a>Question 2 · ID fc89d878
+## <a id="q-fc89d878"></a>Question 2
 
 *Domain: Suite and Devices Management*
 
@@ -54,7 +54,7 @@ A site reports that 25 Cisco Room Series devices intermittently drop registratio
 
 </details>
 
-## <a id="q-2addeed5"></a>Question 3 · ID 2addeed5
+## <a id="q-2addeed5"></a>Question 3
 
 *Domain: Suite and Devices Configuration*
 
@@ -79,7 +79,7 @@ An engineer is consolidating all Webex Calling-specific SBC parameters (TLS prof
 
 </details>
 
-## <a id="q-acbd9e02"></a>Question 4 · ID acbd9e02
+## <a id="q-acbd9e02"></a>Question 4
 
 *Domain: APIs and Programmability*
 
@@ -104,7 +104,7 @@ An installer must bring 50 new Cisco Desk Mini devices online in a branch site. 
 
 </details>
 
-## <a id="q-7873df0c"></a>Question 5 · ID 7873df0c
+## <a id="q-7873df0c"></a>Question 5
 
 *Domain: Suite and Device Administration*
 
@@ -129,7 +129,7 @@ A Webex App user invokes the AI Assistant inside a busy persistent space and ask
 
 </details>
 
-## <a id="q-b23e2921"></a>Question 6 · ID b23e2921
+## <a id="q-b23e2921"></a>Question 6
 
 *Domain: Suite and Devices Configuration*
 
@@ -154,7 +154,7 @@ A user whose home location is 'Paris' signs in to a Hot desking workspace locate
 
 </details>
 
-## <a id="q-c8dc23fb"></a>Question 7 · ID c8dc23fb
+## <a id="q-c8dc23fb"></a>Question 7
 
 *Domain: Suite and Devices Management*
 
@@ -179,7 +179,7 @@ Users in the 'Cincinnati' Webex Calling location report that dialing 411 for dir
 
 </details>
 
-## <a id="q-ccf0bf5b"></a>Question 8 · ID ccf0bf5b
+## <a id="q-ccf0bf5b"></a>Question 8
 
 *Domain: Cloud Management*
 
@@ -204,7 +204,7 @@ A customer plans to provision 5,000 users to Webex via the Webex Enterprise App 
 
 </details>
 
-## <a id="q-61a37e5f"></a>Question 9 · ID 61a37e5f
+## <a id="q-61a37e5f"></a>Question 9
 
 *Domain: Suite and Devices Configuration*
 
@@ -229,7 +229,7 @@ An organizer schedules a Webex Personal Room meeting and invites the 'Boardroom-
 
 </details>
 
-## <a id="q-7bd82e14"></a>Question 10 · ID 7bd82e14
+## <a id="q-7bd82e14"></a>Question 10
 
 *Domain: Hybrid and Migration to the Cloud*
 

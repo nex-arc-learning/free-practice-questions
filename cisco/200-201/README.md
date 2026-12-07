@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/200-201>)
 
-## <a id="q-7888d744"></a>Question 1 · ID 7888d744
+## <a id="q-7888d744"></a>Question 1
 
 *Domain: Security Policies and Procedures*
 
@@ -29,7 +29,7 @@ Following a confirmed data exfiltration incident, the SOC lead conducts a lesson
 
 </details>
 
-## <a id="q-a4c271a9"></a>Question 2 · ID a4c271a9
+## <a id="q-a4c271a9"></a>Question 2
 
 *Domain: Host-Based Analysis*
 
@@ -54,7 +54,7 @@ A SOC integrates Cisco Secure Network Analytics (SNA) alarms with a SIEM that al
 
 </details>
 
-## <a id="q-d3fcfa57"></a>Question 3 · ID d3fcfa57
+## <a id="q-d3fcfa57"></a>Question 3
 
 *Domain: Security Concepts*
 
@@ -79,7 +79,7 @@ During post-incident review, a SOC analyst discovers that a confirmed ransomware
 
 </details>
 
-## <a id="q-95670ca4"></a>Question 4 · ID 95670ca4
+## <a id="q-95670ca4"></a>Question 4
 
 *Domain: Network Intrusion Analysis*
 
@@ -104,7 +104,7 @@ In Cisco Secure Network Analytics (Stealthwatch), an internal host generates a '
 
 </details>
 
-## <a id="q-21b9812d"></a>Question 5 · ID 21b9812d
+## <a id="q-21b9812d"></a>Question 5
 
 *Domain: Security Monitoring*
 
@@ -129,7 +129,7 @@ A SOC analyst inspects an X.509 certificate in Wireshark and needs to identify t
 
 </details>
 
-## <a id="q-00c8c9aa"></a>Question 6 · ID 00c8c9aa
+## <a id="q-00c8c9aa"></a>Question 6
 
 *Domain: Security Monitoring*
 
@@ -154,7 +154,7 @@ An analyst must investigate suspected malware command-and-control communications
 
 </details>
 
-## <a id="q-28be6894"></a>Question 7 · ID 28be6894
+## <a id="q-28be6894"></a>Question 7
 
 *Domain: Host-Based Analysis*
 
@@ -179,7 +179,7 @@ A SOC analyst opens the Device Trajectory view in Cisco Secure Endpoint for an i
 
 </details>
 
-## <a id="q-1a88c10a"></a>Question 8 · ID 1a88c10a
+## <a id="q-1a88c10a"></a>Question 8
 
 *Domain: Security Concepts*
 
@@ -204,7 +204,7 @@ A network team connects a Firepower Threat Defense sensor to a switch SPAN port 
 
 </details>
 
-## <a id="q-c260837e"></a>Question 9 · ID c260837e
+## <a id="q-c260837e"></a>Question 9
 
 *Domain: Network Intrusion Analysis*
 
@@ -229,7 +229,7 @@ Which Snort rule header correctly alerts on inbound TCP traffic from any externa
 
 </details>
 
-## <a id="q-b11b3d9e"></a>Question 10 · ID b11b3d9e
+## <a id="q-b11b3d9e"></a>Question 10
 
 *Domain: Security Monitoring*
 

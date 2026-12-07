@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-635>)
 
-## <a id="q-b2b8efba"></a>Question 1 · ID b2b8efba
+## <a id="q-b2b8efba"></a>Question 1
 
 *Domain: Network Automation Foundation*
 
@@ -29,7 +29,7 @@ An automation workflow must push a small troubleshooting helper file from an ope
 
 </details>
 
-## <a id="q-33c250ff"></a>Question 2 · ID 33c250ff
+## <a id="q-33c250ff"></a>Question 2
 
 *Domain: Infrastructure as Code*
 
@@ -54,7 +54,7 @@ A Terraform configuration uses the CiscoDevNet/nxos provider to manage an nxos\_
 
 </details>
 
-## <a id="q-eb67a360"></a>Question 3 · ID eb67a360
+## <a id="q-eb67a360"></a>Question 3
 
 *Domain: Operations*
 
@@ -79,7 +79,7 @@ Which statement accurately describes the capability boundary of the Cisco ACI Si
 
 </details>
 
-## <a id="q-9359b763"></a>Question 4 · ID 9359b763
+## <a id="q-9359b763"></a>Question 4
 
 *Domain: AI in Automation*
 
@@ -104,7 +104,7 @@ An AI agent receives the natural-language request 'return every EPG in tenant Pr
 
 </details>
 
-## <a id="q-b228c8a1"></a>Question 5 · ID b228c8a1
+## <a id="q-b228c8a1"></a>Question 5
 
 *Domain: Infrastructure as Code*
 
@@ -129,7 +129,7 @@ A Jinja2 template renders MDS zone members for NDFC. Some entries in the 'member
 
 </details>
 
-## <a id="q-0a3ce81d"></a>Question 6 · ID 0a3ce81d
+## <a id="q-0a3ce81d"></a>Question 6
 
 *Domain: Network Element Programmability*
 
@@ -154,7 +154,7 @@ An engineer writes a Python EEM policy named monitor\_cpu.py and copies it to bo
 
 </details>
 
-## <a id="q-3369cc12"></a>Question 7 · ID 3369cc12
+## <a id="q-3369cc12"></a>Question 7
 
 *Domain: Network Automation Foundation*
 
@@ -179,7 +179,7 @@ An administrator uses the APIC REST API to create a new VRF named 'ProdCtx' insi
 
 </details>
 
-## <a id="q-763e95c2"></a>Question 8 · ID 763e95c2
+## <a id="q-763e95c2"></a>Question 8
 
 *Domain: Infrastructure as Code*
 
@@ -204,7 +204,7 @@ After a successful 'terraform apply' that created an NDO schema, templates, and 
 
 </details>
 
-## <a id="q-81bb39ad"></a>Question 9 · ID 81bb39ad
+## <a id="q-81bb39ad"></a>Question 9
 
 *Domain: Network Element Programmability*
 
@@ -229,7 +229,7 @@ In a POAP DHCP scope serving Cisco Nexus 9000 switches, what value must be place
 
 </details>
 
-## <a id="q-43a40e34"></a>Question 10 · ID 43a40e34
+## <a id="q-43a40e34"></a>Question 10
 
 *Domain: Operations*
 

@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/200-301>)
 
-## <a id="q-2f078349"></a>Question 1 · ID 2f078349
+## <a id="q-2f078349"></a>Question 1
 
 *Domain: IP Connectivity*
 
@@ -29,7 +29,7 @@ A network engineer configures the following on a Cisco ISR 4000 router: router o
 
 </details>
 
-## <a id="q-a438f69d"></a>Question 2 · ID a438f69d
+## <a id="q-a438f69d"></a>Question 2
 
 *Domain: Network Fundamentals*
 
@@ -54,7 +54,7 @@ In the show interfaces command output on a Cisco Catalyst switch, what does the 
 
 </details>
 
-## <a id="q-edbd1c0d"></a>Question 3 · ID edbd1c0d
+## <a id="q-edbd1c0d"></a>Question 3
 
 *Domain: Network Access*
 
@@ -79,7 +79,7 @@ A network engineer enables LAG on a Cisco WLC connecting to a Catalyst 9300 swit
 
 </details>
 
-## <a id="q-68456afe"></a>Question 4 · ID 68456afe
+## <a id="q-68456afe"></a>Question 4
 
 *Domain: Network Access*
 
@@ -104,7 +104,7 @@ Which statement correctly describes the Cisco Meraki cloud-managed wireless arch
 
 </details>
 
-## <a id="q-70f2a617"></a>Question 5 · ID 70f2a617
+## <a id="q-70f2a617"></a>Question 5
 
 *Domain: Network Fundamentals*
 
@@ -129,7 +129,7 @@ An engineer uses the command 'copy tftp: flash:' to download an IOS image to a C
 
 </details>
 
-## <a id="q-f1781a21"></a>Question 6 · ID f1781a21
+## <a id="q-f1781a21"></a>Question 6
 
 *Domain: Security Fundamentals*
 
@@ -154,7 +154,7 @@ Which statement correctly describes the role of a crypto map in a Cisco IOS site
 
 </details>
 
-## <a id="q-4a3bd0e8"></a>Question 7 · ID 4a3bd0e8
+## <a id="q-4a3bd0e8"></a>Question 7
 
 *Domain: Security Fundamentals*
 
@@ -179,7 +179,7 @@ Which statement best describes why network switches and routers in an enterprise
 
 </details>
 
-## <a id="q-e2883f64"></a>Question 8 · ID e2883f64
+## <a id="q-e2883f64"></a>Question 8
 
 *Domain: IP Connectivity*
 
@@ -204,7 +204,7 @@ What is the primary purpose of the HSRP virtual IP address configured on a stand
 
 </details>
 
-## <a id="q-61d81897"></a>Question 9 · ID 61d81897
+## <a id="q-61d81897"></a>Question 9
 
 *Domain: IP Services*
 
@@ -229,7 +229,7 @@ A Cisco IOS router is configured with 'logging facility local6'. When the router
 
 </details>
 
-## <a id="q-c2f5defd"></a>Question 10 · ID c2f5defd
+## <a id="q-c2f5defd"></a>Question 10
 
 *Domain: Automation and Programmability*
 

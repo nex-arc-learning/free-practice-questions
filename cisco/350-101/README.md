@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/350-101>)
 
-## <a id="q-231a9201"></a>Question 1 · ID 231a9201
+## <a id="q-231a9201"></a>Question 1
 
 *Domain: Wireless Monitoring and Management*
 
@@ -29,7 +29,7 @@ Following an ISSU activation on a Catalyst 9800 pair, the engineer wants to make
 
 </details>
 
-## <a id="q-331e3594"></a>Question 2 · ID 331e3594
+## <a id="q-331e3594"></a>Question 2
 
 *Domain: Wireless Network Operation*
 
@@ -54,7 +54,7 @@ A network engineer enabled 802.1X with WPA2-Enterprise on a Catalyst 9800 WLAN a
 
 </details>
 
-## <a id="q-993f814c"></a>Question 3 · ID 993f814c
+## <a id="q-993f814c"></a>Question 3
 
 *Domain: Wireless Network Operation*
 
@@ -79,7 +79,7 @@ On a Catalyst 9800 WLC running IOS-XE 17.x, an administrator changes the Site Ta
 
 </details>
 
-## <a id="q-afa36e6a"></a>Question 4 · ID afa36e6a
+## <a id="q-afa36e6a"></a>Question 4
 
 *Domain: RF Fundamentals*
 
@@ -104,7 +104,7 @@ A Catalyst 9800 AP shows a 5 GHz radio transmit power of 14 dBm. The AP is conne
 
 </details>
 
-## <a id="q-30714831"></a>Question 5 · ID 30714831
+## <a id="q-30714831"></a>Question 5
 
 *Domain: RF Fundamentals*
 
@@ -129,7 +129,7 @@ An administrator changes the country code on a Catalyst 9800 WLC from US to DE s
 
 </details>
 
-## <a id="q-3049fe1e"></a>Question 6 · ID 3049fe1e
+## <a id="q-3049fe1e"></a>Question 6
 
 *Domain: 802\.11 Technology Fundamentals*
 
@@ -154,7 +154,7 @@ A voice-over-Wi-Fi deployment marks SIP/RTP traffic to the Voice access category
 
 </details>
 
-## <a id="q-275a6c5c"></a>Question 7 · ID 275a6c5c
+## <a id="q-275a6c5c"></a>Question 7
 
 *Domain: Automation and AI*
 
@@ -179,7 +179,7 @@ An engineer commits an NSO service that creates a WLAN plus matching policy-tag 
 
 </details>
 
-## <a id="q-7dd7e542"></a>Question 8 · ID 7dd7e542
+## <a id="q-7dd7e542"></a>Question 8
 
 *Domain: Client Connectivity Configuration*
 
@@ -204,7 +204,7 @@ A Windows 11 laptop must authenticate to a WPA2-Enterprise WLAN on a Catalyst 98
 
 </details>
 
-## <a id="q-daafc2cd"></a>Question 9 · ID daafc2cd
+## <a id="q-daafc2cd"></a>Question 9
 
 *Domain: Client Connectivity Configuration*
 
@@ -229,7 +229,7 @@ A network architect is pairing a foreign Catalyst 9800 with a DMZ anchor Catalys
 
 </details>
 
-## <a id="q-268d14b5"></a>Question 10 · ID 268d14b5
+## <a id="q-268d14b5"></a>Question 10
 
 *Domain: Wireless Network Implementation*
 

@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pmle>)
 
-## <a id="q-59d48cb9"></a>Question 1 · ID 59d48cb9
+## <a id="q-59d48cb9"></a>Question 1
 
 *Domain: Monitoring AI solutions*
 
@@ -29,7 +29,7 @@ Your team runs the nightly skew comparison for three BigQuery ML models as a SQL
 
 </details>
 
-## <a id="q-753554a2"></a>Question 2 · ID 753554a2
+## <a id="q-753554a2"></a>Question 2
 
 *Domain: Architecting low-code AI solutions*
 
@@ -54,7 +54,7 @@ Your data science team is building a linear regression model using BigQuery ML t
 
 </details>
 
-## <a id="q-c00ed925"></a>Question 3 · ID c00ed925
+## <a id="q-c00ed925"></a>Question 3
 
 *Domain: Scaling prototypes into ML models*
 
@@ -79,7 +79,7 @@ You are developing a deep learning model in an Agent Platform Workbench instance
 
 </details>
 
-## <a id="q-51e5bf9d"></a>Question 4 · ID 51e5bf9d
+## <a id="q-51e5bf9d"></a>Question 4
 
 *Domain: Serving and scaling models*
 
@@ -104,7 +104,7 @@ You are designing an event-driven ML inference pipeline where images uploaded to
 
 </details>
 
-## <a id="q-e8e7f839"></a>Question 5 · ID e8e7f839
+## <a id="q-e8e7f839"></a>Question 5
 
 *Domain: Collaborating within and across teams to manage data and models*
 
@@ -129,7 +129,7 @@ An engineer reports that JupyterLab on a GPU-backed Agent Platform Workbench ins
 
 </details>
 
-## <a id="q-df855e72"></a>Question 6 · ID df855e72
+## <a id="q-df855e72"></a>Question 6
 
 *Domain: Scaling prototypes into ML models*
 
@@ -154,7 +154,7 @@ Your team trains on a 32-host TPU v6e slice that is recreated from the Google-ma
 
 </details>
 
-## <a id="q-aae5e832"></a>Question 7 · ID aae5e832
+## <a id="q-aae5e832"></a>Question 7
 
 *Domain: Serving and scaling models*
 
@@ -179,7 +179,7 @@ Your team serves an open-weights language model from vLLM replicas on a GPU node
 
 </details>
 
-## <a id="q-f1106743"></a>Question 8 · ID f1106743
+## <a id="q-f1106743"></a>Question 8
 
 *Domain: Collaborating within and across teams to manage data and models*
 
@@ -204,7 +204,7 @@ You are building a Dataflow pipeline to preprocess raw transaction data stored i
 
 </details>
 
-## <a id="q-10130494"></a>Question 9 · ID 10130494
+## <a id="q-10130494"></a>Question 9
 
 *Domain: Automating and orchestrating ML pipelines*
 
@@ -229,7 +229,7 @@ Your Agent Platform Pipelines training run finishes with a model upload task and
 
 </details>
 
-## <a id="q-186fc3f2"></a>Question 10 · ID 186fc3f2
+## <a id="q-186fc3f2"></a>Question 10
 
 *Domain: Automating and orchestrating ML pipelines*
 

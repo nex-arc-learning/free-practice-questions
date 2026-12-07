@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/ai-901>)
 
-## <a id="q-79501692"></a>Question 1 · ID 79501692
+## <a id="q-79501692"></a>Question 1
 
 *Domain: Implement AI solutions by using Microsoft Foundry*
 
@@ -29,7 +29,7 @@ Every call your Python application makes to a Foundry deployment through the Res
 
 </details>
 
-## <a id="q-05990a8d"></a>Question 2 · ID 05990a8d
+## <a id="q-05990a8d"></a>Question 2
 
 *Domain: Identify AI concepts and capabilities*
 
@@ -54,7 +54,7 @@ You must classify 500 short support tickets with a single Foundry chat model dep
 
 </details>
 
-## <a id="q-300e72bf"></a>Question 3 · ID 300e72bf
+## <a id="q-300e72bf"></a>Question 3
 
 *Domain: Implement AI solutions by using Microsoft Foundry*
 
@@ -79,7 +79,7 @@ Your finance team writes support notes that refer to bank account numbers by the
 
 </details>
 
-## <a id="q-b1bce14a"></a>Question 4 · ID b1bce14a
+## <a id="q-b1bce14a"></a>Question 4
 
 *Domain: Identify AI concepts and capabilities*
 
@@ -104,7 +104,7 @@ A gaming community lets members upload screenshots and fan artwork to public gal
 
 </details>
 
-## <a id="q-c8d67b0f"></a>Question 5 · ID c8d67b0f
+## <a id="q-c8d67b0f"></a>Question 5
 
 *Domain: Implement AI solutions by using Microsoft Foundry*
 
@@ -129,7 +129,7 @@ A Python app holds one TextAnalyticsClient for Azure Language in Foundry Tools a
 
 </details>
 
-## <a id="q-91f00492"></a>Question 6 · ID 91f00492
+## <a id="q-91f00492"></a>Question 6
 
 *Domain: Identify AI concepts and capabilities*
 
@@ -154,7 +154,7 @@ An existing photo-sharing app shows a description under a picture as soon as the
 
 </details>
 
-## <a id="q-6b68e53d"></a>Question 7 · ID 6b68e53d
+## <a id="q-6b68e53d"></a>Question 7
 
 *Domain: Implement AI solutions by using Microsoft Foundry*
 
@@ -179,7 +179,7 @@ A compliance reviewer asks where Content Understanding processes the documents t
 
 </details>
 
-## <a id="q-6b1ee3b2"></a>Question 8 · ID 6b1ee3b2
+## <a id="q-6b1ee3b2"></a>Question 8
 
 *Domain: Implement AI solutions by using Microsoft Foundry*
 
@@ -204,7 +204,7 @@ A colleague published a prompt agent named support-triage in your Microsoft Foun
 
 </details>
 
-## <a id="q-ed0a42fd"></a>Question 9 · ID ed0a42fd
+## <a id="q-ed0a42fd"></a>Question 9
 
 *Domain: Identify AI concepts and capabilities*
 
@@ -229,7 +229,7 @@ A legal team's Content Understanding analyzer processes service agreements. One 
 
 </details>
 
-## <a id="q-037d5b50"></a>Question 10 · ID 037d5b50
+## <a id="q-037d5b50"></a>Question 10
 
 *Domain: Implement AI solutions by using Microsoft Foundry*
 

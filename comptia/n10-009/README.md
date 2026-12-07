@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/n10-009>)
 
-## <a id="q-7bd72a64"></a>Question 1 · ID 7bd72a64
+## <a id="q-7bd72a64"></a>Question 1
 
 *Domain: Network Operations*
 
@@ -29,7 +29,7 @@ A company needs to establish a permanent encrypted connection between its headqu
 
 </details>
 
-## <a id="q-e98d366c"></a>Question 2 · ID e98d366c
+## <a id="q-e98d366c"></a>Question 2
 
 *Domain: Networking Concepts*
 
@@ -54,7 +54,7 @@ Which of the following describes the initial behavior of PIM Dense Mode when a n
 
 </details>
 
-## <a id="q-68fe8857"></a>Question 3 · ID 68fe8857
+## <a id="q-68fe8857"></a>Question 3
 
 *Domain: Network Implementation*
 
@@ -79,7 +79,7 @@ A technician is reviewing the translation table on a border router configured fo
 
 </details>
 
-## <a id="q-c9bd8a80"></a>Question 4 · ID c9bd8a80
+## <a id="q-c9bd8a80"></a>Question 4
 
 *Domain: Network Operations*
 
@@ -104,7 +104,7 @@ A network engineer submits a request to modify firewall ACLs on a production net
 
 </details>
 
-## <a id="q-088b7bfe"></a>Question 5 · ID 088b7bfe
+## <a id="q-088b7bfe"></a>Question 5
 
 *Domain: Networking Concepts*
 
@@ -129,7 +129,7 @@ Which of the following security appliances is deployed directly in the network t
 
 </details>
 
-## <a id="q-de73ac76"></a>Question 6 · ID de73ac76
+## <a id="q-de73ac76"></a>Question 6
 
 *Domain: Network Troubleshooting*
 
@@ -154,7 +154,7 @@ A network administrator wants a core switch to automatically send an alert to th
 
 </details>
 
-## <a id="q-4081be55"></a>Question 7 · ID 4081be55
+## <a id="q-4081be55"></a>Question 7
 
 *Domain: Network Implementation*
 
@@ -179,7 +179,7 @@ A network administrator is creating separate SSIDs for corporate users and visit
 
 </details>
 
-## <a id="q-39ab571f"></a>Question 8 · ID 39ab571f
+## <a id="q-39ab571f"></a>Question 8
 
 *Domain: Network Security*
 
@@ -204,7 +204,7 @@ A network architect is designing a system to replicate EU personal data to a dat
 
 </details>
 
-## <a id="q-d58e0297"></a>Question 9 · ID d58e0297
+## <a id="q-d58e0297"></a>Question 9
 
 *Domain: Network Security*
 
@@ -229,7 +229,7 @@ A network technician has enabled DHCP snooping on a managed switch to build a bi
 
 </details>
 
-## <a id="q-c9dea2a2"></a>Question 10 · ID c9dea2a2
+## <a id="q-c9dea2a2"></a>Question 10
 
 *Domain: Network Troubleshooting*
 

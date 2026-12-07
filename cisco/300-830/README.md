@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-830>)
 
-## <a id="q-72cf061c"></a>Question 1 · ID 72cf061c
+## <a id="q-72cf061c"></a>Question 1
 
 *Domain: Tenant Configuration and Reporting*
 
@@ -29,7 +29,7 @@ In a Webex Contact Center Analyzer custom report, an administrator wants the tab
 
 </details>
 
-## <a id="q-26dcd196"></a>Question 2 · ID 26dcd196
+## <a id="q-26dcd196"></a>Question 2
 
 *Domain: Tenant Configuration and Reporting*
 
@@ -54,7 +54,7 @@ As part of validating cloud-to-cloud signaling dependencies between Webex Contac
 
 </details>
 
-## <a id="q-76c45f1e"></a>Question 3 · ID 76c45f1e
+## <a id="q-76c45f1e"></a>Question 3
 
 *Domain: Tenant Configuration and Reporting*
 
@@ -79,7 +79,7 @@ A Webex Contact Center analyst needs a historical visualization that lists each 
 
 </details>
 
-## <a id="q-460e40c8"></a>Question 4 · ID 460e40c8
+## <a id="q-460e40c8"></a>Question 4
 
 *Domain: Telephony and Call Routing*
 
@@ -104,7 +104,7 @@ An enterprise wants to deploy geo-redundant PSTN ingress for Webex Contact Cente
 
 </details>
 
-## <a id="q-45e90d1a"></a>Question 5 · ID 45e90d1a
+## <a id="q-45e90d1a"></a>Question 5
 
 *Domain: Advanced Features and AI*
 
@@ -129,7 +129,7 @@ A product manager wants to use Topic Analytics output to drive Flow Designer cha
 
 </details>
 
-## <a id="q-31b0d7fc"></a>Question 6 · ID 31b0d7fc
+## <a id="q-31b0d7fc"></a>Question 6
 
 *Domain: Telephony and Call Routing*
 
@@ -154,7 +154,7 @@ During SIP signaling capture between a CUBE local gateway and the Webex Contact 
 
 </details>
 
-## <a id="q-ef0ecfa2"></a>Question 7 · ID ef0ecfa2
+## <a id="q-ef0ecfa2"></a>Question 7
 
 *Domain: Advanced Features and AI*
 
@@ -179,7 +179,7 @@ An administrator is enabling Cisco AI Assistant summarization for voice in a Web
 
 </details>
 
-## <a id="q-c277abe6"></a>Question 8 · ID c277abe6
+## <a id="q-c277abe6"></a>Question 8
 
 *Domain: Telephony and Call Routing*
 
@@ -204,7 +204,7 @@ A Webex Contact Center customer using Cloud Connected PSTN wants supervisors to 
 
 </details>
 
-## <a id="q-27bc842a"></a>Question 9 · ID 27bc842a
+## <a id="q-27bc842a"></a>Question 9
 
 *Domain: Digital Channels*
 
@@ -229,7 +229,7 @@ Inbound Apple Messages for Business contacts reach Webex Contact Center and the 
 
 </details>
 
-## <a id="q-67b4a5c5"></a>Question 10 · ID 67b4a5c5
+## <a id="q-67b4a5c5"></a>Question 10
 
 *Domain: Advanced Features and AI*
 

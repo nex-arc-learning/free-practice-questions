@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pcde>)
 
-## <a id="q-57e16c51"></a>Question 1 · ID 57e16c51
+## <a id="q-57e16c51"></a>Question 1
 
 *Domain: Migrate data solutions*
 
@@ -29,7 +29,7 @@ Your company uses Cloud SQL Enterprise Plus edition for PostgreSQL with a primar
 
 </details>
 
-## <a id="q-995148d7"></a>Question 2 · ID 995148d7
+## <a id="q-995148d7"></a>Question 2
 
 *Domain: Design innovative, scalable, and highly available cloud database solutions*
 
@@ -54,7 +54,7 @@ Your company runs mixed analytical workloads in BigQuery with varying demand thr
 
 </details>
 
-## <a id="q-55e5b5df"></a>Question 3 · ID 55e5b5df
+## <a id="q-55e5b5df"></a>Question 3
 
 *Domain: Design innovative, scalable, and highly available cloud database solutions*
 
@@ -79,7 +79,7 @@ Your application occasionally shows sessions being deleted by Cloud Spanner with
 
 </details>
 
-## <a id="q-f76a2a78"></a>Question 4 · ID f76a2a78
+## <a id="q-f76a2a78"></a>Question 4
 
 *Domain: Migrate data solutions*
 
@@ -104,7 +104,7 @@ You are designing a Bigtable deployment for a financial services application tha
 
 </details>
 
-## <a id="q-7f6e9548"></a>Question 5 · ID 7f6e9548
+## <a id="q-7f6e9548"></a>Question 5
 
 *Domain: Manage a solution that can span multiple database technologies*
 
@@ -129,7 +129,7 @@ You need to create an automated backup for a Cloud Spanner database using gcloud
 
 </details>
 
-## <a id="q-c7fce060"></a>Question 6 · ID c7fce060
+## <a id="q-c7fce060"></a>Question 6
 
 *Domain: Manage a solution that can span multiple database technologies*
 
@@ -154,7 +154,7 @@ A development team needs to copy Firestore data from a production project to a t
 
 </details>
 
-## <a id="q-d5c4615a"></a>Question 7 · ID d5c4615a
+## <a id="q-d5c4615a"></a>Question 7
 
 *Domain: Migrate data solutions*
 
@@ -179,7 +179,7 @@ Your company is migrating a high-traffic IoT application to Bigtable with cluste
 
 </details>
 
-## <a id="q-816acc3f"></a>Question 8 · ID 816acc3f
+## <a id="q-816acc3f"></a>Question 8
 
 *Domain: Deploy scalable and highly available databases in Google Cloud*
 
@@ -204,7 +204,7 @@ Your organization runs BigQuery workloads that have variable demand throughout t
 
 </details>
 
-## <a id="q-f4d5351c"></a>Question 9 · ID f4d5351c
+## <a id="q-f4d5351c"></a>Question 9
 
 *Domain: Deploy scalable and highly available databases in Google Cloud*
 
@@ -229,7 +229,7 @@ Your data engineering team has configured a BigQuery reservation with Enterprise
 
 </details>
 
-## <a id="q-cac6d6d5"></a>Question 10 · ID cac6d6d5
+## <a id="q-cac6d6d5"></a>Question 10
 
 *Domain: Design innovative, scalable, and highly available cloud database solutions*
 

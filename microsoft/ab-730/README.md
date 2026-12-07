@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/ab-730>)
 
-## <a id="q-875b2a0d"></a>Question 1 · ID 875b2a0d
+## <a id="q-875b2a0d"></a>Question 1
 
 *Domain: Manage prompts and chats by using Microsoft 365 Copilot*
 
@@ -29,7 +29,7 @@ You have dozens of conversations listed in the Chats section of Microsoft 365 Co
 
 </details>
 
-## <a id="q-6550a101"></a>Question 2 · ID 6550a101
+## <a id="q-6550a101"></a>Question 2
 
 *Domain: Manage prompts and chats by using Microsoft 365 Copilot*
 
@@ -54,7 +54,7 @@ A new employee starts using Microsoft 365 Copilot Chat and has not changed any p
 
 </details>
 
-## <a id="q-624bf137"></a>Question 3 · ID 624bf137
+## <a id="q-624bf137"></a>Question 3
 
 *Domain: Understand generative AI fundamentals*
 
@@ -79,7 +79,7 @@ You asked Microsoft 365 Copilot Chat a market-sizing question on Monday morning 
 
 </details>
 
-## <a id="q-5bc9fd1b"></a>Question 4 · ID 5bc9fd1b
+## <a id="q-5bc9fd1b"></a>Question 4
 
 *Domain: Drive business outcomes by using agents*
 
@@ -104,7 +104,7 @@ Microsoft Copilot Cowork reports that it has finished preparing a client onboard
 
 </details>
 
-## <a id="q-3d12bd87"></a>Question 5 · ID 3d12bd87
+## <a id="q-3d12bd87"></a>Question 5
 
 *Domain: Understand generative AI fundamentals*
 
@@ -129,7 +129,7 @@ A program manager asks Copilot to summarize an entire 250-page project archive i
 
 </details>
 
-## <a id="q-0f4a5ae5"></a>Question 6 · ID 0f4a5ae5
+## <a id="q-0f4a5ae5"></a>Question 6
 
 *Domain: Drive business outcomes by using agents*
 
@@ -154,7 +154,7 @@ A colleague likes the inbox-summary workflow you built with the Workflows agent 
 
 </details>
 
-## <a id="q-a496a6ba"></a>Question 7 · ID a496a6ba
+## <a id="q-a496a6ba"></a>Question 7
 
 *Domain: Understand generative AI fundamentals*
 
@@ -179,7 +179,7 @@ For an edgy ad campaign, you ask Copilot to write copy that describes graphic vi
 
 </details>
 
-## <a id="q-e62e3522"></a>Question 8 · ID e62e3522
+## <a id="q-e62e3522"></a>Question 8
 
 *Domain: Manage business content and collaboration by using Microsoft 365 Copilot*
 
@@ -204,7 +204,7 @@ A finance analyst turns Work IQ on in Microsoft 365 Copilot Chat and asks for th
 
 </details>
 
-## <a id="q-c9256cef"></a>Question 9 · ID c9256cef
+## <a id="q-c9256cef"></a>Question 9
 
 *Domain: Manage business content and collaboration by using Microsoft 365 Copilot*
 
@@ -229,7 +229,7 @@ An organizer set Copilot and other AI to Only during the meeting for a Teams wor
 
 </details>
 
-## <a id="q-bd5831a8"></a>Question 10 · ID bd5831a8
+## <a id="q-bd5831a8"></a>Question 10
 
 *Domain: Manage business content and collaboration by using Microsoft 365 Copilot*
 

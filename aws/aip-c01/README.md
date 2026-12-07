@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/aip-c01>)
 
-## <a id="q-f59fe0e1"></a>Question 1 · ID f59fe0e1
+## <a id="q-f59fe0e1"></a>Question 1
 
 *Domain: Foundation Model Integration, Data Management, and Compliance*
 
@@ -29,7 +29,7 @@ A machine learning team is building an automated prompt evaluation pipeline usin
 
 </details>
 
-## <a id="q-2d4cee90"></a>Question 2 · ID 2d4cee90
+## <a id="q-2d4cee90"></a>Question 2
 
 *Domain: Foundation Model Integration, Data Management, and Compliance*
 
@@ -54,7 +54,7 @@ A company is deploying a RAG application that uses Amazon Aurora PostgreSQL with
 
 </details>
 
-## <a id="q-b2111a1e"></a>Question 3 · ID b2111a1e
+## <a id="q-b2111a1e"></a>Question 3
 
 *Domain: Implementation and Integration*
 
@@ -79,7 +79,7 @@ A developer uses AWS CloudFormation to provision an Amazon Bedrock agent with on
 
 </details>
 
-## <a id="q-4ee3f95e"></a>Question 4 · ID 4ee3f95e
+## <a id="q-4ee3f95e"></a>Question 4
 
 *Domain: AI Safety, Security, and Governance*
 
@@ -104,7 +104,7 @@ A regulated lender runs a customer-facing assistant on Amazon Bedrock that uses 
 
 </details>
 
-## <a id="q-e26702c2"></a>Question 5 · ID e26702c2
+## <a id="q-e26702c2"></a>Question 5
 
 *Domain: AI Safety, Security, and Governance*
 
@@ -129,7 +129,7 @@ A company runs a production Amazon Bedrock agent and already publishes a per-res
 
 </details>
 
-## <a id="q-3ac00b8a"></a>Question 6 · ID 3ac00b8a
+## <a id="q-3ac00b8a"></a>Question 6
 
 *Domain: Implementation and Integration*
 
@@ -154,7 +154,7 @@ A developer is building a Python service that calls the Amazon Bedrock Converse 
 
 </details>
 
-## <a id="q-ffa7c7f3"></a>Question 7 · ID ffa7c7f3
+## <a id="q-ffa7c7f3"></a>Question 7
 
 *Domain: Implementation and Integration*
 
@@ -179,7 +179,7 @@ A healthcare company is building an Amazon Bedrock Agent that helps patients sch
 
 </details>
 
-## <a id="q-5a6020c8"></a>Question 8 · ID 5a6020c8
+## <a id="q-5a6020c8"></a>Question 8
 
 *Domain: Foundation Model Integration, Data Management, and Compliance*
 
@@ -204,7 +204,7 @@ A company uses Amazon Bedrock Provisioned Throughput for its generative AI appli
 
 </details>
 
-## <a id="q-2f01cbb3"></a>Question 9 · ID 2f01cbb3
+## <a id="q-2f01cbb3"></a>Question 9
 
 *Domain: Operational Efficiency and Optimization for GenAI Applications*
 
@@ -229,7 +229,7 @@ A SaaS company runs a customer support assistant on Amazon Bedrock. Production t
 
 </details>
 
-## <a id="q-8aac41b3"></a>Question 10 · ID 8aac41b3
+## <a id="q-8aac41b3"></a>Question 10
 
 *Domain: Testing, Validation, and Troubleshooting*
 

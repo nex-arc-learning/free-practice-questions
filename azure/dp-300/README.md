@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/dp-300>)
 
-## <a id="q-bc71f3b7"></a>Question 1 · ID bc71f3b7
+## <a id="q-bc71f3b7"></a>Question 1
 
 *Domain: Monitor, configure, and optimize database resources*
 
@@ -29,7 +29,7 @@ You have an Azure SQL Database named db1. After a firewall change, a branch offi
 
 </details>
 
-## <a id="q-109c462d"></a>Question 2 · ID 109c462d
+## <a id="q-109c462d"></a>Question 2
 
 *Domain: Implement a secure environment*
 
@@ -54,7 +54,7 @@ You have an Azure SQL logical server named SQL1. An App Service app named App1 u
 
 </details>
 
-## <a id="q-88c1875f"></a>Question 3 · ID 88c1875f
+## <a id="q-88c1875f"></a>Question 3
 
 *Domain: Configure and manage automation of tasks*
 
@@ -79,7 +79,7 @@ You have a SQL Server on Azure Virtual Machines instance named SQLVM1. You disab
 
 </details>
 
-## <a id="q-49defb7f"></a>Question 4 · ID 49defb7f
+## <a id="q-49defb7f"></a>Question 4
 
 *Domain: Implement a secure environment*
 
@@ -104,7 +104,7 @@ You have an Azure SQL Database named db1. An app named App3 uses Microsoft.Data.
 
 </details>
 
-## <a id="q-7d6f6be3"></a>Question 5 · ID 7d6f6be3
+## <a id="q-7d6f6be3"></a>Question 5
 
 *Domain: Monitor, configure, and optimize database resources*
 
@@ -129,7 +129,7 @@ You have a SQL Server 2022 database at compatibility level 160 with Query Store 
 
 </details>
 
-## <a id="q-2cd69e23"></a>Question 6 · ID 2cd69e23
+## <a id="q-2cd69e23"></a>Question 6
 
 *Domain: Configure and manage automation of tasks*
 
@@ -154,7 +154,7 @@ You are scripting the creation of an Azure SQL Managed Instance named SQLMI2 by 
 
 </details>
 
-## <a id="q-4bce6869"></a>Question 7 · ID 4bce6869
+## <a id="q-4bce6869"></a>Question 7
 
 *Domain: Plan and implement data platform resources*
 
@@ -179,7 +179,7 @@ You manage a vCore-based elastic pool with 20 vCores. To guarantee resources for
 
 </details>
 
-## <a id="q-abcbc5d6"></a>Question 8 · ID abcbc5d6
+## <a id="q-abcbc5d6"></a>Question 8
 
 *Domain: Plan and configure a high availability and disaster recovery (HA/DR) environment*
 
@@ -204,7 +204,7 @@ You have a SQL Server database named db1 that uses the full recovery model and h
 
 </details>
 
-## <a id="q-4f3ebf39"></a>Question 9 · ID 4f3ebf39
+## <a id="q-4f3ebf39"></a>Question 9
 
 *Domain: Plan and implement data platform resources*
 
@@ -229,7 +229,7 @@ You have two databases named SalesDb and RefDb in Azure SQL Database. A report u
 
 </details>
 
-## <a id="q-ef56bbcf"></a>Question 10 · ID ef56bbcf
+## <a id="q-ef56bbcf"></a>Question 10
 
 *Domain: Plan and configure a high availability and disaster recovery (HA/DR) environment*
 

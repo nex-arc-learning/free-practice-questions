@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/dp-900>)
 
-## <a id="q-29b00c22"></a>Question 1 · ID 29b00c22
+## <a id="q-29b00c22"></a>Question 1
 
 *Domain: Describe core data concepts*
 
@@ -29,7 +29,7 @@ Before sales data can be analyzed in Microsoft Fabric, someone must cleanse the 
 
 </details>
 
-## <a id="q-60e802c8"></a>Question 2 · ID 60e802c8
+## <a id="q-60e802c8"></a>Question 2
 
 *Domain: Describe core data concepts*
 
@@ -54,7 +54,7 @@ Your company needs to deploy a database solution for processing high volumes of 
 
 </details>
 
-## <a id="q-05f83901"></a>Question 3 · ID 05f83901
+## <a id="q-05f83901"></a>Question 3
 
 *Domain: Describe considerations for working with non-relational data on Azure*
 
@@ -79,7 +79,7 @@ A developer wants to store device readings as entities identified by a partition
 
 </details>
 
-## <a id="q-802c1615"></a>Question 4 · ID 802c1615
+## <a id="q-802c1615"></a>Question 4
 
 *Domain: Identify considerations for relational data on Azure*
 
@@ -104,7 +104,7 @@ A database administrator needs to ensure that orders cannot reference customers 
 
 </details>
 
-## <a id="q-930a5075"></a>Question 5 · ID 930a5075
+## <a id="q-930a5075"></a>Question 5
 
 *Domain: Describe core data concepts*
 
@@ -129,7 +129,7 @@ How is Azure Data Lake Storage Gen2 implemented within the Azure platform?
 
 </details>
 
-## <a id="q-f3a5cf33"></a>Question 6 · ID f3a5cf33
+## <a id="q-f3a5cf33"></a>Question 6
 
 *Domain: Describe an analytics workload on Azure*
 
@@ -154,7 +154,7 @@ You must store large quantities of unstructured images and video as objects to s
 
 </details>
 
-## <a id="q-b6a5b788"></a>Question 7 · ID b6a5b788
+## <a id="q-b6a5b788"></a>Question 7
 
 *Domain: Describe an analytics workload on Azure*
 
@@ -179,7 +179,7 @@ In Microsoft Fabric, which OneLake feature lets you reference data stored in an 
 
 </details>
 
-## <a id="q-dbf95e76"></a>Question 8 · ID dbf95e76
+## <a id="q-dbf95e76"></a>Question 8
 
 *Domain: Describe considerations for working with non-relational data on Azure*
 
@@ -204,7 +204,7 @@ What is a key benefit of enabling hierarchical namespace in Azure Data Lake Stor
 
 </details>
 
-## <a id="q-81414e2e"></a>Question 9 · ID 81414e2e
+## <a id="q-81414e2e"></a>Question 9
 
 *Domain: Describe an analytics workload on Azure*
 
@@ -229,7 +229,7 @@ In Azure Stream Analytics, which language do you use to define the transformatio
 
 </details>
 
-## <a id="q-edf7cb2e"></a>Question 10 · ID edf7cb2e
+## <a id="q-edf7cb2e"></a>Question 10
 
 *Domain: Identify considerations for relational data on Azure*
 

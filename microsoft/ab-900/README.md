@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/ab-900>)
 
-## <a id="q-aba2dd93"></a>Question 1 · ID aba2dd93
+## <a id="q-aba2dd93"></a>Question 1
 
 *Domain: Identify the core features and objects of Microsoft 365 services*
 
@@ -29,7 +29,7 @@ You are an IT administrator at Contoso. You need to view and modify Microsoft 36
 
 </details>
 
-## <a id="q-95650a35"></a>Question 2 · ID 95650a35
+## <a id="q-95650a35"></a>Question 2
 
 *Domain: Identify the core features and objects of Microsoft 365 services*
 
@@ -54,7 +54,7 @@ You are an Exchange Online administrator at Adventure Works. An employee is leav
 
 </details>
 
-## <a id="q-4dc69a38"></a>Question 3 · ID 4dc69a38
+## <a id="q-4dc69a38"></a>Question 3
 
 *Domain: Understand data protection and governance tasks for Microsoft 365 and Copilot*
 
@@ -79,7 +79,7 @@ You are a compliance administrator at Contoso. You need to discover which files 
 
 </details>
 
-## <a id="q-6c191ac3"></a>Question 4 · ID 6c191ac3
+## <a id="q-6c191ac3"></a>Question 4
 
 *Domain: Perform basic administrative tasks for Copilot and agents*
 
@@ -104,7 +104,7 @@ The IT team at Fabrikam has been using a PowerShell script with Set-MgUserLicens
 
 </details>
 
-## <a id="q-02db0f73"></a>Question 5 · ID 02db0f73
+## <a id="q-02db0f73"></a>Question 5
 
 *Domain: Perform basic administrative tasks for Copilot and agents*
 
@@ -129,7 +129,7 @@ You are reviewing the Microsoft 365 Copilot usage report at Fabrikam. The report
 
 </details>
 
-## <a id="q-d22dce47"></a>Question 6 · ID d22dce47
+## <a id="q-d22dce47"></a>Question 6
 
 *Domain: Identify the core features and objects of Microsoft 365 services*
 
@@ -154,7 +154,7 @@ A security administrator at Contoso needs to investigate suspicious identity act
 
 </details>
 
-## <a id="q-252794a5"></a>Question 7 · ID 252794a5
+## <a id="q-252794a5"></a>Question 7
 
 *Domain: Understand data protection and governance tasks for Microsoft 365 and Copilot*
 
@@ -179,7 +179,7 @@ You are a security administrator at Northwind Traders. You need a point-in-time 
 
 </details>
 
-## <a id="q-108a15e2"></a>Question 8 · ID 108a15e2
+## <a id="q-108a15e2"></a>Question 8
 
 *Domain: Understand data protection and governance tasks for Microsoft 365 and Copilot*
 
@@ -204,7 +204,7 @@ A colleague at Fabrikam asks you how Microsoft 365 Copilot is able to include re
 
 </details>
 
-## <a id="q-a9f02e40"></a>Question 9 · ID a9f02e40
+## <a id="q-a9f02e40"></a>Question 9
 
 *Domain: Understand data protection and governance tasks for Microsoft 365 and Copilot*
 
@@ -229,7 +229,7 @@ A user at Contoso opens a Word document labeled 'Confidential' and changes the l
 
 </details>
 
-## <a id="q-697e50af"></a>Question 10 · ID 697e50af
+## <a id="q-697e50af"></a>Question 10
 
 *Domain: Perform basic administrative tasks for Copilot and agents*
 

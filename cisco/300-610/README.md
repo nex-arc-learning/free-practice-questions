@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-610>)
 
-## <a id="q-3250845c"></a>Question 1 · ID 3250845c
+## <a id="q-3250845c"></a>Question 1
 
 *Domain: Automation Design*
 
@@ -29,7 +29,7 @@ After an NX-OS upgrade window on a VXLAN EVPN fabric, an operations team must co
 
 </details>
 
-## <a id="q-abf1f2fc"></a>Question 2 · ID abf1f2fc
+## <a id="q-abf1f2fc"></a>Question 2
 
 *Domain: Compute Design*
 
@@ -54,7 +54,7 @@ A network engineer is reviewing spanning-tree behavior on a Cisco UCS Fabric Int
 
 </details>
 
-## <a id="q-c0036f6c"></a>Question 3 · ID c0036f6c
+## <a id="q-c0036f6c"></a>Question 3
 
 *Domain: Storage Network Design*
 
@@ -79,7 +79,7 @@ During a Cisco MDS 9000 design review for an NVMe-oF fabric, a storage architect
 
 </details>
 
-## <a id="q-a02a87a6"></a>Question 4 · ID a02a87a6
+## <a id="q-a02a87a6"></a>Question 4
 
 *Domain: Storage Network Design*
 
@@ -104,7 +104,7 @@ A storage architect must interconnect two Cisco MDS 9000 SAN fabrics located in 
 
 </details>
 
-## <a id="q-6c7f988b"></a>Question 5 · ID 6c7f988b
+## <a id="q-6c7f988b"></a>Question 5
 
 *Domain: Network Design*
 
@@ -129,7 +129,7 @@ A tenant in a Cisco Nexus 9000 VXLAN BGP EVPN fabric must support IP multicast b
 
 </details>
 
-## <a id="q-f3377110"></a>Question 6 · ID f3377110
+## <a id="q-f3377110"></a>Question 6
 
 *Domain: Compute Design*
 
@@ -154,7 +154,7 @@ An ACI administrator is creating an Attachable Access Entity Profile (AAEP) for 
 
 </details>
 
-## <a id="q-4c610365"></a>Question 7 · ID 4c610365
+## <a id="q-4c610365"></a>Question 7
 
 *Domain: Network Design*
 
@@ -179,7 +179,7 @@ An architect is designing storage connectivity for an AI training cluster where 
 
 </details>
 
-## <a id="q-799b5dfd"></a>Question 8 · ID 799b5dfd
+## <a id="q-799b5dfd"></a>Question 8
 
 *Domain: Compute Design*
 
@@ -204,7 +204,7 @@ A team is connecting eight 25G SFP28 GPU storage NICs in the same rack to a Cisc
 
 </details>
 
-## <a id="q-66ac09ac"></a>Question 9 · ID 66ac09ac
+## <a id="q-66ac09ac"></a>Question 9
 
 *Domain: Automation Design*
 
@@ -229,7 +229,7 @@ An NDO administrator is about to push a large change set to two ACI fabrics that
 
 </details>
 
-## <a id="q-8089e04e"></a>Question 10 · ID 8089e04e
+## <a id="q-8089e04e"></a>Question 10
 
 *Domain: Network Design*
 

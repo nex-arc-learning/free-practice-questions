@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cv0-004>)
 
-## <a id="q-87563ce0"></a>Question 1 · ID 87563ce0
+## <a id="q-87563ce0"></a>Question 1
 
 *Domain: Security*
 
@@ -29,7 +29,7 @@ A development team needs a protocol that provides user identity verification thr
 
 </details>
 
-## <a id="q-23f0012b"></a>Question 2 · ID 23f0012b
+## <a id="q-23f0012b"></a>Question 2
 
 *Domain: Operations*
 
@@ -54,7 +54,7 @@ An organization subject to SOC 2 compliance must demonstrate to auditors that ba
 
 </details>
 
-## <a id="q-f5572574"></a>Question 3 · ID f5572574
+## <a id="q-f5572574"></a>Question 3
 
 *Domain: Cloud architecture*
 
@@ -79,7 +79,7 @@ A cloud engineer modifies application source code that is copied into a Docker i
 
 </details>
 
-## <a id="q-785af6d2"></a>Question 4 · ID 785af6d2
+## <a id="q-785af6d2"></a>Question 4
 
 *Domain: Deployment*
 
@@ -104,7 +104,7 @@ A company manages cloud VMs across development, staging, and production environm
 
 </details>
 
-## <a id="q-19392439"></a>Question 5 · ID 19392439
+## <a id="q-19392439"></a>Question 5
 
 *Domain: Deployment*
 
@@ -129,7 +129,7 @@ A cloud administrator needs to provision persistent storage for a transactional 
 
 </details>
 
-## <a id="q-e400e7ba"></a>Question 6 · ID e400e7ba
+## <a id="q-e400e7ba"></a>Question 6
 
 *Domain: Operations*
 
@@ -154,7 +154,7 @@ A cloud administrator deploys Prometheus to monitor application performance in a
 
 </details>
 
-## <a id="q-2363e05d"></a>Question 7 · ID 2363e05d
+## <a id="q-2363e05d"></a>Question 7
 
 *Domain: DevOps fundamentals*
 
@@ -179,7 +179,7 @@ A cloud engineer deploys a Kubernetes pod containing an application container an
 
 </details>
 
-## <a id="q-3b3ce768"></a>Question 8 · ID 3b3ce768
+## <a id="q-3b3ce768"></a>Question 8
 
 *Domain: Cloud architecture*
 
@@ -204,7 +204,7 @@ A cloud administrator provisions a relational database using a managed Database 
 
 </details>
 
-## <a id="q-e6df723a"></a>Question 9 · ID e6df723a
+## <a id="q-e6df723a"></a>Question 9
 
 *Domain: Troubleshooting*
 
@@ -229,7 +229,7 @@ After a cloud administrator accidentally destroys a customer-managed encryption 
 
 </details>
 
-## <a id="q-d1366f77"></a>Question 10 · ID d1366f77
+## <a id="q-d1366f77"></a>Question 10
 
 *Domain: Security*
 

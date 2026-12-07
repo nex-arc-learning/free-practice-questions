@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cs0-004>)
 
-## <a id="q-f4bf5595"></a>Question 1 · ID f4bf5595
+## <a id="q-f4bf5595"></a>Question 1
 
 *Domain: Security Operations*
 
@@ -29,7 +29,7 @@ An auditor finds that the SOC's data breach playbook was approved three years ag
 
 </details>
 
-## <a id="q-f22aa644"></a>Question 2 · ID f22aa644
+## <a id="q-f22aa644"></a>Question 2
 
 *Domain: Security Operations*
 
@@ -54,7 +54,7 @@ Network segmentation separates assets into zones and permits only defined traffi
 
 </details>
 
-## <a id="q-41c33209"></a>Question 3 · ID 41c33209
+## <a id="q-41c33209"></a>Question 3
 
 *Domain: Security Operations*
 
@@ -79,7 +79,7 @@ An incoming analyst reads this handoff note: Case: IR-4471 \| Host: FIN-WS-22 Ev
 
 </details>
 
-## <a id="q-af348a67"></a>Question 4 · ID af348a67
+## <a id="q-af348a67"></a>Question 4
 
 *Domain: Vulnerability Management*
 
@@ -104,7 +104,7 @@ A development team is building a payments microservice that will not have a depl
 
 </details>
 
-## <a id="q-848788ca"></a>Question 5 · ID 848788ca
+## <a id="q-848788ca"></a>Question 5
 
 *Domain: Incident Response and Management*
 
@@ -129,7 +129,7 @@ An analyst needs connection records for a remote employee whose home router is p
 
 </details>
 
-## <a id="q-d56be31a"></a>Question 6 · ID d56be31a
+## <a id="q-d56be31a"></a>Question 6
 
 *Domain: Vulnerability Management*
 
@@ -154,7 +154,7 @@ An analyst's fingerprinting tool reports that a host is "Linux 3.x (78% confiden
 
 </details>
 
-## <a id="q-07b818a7"></a>Question 7 · ID 07b818a7
+## <a id="q-07b818a7"></a>Question 7
 
 *Domain: Incident Response and Management*
 
@@ -179,7 +179,7 @@ After a ransomware incident, the restore queue follows the order in which system
 
 </details>
 
-## <a id="q-6354ce51"></a>Question 8 · ID 6354ce51
+## <a id="q-6354ce51"></a>Question 8
 
 *Domain: Vulnerability Management*
 
@@ -204,7 +204,7 @@ During an approved weekend scan window, a WAN link to a remote branch saturates 
 
 </details>
 
-## <a id="q-32faa27a"></a>Question 9 · ID 32faa27a
+## <a id="q-32faa27a"></a>Question 9
 
 *Domain: Reporting and Communication*
 
@@ -229,7 +229,7 @@ A SOC metric defines mean time to respond as the interval from an alert reaching
 
 </details>
 
-## <a id="q-3a76c7d4"></a>Question 10 · ID 3a76c7d4
+## <a id="q-3a76c7d4"></a>Question 10
 
 *Domain: Reporting and Communication*
 

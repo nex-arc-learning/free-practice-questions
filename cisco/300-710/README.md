@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-710>)
 
-## <a id="q-646a4a3f"></a>Question 1 · ID 646a4a3f
+## <a id="q-646a4a3f"></a>Question 1
 
 *Domain: Deployment*
 
@@ -29,7 +29,7 @@ An enterprise must inspect east-west traffic among dozens of application subnets
 
 </details>
 
-## <a id="q-fa8cb83e"></a>Question 2 · ID fa8cb83e
+## <a id="q-fa8cb83e"></a>Question 2
 
 *Domain: Deployment*
 
@@ -54,7 +54,7 @@ A network engineer deploys a Cisco FTD device with two interfaces configured in 
 
 </details>
 
-## <a id="q-739dc3c5"></a>Question 3 · ID 739dc3c5
+## <a id="q-739dc3c5"></a>Question 3
 
 *Domain: Deployment*
 
@@ -79,7 +79,7 @@ A colleague proposes scaling out by deploying several standalone Firepower 9300 
 
 </details>
 
-## <a id="q-912ea36f"></a>Question 4 · ID 912ea36f
+## <a id="q-912ea36f"></a>Question 4
 
 *Domain: Configuration*
 
@@ -104,7 +104,7 @@ An engineer configured a Decrypt - Resign rule in the SSL policy of Cisco Secure
 
 </details>
 
-## <a id="q-80ffca74"></a>Question 5 · ID 80ffca74
+## <a id="q-80ffca74"></a>Question 5
 
 *Domain: Management and Troubleshooting*
 
@@ -129,7 +129,7 @@ An analyst is reviewing the FMC Connection Events table and notices that a large
 
 </details>
 
-## <a id="q-24e7482f"></a>Question 6 · ID 24e7482f
+## <a id="q-24e7482f"></a>Question 6
 
 *Domain: Management and Troubleshooting*
 
@@ -154,7 +154,7 @@ An incident responder must investigate an alert by viewing the related connectio
 
 </details>
 
-## <a id="q-7073e45d"></a>Question 7 · ID 7073e45d
+## <a id="q-7073e45d"></a>Question 7
 
 *Domain: Configuration*
 
@@ -179,7 +179,7 @@ After configuring an LDAP external authentication object on FMC and selecting it
 
 </details>
 
-## <a id="q-6d6eedce"></a>Question 8 · ID 6d6eedce
+## <a id="q-6d6eedce"></a>Question 8
 
 *Domain: Configuration*
 
@@ -204,7 +204,7 @@ Having automatically blocked Talos-curated malicious IP addresses with the Cisco
 
 </details>
 
-## <a id="q-eaccacee"></a>Question 9 · ID eaccacee
+## <a id="q-eaccacee"></a>Question 9
 
 *Domain: Integration*
 
@@ -229,7 +229,7 @@ While performing daily triage in the FMC console, analysts repeatedly encounter 
 
 </details>
 
-## <a id="q-4a2c097e"></a>Question 10 · ID 4a2c097e
+## <a id="q-4a2c097e"></a>Question 10
 
 *Domain: Integration*
 

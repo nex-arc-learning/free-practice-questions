@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/saa-c03>)
 
-## <a id="q-da7bb429"></a>Question 1 · ID da7bb429
+## <a id="q-da7bb429"></a>Question 1
 
 *Domain: Design Resilient Architectures*
 
@@ -29,7 +29,7 @@ A photo-sharing application stores user uploads in an Amazon S3 bucket. Each tim
 
 </details>
 
-## <a id="q-c65d0373"></a>Question 2 · ID c65d0373
+## <a id="q-c65d0373"></a>Question 2
 
 *Domain: Design High-Performing Architectures*
 
@@ -54,7 +54,7 @@ A company uses Amazon Redshift for its data warehouse. The analytics team report
 
 </details>
 
-## <a id="q-c4c8dc0f"></a>Question 3 · ID c4c8dc0f
+## <a id="q-c4c8dc0f"></a>Question 3
 
 *Domain: Design High-Performing Architectures*
 
@@ -79,7 +79,7 @@ A company is running a data warehouse application on Amazon EC2 that performs la
 
 </details>
 
-## <a id="q-c96fdf9d"></a>Question 4 · ID c96fdf9d
+## <a id="q-c96fdf9d"></a>Question 4
 
 *Domain: Design Secure Architectures*
 
@@ -104,7 +104,7 @@ A company stores application configuration data in AWS Systems Manager Parameter
 
 </details>
 
-## <a id="q-515615ff"></a>Question 5 · ID 515615ff
+## <a id="q-515615ff"></a>Question 5
 
 *Domain: Design Cost-Optimized Architectures*
 
@@ -129,7 +129,7 @@ A company runs a document management system on Amazon EC2 instances that stores 
 
 </details>
 
-## <a id="q-0797279a"></a>Question 6 · ID 0797279a
+## <a id="q-0797279a"></a>Question 6
 
 *Domain: Design Cost-Optimized Architectures*
 
@@ -154,7 +154,7 @@ A company has multiple Amazon RDS for MySQL databases in the same AWS Region wit
 
 </details>
 
-## <a id="q-9fc969e2"></a>Question 7 · ID 9fc969e2
+## <a id="q-9fc969e2"></a>Question 7
 
 *Domain: Design Secure Architectures*
 
@@ -179,7 +179,7 @@ A company deploys a containerized web application on Amazon ECS with AWS Fargate
 
 </details>
 
-## <a id="q-8e32eaaa"></a>Question 8 · ID 8e32eaaa
+## <a id="q-8e32eaaa"></a>Question 8
 
 *Domain: Design Secure Architectures*
 
@@ -204,7 +204,7 @@ A company runs a multi-tier web application with an Amazon CloudFront distributi
 
 </details>
 
-## <a id="q-059ea667"></a>Question 9 · ID 059ea667
+## <a id="q-059ea667"></a>Question 9
 
 *Domain: Design Resilient Architectures*
 
@@ -229,7 +229,7 @@ A company runs an internal reporting application on Amazon EC2 instances backed 
 
 </details>
 
-## <a id="q-70fe93e4"></a>Question 10 · ID 70fe93e4
+## <a id="q-70fe93e4"></a>Question 10
 
 *Domain: Design Resilient Architectures*
 

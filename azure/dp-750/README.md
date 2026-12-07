@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/dp-750>)
 
-## <a id="q-80816d48"></a>Question 1 · ID 80816d48
+## <a id="q-80816d48"></a>Question 1
 
 *Domain: Secure and govern Unity Catalog objects*
 
@@ -29,7 +29,7 @@ You need an automation identity for a scheduled job that must authenticate to Az
 
 </details>
 
-## <a id="q-ba3a7147"></a>Question 2 · ID ba3a7147
+## <a id="q-ba3a7147"></a>Question 2
 
 *Domain: Prepare and process data*
 
@@ -54,7 +54,7 @@ You have an Azure Databricks workspace enabled for Unity Catalog that contains a
 
 </details>
 
-## <a id="q-5d7eb401"></a>Question 3 · ID 5d7eb401
+## <a id="q-5d7eb401"></a>Question 3
 
 *Domain: Prepare and process data*
 
@@ -79,7 +79,7 @@ Woodgrove Bank has an Azure Databricks workspace enabled for Unity Catalog and a
 
 </details>
 
-## <a id="q-9deec4bb"></a>Question 4 · ID 9deec4bb
+## <a id="q-9deec4bb"></a>Question 4
 
 *Domain: Secure and govern Unity Catalog objects*
 
@@ -104,7 +104,7 @@ You have an Azure Databricks workspace enabled for Unity Catalog that contains a
 
 </details>
 
-## <a id="q-79ed6b08"></a>Question 5 · ID 79ed6b08
+## <a id="q-79ed6b08"></a>Question 5
 
 *Domain: Prepare and process data*
 
@@ -129,7 +129,7 @@ You have an Azure Databricks workspace that is enabled for Unity Catalog. Your d
 
 </details>
 
-## <a id="q-90af0869"></a>Question 6 · ID 90af0869
+## <a id="q-90af0869"></a>Question 6
 
 *Domain: Deploy and maintain data pipelines and workloads*
 
@@ -154,7 +154,7 @@ You have an Azure Databricks workspace named EdwWS that runs a scheduled (cron) 
 
 </details>
 
-## <a id="q-1ef949b0"></a>Question 7 · ID 1ef949b0
+## <a id="q-1ef949b0"></a>Question 7
 
 *Domain: Deploy and maintain data pipelines and workloads*
 
@@ -179,7 +179,7 @@ You have an Azure Databricks job that performs a large join every night. The job
 
 </details>
 
-## <a id="q-ab85d676"></a>Question 8 · ID ab85d676
+## <a id="q-ab85d676"></a>Question 8
 
 *Domain: Deploy and maintain data pipelines and workloads*
 
@@ -204,7 +204,7 @@ You have an Azure Databricks workspace and you are starting a brand-new data eng
 
 </details>
 
-## <a id="q-7221d8f2"></a>Question 9 · ID 7221d8f2
+## <a id="q-7221d8f2"></a>Question 9
 
 *Domain: Set up and configure an Azure Databricks environment*
 
@@ -229,7 +229,7 @@ You have an Azure Databricks workspace enabled for Unity Catalog. A nightly ETL 
 
 </details>
 
-## <a id="q-154f3379"></a>Question 10 · ID 154f3379
+## <a id="q-154f3379"></a>Question 10
 
 *Domain: Set up and configure an Azure Databricks environment*
 

@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/dea-c01>)
 
-## <a id="q-22d9ac69"></a>Question 1 · ID 22d9ac69
+## <a id="q-22d9ac69"></a>Question 1
 
 *Domain: Data Ingestion and Transformation*
 
@@ -29,7 +29,7 @@ A data engineer is submitting a Spark application to an Amazon EMR cluster. The 
 
 </details>
 
-## <a id="q-c4a2bcff"></a>Question 2 · ID c4a2bcff
+## <a id="q-c4a2bcff"></a>Question 2
 
 *Domain: Data Ingestion and Transformation*
 
@@ -54,7 +54,7 @@ A company runs an Amazon MWAA environment with Apache Airflow to orchestrate ETL
 
 </details>
 
-## <a id="q-0256f83b"></a>Question 3 · ID 0256f83b
+## <a id="q-0256f83b"></a>Question 3
 
 *Domain: Data Security and Governance*
 
@@ -79,7 +79,7 @@ A financial services company uses AWS Glue ETL jobs to process transaction data 
 
 </details>
 
-## <a id="q-7c713dc3"></a>Question 4 · ID 7c713dc3
+## <a id="q-7c713dc3"></a>Question 4
 
 *Domain: Data Operations and Support*
 
@@ -104,7 +104,7 @@ A retail analytics team creates calculated fields in Amazon QuickSight to analyz
 
 </details>
 
-## <a id="q-f1f13893"></a>Question 5 · ID f1f13893
+## <a id="q-f1f13893"></a>Question 5
 
 *Domain: Data Store Management*
 
@@ -129,7 +129,7 @@ A company uses AWS Glue crawlers to automatically populate the AWS Glue Data Cat
 
 </details>
 
-## <a id="q-5824e742"></a>Question 6 · ID 5824e742
+## <a id="q-5824e742"></a>Question 6
 
 *Domain: Data Security and Governance*
 
@@ -154,7 +154,7 @@ A company is implementing cross-account access for an Amazon Kinesis Data Stream
 
 </details>
 
-## <a id="q-fc834f19"></a>Question 7 · ID fc834f19
+## <a id="q-fc834f19"></a>Question 7
 
 *Domain: Data Ingestion and Transformation*
 
@@ -179,7 +179,7 @@ A data engineer is developing an AWS Glue ETL job to process semi-structured JSO
 
 </details>
 
-## <a id="q-640650b3"></a>Question 8 · ID 640650b3
+## <a id="q-640650b3"></a>Question 8
 
 *Domain: Data Operations and Support*
 
@@ -204,7 +204,7 @@ A data engineer is building an automated CI/CD pipeline for deploying Apache Avr
 
 </details>
 
-## <a id="q-4b94ee49"></a>Question 9 · ID 4b94ee49
+## <a id="q-4b94ee49"></a>Question 9
 
 *Domain: Data Store Management*
 
@@ -229,7 +229,7 @@ A healthcare company stores patient data in a data lake on Amazon S3. The compan
 
 </details>
 
-## <a id="q-2c220a16"></a>Question 10 · ID 2c220a16
+## <a id="q-2c220a16"></a>Question 10
 
 *Domain: Data Store Management*
 

@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/ab-731>)
 
-## <a id="q-a5640a95"></a>Question 1 · ID a5640a95
+## <a id="q-a5640a95"></a>Question 1
 
 *Domain: Identify benefits capabilities and opportunities for Microsoft's AI apps and services*
 
@@ -29,7 +29,7 @@ You lead the digital innovation team at Northwind Traders and need to add AI cap
 
 </details>
 
-## <a id="q-298be941"></a>Question 2 · ID 298be941
+## <a id="q-298be941"></a>Question 2
 
 *Domain: Identify benefits capabilities and opportunities for Microsoft's AI apps and services*
 
@@ -54,7 +54,7 @@ You are the chief of staff at Contoso. A colleague proposes using the Analyst ag
 
 </details>
 
-## <a id="q-b5252249"></a>Question 3 · ID b5252249
+## <a id="q-b5252249"></a>Question 3
 
 *Domain: Identify benefits capabilities and opportunities for Microsoft's AI apps and services*
 
@@ -79,7 +79,7 @@ You are a project director at Northwind Traders managing multiple concurrent pro
 
 </details>
 
-## <a id="q-47c9cd86"></a>Question 4 · ID 47c9cd86
+## <a id="q-47c9cd86"></a>Question 4
 
 *Domain: Identify the business value of generative AI solutions*
 
@@ -104,7 +104,7 @@ You are the finance director at Fabrikam reviewing Azure OpenAI Service costs. T
 
 </details>
 
-## <a id="q-42bf8a05"></a>Question 5 · ID 42bf8a05
+## <a id="q-42bf8a05"></a>Question 5
 
 *Domain: Identify benefits capabilities and opportunities for Microsoft's AI apps and services*
 
@@ -129,7 +129,7 @@ You are the Chief Strategy Officer at Northwind Traders preparing a recommendati
 
 </details>
 
-## <a id="q-f3fccbc8"></a>Question 6 · ID f3fccbc8
+## <a id="q-f3fccbc8"></a>Question 6
 
 *Domain: Identify an implementation and adoption strategy for Microsoft's AI apps and services*
 
@@ -154,7 +154,7 @@ You are the Chief Transformation Officer at Fabrikam assembling an AI adoption t
 
 </details>
 
-## <a id="q-a9ac4bb8"></a>Question 7 · ID a9ac4bb8
+## <a id="q-a9ac4bb8"></a>Question 7
 
 *Domain: Identify the business value of generative AI solutions*
 
@@ -179,7 +179,7 @@ You are the VP of Technology at Contoso and your engineering team has built an A
 
 </details>
 
-## <a id="q-795ac4af"></a>Question 8 · ID 795ac4af
+## <a id="q-795ac4af"></a>Question 8
 
 *Domain: Identify an implementation and adoption strategy for Microsoft's AI apps and services*
 
@@ -204,7 +204,7 @@ You are the IT director at Northwind Traders, where roughly 800 retail floor sta
 
 </details>
 
-## <a id="q-d4e5e493"></a>Question 9 · ID d4e5e493
+## <a id="q-d4e5e493"></a>Question 9
 
 *Domain: Identify the business value of generative AI solutions*
 
@@ -229,7 +229,7 @@ Your organization, Adventure Works, is deploying a generative AI assistant for c
 
 </details>
 
-## <a id="q-9e9240c2"></a>Question 10 · ID 9e9240c2
+## <a id="q-9e9240c2"></a>Question 10
 
 *Domain: Identify the business value of generative AI solutions*
 

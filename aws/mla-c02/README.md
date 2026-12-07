@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/mla-c02>)
 
-## <a id="q-6b4568c5"></a>Question 1 · ID 6b4568c5
+## <a id="q-6b4568c5"></a>Question 1
 
 *Domain: Operating, Monitoring, and Securing ML and AI Solutions*
 
@@ -29,7 +29,7 @@ A company's security team triages all vulnerability findings for EC2 instances, 
 
 </details>
 
-## <a id="q-1156be86"></a>Question 2 · ID 1156be86
+## <a id="q-1156be86"></a>Question 2
 
 *Domain: Operating, Monitoring, and Securing ML and AI Solutions*
 
@@ -54,7 +54,7 @@ An ML engineer must choose the instance type for a new SageMaker AI real-time en
 
 </details>
 
-## <a id="q-04134df8"></a>Question 3 · ID 04134df8
+## <a id="q-04134df8"></a>Question 3
 
 *Domain: Deployment and Orchestration of ML and AI Workflows*
 
@@ -79,7 +79,7 @@ A team deploys inference pods to an Amazon EKS managed node group. To pull from 
 
 </details>
 
-## <a id="q-342f5344"></a>Question 4 · ID 342f5344
+## <a id="q-342f5344"></a>Question 4
 
 *Domain: Deployment and Orchestration of ML and AI Workflows*
 
@@ -104,7 +104,7 @@ A company's Amazon Bedrock knowledge base indexes 50,000 PDF manuals from an Ama
 
 </details>
 
-## <a id="q-f3e79819"></a>Question 5 · ID f3e79819
+## <a id="q-f3e79819"></a>Question 5
 
 *Domain: Operating, Monitoring, and Securing ML and AI Solutions*
 
@@ -129,7 +129,7 @@ An existing SageMaker Model Monitor customer plans to add each fraud outcome to 
 
 </details>
 
-## <a id="q-c49c5de7"></a>Question 6 · ID c49c5de7
+## <a id="q-c49c5de7"></a>Question 6
 
 *Domain: Data Preparation for ML and AI*
 
@@ -154,7 +154,7 @@ An ML engineer is creating an Amazon Bedrock knowledge base over HR policy docum
 
 </details>
 
-## <a id="q-074eee86"></a>Question 7 · ID 074eee86
+## <a id="q-074eee86"></a>Question 7
 
 *Domain: ML Model and Foundation Model (FM) Development*
 
@@ -179,7 +179,7 @@ A platform team deploys ML models only through an automated CI/CD pipeline that 
 
 </details>
 
-## <a id="q-c816e415"></a>Question 8 · ID c816e415
+## <a id="q-c816e415"></a>Question 8
 
 *Domain: ML Model and Foundation Model (FM) Development*
 
@@ -204,7 +204,7 @@ An ML engineer fine-tunes a language model in SageMaker AI that is too large for
 
 </details>
 
-## <a id="q-7d1615d8"></a>Question 9 · ID 7d1615d8
+## <a id="q-7d1615d8"></a>Question 9
 
 *Domain: Data Preparation for ML and AI*
 
@@ -229,7 +229,7 @@ A batch feature job consumes an Amazon MSK topic once a month with a fixed consu
 
 </details>
 
-## <a id="q-34f969a2"></a>Question 10 · ID 34f969a2
+## <a id="q-34f969a2"></a>Question 10
 
 *Domain: Data Preparation for ML and AI*
 

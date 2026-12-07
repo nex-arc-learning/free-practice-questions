@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/github/gh-300>)
 
-## <a id="q-f092ba28"></a>Question 1 · ID f092ba28
+## <a id="q-f092ba28"></a>Question 1
 
 *Domain: Use GitHub Copilot features*
 
@@ -29,7 +29,7 @@ A developer's Copilot Business seat is assigned by their employer's organization
 
 </details>
 
-## <a id="q-097de423"></a>Question 2 · ID 097de423
+## <a id="q-097de423"></a>Question 2
 
 *Domain: Apply prompt engineering and context crafting*
 
@@ -54,7 +54,7 @@ A developer describes VS Code's automatic context compaction as lossless compres
 
 </details>
 
-## <a id="q-58757428"></a>Question 3 · ID 58757428
+## <a id="q-58757428"></a>Question 3
 
 *Domain: Use GitHub Copilot features*
 
@@ -79,7 +79,7 @@ An enterprise enabled a Copilot policy for selected organizations only, and the 
 
 </details>
 
-## <a id="q-f74697db"></a>Question 4 · ID f74697db
+## <a id="q-f74697db"></a>Question 4
 
 *Domain: Improve developer productivity with GitHub Copilot*
 
@@ -104,7 +104,7 @@ Asked to 'create an endpoint for orders', Copilot Chat returns an Express handle
 
 </details>
 
-## <a id="q-5ec5145d"></a>Question 5 · ID 5ec5145d
+## <a id="q-5ec5145d"></a>Question 5
 
 *Domain: Configure privacy, content exclusions, and safeguards*
 
@@ -129,7 +129,7 @@ An enterprise assigns some Copilot seats directly to users rather than through a
 
 </details>
 
-## <a id="q-9fb0d989"></a>Question 6 · ID 9fb0d989
+## <a id="q-9fb0d989"></a>Question 6
 
 *Domain: Use GitHub Copilot responsibly*
 
@@ -154,7 +154,7 @@ A governance lead asks for one sentence describing what disclosure achieves for 
 
 </details>
 
-## <a id="q-860989ea"></a>Question 7 · ID 860989ea
+## <a id="q-860989ea"></a>Question 7
 
 *Domain: Use GitHub Copilot responsibly*
 
@@ -179,7 +179,7 @@ A repository uses custom instructions and a ruleset that requires an issue numbe
 
 </details>
 
-## <a id="q-3f39ec6c"></a>Question 8 · ID 3f39ec6c
+## <a id="q-3f39ec6c"></a>Question 8
 
 *Domain: Apply prompt engineering and context crafting*
 
@@ -204,7 +204,7 @@ Two developers type the identical prompt why does this fail into Copilot Chat. O
 
 </details>
 
-## <a id="q-0e24bdd4"></a>Question 9 · ID 0e24bdd4
+## <a id="q-0e24bdd4"></a>Question 9
 
 *Domain: Use GitHub Copilot features*
 
@@ -229,7 +229,7 @@ A developer on Copilot Free in VS Code has never changed any Copilot settings an
 
 </details>
 
-## <a id="q-e209f020"></a>Question 10 · ID e209f020
+## <a id="q-e209f020"></a>Question 10
 
 *Domain: Understand GitHub Copilot data and architecture*
 

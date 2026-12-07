@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cnx-001>)
 
-## <a id="q-a681f89f"></a>Question 1 · ID a681f89f
+## <a id="q-a681f89f"></a>Question 1
 
 *Domain: Network troubleshooting*
 
@@ -29,7 +29,7 @@ An organization has three VPCs: VPC-A hosts shared services, VPC-B hosts product
 
 </details>
 
-## <a id="q-8e834d75"></a>Question 2 · ID 8e834d75
+## <a id="q-8e834d75"></a>Question 2
 
 *Domain: Network security*
 
@@ -54,7 +54,7 @@ After deploying a CASB in API mode for its sanctioned cloud applications, a secu
 
 </details>
 
-## <a id="q-383b6fe3"></a>Question 3 · ID 383b6fe3
+## <a id="q-383b6fe3"></a>Question 3
 
 *Domain: Network operations, monitoring, and performance*
 
@@ -79,7 +79,7 @@ A network operations team uses a GitOps workflow where a version-controlled repo
 
 </details>
 
-## <a id="q-08d5759e"></a>Question 4 · ID 08d5759e
+## <a id="q-08d5759e"></a>Question 4
 
 *Domain: Network security*
 
@@ -104,7 +104,7 @@ A security architect is designing a SAML 2.0 SSO implementation for a hybrid env
 
 </details>
 
-## <a id="q-2eec1215"></a>Question 5 · ID 2eec1215
+## <a id="q-2eec1215"></a>Question 5
 
 *Domain: Network architecture design*
 
@@ -129,7 +129,7 @@ An e-commerce platform experiences predictable traffic increases during weekly p
 
 </details>
 
-## <a id="q-d14b0da6"></a>Question 6 · ID d14b0da6
+## <a id="q-d14b0da6"></a>Question 6
 
 *Domain: Network security*
 
@@ -154,7 +154,7 @@ An organization uses cloud-native security groups to restrict traffic to instanc
 
 </details>
 
-## <a id="q-2981802c"></a>Question 7 · ID 2981802c
+## <a id="q-2981802c"></a>Question 7
 
 *Domain: Network troubleshooting*
 
@@ -179,7 +179,7 @@ A CASB ingests firewall and web proxy logs from headquarters to discover shadow 
 
 </details>
 
-## <a id="q-5e29f1a1"></a>Question 8 · ID 5e29f1a1
+## <a id="q-5e29f1a1"></a>Question 8
 
 *Domain: Network operations, monitoring, and performance*
 
@@ -204,7 +204,7 @@ A network engineer configures NetFlow on a core router to export traffic telemet
 
 </details>
 
-## <a id="q-d03d8bd6"></a>Question 9 · ID d03d8bd6
+## <a id="q-d03d8bd6"></a>Question 9
 
 *Domain: Network architecture design*
 
@@ -229,7 +229,7 @@ An enterprise deploying SD-WAN across 300 branches connected to multiple cloud p
 
 </details>
 
-## <a id="q-41dd67ed"></a>Question 10 · ID 41dd67ed
+## <a id="q-41dd67ed"></a>Question 10
 
 *Domain: Network architecture design*
 

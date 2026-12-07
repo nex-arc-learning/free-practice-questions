@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/dp-420>)
 
-## <a id="q-1608035e"></a>Question 1 · ID 1608035e
+## <a id="q-1608035e"></a>Question 1
 
 *Domain: Design and develop database solutions*
 
@@ -29,7 +29,7 @@ You have a Java application that uses Azure Cosmos DB Java SDK 4.70 in Direct mo
 
 </details>
 
-## <a id="q-27d42112"></a>Question 2 · ID 27d42112
+## <a id="q-27d42112"></a>Question 2
 
 *Domain: Design and develop database solutions*
 
@@ -54,7 +54,7 @@ You have an Azure Cosmos DB for NoSQL container named orders that is partitioned
 
 </details>
 
-## <a id="q-d85bb639"></a>Question 3 · ID d85bb639
+## <a id="q-d85bb639"></a>Question 3
 
 *Domain: Design and develop database solutions*
 
@@ -79,7 +79,7 @@ You are designing an Azure Cosmos DB for NoSQL data model in which products and 
 
 </details>
 
-## <a id="q-eae59288"></a>Question 4 · ID eae59288
+## <a id="q-eae59288"></a>Question 4
 
 *Domain: Design and develop database solutions*
 
@@ -104,7 +104,7 @@ You have a web application that runs on four virtual machines behind Azure Load 
 
 </details>
 
-## <a id="q-4ee81737"></a>Question 5 · ID 4ee81737
+## <a id="q-4ee81737"></a>Question 5
 
 *Domain: Secure, optimize, and deploy database solutions*
 
@@ -129,7 +129,7 @@ You are choosing one of four Microsoft Fabric workspaces as the fleet analytics 
 
 </details>
 
-## <a id="q-7661e589"></a>Question 6 · ID 7661e589
+## <a id="q-7661e589"></a>Question 6
 
 *Domain: Secure, optimize, and deploy database solutions*
 
@@ -154,7 +154,7 @@ You have an Azure Cosmos DB for NoSQL account named account1 that uses continuou
 
 </details>
 
-## <a id="q-87aa7411"></a>Question 7 · ID 87aa7411
+## <a id="q-87aa7411"></a>Question 7
 
 *Domain: Secure, optimize, and deploy database solutions*
 
@@ -179,7 +179,7 @@ You have an Azure Cosmos DB for NoSQL account named account1 that runs only in E
 
 </details>
 
-## <a id="q-a88f8787"></a>Question 8 · ID a88f8787
+## <a id="q-a88f8787"></a>Question 8
 
 *Domain: Implement AI and analytics capabilities in database solutions*
 
@@ -204,7 +204,7 @@ You have an Azure Cosmos DB for NoSQL account named account1 with vector search 
 
 </details>
 
-## <a id="q-3df861d0"></a>Question 9 · ID 3df861d0
+## <a id="q-3df861d0"></a>Question 9
 
 *Domain: Implement AI and analytics capabilities in database solutions*
 
@@ -229,7 +229,7 @@ You have an Azure Cosmos DB for NoSQL account named account1 that hosts a contai
 
 </details>
 
-## <a id="q-6889542a"></a>Question 10 · ID 6889542a
+## <a id="q-6889542a"></a>Question 10
 
 *Domain: Design and develop database solutions*
 

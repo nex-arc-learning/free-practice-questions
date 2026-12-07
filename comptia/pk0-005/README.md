@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/pk0-005>)
 
-## <a id="q-40179a19"></a>Question 1 · ID 40179a19
+## <a id="q-40179a19"></a>Question 1
 
 *Domain: Tools and documentation*
 
@@ -29,7 +29,7 @@ A project manager is monitoring a release-level burnup chart that shows a comple
 
 </details>
 
-## <a id="q-f36ec2d9"></a>Question 2 · ID f36ec2d9
+## <a id="q-f36ec2d9"></a>Question 2
 
 *Domain: Project life cycle phases*
 
@@ -54,7 +54,7 @@ During execution of a network upgrade project, a stakeholder requests the team i
 
 </details>
 
-## <a id="q-59ed60bd"></a>Question 3 · ID 59ed60bd
+## <a id="q-59ed60bd"></a>Question 3
 
 *Domain: Project management concepts*
 
@@ -79,7 +79,7 @@ A project manager is forming a Change Control Board for a cloud migration projec
 
 </details>
 
-## <a id="q-998b89ef"></a>Question 4 · ID 998b89ef
+## <a id="q-998b89ef"></a>Question 4
 
 *Domain: Tools and documentation*
 
@@ -104,7 +104,7 @@ During a phase gate review, a project manager uses a decision tree to compare tw
 
 </details>
 
-## <a id="q-d8df2a37"></a>Question 5 · ID d8df2a37
+## <a id="q-d8df2a37"></a>Question 5
 
 *Domain: Project management concepts*
 
@@ -129,7 +129,7 @@ During a project status meeting, a stakeholder begins raising requirements that 
 
 </details>
 
-## <a id="q-0a7c341a"></a>Question 6 · ID 0a7c341a
+## <a id="q-0a7c341a"></a>Question 6
 
 *Domain: Project management concepts*
 
@@ -154,7 +154,7 @@ A project manager discovers that a non-critical activity has been delayed by thr
 
 </details>
 
-## <a id="q-fd3c1bcc"></a>Question 7 · ID fd3c1bcc
+## <a id="q-fd3c1bcc"></a>Question 7
 
 *Domain: Project life cycle phases*
 
@@ -179,7 +179,7 @@ A project has received formal acceptance from the sponsor, and the project manag
 
 </details>
 
-## <a id="q-3e832f96"></a>Question 8 · ID 3e832f96
+## <a id="q-3e832f96"></a>Question 8
 
 *Domain: Project life cycle phases*
 
@@ -204,7 +204,7 @@ A project manager is developing a business case for a network infrastructure upg
 
 </details>
 
-## <a id="q-f09fc4d7"></a>Question 9 · ID f09fc4d7
+## <a id="q-f09fc4d7"></a>Question 9
 
 *Domain: Basics of IT and governance*
 
@@ -229,7 +229,7 @@ A project manager is planning infrastructure for a financial application requiri
 
 </details>
 
-## <a id="q-27a23ced"></a>Question 10 · ID 27a23ced
+## <a id="q-27a23ced"></a>Question 10
 
 *Domain: Basics of IT and governance*
 

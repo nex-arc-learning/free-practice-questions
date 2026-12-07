@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/sc-900>)
 
-## <a id="q-a3c99e50"></a>Question 1 · ID a3c99e50
+## <a id="q-a3c99e50"></a>Question 1
 
 *Domain: Describe the concepts of security, compliance, and identity*
 
@@ -29,7 +29,7 @@ Vendors and contractors need a few specific internal resources but shouldn't joi
 
 </details>
 
-## <a id="q-87eed57b"></a>Question 2 · ID 87eed57b
+## <a id="q-87eed57b"></a>Question 2
 
 *Domain: Describe the capabilities of Microsoft security solutions*
 
@@ -54,7 +54,7 @@ After onboarding Microsoft Sentinel to the Defender portal, how are related Sent
 
 </details>
 
-## <a id="q-18f1011e"></a>Question 3 · ID 18f1011e
+## <a id="q-18f1011e"></a>Question 3
 
 *Domain: Describe the capabilities of Microsoft security solutions*
 
@@ -79,7 +79,7 @@ A company's datacenter will connect privately to Azure by using ExpressRoute. Th
 
 </details>
 
-## <a id="q-9b6a08be"></a>Question 4 · ID 9b6a08be
+## <a id="q-9b6a08be"></a>Question 4
 
 *Domain: Describe the capabilities of Microsoft compliance solutions*
 
@@ -104,7 +104,7 @@ Reviewers apply the same set of filters to a premium eDiscovery review set every
 
 </details>
 
-## <a id="q-7cff073a"></a>Question 5 · ID 7cff073a
+## <a id="q-7cff073a"></a>Question 5
 
 *Domain: Describe the capabilities of Microsoft Entra*
 
@@ -129,7 +129,7 @@ Your organization uses Microsoft Entra ID. Managers must confirm every quarter t
 
 </details>
 
-## <a id="q-43352aa7"></a>Question 6 · ID 43352aa7
+## <a id="q-43352aa7"></a>Question 6
 
 *Domain: Describe the capabilities of Microsoft compliance solutions*
 
@@ -154,7 +154,7 @@ An eDiscovery case was closed without errors after a matter settled, but the mat
 
 </details>
 
-## <a id="q-c1deb774"></a>Question 7 · ID c1deb774
+## <a id="q-c1deb774"></a>Question 7
 
 *Domain: Describe the capabilities of Microsoft security solutions*
 
@@ -179,7 +179,7 @@ Which activity is an example of AD domain dominance that Microsoft Defender for 
 
 </details>
 
-## <a id="q-e83bdb86"></a>Question 8 · ID e83bdb86
+## <a id="q-e83bdb86"></a>Question 8
 
 *Domain: Describe the capabilities of Microsoft security solutions*
 
@@ -204,7 +204,7 @@ A Microsoft Sentinel scheduled analytics rule runs its query at the configured i
 
 </details>
 
-## <a id="q-e526b01e"></a>Question 9 · ID e526b01e
+## <a id="q-e526b01e"></a>Question 9
 
 *Domain: Describe the capabilities of Microsoft Entra*
 
@@ -229,7 +229,7 @@ When the grant section of one Conditional Access policy selects several controls
 
 </details>
 
-## <a id="q-ac0fee4c"></a>Question 10 · ID ac0fee4c
+## <a id="q-ac0fee4c"></a>Question 10
 
 *Domain: Describe the capabilities of Microsoft Entra*
 

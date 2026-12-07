@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/220-1201>)
 
-## <a id="q-e1966be5"></a>Question 1 · ID e1966be5
+## <a id="q-e1966be5"></a>Question 1
 
 *Domain: Networking*
 
@@ -29,7 +29,7 @@ A technician is troubleshooting a SOHO network where all clients can communicate
 
 </details>
 
-## <a id="q-5047ac89"></a>Question 2 · ID 5047ac89
+## <a id="q-5047ac89"></a>Question 2
 
 *Domain: Mobile devices*
 
@@ -54,7 +54,7 @@ A technician is troubleshooting a tablet that fails to synchronize contacts and 
 
 </details>
 
-## <a id="q-8a1abefb"></a>Question 3 · ID 8a1abefb
+## <a id="q-8a1abefb"></a>Question 3
 
 *Domain: Hardware*
 
@@ -79,7 +79,7 @@ A technician must deploy ruggedized PCs in a dusty industrial workshop where air
 
 </details>
 
-## <a id="q-8ff9eaa5"></a>Question 4 · ID 8ff9eaa5
+## <a id="q-8ff9eaa5"></a>Question 4
 
 *Domain: Virtualization and cloud computing*
 
@@ -104,7 +104,7 @@ A technician is explaining cloud service models to a project team. Which of the 
 
 </details>
 
-## <a id="q-ad1fa5c2"></a>Question 5 · ID ad1fa5c2
+## <a id="q-ad1fa5c2"></a>Question 5
 
 *Domain: Hardware and network troubleshooting*
 
@@ -129,7 +129,7 @@ Which of the following is an advantage of using a physical loopback plug on an E
 
 </details>
 
-## <a id="q-39db6d5f"></a>Question 6 · ID 39db6d5f
+## <a id="q-39db6d5f"></a>Question 6
 
 *Domain: Hardware and network troubleshooting*
 
@@ -154,7 +154,7 @@ A technician is troubleshooting a desktop that powers on but produces no display
 
 </details>
 
-## <a id="q-474e3943"></a>Question 7 · ID 474e3943
+## <a id="q-474e3943"></a>Question 7
 
 *Domain: Hardware*
 
@@ -179,7 +179,7 @@ After upgrading a desktop CPU, a technician needs to verify that all processor c
 
 </details>
 
-## <a id="q-43093690"></a>Question 8 · ID 43093690
+## <a id="q-43093690"></a>Question 8
 
 *Domain: Hardware*
 
@@ -204,7 +204,7 @@ A user reports that the desktop computer fans are running at full speed and prod
 
 </details>
 
-## <a id="q-645db30c"></a>Question 9 · ID 645db30c
+## <a id="q-645db30c"></a>Question 9
 
 *Domain: Networking*
 
@@ -229,7 +229,7 @@ A technician is configuring a firewall and needs to allow traffic so that workst
 
 </details>
 
-## <a id="q-17283aba"></a>Question 10 · ID 17283aba
+## <a id="q-17283aba"></a>Question 10
 
 *Domain: Hardware and network troubleshooting*
 

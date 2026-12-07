@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/ds0-001>)
 
-## <a id="q-f22d7fbc"></a>Question 1 · ID f22d7fbc
+## <a id="q-f22d7fbc"></a>Question 1
 
 *Domain: Database deployment*
 
@@ -29,7 +29,7 @@ During a promotion, a migration script is interrupted midway by a dropped connec
 
 </details>
 
-## <a id="q-f582bdf6"></a>Question 2 · ID f582bdf6
+## <a id="q-f582bdf6"></a>Question 2
 
 *Domain: Data and database security*
 
@@ -54,7 +54,7 @@ Analysts can run ad hoc queries and export result sets to files that are uploade
 
 </details>
 
-## <a id="q-3ffe5792"></a>Question 3 · ID 3ffe5792
+## <a id="q-3ffe5792"></a>Question 3
 
 *Domain: Database management and maintenance*
 
@@ -79,7 +79,7 @@ A data warehouse table is loaded by nightly processes, and the team disabled aut
 
 </details>
 
-## <a id="q-1258b54f"></a>Question 4 · ID 1258b54f
+## <a id="q-1258b54f"></a>Question 4
 
 *Domain: Database deployment*
 
@@ -104,7 +104,7 @@ A NoSQL document database is scheduled to go live for a high-traffic mobile app.
 
 </details>
 
-## <a id="q-3a280bad"></a>Question 5 · ID 3a280bad
+## <a id="q-3a280bad"></a>Question 5
 
 *Domain: Database fundamentals*
 
@@ -129,7 +129,7 @@ A DBA suspects that a Hibernate-based application is generating an excessive num
 
 </details>
 
-## <a id="q-48b758c2"></a>Question 6 · ID 48b758c2
+## <a id="q-48b758c2"></a>Question 6
 
 *Domain: Business continuity*
 
@@ -154,7 +154,7 @@ A high-change OLTP database must meet a 10-minute recovery point objective and a
 
 </details>
 
-## <a id="q-94993e2b"></a>Question 7 · ID 94993e2b
+## <a id="q-94993e2b"></a>Question 7
 
 *Domain: Database fundamentals*
 
@@ -179,7 +179,7 @@ An application uses an ORM to load Customer entities and their related Order rec
 
 </details>
 
-## <a id="q-60d462a9"></a>Question 8 · ID 60d462a9
+## <a id="q-60d462a9"></a>Question 8
 
 *Domain: Data and database security*
 
@@ -204,7 +204,7 @@ A database administrator needs to provide SELECT and INSERT access on the Invoic
 
 </details>
 
-## <a id="q-d10e7171"></a>Question 9 · ID d10e7171
+## <a id="q-d10e7171"></a>Question 9
 
 *Domain: Database management and maintenance*
 
@@ -229,7 +229,7 @@ A web application begins generating timeout errors during peak hours with the me
 
 </details>
 
-## <a id="q-6f076fa8"></a>Question 10 · ID 6f076fa8
+## <a id="q-6f076fa8"></a>Question 10
 
 *Domain: Database management and maintenance*
 

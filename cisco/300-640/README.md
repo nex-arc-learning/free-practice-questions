@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-640>)
 
-## <a id="q-9c07c809"></a>Question 1 · ID 9c07c809
+## <a id="q-9c07c809"></a>Question 1
 
 *Domain: AI Infrastructure Components and Architecture*
 
@@ -29,7 +29,7 @@ Traffic from a tenant GPU inference EPG crosses the ACI spine-leaf fabric toward
 
 </details>
 
-## <a id="q-4c52fddb"></a>Question 2 · ID 4c52fddb
+## <a id="q-4c52fddb"></a>Question 2
 
 *Domain: AI Infrastructure Components and Architecture*
 
@@ -54,7 +54,7 @@ A Cisco AI infrastructure design uses Cisco UCS X-Series compute nodes as BeeGFS
 
 </details>
 
-## <a id="q-928b4b21"></a>Question 3 · ID 928b4b21
+## <a id="q-928b4b21"></a>Question 3
 
 *Domain: AI Fundamentals and Applications*
 
@@ -79,7 +79,7 @@ An administrator writes a pod manifest that requests one NVIDIA GPU to run an in
 
 </details>
 
-## <a id="q-d4fc793a"></a>Question 4 · ID d4fc793a
+## <a id="q-d4fc793a"></a>Question 4
 
 *Domain: AI Infrastructure Operations and Troubleshooting*
 
@@ -104,7 +104,7 @@ An operations team is building cross-fabric topology visibility for two AI train
 
 </details>
 
-## <a id="q-8a7dcfbb"></a>Question 5 · ID 8a7dcfbb
+## <a id="q-8a7dcfbb"></a>Question 5
 
 *Domain: AI Infrastructure Operations and Troubleshooting*
 
@@ -129,7 +129,7 @@ A data center team is decommissioning a UCS X-Series AI compute node that is ful
 
 </details>
 
-## <a id="q-b65ba0f4"></a>Question 6 · ID b65ba0f4
+## <a id="q-b65ba0f4"></a>Question 6
 
 *Domain: AI Fundamentals and Applications*
 
@@ -154,7 +154,7 @@ An operations team runs AI inference VMs on Cisco UCS X-Series on-premises and a
 
 </details>
 
-## <a id="q-99429786"></a>Question 7 · ID 99429786
+## <a id="q-99429786"></a>Question 7
 
 *Domain: AI Infrastructure Components and Architecture*
 
@@ -179,7 +179,7 @@ During an AI training run, a slow FC-NVMe target causes credit starvation that b
 
 </details>
 
-## <a id="q-23d08e67"></a>Question 8 · ID 23d08e67
+## <a id="q-23d08e67"></a>Question 8
 
 *Domain: AI Infrastructure Deployment and Data Management*
 
@@ -204,7 +204,7 @@ An engineer is tuning ECN/WRED thresholds on Cisco Nexus 9000 switches that carr
 
 </details>
 
-## <a id="q-26d59a09"></a>Question 9 · ID 26d59a09
+## <a id="q-26d59a09"></a>Question 9
 
 *Domain: AI Infrastructure Deployment and Data Management*
 
@@ -229,7 +229,7 @@ An engineer is initializing the Cisco Intersight Terraform provider to onboard U
 
 </details>
 
-## <a id="q-d0af4373"></a>Question 10 · ID d0af4373
+## <a id="q-d0af4373"></a>Question 10
 
 *Domain: AI Infrastructure Deployment and Data Management*
 

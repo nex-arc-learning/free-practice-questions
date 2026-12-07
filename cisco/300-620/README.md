@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-620>)
 
-## <a id="q-bf6a7c27"></a>Question 1 · ID bf6a7c27
+## <a id="q-bf6a7c27"></a>Question 1
 
 *Domain: ACI Management*
 
@@ -29,7 +29,7 @@ During a staged Multi-Pod upgrade, an engineer must upgrade APIC controllers tha
 
 </details>
 
-## <a id="q-d22c0748"></a>Question 2 · ID d22c0748
+## <a id="q-d22c0748"></a>Question 2
 
 *Domain: ACI Management*
 
@@ -54,7 +54,7 @@ An engineer must grant a new local APIC user full administrative control over Te
 
 </details>
 
-## <a id="q-32dab97c"></a>Question 3 · ID 32dab97c
+## <a id="q-32dab97c"></a>Question 3
 
 *Domain: External Network Connectivity*
 
@@ -79,7 +79,7 @@ An engineer must allow a leaf port to host two EPGs simultaneously: one that del
 
 </details>
 
-## <a id="q-691a53a9"></a>Question 4 · ID 691a53a9
+## <a id="q-691a53a9"></a>Question 4
 
 *Domain: External Network Connectivity*
 
@@ -104,7 +104,7 @@ An engineer configures an OSPF L3Out with a routed sub-interface on a border lea
 
 </details>
 
-## <a id="q-886a8c2e"></a>Question 5 · ID 886a8c2e
+## <a id="q-886a8c2e"></a>Question 5
 
 *Domain: ACI Anywhere*
 
@@ -129,7 +129,7 @@ An engineer is planning the TEP addressing for a new Remote Leaf pair that will 
 
 </details>
 
-## <a id="q-db45d0a6"></a>Question 6 · ID db45d0a6
+## <a id="q-db45d0a6"></a>Question 6
 
 *Domain: ACI Packet Forwarding*
 
@@ -154,7 +154,7 @@ An ACI tenant has a bridge domain subnet 10.10.10.1/24 that must be announced to
 
 </details>
 
-## <a id="q-42cf1dbd"></a>Question 7 · ID 42cf1dbd
+## <a id="q-42cf1dbd"></a>Question 7
 
 *Domain: ACI Fabric Infrastructure*
 
@@ -179,7 +179,7 @@ An ACI administrator correlates a fabric policy deployment failure with an admin
 
 </details>
 
-## <a id="q-adb07465"></a>Question 8 · ID adb07465
+## <a id="q-adb07465"></a>Question 8
 
 *Domain: ACI Fabric Infrastructure*
 
@@ -204,7 +204,7 @@ An ACI administrator has created a Syslog Monitoring Destination Group pointing 
 
 </details>
 
-## <a id="q-2a168058"></a>Question 9 · ID 2a168058
+## <a id="q-2a168058"></a>Question 9
 
 *Domain: Integrations*
 
@@ -229,7 +229,7 @@ Two active/active firewalls are configured as PBR destinations under the same L4
 
 </details>
 
-## <a id="q-9ce14c02"></a>Question 10 · ID 9ce14c02
+## <a id="q-9ce14c02"></a>Question 10
 
 *Domain: Integrations*
 

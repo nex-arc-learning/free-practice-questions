@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-715>)
 
-## <a id="q-34cd4769"></a>Question 1 · ID 34cd4769
+## <a id="q-34cd4769"></a>Question 1
 
 *Domain: Policy Enforcement*
 
@@ -29,7 +29,7 @@ An engineer is building an IBNS 2.0 control policy on a Catalyst 9300 so ports a
 
 </details>
 
-## <a id="q-0647bcec"></a>Question 2 · ID 0647bcec
+## <a id="q-0647bcec"></a>Question 2
 
 *Domain: Web Auth and Guest Services*
 
@@ -54,7 +54,7 @@ In a wired CWA deployment, endpoints that open plain HTTP pages are redirected t
 
 </details>
 
-## <a id="q-6322b655"></a>Question 3 · ID 6322b655
+## <a id="q-6322b655"></a>Question 3
 
 *Domain: Profiler*
 
@@ -79,7 +79,7 @@ An administrator wants an NMAP scan launched by Cisco ISE to enrich endpoint rec
 
 </details>
 
-## <a id="q-b304b849"></a>Question 4 · ID b304b849
+## <a id="q-b304b849"></a>Question 4
 
 *Domain: Network Access Device Administration*
 
@@ -104,7 +104,7 @@ An engineer must explain to management why the existing RADIUS-based switch logi
 
 </details>
 
-## <a id="q-18e86920"></a>Question 5 · ID 18e86920
+## <a id="q-18e86920"></a>Question 5
 
 *Domain: Endpoint Compliance*
 
@@ -129,7 +129,7 @@ A guest endpoint hits a CWA-style redirect to the Client Provisioning Portal and
 
 </details>
 
-## <a id="q-0b005360"></a>Question 6 · ID 0b005360
+## <a id="q-0b005360"></a>Question 6
 
 *Domain: Policy Enforcement*
 
@@ -154,7 +154,7 @@ An engineer created a dedicated wired policy set for the EAP-TLS dACL and MAB qu
 
 </details>
 
-## <a id="q-7476216d"></a>Question 7 · ID 7476216d
+## <a id="q-7476216d"></a>Question 7
 
 *Domain: Policy Enforcement*
 
@@ -179,7 +179,7 @@ A Cisco ISE administrator must classify all endpoints in the 10.20.30.0/24 serve
 
 </details>
 
-## <a id="q-7d48a3a3"></a>Question 8 · ID 7d48a3a3
+## <a id="q-7d48a3a3"></a>Question 8
 
 *Domain: Architecture and Deployment*
 
@@ -204,7 +204,7 @@ After Cisco Catalyst switches are onboarded via ZTP and receive identity certifi
 
 </details>
 
-## <a id="q-5fa07e03"></a>Question 9 · ID 5fa07e03
+## <a id="q-5fa07e03"></a>Question 9
 
 *Domain: BYOD*
 
@@ -229,7 +229,7 @@ A Cisco ISE administrator wants users whose endpoints fail the MDM compliance ch
 
 </details>
 
-## <a id="q-19e90f1c"></a>Question 10 · ID 19e90f1c
+## <a id="q-19e90f1c"></a>Question 10
 
 *Domain: BYOD*
 

@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-815>)
 
-## <a id="q-12e7d52f"></a>Question 1 · ID 12e7d52f
+## <a id="q-12e7d52f"></a>Question 1
 
 *Domain: Session Border Controller and Voice Gateway Technologies*
 
@@ -29,7 +29,7 @@ While investigating a DTMF interoperability complaint, an engineer needs to see 
 
 </details>
 
-## <a id="q-79064601"></a>Question 2 · ID 79064601
+## <a id="q-79064601"></a>Question 2
 
 *Domain: Session Border Controller and Voice Gateway Technologies*
 
@@ -54,7 +54,7 @@ On a Cisco Unified Border Element configured for Delayed Offer to Early Offer co
 
 </details>
 
-## <a id="q-9560147f"></a>Question 3 · ID 9560147f
+## <a id="q-9560147f"></a>Question 3
 
 *Domain: Advanced Call Control*
 
@@ -79,7 +79,7 @@ An administrator has assigned a Recording Profile to a line and enabled Automati
 
 </details>
 
-## <a id="q-219e9e49"></a>Question 4 · ID 219e9e49
+## <a id="q-219e9e49"></a>Question 4
 
 *Domain: Signaling and Media Protocols*
 
@@ -104,7 +104,7 @@ On a Cisco UCME router acting as the refresher (UAC) for an established SIP call
 
 </details>
 
-## <a id="q-9565ea1c"></a>Question 5 · ID 9565ea1c
+## <a id="q-9565ea1c"></a>Question 5
 
 *Domain: Advanced Call Control*
 
@@ -129,7 +129,7 @@ An engineer brings a new XMF-based recording application online and points it at
 
 </details>
 
-## <a id="q-3a05dfb3"></a>Question 6 · ID 3a05dfb3
+## <a id="q-3a05dfb3"></a>Question 6
 
 *Domain: Supplemental Features and Security*
 
@@ -154,7 +154,7 @@ An engineer must enable BLF speed dial presence reporting across two Cisco Unifi
 
 </details>
 
-## <a id="q-e8bc88ba"></a>Question 7 · ID e8bc88ba
+## <a id="q-e8bc88ba"></a>Question 7
 
 *Domain: Supplemental Features and Security*
 
@@ -179,7 +179,7 @@ A Cisco IP Phone 8841 is assigned a Phone Security Profile with Device Security 
 
 </details>
 
-## <a id="q-4ecbc3d2"></a>Question 8 · ID 4ecbc3d2
+## <a id="q-4ecbc3d2"></a>Question 8
 
 *Domain: Session Border Controller and Voice Gateway Technologies*
 
@@ -204,7 +204,7 @@ On Cisco Unified Border Element, an engineer needs a SIP profile to remove the '
 
 </details>
 
-## <a id="q-52f3dbb4"></a>Question 9 · ID 52f3dbb4
+## <a id="q-52f3dbb4"></a>Question 9
 
 *Domain: Remote Connectivity and Business to Business Solutions*
 
@@ -229,7 +229,7 @@ Which protocol does the Cisco Expressway traversal zone use to enable H.323 fire
 
 </details>
 
-## <a id="q-88d42457"></a>Question 10 · ID 88d42457
+## <a id="q-88d42457"></a>Question 10
 
 *Domain: Remote Connectivity and Business to Business Solutions*
 

@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/ai-300>)
 
-## <a id="q-e291ac44"></a>Question 1 · ID e291ac44
+## <a id="q-e291ac44"></a>Question 1
 
 *Domain: Design and implement a GenAIOps infrastructure*
 
@@ -29,7 +29,7 @@ Your team can consume a frontier chat model either as a Microsoft Foundry server
 
 </details>
 
-## <a id="q-1eaaad9d"></a>Question 2 · ID 1eaaad9d
+## <a id="q-1eaaad9d"></a>Question 2
 
 *Domain: Implement machine learning model lifecycle and operations*
 
@@ -54,7 +54,7 @@ A model must generate predictions for a very large dataset split across thousand
 
 </details>
 
-## <a id="q-d8418c5c"></a>Question 3 · ID d8418c5c
+## <a id="q-d8418c5c"></a>Question 3
 
 *Domain: Implement machine learning model lifecycle and operations*
 
@@ -79,7 +79,7 @@ A university uses a trained binary classifier to shortlist scholarship applicant
 
 </details>
 
-## <a id="q-807efab6"></a>Question 4 · ID 807efab6
+## <a id="q-807efab6"></a>Question 4
 
 *Domain: Implement machine learning model lifecycle and operations*
 
@@ -104,7 +104,7 @@ You send a sample request to a managed online deployment in Azure Machine Learni
 
 </details>
 
-## <a id="q-819f3597"></a>Question 5 · ID 819f3597
+## <a id="q-819f3597"></a>Question 5
 
 *Domain: Implement generative AI quality assurance and observability*
 
@@ -129,7 +129,7 @@ Your team already generates benign evaluation data with the Simulator, which nee
 
 </details>
 
-## <a id="q-f7e1e1b1"></a>Question 6 · ID f7e1e1b1
+## <a id="q-f7e1e1b1"></a>Question 6
 
 *Domain: Optimize generative AI systems and model performance*
 
@@ -154,7 +154,7 @@ You are designing a RAG index in Azure AI Search that must hold tens of millions
 
 </details>
 
-## <a id="q-5aa14d80"></a>Question 7 · ID 5aa14d80
+## <a id="q-5aa14d80"></a>Question 7
 
 *Domain: Design and implement an MLOps infrastructure*
 
@@ -179,7 +179,7 @@ A new engineer wants to run a standard training job on a Microsoft-provided PyTo
 
 </details>
 
-## <a id="q-c7be68b2"></a>Question 8 · ID c7be68b2
+## <a id="q-c7be68b2"></a>Question 8
 
 *Domain: Design and implement a GenAIOps infrastructure*
 
@@ -204,7 +204,7 @@ Your platform team runs several Microsoft Foundry resources across development, 
 
 </details>
 
-## <a id="q-31c7f7e2"></a>Question 9 · ID 31c7f7e2
+## <a id="q-31c7f7e2"></a>Question 9
 
 *Domain: Design and implement an MLOps infrastructure*
 
@@ -229,7 +229,7 @@ An Azure Machine Learning workflow checks out the repository and then runs azure
 
 </details>
 
-## <a id="q-5ee90dc5"></a>Question 10 · ID 5ee90dc5
+## <a id="q-5ee90dc5"></a>Question 10
 
 *Domain: Design and implement a GenAIOps infrastructure*
 

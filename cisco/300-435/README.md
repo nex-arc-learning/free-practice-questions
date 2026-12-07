@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-435>)
 
-## <a id="q-077accc1"></a>Question 1 · ID 077accc1
+## <a id="q-077accc1"></a>Question 1
 
 *Domain: AI in Automation*
 
@@ -29,7 +29,7 @@ A Meraki webhook receiver triggers an AI pipeline that autonomously modifies MX 
 
 </details>
 
-## <a id="q-1b6ff8d5"></a>Question 2 · ID 1b6ff8d5
+## <a id="q-1b6ff8d5"></a>Question 2
 
 *Domain: Operations*
 
@@ -54,7 +54,7 @@ A network engineer verifies a newly configured dial-out telemetry subscription o
 
 </details>
 
-## <a id="q-b1534bcd"></a>Question 3 · ID b1534bcd
+## <a id="q-b1534bcd"></a>Question 3
 
 *Domain: Controller-Based Network Automation*
 
@@ -79,7 +79,7 @@ A Jinja2 template rendered by an Ansible playbook generates a JSON payload for t
 
 </details>
 
-## <a id="q-78d70ee6"></a>Question 4 · ID 78d70ee6
+## <a id="q-78d70ee6"></a>Question 4
 
 *Domain: Operations*
 
@@ -104,7 +104,7 @@ An automation engineer must trigger a software image activation on a group of Ci
 
 </details>
 
-## <a id="q-bc548b91"></a>Question 5 · ID bc548b91
+## <a id="q-bc548b91"></a>Question 5
 
 *Domain: Controller-Based Network Automation*
 
@@ -129,7 +129,7 @@ Starting with Cisco ISE 3.1, Cisco introduced the Open API alongside the legacy 
 
 </details>
 
-## <a id="q-cfe1bc6e"></a>Question 6 · ID cfe1bc6e
+## <a id="q-cfe1bc6e"></a>Question 6
 
 *Domain: Device-Level Network Automation*
 
@@ -154,7 +154,7 @@ An engineer must schedule an on-box Python 3 snapshot script in Guest Shell to r
 
 </details>
 
-## <a id="q-df167eb0"></a>Question 7 · ID df167eb0
+## <a id="q-df167eb0"></a>Question 7
 
 *Domain: Controller-Based Network Automation*
 
@@ -179,7 +179,7 @@ A compliance-monitoring script uses the Cisco ISE ERS API to move a non-complian
 
 </details>
 
-## <a id="q-7a39fd09"></a>Question 8 · ID 7a39fd09
+## <a id="q-7a39fd09"></a>Question 8
 
 *Domain: Device-Level Network Automation*
 
@@ -204,7 +204,7 @@ A Python script using requests.Session() authenticates to vManage and then succe
 
 </details>
 
-## <a id="q-72f6539a"></a>Question 9 · ID 72f6539a
+## <a id="q-72f6539a"></a>Question 9
 
 *Domain: Network Automation Foundation*
 
@@ -229,7 +229,7 @@ A telemetry developer needs to stream an IOS XE platform counter that is exposed
 
 </details>
 
-## <a id="q-e28f9871"></a>Question 10 · ID e28f9871
+## <a id="q-e28f9871"></a>Question 10
 
 *Domain: AI in Automation*
 

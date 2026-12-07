@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/gail>)
 
-## <a id="q-e5afdbd8"></a>Question 1 · ID e5afdbd8
+## <a id="q-e5afdbd8"></a>Question 1
 
 *Domain: Fundamentals of gen AI*
 
@@ -29,7 +29,7 @@ A customer-support SaaS company wants a Google model to better handle its produc
 
 </details>
 
-## <a id="q-0ff1a756"></a>Question 2 · ID 0ff1a756
+## <a id="q-0ff1a756"></a>Question 2
 
 *Domain: Fundamentals of gen AI*
 
@@ -54,7 +54,7 @@ A financial services firm has thousands of unstructured policy documents and PDF
 
 </details>
 
-## <a id="q-8cb7ce8e"></a>Question 3 · ID 8cb7ce8e
+## <a id="q-8cb7ce8e"></a>Question 3
 
 *Domain: Google Cloud's gen AI offerings*
 
@@ -79,7 +79,7 @@ A retail company wants to improve its customer service by allowing customers to 
 
 </details>
 
-## <a id="q-7cdc7b2c"></a>Question 4 · ID 7cdc7b2c
+## <a id="q-7cdc7b2c"></a>Question 4
 
 *Domain: Google Cloud's gen AI offerings*
 
@@ -104,7 +104,7 @@ A company has both a Google Workspace deployment and various business applicatio
 
 </details>
 
-## <a id="q-b006a31f"></a>Question 5 · ID b006a31f
+## <a id="q-b006a31f"></a>Question 5
 
 *Domain: Google Cloud's gen AI offerings*
 
@@ -129,7 +129,7 @@ A field sales representative wants a free, ready-to-use conversational assistant
 
 </details>
 
-## <a id="q-c0dfbf3d"></a>Question 6 · ID c0dfbf3d
+## <a id="q-c0dfbf3d"></a>Question 6
 
 *Domain: Fundamentals of gen AI*
 
@@ -154,7 +154,7 @@ An advertising agency wants to create cinematic short video clips for a brand ca
 
 </details>
 
-## <a id="q-6b3564a2"></a>Question 7 · ID 6b3564a2
+## <a id="q-6b3564a2"></a>Question 7
 
 *Domain: Techniques to improve gen AI model output*
 
@@ -179,7 +179,7 @@ A public health agency wants its citizen-facing generative AI assistant to provi
 
 </details>
 
-## <a id="q-9b0b534d"></a>Question 8 · ID 9b0b534d
+## <a id="q-9b0b534d"></a>Question 8
 
 *Domain: Techniques to improve gen AI model output*
 
@@ -204,7 +204,7 @@ A boutique law-tech startup adopts a general-purpose foundation model from Verte
 
 </details>
 
-## <a id="q-d8875069"></a>Question 9 · ID d8875069
+## <a id="q-d8875069"></a>Question 9
 
 *Domain: Business strategies for a successful gen AI solution*
 
@@ -229,7 +229,7 @@ A bank is evaluating a gen AI solution to help assess loan applications. The mod
 
 </details>
 
-## <a id="q-c65fa253"></a>Question 10 · ID c65fa253
+## <a id="q-c65fa253"></a>Question 10
 
 *Domain: Business strategies for a successful gen AI solution*
 

@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/sc-100>)
 
-## <a id="q-50420264"></a>Question 1 · ID 50420264
+## <a id="q-50420264"></a>Question 1
 
 *Domain: Design solutions that align with security best practices and priorities*
 
@@ -29,7 +29,7 @@ You have Azure virtual machines replicated to a secondary region using Azure Sit
 
 </details>
 
-## <a id="q-09626316"></a>Question 2 · ID 09626316
+## <a id="q-09626316"></a>Question 2
 
 *Domain: Design security solutions for infrastructure*
 
@@ -54,7 +54,7 @@ You have an Azure subscription that contains an Azure Container Registry (ACR) c
 
 </details>
 
-## <a id="q-45ef1b00"></a>Question 3 · ID 45ef1b00
+## <a id="q-45ef1b00"></a>Question 3
 
 *Domain: Design security solutions for infrastructure*
 
@@ -79,7 +79,7 @@ Your organization has a hybrid environment with Microsoft Entra joined and Activ
 
 </details>
 
-## <a id="q-5320c0c6"></a>Question 4 · ID 5320c0c6
+## <a id="q-5320c0c6"></a>Question 4
 
 *Domain: Design security solutions for applications and data*
 
@@ -104,7 +104,7 @@ You have an Azure subscription. Your organization uses Azure DevOps for source c
 
 </details>
 
-## <a id="q-b26515ab"></a>Question 5 · ID b26515ab
+## <a id="q-b26515ab"></a>Question 5
 
 *Domain: Design security operations identity and compliance capabilities*
 
@@ -129,7 +129,7 @@ You have GCP projects connected to Microsoft Defender for Cloud with Defender CS
 
 </details>
 
-## <a id="q-dccf86ac"></a>Question 6 · ID dccf86ac
+## <a id="q-dccf86ac"></a>Question 6
 
 *Domain: Design security operations identity and compliance capabilities*
 
@@ -154,7 +154,7 @@ Your company manages 50 Azure Key Vault instances across multiple subscriptions.
 
 </details>
 
-## <a id="q-9e0e82ef"></a>Question 7 · ID 9e0e82ef
+## <a id="q-9e0e82ef"></a>Question 7
 
 *Domain: Design security solutions for applications and data*
 
@@ -179,7 +179,7 @@ You have an Azure subscription with Microsoft Defender for Cloud enabled using o
 
 </details>
 
-## <a id="q-be52ad93"></a>Question 8 · ID be52ad93
+## <a id="q-be52ad93"></a>Question 8
 
 *Domain: Design security solutions for infrastructure*
 
@@ -204,7 +204,7 @@ You have Amazon Web Services (AWS) EC2 instances and Google Cloud Platform (GCP)
 
 </details>
 
-## <a id="q-dae02532"></a>Question 9 · ID dae02532
+## <a id="q-dae02532"></a>Question 9
 
 *Domain: Design security operations identity and compliance capabilities*
 
@@ -229,7 +229,7 @@ Your company has 50 Azure Key Vaults that use the legacy access policy permissio
 
 </details>
 
-## <a id="q-a8c0b986"></a>Question 10 · ID a8c0b986
+## <a id="q-a8c0b986"></a>Question 10
 
 *Domain: Design solutions that align with security best practices and priorities*
 

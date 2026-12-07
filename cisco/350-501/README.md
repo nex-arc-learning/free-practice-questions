@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/350-501>)
 
-## <a id="q-6e0e2443"></a>Question 1 · ID 6e0e2443
+## <a id="q-6e0e2443"></a>Question 1
 
 *Domain: MPLS and Segment Routing*
 
@@ -29,7 +29,7 @@ An SR-TE explicit segment list on a Cisco IOS XR ASR 9000 headend is built betwe
 
 </details>
 
-## <a id="q-4949593f"></a>Question 2 · ID 4949593f
+## <a id="q-4949593f"></a>Question 2
 
 *Domain: Networking*
 
@@ -54,7 +54,7 @@ A Cisco IOS XR Level-1-only router in a multi-level IS-IS topology has two upstr
 
 </details>
 
-## <a id="q-37b8c581"></a>Question 3 · ID 37b8c581
+## <a id="q-37b8c581"></a>Question 3
 
 *Domain: Networking*
 
@@ -79,7 +79,7 @@ RFC 6888 mandates that a carrier-grade NAT support a specific NAT behavior to pe
 
 </details>
 
-## <a id="q-2d677cc0"></a>Question 4 · ID 2d677cc0
+## <a id="q-2d677cc0"></a>Question 4
 
 *Domain: Networking*
 
@@ -104,7 +104,7 @@ An IOS XR PE router has the following inbound RPL applied to an eBGP customer se
 
 </details>
 
-## <a id="q-72e7c6f7"></a>Question 5 · ID 72e7c6f7
+## <a id="q-72e7c6f7"></a>Question 5
 
 *Domain: MPLS and Segment Routing*
 
@@ -129,7 +129,7 @@ On a Cisco IOS XR ASR 9000, an engineer configures 'mpls ldp sync' under OSPF ar
 
 </details>
 
-## <a id="q-4879662f"></a>Question 6 · ID 4879662f
+## <a id="q-4879662f"></a>Question 6
 
 *Domain: Services*
 
@@ -154,7 +154,7 @@ On an IOS XR Anycast-RP deployment, an engineer must protect the MSDP session be
 
 </details>
 
-## <a id="q-aeeaf726"></a>Question 7 · ID aeeaf726
+## <a id="q-aeeaf726"></a>Question 7
 
 *Domain: Architecture*
 
@@ -179,7 +179,7 @@ In a service provider QoS design where the PE-CE link is the trust boundary, wha
 
 </details>
 
-## <a id="q-46afb267"></a>Question 8 · ID 46afb267
+## <a id="q-46afb267"></a>Question 8
 
 *Domain: Services*
 
@@ -204,7 +204,7 @@ On a Cisco IOS XR ASR 9000 PE being prepared to replace VPLS with EVPN-MPLS, whi
 
 </details>
 
-## <a id="q-23ab8277"></a>Question 9 · ID 23ab8277
+## <a id="q-23ab8277"></a>Question 9
 
 *Domain: Automation and Assurance*
 
@@ -229,7 +229,7 @@ An IOS XR automation team is selecting a YANG model family for cross-vendor BGP 
 
 </details>
 
-## <a id="q-a3fff30d"></a>Question 10 · ID a3fff30d
+## <a id="q-a3fff30d"></a>Question 10
 
 *Domain: Automation and Assurance*
 

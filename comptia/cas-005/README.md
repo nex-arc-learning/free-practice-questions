@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cas-005>)
 
-## <a id="q-96a824d2"></a>Question 1 · ID 96a824d2
+## <a id="q-96a824d2"></a>Question 1
 
 *Domain: Security architecture*
 
@@ -29,7 +29,7 @@ A security engineer is configuring the CASB component within a SASE deployment. 
 
 </details>
 
-## <a id="q-5551ff03"></a>Question 2 · ID 5551ff03
+## <a id="q-5551ff03"></a>Question 2
 
 *Domain: Security engineering*
 
@@ -54,7 +54,7 @@ A development team implements an API request authentication mechanism by concate
 
 </details>
 
-## <a id="q-01201351"></a>Question 3 · ID 01201351
+## <a id="q-01201351"></a>Question 3
 
 *Domain: Security architecture*
 
@@ -79,7 +79,7 @@ A security engineer is configuring an API gateway to protect backend microservic
 
 </details>
 
-## <a id="q-645ca9a4"></a>Question 4 · ID 645ca9a4
+## <a id="q-645ca9a4"></a>Question 4
 
 *Domain: Security architecture*
 
@@ -104,7 +104,7 @@ A security architect is designing a SASE-based zero trust architecture for an or
 
 </details>
 
-## <a id="q-a384665a"></a>Question 5 · ID a384665a
+## <a id="q-a384665a"></a>Question 5
 
 *Domain: Security operations*
 
@@ -129,7 +129,7 @@ A threat intelligence team at a financial sector ISAC determines that threat act
 
 </details>
 
-## <a id="q-ffca3e10"></a>Question 6 · ID ffca3e10
+## <a id="q-ffca3e10"></a>Question 6
 
 *Domain: Security operations*
 
@@ -154,7 +154,7 @@ A threat hunter is writing a YARA rule to detect a malware family's decryption r
 
 </details>
 
-## <a id="q-ddf15216"></a>Question 7 · ID ddf15216
+## <a id="q-ddf15216"></a>Question 7
 
 *Domain: Security engineering*
 
@@ -179,7 +179,7 @@ A company uses a CI/CD pipeline to build and deploy containerized applications t
 
 </details>
 
-## <a id="q-1588fe79"></a>Question 8 · ID 1588fe79
+## <a id="q-1588fe79"></a>Question 8
 
 *Domain: Security engineering*
 
@@ -204,7 +204,7 @@ A security architect is designing an enterprise PKI to support certificate-based
 
 </details>
 
-## <a id="q-ba17fa13"></a>Question 9 · ID ba17fa13
+## <a id="q-ba17fa13"></a>Question 9
 
 *Domain: Governance, risk, and compliance*
 
@@ -229,7 +229,7 @@ A federal agency currently reauthorizes all moderate-impact systems on a three-y
 
 </details>
 
-## <a id="q-a57b2f19"></a>Question 10 · ID a57b2f19
+## <a id="q-a57b2f19"></a>Question 10
 
 *Domain: Governance, risk, and compliance*
 

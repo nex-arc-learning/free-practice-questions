@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/da0-002>)
 
-## <a id="q-d852728a"></a>Question 1 · ID d852728a
+## <a id="q-d852728a"></a>Question 1
 
 *Domain: Data Governance*
 
@@ -29,7 +29,7 @@ Which of the following BEST explains why ABAC is considered more effective than 
 
 </details>
 
-## <a id="q-0eb34392"></a>Question 2 · ID 0eb34392
+## <a id="q-0eb34392"></a>Question 2
 
 *Domain: Data Concepts and Environments*
 
@@ -54,7 +54,7 @@ A data engineering team processes large datasets using Hadoop MapReduce but expe
 
 </details>
 
-## <a id="q-c7e8f691"></a>Question 3 · ID c7e8f691
+## <a id="q-c7e8f691"></a>Question 3
 
 *Domain: Visualization and Reporting*
 
@@ -79,7 +79,7 @@ A data analyst is building a report for the board of directors that summarizes t
 
 </details>
 
-## <a id="q-b00562fa"></a>Question 4 · ID b00562fa
+## <a id="q-b00562fa"></a>Question 4
 
 *Domain: Visualization and Reporting*
 
@@ -104,7 +104,7 @@ A sales director requests a reporting solution that automatically reflects the m
 
 </details>
 
-## <a id="q-f92db06c"></a>Question 5 · ID f92db06c
+## <a id="q-f92db06c"></a>Question 5
 
 *Domain: Data Acquisition and Preparation*
 
@@ -129,7 +129,7 @@ A data analyst has a Sales table with columns: SalesRepID, Region, and Amount. T
 
 </details>
 
-## <a id="q-33f38360"></a>Question 6 · ID 33f38360
+## <a id="q-33f38360"></a>Question 6
 
 *Domain: Data Analysis*
 
@@ -154,7 +154,7 @@ A data analyst needs to show the executive team how monthly revenue has trended 
 
 </details>
 
-## <a id="q-86b04fc0"></a>Question 7 · ID 86b04fc0
+## <a id="q-86b04fc0"></a>Question 7
 
 *Domain: Data Concepts and Environments*
 
@@ -179,7 +179,7 @@ A company needs a database to ingest real-time data from thousands of IoT sensor
 
 </details>
 
-## <a id="q-0362ef7b"></a>Question 8 · ID 0362ef7b
+## <a id="q-0362ef7b"></a>Question 8
 
 *Domain: Data Analysis*
 
@@ -204,7 +204,7 @@ A data analyst is structuring a PowerPoint presentation to communicate inventory
 
 </details>
 
-## <a id="q-2ff04c1d"></a>Question 9 · ID 2ff04c1d
+## <a id="q-2ff04c1d"></a>Question 9
 
 *Domain: Data Governance*
 
@@ -229,7 +229,7 @@ A data analyst should only be able to query sensitive financial datasets during 
 
 </details>
 
-## <a id="q-9ff6a6da"></a>Question 10 · ID 9ff6a6da
+## <a id="q-9ff6a6da"></a>Question 10
 
 *Domain: Data Acquisition and Preparation*
 

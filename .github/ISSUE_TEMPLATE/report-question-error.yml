@@ -13,7 +13,7 @@ body:
     id: question
     attributes:
       label: "Question ID"
-      description: "ID shown next to the question number, e.g. 1a2b3c4d"
+      description: "Filled in by the Report an error link under the question"
     validations:
       required: true
   - type: dropdown

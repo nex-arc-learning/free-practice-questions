@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/ab-410>)
 
-## <a id="q-4c999d61"></a>Question 1 · ID 4c999d61
+## <a id="q-4c999d61"></a>Question 1
 
 *Domain: Create a foundation for intelligent applications*
 
@@ -29,7 +29,7 @@ Before accepting a plan's technology proposal, you hover over the information ic
 
 </details>
 
-## <a id="q-32f9635f"></a>Question 2 · ID 32f9635f
+## <a id="q-32f9635f"></a>Question 2
 
 *Domain: Create intelligent applications*
 
@@ -54,7 +54,7 @@ A form screen has a check box named chkOther labeled Other reason. A text input 
 
 </details>
 
-## <a id="q-98a90857"></a>Question 3 · ID 98a90857
+## <a id="q-98a90857"></a>Question 3
 
 *Domain: Build business application logic and automation*
 
@@ -79,7 +79,7 @@ A company stores service requests in a Microsoft Dataverse table named Requests.
 
 </details>
 
-## <a id="q-78a9db86"></a>Question 4 · ID 78a9db86
+## <a id="q-78a9db86"></a>Question 4
 
 *Domain: Create intelligent applications*
 
@@ -104,7 +104,7 @@ A canvas app built in phone format is opened by field supervisors in a maximized
 
 </details>
 
-## <a id="q-019593c5"></a>Question 5 · ID 019593c5
+## <a id="q-019593c5"></a>Question 5
 
 *Domain: Create intelligent applications*
 
@@ -129,7 +129,7 @@ You try to use Create agent from app in a new Power Platform environment named S
 
 </details>
 
-## <a id="q-67b11fc0"></a>Question 6 · ID 67b11fc0
+## <a id="q-67b11fc0"></a>Question 6
 
 *Domain: Build business application logic and automation*
 
@@ -154,7 +154,7 @@ A Dataverse table named Employee has a Salary column that is secured with column
 
 </details>
 
-## <a id="q-a1ea7919"></a>Question 7 · ID a1ea7919
+## <a id="q-a1ea7919"></a>Question 7
 
 *Domain: Create a foundation for intelligent applications*
 
@@ -179,7 +179,7 @@ For a three-month pilot, a maker wants to enable Creating a new activity on a Da
 
 </details>
 
-## <a id="q-4a34c58c"></a>Question 8 · ID 4a34c58c
+## <a id="q-4a34c58c"></a>Question 8
 
 *Domain: Create a foundation for intelligent applications*
 
@@ -204,7 +204,7 @@ Facilities staff want to report building issues by chatting with an assistant in
 
 </details>
 
-## <a id="q-f14dab8b"></a>Question 9 · ID f14dab8b
+## <a id="q-f14dab8b"></a>Question 9
 
 *Domain: Build business application logic and automation*
 
@@ -229,7 +229,7 @@ A cloud flow named Flow1 uses the When an action is performed trigger for a Data
 
 </details>
 
-## <a id="q-4894161c"></a>Question 10 · ID 4894161c
+## <a id="q-4894161c"></a>Question 10
 
 *Domain: Build business application logic and automation*
 

@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pcdoe>)
 
-## <a id="q-f980c72b"></a>Question 1 · ID f980c72b
+## <a id="q-f980c72b"></a>Question 1
 
 *Domain: Bootstrapping and maintaining a Google Cloud organization*
 
@@ -29,7 +29,7 @@ Your organization has two separate VPC Service Controls perimeters: one for the 
 
 </details>
 
-## <a id="q-f322d14f"></a>Question 2 · ID f322d14f
+## <a id="q-f322d14f"></a>Question 2
 
 *Domain: Optimizing performance and cost*
 
@@ -54,7 +54,7 @@ Your organization runs E2 machine type instances across multiple regions with st
 
 </details>
 
-## <a id="q-22b01517"></a>Question 3 · ID 22b01517
+## <a id="q-22b01517"></a>Question 3
 
 *Domain: Applying site reliability engineering practices*
 
@@ -79,7 +79,7 @@ Your team has deployed a global external Application Load Balancer with serverle
 
 </details>
 
-## <a id="q-2ea1a36f"></a>Question 4 · ID 2ea1a36f
+## <a id="q-2ea1a36f"></a>Question 4
 
 *Domain: Implementing observability practices and troubleshooting issues*
 
@@ -104,7 +104,7 @@ You are investigating latency issues in a GKE application instrumented with Open
 
 </details>
 
-## <a id="q-5d582763"></a>Question 5 · ID 5d582763
+## <a id="q-5d582763"></a>Question 5
 
 *Domain: Bootstrapping and maintaining a Google Cloud organization*
 
@@ -129,7 +129,7 @@ You are deploying Config Connector on an existing GKE Standard cluster using the
 
 </details>
 
-## <a id="q-1a75f9f3"></a>Question 6 · ID 1a75f9f3
+## <a id="q-1a75f9f3"></a>Question 6
 
 *Domain: Building and implementing CI/CD pipelines, including continuous testing, for application, infrastructure, and machine learning workloads*
 
@@ -154,7 +154,7 @@ You are implementing Binary Authorization for a new production GKE environment. 
 
 </details>
 
-## <a id="q-4d2f8c45"></a>Question 7 · ID 4d2f8c45
+## <a id="q-4d2f8c45"></a>Question 7
 
 *Domain: Applying site reliability engineering practices*
 
@@ -179,7 +179,7 @@ Your organization has a critical production service with a 99.9% availability SL
 
 </details>
 
-## <a id="q-f99b5e36"></a>Question 8 · ID f99b5e36
+## <a id="q-f99b5e36"></a>Question 8
 
 *Domain: Implementing observability practices and troubleshooting issues*
 
@@ -204,7 +204,7 @@ Your organization wants to centralize security logs while preventing them from b
 
 </details>
 
-## <a id="q-435afb20"></a>Question 9 · ID 435afb20
+## <a id="q-435afb20"></a>Question 9
 
 *Domain: Building and implementing CI/CD pipelines, including continuous testing, for application, infrastructure, and machine learning workloads*
 
@@ -229,7 +229,7 @@ Your team is implementing Binary Authorization for a multi-environment GKE deplo
 
 </details>
 
-## <a id="q-677217ae"></a>Question 10 · ID 677217ae
+## <a id="q-677217ae"></a>Question 10
 
 *Domain: Implementing observability practices and troubleshooting issues*
 

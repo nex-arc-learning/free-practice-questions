@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/100-150>)
 
-## <a id="q-fd9e9251"></a>Question 1 · ID fd9e9251
+## <a id="q-fd9e9251"></a>Question 1
 
 *Domain: Diagnosing Problems*
 
@@ -29,7 +29,7 @@ On a Linux workstation, a technician must document the complete list of routers 
 
 </details>
 
-## <a id="q-a10a8b1f"></a>Question 2 · ID a10a8b1f
+## <a id="q-a10a8b1f"></a>Question 2
 
 *Domain: Standards and Concepts*
 
@@ -54,7 +54,7 @@ Which list correctly identifies, in order, the four messages of the DHCP DORA pr
 
 </details>
 
-## <a id="q-97db5f15"></a>Question 3 · ID 97db5f15
+## <a id="q-97db5f15"></a>Question 3
 
 *Domain: Standards and Concepts*
 
@@ -79,7 +79,7 @@ An 802.11 access point's Ethernet uplink is plugged into a Cisco Catalyst 2960 a
 
 </details>
 
-## <a id="q-5b461d2a"></a>Question 4 · ID 5b461d2a
+## <a id="q-5b461d2a"></a>Question 4
 
 *Domain: Addressing and Subnet Formats*
 
@@ -104,7 +104,7 @@ A technician uses Cisco Packet Tracer to examine the output of 'show ipv6 interf
 
 </details>
 
-## <a id="q-2f14cc11"></a>Question 5 · ID 2f14cc11
+## <a id="q-2f14cc11"></a>Question 5
 
 *Domain: Security*
 
@@ -129,7 +129,7 @@ After a network engineer successfully logs in to a Cisco switch, the AAA system 
 
 </details>
 
-## <a id="q-367d9a01"></a>Question 6 · ID 367d9a01
+## <a id="q-367d9a01"></a>Question 6
 
 *Domain: Security*
 
@@ -154,7 +154,7 @@ A technician is following a home router hardening checklist after enabling WPA2-
 
 </details>
 
-## <a id="q-468c0195"></a>Question 7 · ID 468c0195
+## <a id="q-468c0195"></a>Question 7
 
 *Domain: Addressing and Subnet Formats*
 
@@ -179,7 +179,7 @@ An engineer runs 'show ip interface brief' on a Cisco router and observes the fo
 
 </details>
 
-## <a id="q-db017686"></a>Question 8 · ID db017686
+## <a id="q-db017686"></a>Question 8
 
 *Domain: Infrastructure*
 
@@ -204,7 +204,7 @@ A packet arrives at a Cisco ISR 1000 router, but its destination IP address does
 
 </details>
 
-## <a id="q-30f85295"></a>Question 9 · ID 30f85295
+## <a id="q-30f85295"></a>Question 9
 
 *Domain: Endpoints and Media Types*
 
@@ -229,7 +229,7 @@ A technician suspects intermittent packet loss on a multi-hop path between a Win
 
 </details>
 
-## <a id="q-0360cc18"></a>Question 10 · ID 0360cc18
+## <a id="q-0360cc18"></a>Question 10
 
 *Domain: Infrastructure*
 

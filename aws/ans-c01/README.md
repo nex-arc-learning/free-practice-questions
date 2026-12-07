@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/ans-c01>)
 
-## <a id="q-662d26c9"></a>Question 1 · ID 662d26c9
+## <a id="q-662d26c9"></a>Question 1
 
 *Domain: Network Security, Compliance, and Governance*
 
@@ -29,7 +29,7 @@ A company deployed AWS Network Firewall with a firewall policy using strict eval
 
 </details>
 
-## <a id="q-2dafc177"></a>Question 2 · ID 2dafc177
+## <a id="q-2dafc177"></a>Question 2
 
 *Domain: Network Implementation*
 
@@ -54,7 +54,7 @@ A company is designing a highly available centralized DNS solution using Route 5
 
 </details>
 
-## <a id="q-f98b53e3"></a>Question 3 · ID f98b53e3
+## <a id="q-f98b53e3"></a>Question 3
 
 *Domain: Network Security, Compliance, and Governance*
 
@@ -79,7 +79,7 @@ A financial services company must establish an AWS Site-to-Site VPN connection t
 
 </details>
 
-## <a id="q-549f8244"></a>Question 4 · ID 549f8244
+## <a id="q-549f8244"></a>Question 4
 
 *Domain: Network Implementation*
 
@@ -104,7 +104,7 @@ A network engineer is designing an automated solution that responds to new VPC a
 
 </details>
 
-## <a id="q-c95cc7fa"></a>Question 5 · ID c95cc7fa
+## <a id="q-c95cc7fa"></a>Question 5
 
 *Domain: Network Design*
 
@@ -129,7 +129,7 @@ A company is implementing a hub-and-spoke network architecture across multiple A
 
 </details>
 
-## <a id="q-e1f8d0ce"></a>Question 6 · ID e1f8d0ce
+## <a id="q-e1f8d0ce"></a>Question 6
 
 *Domain: Network Management and Operation*
 
@@ -154,7 +154,7 @@ A company has a transit gateway with multiple VPC attachments spanning three Ava
 
 </details>
 
-## <a id="q-a4fa06c8"></a>Question 7 · ID a4fa06c8
+## <a id="q-a4fa06c8"></a>Question 7
 
 *Domain: Network Design*
 
@@ -179,7 +179,7 @@ A financial services company operates a trading platform across us-east-1 and eu
 
 </details>
 
-## <a id="q-acb30781"></a>Question 8 · ID acb30781
+## <a id="q-acb30781"></a>Question 8
 
 *Domain: Network Design*
 
@@ -204,7 +204,7 @@ A company has a Site-to-Site VPN connection attached to a virtual private gatewa
 
 </details>
 
-## <a id="q-9bf4337c"></a>Question 9 · ID 9bf4337c
+## <a id="q-9bf4337c"></a>Question 9
 
 *Domain: Network Management and Operation*
 
@@ -229,7 +229,7 @@ A company runs a machine learning training workload on Amazon EC2 p4d.24xlarge i
 
 </details>
 
-## <a id="q-a19f5e2e"></a>Question 10 · ID a19f5e2e
+## <a id="q-a19f5e2e"></a>Question 10
 
 *Domain: Network Implementation*
 

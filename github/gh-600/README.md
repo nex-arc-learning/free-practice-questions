@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/github/gh-600>)
 
-## <a id="q-183e0bd4"></a>Question 1 · ID 183e0bd4
+## <a id="q-183e0bd4"></a>Question 1
 
 *Domain: Implement tool use and environment interaction*
 
@@ -29,7 +29,7 @@ A developer in VS Code has 11 MCP servers installed for different projects. Whil
 
 </details>
 
-## <a id="q-4b149cf0"></a>Question 2 · ID 4b149cf0
+## <a id="q-4b149cf0"></a>Question 2
 
 *Domain: Orchestrate multi-agent coordination*
 
@@ -54,7 +54,7 @@ An investigator in a GitHub repository named claims-ops must report, for every a
 
 </details>
 
-## <a id="q-6045fff5"></a>Question 3 · ID 6045fff5
+## <a id="q-6045fff5"></a>Question 3
 
 *Domain: Implement tool use and environment interaction*
 
@@ -79,7 +79,7 @@ Your platform team's VS Code setup for a repository named ops-toolkit combines b
 
 </details>
 
-## <a id="q-015de99f"></a>Question 4 · ID 015de99f
+## <a id="q-015de99f"></a>Question 4
 
 *Domain: Implement guardrails and accountability*
 
@@ -104,7 +104,7 @@ You have a GitHub repository named risk-engine whose preToolUse command hook is 
 
 </details>
 
-## <a id="q-2ce1f0ea"></a>Question 5 · ID 2ce1f0ea
+## <a id="q-2ce1f0ea"></a>Question 5
 
 *Domain: Orchestrate multi-agent coordination*
 
@@ -129,7 +129,7 @@ You have a GitHub repository named catalog-api. Two agents each added a differen
 
 </details>
 
-## <a id="q-3ead3cc5"></a>Question 6 · ID 3ead3cc5
+## <a id="q-3ead3cc5"></a>Question 6
 
 *Domain: Perform evaluation, error analysis, and tuning*
 
@@ -154,7 +154,7 @@ A developer uses GitHub Copilot CLI in a repository named metrics-lib. Since add
 
 </details>
 
-## <a id="q-32c60981"></a>Question 7 · ID 32c60981
+## <a id="q-32c60981"></a>Question 7
 
 *Domain: Manage memory, state, and execution*
 
@@ -179,7 +179,7 @@ After GitHub Copilot upgrade generated plan.md for a repository named retail-sui
 
 </details>
 
-## <a id="q-5df3822f"></a>Question 8 · ID 5df3822f
+## <a id="q-5df3822f"></a>Question 8
 
 *Domain: Prepare agent architecture and SDLC processes*
 
@@ -204,7 +204,7 @@ A developer starts GitHub Copilot CLI in a repository named issue-triage with --
 
 </details>
 
-## <a id="q-e5d7f3a1"></a>Question 9 · ID e5d7f3a1
+## <a id="q-e5d7f3a1"></a>Question 9
 
 *Domain: Perform evaluation, error analysis, and tuning*
 
@@ -229,7 +229,7 @@ A governance review at Contoso examines twenty merged agent pull requests. Each 
 
 </details>
 
-## <a id="q-2bd0a285"></a>Question 10 · ID 2bd0a285
+## <a id="q-2bd0a285"></a>Question 10
 
 *Domain: Prepare agent architecture and SDLC processes*
 

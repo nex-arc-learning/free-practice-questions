@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pcne>)
 
-## <a id="q-a24b414b"></a>Question 1 · ID a24b414b
+## <a id="q-a24b414b"></a>Question 1
 
 *Domain: Configuring, implementing and managing a cloud network security solution*
 
@@ -29,7 +29,7 @@ Your organization operates workloads in the us-east1 region across multiple subn
 
 </details>
 
-## <a id="q-fab3a8da"></a>Question 2 · ID fab3a8da
+## <a id="q-fab3a8da"></a>Question 2
 
 *Domain: Configuring and implementing hybrid and multi-cloud network interconnectivity*
 
@@ -54,7 +54,7 @@ You already operate a Network Connectivity Center hub providing site-to-site dat
 
 </details>
 
-## <a id="q-d9d647a3"></a>Question 3 · ID d9d647a3
+## <a id="q-d9d647a3"></a>Question 3
 
 *Domain: Designing and planning a Google Cloud Virtual Private Cloud (VPC) network*
 
@@ -79,7 +79,7 @@ You are deploying an internal Application Load Balancer using GKE Ingress to exp
 
 </details>
 
-## <a id="q-469d7eb2"></a>Question 4 · ID 469d7eb2
+## <a id="q-469d7eb2"></a>Question 4
 
 *Domain: Configuring and implementing hybrid and multi-cloud network interconnectivity*
 
@@ -104,7 +104,7 @@ Your organization has a Dedicated Interconnect connection to Google Cloud and re
 
 </details>
 
-## <a id="q-fca1dcbb"></a>Question 5 · ID fca1dcbb
+## <a id="q-fca1dcbb"></a>Question 5
 
 *Domain: Managing, monitoring, and troubleshooting network operations*
 
@@ -129,7 +129,7 @@ Your organization runs a regulated payments subnet that requires full-fidelity V
 
 </details>
 
-## <a id="q-5115e710"></a>Question 6 · ID 5115e710
+## <a id="q-5115e710"></a>Question 6
 
 *Domain: Designing and planning a Google Cloud Virtual Private Cloud (VPC) network*
 
@@ -154,7 +154,7 @@ Your company uses Network Connectivity Center to connect branch offices in multi
 
 </details>
 
-## <a id="q-0c9bc1c1"></a>Question 7 · ID 0c9bc1c1
+## <a id="q-0c9bc1c1"></a>Question 7
 
 *Domain: Implementing a VPC network*
 
@@ -179,7 +179,7 @@ Your company uses a Network Connectivity Center hub with the star topology to co
 
 </details>
 
-## <a id="q-6d5b11e8"></a>Question 8 · ID 6d5b11e8
+## <a id="q-6d5b11e8"></a>Question 8
 
 *Domain: Configuring managed network services*
 
@@ -204,7 +204,7 @@ Your organization has deployed a regional internal Application Load Balancer in 
 
 </details>
 
-## <a id="q-4857337b"></a>Question 9 · ID 4857337b
+## <a id="q-4857337b"></a>Question 9
 
 *Domain: Implementing a VPC network*
 
@@ -229,7 +229,7 @@ Your organization has a Shared VPC with a host project and three service project
 
 </details>
 
-## <a id="q-a813f8d0"></a>Question 10 · ID a813f8d0
+## <a id="q-a813f8d0"></a>Question 10
 
 *Domain: Configuring managed network services*
 

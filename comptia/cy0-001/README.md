@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/cy0-001>)
 
-## <a id="q-d97b77d8"></a>Question 1 · ID d97b77d8
+## <a id="q-d97b77d8"></a>Question 1
 
 *Domain: AI-assisted security*
 
@@ -29,7 +29,7 @@ An organization deploys an AI-driven NDR solution to detect command-and-control 
 
 </details>
 
-## <a id="q-3561aefa"></a>Question 2 · ID 3561aefa
+## <a id="q-3561aefa"></a>Question 2
 
 *Domain: Securing AI systems*
 
@@ -54,7 +54,7 @@ An enterprise is building a platform that allows multiple business units to acce
 
 </details>
 
-## <a id="q-0a4899c5"></a>Question 3 · ID 0a4899c5
+## <a id="q-0a4899c5"></a>Question 3
 
 *Domain: Securing AI systems*
 
@@ -79,7 +79,7 @@ An organization's AI classification model returns full probability distributions
 
 </details>
 
-## <a id="q-92dee5f5"></a>Question 4 · ID 92dee5f5
+## <a id="q-92dee5f5"></a>Question 4
 
 *Domain: Basic AI concepts related to cybersecurity*
 
@@ -104,7 +104,7 @@ A security team wants to shift its operations from reactive incident response to
 
 </details>
 
-## <a id="q-8758cdc3"></a>Question 5 · ID 8758cdc3
+## <a id="q-8758cdc3"></a>Question 5
 
 *Domain: Basic AI concepts related to cybersecurity*
 
@@ -129,7 +129,7 @@ A cybersecurity vendor builds a deep learning-based malware classifier that proc
 
 </details>
 
-## <a id="q-cf367380"></a>Question 6 · ID cf367380
+## <a id="q-cf367380"></a>Question 6
 
 *Domain: AI-assisted security*
 
@@ -154,7 +154,7 @@ A SOC team receives thousands of daily alerts from disconnected endpoint, email,
 
 </details>
 
-## <a id="q-17b37672"></a>Question 7 · ID 17b37672
+## <a id="q-17b37672"></a>Question 7
 
 *Domain: AI governance, risk, and compliance*
 
@@ -179,7 +179,7 @@ A European bank deploys a third-party AI system for automated creditworthiness a
 
 </details>
 
-## <a id="q-50a5cb26"></a>Question 8 · ID 50a5cb26
+## <a id="q-50a5cb26"></a>Question 8
 
 *Domain: Securing AI systems*
 
@@ -204,7 +204,7 @@ A security analyst performs robustness testing on an AI anomaly detection model 
 
 </details>
 
-## <a id="q-2f3ac1b8"></a>Question 9 · ID 2f3ac1b8
+## <a id="q-2f3ac1b8"></a>Question 9
 
 *Domain: Securing AI systems*
 
@@ -229,7 +229,7 @@ A healthcare organization deploys an AI diagnostic model through a prediction AP
 
 </details>
 
-## <a id="q-184df38d"></a>Question 10 · ID 184df38d
+## <a id="q-184df38d"></a>Question 10
 
 *Domain: AI governance, risk, and compliance*
 

@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/220-1202>)
 
-## <a id="q-04c7f271"></a>Question 1 · ID 04c7f271
+## <a id="q-04c7f271"></a>Question 1
 
 *Domain: Operating systems*
 
@@ -29,7 +29,7 @@ A technician is preparing to install an application on an Ubuntu Linux workstati
 
 </details>
 
-## <a id="q-d9e81678"></a>Question 2 · ID d9e81678
+## <a id="q-d9e81678"></a>Question 2
 
 *Domain: Software troubleshooting*
 
@@ -54,7 +54,7 @@ A user's smartphone becomes very hot and apps begin responding slowly after exte
 
 </details>
 
-## <a id="q-4831ca6d"></a>Question 3 · ID 4831ca6d
+## <a id="q-4831ca6d"></a>Question 3
 
 *Domain: Operating systems*
 
@@ -79,7 +79,7 @@ A new employee wants their corporate email, calendar, and contacts to appear on 
 
 </details>
 
-## <a id="q-58d38e9e"></a>Question 4 · ID 58d38e9e
+## <a id="q-58d38e9e"></a>Question 4
 
 *Domain: Software troubleshooting*
 
@@ -104,7 +104,7 @@ A user installed a free flashlight app on their phone, and afterward the device 
 
 </details>
 
-## <a id="q-98d573e7"></a>Question 5 · ID 98d573e7
+## <a id="q-98d573e7"></a>Question 5
 
 *Domain: Operating systems*
 
@@ -129,7 +129,7 @@ While optimizing a workstation, a technician wants to compare each auto-start pr
 
 </details>
 
-## <a id="q-da62a045"></a>Question 6 · ID da62a045
+## <a id="q-da62a045"></a>Question 6
 
 *Domain: Security*
 
@@ -154,7 +154,7 @@ A security audit reveals that users are creating passwords containing only lower
 
 </details>
 
-## <a id="q-77e446de"></a>Question 7 · ID 77e446de
+## <a id="q-77e446de"></a>Question 7
 
 *Domain: Security*
 
@@ -179,7 +179,7 @@ A technician is upgrading a SOHO router from WPA2-Personal to WPA3-Personal. Whi
 
 </details>
 
-## <a id="q-4bd0733d"></a>Question 8 · ID 4bd0733d
+## <a id="q-4bd0733d"></a>Question 8
 
 *Domain: Operational procedures*
 
@@ -204,7 +204,7 @@ A company is decommissioning 20 workstations that have reached end of life. Whic
 
 </details>
 
-## <a id="q-82c15ca7"></a>Question 9 · ID 82c15ca7
+## <a id="q-82c15ca7"></a>Question 9
 
 *Domain: Operational procedures*
 
@@ -229,7 +229,7 @@ A technician must replace a failed internal component on a desktop that is curre
 
 </details>
 
-## <a id="q-9f59a22c"></a>Question 10 · ID 9f59a22c
+## <a id="q-9f59a22c"></a>Question 10
 
 *Domain: Security*
 

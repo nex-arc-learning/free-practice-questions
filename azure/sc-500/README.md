@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/sc-500>)
 
-## <a id="q-91621965"></a>Question 1 · ID 91621965
+## <a id="q-91621965"></a>Question 1
 
 *Domain: Secure storage, databases, and networking*
 
@@ -29,7 +29,7 @@ You have an Azure subscription that contains a storage account named storage1 an
 
 </details>
 
-## <a id="q-5957f96f"></a>Question 2 · ID 5957f96f
+## <a id="q-5957f96f"></a>Question 2
 
 *Domain: Manage and monitor security posture*
 
@@ -54,7 +54,7 @@ You have a Log Analytics workspace named Workspace1 that has Microsoft Sentinel 
 
 </details>
 
-## <a id="q-ef0e6190"></a>Question 3 · ID ef0e6190
+## <a id="q-ef0e6190"></a>Question 3
 
 *Domain: Manage identity, access, and governance*
 
@@ -79,7 +79,7 @@ Your company uses two Microsoft Entra tenants: a production tenant that contains
 
 </details>
 
-## <a id="q-df4480aa"></a>Question 4 · ID df4480aa
+## <a id="q-df4480aa"></a>Question 4
 
 *Domain: Secure storage, databases, and networking*
 
@@ -104,7 +104,7 @@ You have an Azure subscription named Sub1 that contains an Azure Database for My
 
 </details>
 
-## <a id="q-60729ea1"></a>Question 5 · ID 60729ea1
+## <a id="q-60729ea1"></a>Question 5
 
 *Domain: Secure storage, databases, and networking*
 
@@ -129,7 +129,7 @@ You have a general-purpose v2 storage account named opsdata4 that was created th
 
 </details>
 
-## <a id="q-ed6a9049"></a>Question 6 · ID ed6a9049
+## <a id="q-ed6a9049"></a>Question 6
 
 *Domain: Secure compute*
 
@@ -154,7 +154,7 @@ You have an Azure API Management instance named APIM1 that publishes an API name
 
 </details>
 
-## <a id="q-5c38e65e"></a>Question 7 · ID 5c38e65e
+## <a id="q-5c38e65e"></a>Question 7
 
 *Domain: Manage identity, access, and governance*
 
@@ -179,7 +179,7 @@ Your company has an Azure subscription named Sub1 in which project teams create 
 
 </details>
 
-## <a id="q-d2ce59f4"></a>Question 8 · ID d2ce59f4
+## <a id="q-d2ce59f4"></a>Question 8
 
 *Domain: Manage and monitor security posture*
 
@@ -204,7 +204,7 @@ Your company uses Microsoft Security Copilot with three workspaces and three cap
 
 </details>
 
-## <a id="q-59a21a35"></a>Question 9 · ID 59a21a35
+## <a id="q-59a21a35"></a>Question 9
 
 *Domain: Secure compute*
 
@@ -229,7 +229,7 @@ You have an Azure subscription that contains a production Azure Kubernetes Servi
 
 </details>
 
-## <a id="q-b164a558"></a>Question 10 · ID b164a558
+## <a id="q-b164a558"></a>Question 10
 
 *Domain: Secure compute*
 

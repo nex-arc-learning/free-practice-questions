@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pde>)
 
-## <a id="q-e7678601"></a>Question 1 · ID e7678601
+## <a id="q-e7678601"></a>Question 1
 
 *Domain: Designing data processing systems*
 
@@ -29,7 +29,7 @@ Your organization runs batch analytics jobs daily at 6 AM that require data from
 
 </details>
 
-## <a id="q-d14d3141"></a>Question 2 · ID d14d3141
+## <a id="q-d14d3141"></a>Question 2
 
 *Domain: Storing the data*
 
@@ -54,7 +54,7 @@ A retail company is migrating their on-premises PostgreSQL database to Google Cl
 
 </details>
 
-## <a id="q-7f4f7c74"></a>Question 3 · ID 7f4f7c74
+## <a id="q-7f4f7c74"></a>Question 3
 
 *Domain: Storing the data*
 
@@ -79,7 +79,7 @@ Your financial services company runs a Dataflow batch pipeline that reads large 
 
 </details>
 
-## <a id="q-ed092036"></a>Question 4 · ID ed092036
+## <a id="q-ed092036"></a>Question 4
 
 *Domain: Ingesting and processing the data*
 
@@ -104,7 +104,7 @@ Your company has two data pipelines orchestrated in Cloud Composer. Pipeline A p
 
 </details>
 
-## <a id="q-556a8ae4"></a>Question 5 · ID 556a8ae4
+## <a id="q-556a8ae4"></a>Question 5
 
 *Domain: Preparing and using data for analysis*
 
@@ -129,7 +129,7 @@ Your data governance team requires that all BigQuery tables used for executive d
 
 </details>
 
-## <a id="q-8a6a1272"></a>Question 6 · ID 8a6a1272
+## <a id="q-8a6a1272"></a>Question 6
 
 *Domain: Maintaining and automating data workloads*
 
@@ -154,7 +154,7 @@ Your data engineering team needs to create a log-based metric to track the count
 
 </details>
 
-## <a id="q-addc55df"></a>Question 7 · ID addc55df
+## <a id="q-addc55df"></a>Question 7
 
 *Domain: Maintaining and automating data workloads*
 
@@ -179,7 +179,7 @@ You have configured multiple Object Lifecycle Management rules on a Cloud Storag
 
 </details>
 
-## <a id="q-5f31f88f"></a>Question 8 · ID 5f31f88f
+## <a id="q-5f31f88f"></a>Question 8
 
 *Domain: Preparing and using data for analysis*
 
@@ -204,7 +204,7 @@ Your organization wants to implement IAM Conditions on a Cloud Storage bucket to
 
 </details>
 
-## <a id="q-095bb738"></a>Question 9 · ID 095bb738
+## <a id="q-095bb738"></a>Question 9
 
 *Domain: Designing data processing systems*
 
@@ -229,7 +229,7 @@ A data engineering team is using Datastream to replicate data from a MySQL datab
 
 </details>
 
-## <a id="q-a6e7fb3f"></a>Question 10 · ID a6e7fb3f
+## <a id="q-a6e7fb3f"></a>Question 10
 
 *Domain: Ingesting and processing the data*
 

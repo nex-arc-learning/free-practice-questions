@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/xk0-006>)
 
-## <a id="q-88e7aae5"></a>Question 1 · ID 88e7aae5
+## <a id="q-88e7aae5"></a>Question 1
 
 *Domain: Security*
 
@@ -29,7 +29,7 @@ After a security incident, an administrator runs sha256sum --check /root/binarie
 
 </details>
 
-## <a id="q-ac170695"></a>Question 2 · ID ac170695
+## <a id="q-ac170695"></a>Question 2
 
 *Domain: Troubleshooting*
 
@@ -54,7 +54,7 @@ A Linux administrator is troubleshooting an application that is being blocked by
 
 </details>
 
-## <a id="q-d22511df"></a>Question 3 · ID d22511df
+## <a id="q-d22511df"></a>Question 3
 
 *Domain: Troubleshooting*
 
@@ -79,7 +79,7 @@ A Linux administrator configures a web server to accept HTTPS traffic and uses t
 
 </details>
 
-## <a id="q-3824f382"></a>Question 4 · ID 3824f382
+## <a id="q-3824f382"></a>Question 4
 
 *Domain: System Management*
 
@@ -104,7 +104,7 @@ A systems administrator needs to determine which other kernel modules are requir
 
 </details>
 
-## <a id="q-1da69bab"></a>Question 5 · ID 1da69bab
+## <a id="q-1da69bab"></a>Question 5
 
 *Domain: Security*
 
@@ -129,7 +129,7 @@ A Linux administrator configures /etc/security/faillock.conf with deny=5 to lock
 
 </details>
 
-## <a id="q-64dc270a"></a>Question 6 · ID 64dc270a
+## <a id="q-64dc270a"></a>Question 6
 
 *Domain: Services and User Management*
 
@@ -154,7 +154,7 @@ A Linux administrator examines the following /etc/anacrontab entry on a laptop t
 
 </details>
 
-## <a id="q-a40075d8"></a>Question 7 · ID a40075d8
+## <a id="q-a40075d8"></a>Question 7
 
 *Domain: Automation, Orchestration, and Scripting*
 
@@ -179,7 +179,7 @@ A Linux administrator has a Python virtual environment with conflicting package 
 
 </details>
 
-## <a id="q-5a5a9feb"></a>Question 8 · ID 5a5a9feb
+## <a id="q-5a5a9feb"></a>Question 8
 
 *Domain: Services and User Management*
 
@@ -204,7 +204,7 @@ An administrator reviews the following entry in /etc/anacrontab on a laptop that
 
 </details>
 
-## <a id="q-e2b85158"></a>Question 9 · ID e2b85158
+## <a id="q-e2b85158"></a>Question 9
 
 *Domain: System Management*
 
@@ -229,7 +229,7 @@ A systems administrator needs to locate and re-execute a complex find command th
 
 </details>
 
-## <a id="q-9556926b"></a>Question 10 · ID 9556926b
+## <a id="q-9556926b"></a>Question 10
 
 *Domain: Automation, Orchestration, and Scripting*
 

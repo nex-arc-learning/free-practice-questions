@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/sc-300>)
 
-## <a id="q-d0a9cc28"></a>Question 1 · ID d0a9cc28
+## <a id="q-d0a9cc28"></a>Question 1
 
 *Domain: Plan and automate identity governance*
 
@@ -29,7 +29,7 @@ You have a Microsoft 365 E5 subscription. In Microsoft Secure Score, the identit
 
 </details>
 
-## <a id="q-57911738"></a>Question 2 · ID 57911738
+## <a id="q-57911738"></a>Question 2
 
 *Domain: Implement authentication and access management*
 
@@ -54,7 +54,7 @@ You have a Microsoft Entra tenant that uses SAML single sign-on for an app named
 
 </details>
 
-## <a id="q-1857370c"></a>Question 3 · ID 1857370c
+## <a id="q-1857370c"></a>Question 3
 
 *Domain: Implement and manage user identities*
 
@@ -79,7 +79,7 @@ You have a Microsoft Entra tenant and an AD DS domain named contoso.com. You con
 
 </details>
 
-## <a id="q-9f8f763b"></a>Question 4 · ID 9f8f763b
+## <a id="q-9f8f763b"></a>Question 4
 
 *Domain: Plan and implement workload identities*
 
@@ -104,7 +104,7 @@ You have a Microsoft Entra tenant. You are signed in to Microsoft Graph PowerShe
 
 </details>
 
-## <a id="q-fcdf4f03"></a>Question 5 · ID fcdf4f03
+## <a id="q-fcdf4f03"></a>Question 5
 
 *Domain: Plan and automate identity governance*
 
@@ -129,7 +129,7 @@ You have a Microsoft Entra tenant that uses entitlement management. A catalog na
 
 </details>
 
-## <a id="q-ecad64ff"></a>Question 6 · ID ecad64ff
+## <a id="q-ecad64ff"></a>Question 6
 
 *Domain: Implement authentication and access management*
 
@@ -154,7 +154,7 @@ You have a Microsoft Entra tenant. A Conditional Access policy named CAP4 includ
 
 </details>
 
-## <a id="q-3f15535c"></a>Question 7 · ID 3f15535c
+## <a id="q-3f15535c"></a>Question 7
 
 *Domain: Implement and manage user identities*
 
@@ -179,7 +179,7 @@ You have a Microsoft 365 E5 subscription and a Microsoft Entra tenant that uses 
 
 </details>
 
-## <a id="q-7d083a3f"></a>Question 8 · ID 7d083a3f
+## <a id="q-7d083a3f"></a>Question 8
 
 *Domain: Implement authentication and access management*
 
@@ -204,7 +204,7 @@ You have a Microsoft Entra tenant that contains a B2B guest user named Guest1. G
 
 </details>
 
-## <a id="q-bc7135dd"></a>Question 9 · ID bc7135dd
+## <a id="q-bc7135dd"></a>Question 9
 
 *Domain: Plan and implement workload identities*
 
@@ -229,7 +229,7 @@ You have a Microsoft Entra tenant that contains an app registration named App1. 
 
 </details>
 
-## <a id="q-b94b146f"></a>Question 10 · ID b94b146f
+## <a id="q-b94b146f"></a>Question 10
 
 *Domain: Implement and manage user identities*
 

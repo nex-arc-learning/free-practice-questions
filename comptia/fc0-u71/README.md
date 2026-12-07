@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/fc0-u71>)
 
-## <a id="q-dd85ba9d"></a>Question 1 · ID dd85ba9d
+## <a id="q-dd85ba9d"></a>Question 1
 
 *Domain: Software development concepts*
 
@@ -29,7 +29,7 @@ Which of the following best describes an array in programming?
 
 </details>
 
-## <a id="q-132ec72f"></a>Question 2 · ID 132ec72f
+## <a id="q-132ec72f"></a>Question 2
 
 *Domain: Infrastructure*
 
@@ -54,7 +54,7 @@ A company wants to control which types of internet traffic can reach its interna
 
 </details>
 
-## <a id="q-cf0dc4a8"></a>Question 3 · ID cf0dc4a8
+## <a id="q-cf0dc4a8"></a>Question 3
 
 *Domain: Tech concepts and terminology*
 
@@ -79,7 +79,7 @@ A technician installs DDR4 3200 MHz RAM into a laptop that supports a maximum me
 
 </details>
 
-## <a id="q-e23119ea"></a>Question 4 · ID e23119ea
+## <a id="q-e23119ea"></a>Question 4
 
 *Domain: Applications and software*
 
@@ -104,7 +104,7 @@ Which of the following is a key advantage of NTFS over FAT32 on a Windows deskto
 
 </details>
 
-## <a id="q-c6bcd84b"></a>Question 5 · ID c6bcd84b
+## <a id="q-c6bcd84b"></a>Question 5
 
 *Domain: Infrastructure*
 
@@ -129,7 +129,7 @@ Which of the following connector types is standard for wired Ethernet network ca
 
 </details>
 
-## <a id="q-edf9c115"></a>Question 6 · ID edf9c115
+## <a id="q-edf9c115"></a>Question 6
 
 *Domain: Applications and software*
 
@@ -154,7 +154,7 @@ A user asks a generative AI chatbot to provide references for a research topic. 
 
 </details>
 
-## <a id="q-95656594"></a>Question 7 · ID 95656594
+## <a id="q-95656594"></a>Question 7
 
 *Domain: Software development concepts*
 
@@ -179,7 +179,7 @@ A developer declares a value named 'total' inside a function. When the developer
 
 </details>
 
-## <a id="q-34941a72"></a>Question 8 · ID 34941a72
+## <a id="q-34941a72"></a>Question 8
 
 *Domain: Data and database fundamentals*
 
@@ -204,7 +204,7 @@ An organization performs a full backup every Sunday and wants to use the least t
 
 </details>
 
-## <a id="q-a3be23d5"></a>Question 9 · ID a3be23d5
+## <a id="q-a3be23d5"></a>Question 9
 
 *Domain: Security*
 
@@ -229,7 +229,7 @@ A user connects a smartphone to a public Wi-Fi network at a coffee shop to check
 
 </details>
 
-## <a id="q-1207813c"></a>Question 10 · ID 1207813c
+## <a id="q-1207813c"></a>Question 10
 
 *Domain: Security*
 

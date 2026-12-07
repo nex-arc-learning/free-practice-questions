@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/sap-c03>)
 
-## <a id="q-92db934c"></a>Question 1 · ID 92db934c
+## <a id="q-92db934c"></a>Question 1
 
 *Domain: Resilience, Migration, and Business Continuity*
 
@@ -29,7 +29,7 @@ A company runs an order-routing service on an Amazon EC2 Auto Scaling group behi
 
 </details>
 
-## <a id="q-f4c35083"></a>Question 2 · ID f4c35083
+## <a id="q-f4c35083"></a>Question 2
 
 *Domain: Architecture Design and Implementation Built for the Cloud*
 
@@ -54,7 +54,7 @@ A company runs an ecommerce application on Amazon RDS for MySQL with three read 
 
 </details>
 
-## <a id="q-ca418259"></a>Question 3 · ID ca418259
+## <a id="q-ca418259"></a>Question 3
 
 *Domain: Security, Compliance, and Governance*
 
@@ -79,7 +79,7 @@ A company runs an AI agent that proposes database schema changes. An AWS Step Fu
 
 </details>
 
-## <a id="q-f977196b"></a>Question 4 · ID f977196b
+## <a id="q-f977196b"></a>Question 4
 
 *Domain: Architecture Design and Implementation Built for the Cloud*
 
@@ -104,7 +104,7 @@ A company uses a transit gateway to connect 40 spoke VPCs to a central inspectio
 
 </details>
 
-## <a id="q-8941b63e"></a>Question 5 · ID 8941b63e
+## <a id="q-8941b63e"></a>Question 5
 
 *Domain: Architecture Design and Implementation Built for the Cloud*
 
@@ -129,7 +129,7 @@ A company sells access to a pricing data API that is implemented with AWS Lambda
 
 </details>
 
-## <a id="q-40b20995"></a>Question 6 · ID 40b20995
+## <a id="q-40b20995"></a>Question 6
 
 *Domain: Operational Excellence and Automation*
 
@@ -154,7 +154,7 @@ A healthcare technology company is adding a generative AI feature that drafts pa
 
 </details>
 
-## <a id="q-cfe66bfe"></a>Question 7 · ID cfe66bfe
+## <a id="q-cfe66bfe"></a>Question 7
 
 *Domain: Operational Excellence and Automation*
 
@@ -179,7 +179,7 @@ A company runs 60 Amazon ECS services across several workload accounts. Every se
 
 </details>
 
-## <a id="q-9fc3da9b"></a>Question 8 · ID 9fc3da9b
+## <a id="q-9fc3da9b"></a>Question 8
 
 *Domain: Cost-Optimized Architecture Design*
 
@@ -204,7 +204,7 @@ A company runs an API on Amazon EKS across three Availability Zones and set traf
 
 </details>
 
-## <a id="q-aad4fd69"></a>Question 9 · ID aad4fd69
+## <a id="q-aad4fd69"></a>Question 9
 
 *Domain: Security, Compliance, and Governance*
 
@@ -229,7 +229,7 @@ A European insurance company uses AWS Organizations. For data residency, an SCP 
 
 </details>
 
-## <a id="q-77271a56"></a>Question 10 · ID 77271a56
+## <a id="q-77271a56"></a>Question 10
 
 *Domain: Cost-Optimized Architecture Design*
 

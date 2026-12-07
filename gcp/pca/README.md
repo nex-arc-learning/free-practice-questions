@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pca>)
 
-## <a id="q-7c4ff3cd"></a>Question 1 · ID 7c4ff3cd
+## <a id="q-7c4ff3cd"></a>Question 1
 
 *Domain: Analyzing and optimizing technical and business processes*
 
@@ -29,7 +29,7 @@ Cymbal Retail operates 50 Google Cloud projects across development, staging, and
 
 </details>
 
-## <a id="q-9d8e38cc"></a>Question 2 · ID 9d8e38cc
+## <a id="q-9d8e38cc"></a>Question 2
 
 *Domain: Managing and provisioning a cloud solution infrastructure*
 
@@ -54,7 +54,7 @@ Your financial services company requires that all sensitive financial documents 
 
 </details>
 
-## <a id="q-24877267"></a>Question 3 · ID 24877267
+## <a id="q-24877267"></a>Question 3
 
 *Domain: Ensuring solution and operations excellence*
 
@@ -79,7 +79,7 @@ Your company aggregates logs from multiple Google Cloud projects into a centrali
 
 </details>
 
-## <a id="q-0c0c0f99"></a>Question 4 · ID 0c0c0f99
+## <a id="q-0c0c0f99"></a>Question 4
 
 *Domain: Designing and planning a cloud solution architecture*
 
@@ -104,7 +104,7 @@ You are designing a VPC network architecture for Altostrat Media's production wo
 
 </details>
 
-## <a id="q-9f7fe123"></a>Question 5 · ID 9f7fe123
+## <a id="q-9f7fe123"></a>Question 5
 
 *Domain: Designing for security and compliance*
 
@@ -129,7 +129,7 @@ Your company is planning to implement VPC Service Controls to protect sensitive 
 
 </details>
 
-## <a id="q-6ce485f2"></a>Question 6 · ID 6ce485f2
+## <a id="q-6ce485f2"></a>Question 6
 
 *Domain: Managing implementation*
 
@@ -154,7 +154,7 @@ A DevOps engineer is setting up a CI/CD pipeline using GitHub Actions to deploy 
 
 </details>
 
-## <a id="q-1894383a"></a>Question 7 · ID 1894383a
+## <a id="q-1894383a"></a>Question 7
 
 *Domain: Designing for security and compliance*
 
@@ -179,7 +179,7 @@ Your organization uses Cloud KMS to manage encryption keys for multiple applicat
 
 </details>
 
-## <a id="q-db2a0623"></a>Question 8 · ID db2a0623
+## <a id="q-db2a0623"></a>Question 8
 
 *Domain: Designing and planning a cloud solution architecture*
 
@@ -204,7 +204,7 @@ EHR Healthcare operates a mission-critical medical records system that must rema
 
 </details>
 
-## <a id="q-4802de72"></a>Question 9 · ID 4802de72
+## <a id="q-4802de72"></a>Question 9
 
 *Domain: Designing and planning a cloud solution architecture*
 
@@ -229,7 +229,7 @@ A data analytics company needs to select the appropriate Persistent Disk type fo
 
 </details>
 
-## <a id="q-9ba52c44"></a>Question 10 · ID 9ba52c44
+## <a id="q-9ba52c44"></a>Question 10
 
 *Domain: Managing and provisioning a cloud solution infrastructure*
 

@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/810-110>)
 
-## <a id="q-9353b67f"></a>Question 1 · ID 9353b67f
+## <a id="q-9353b67f"></a>Question 1
 
 *Domain: Data Research and Analysis*
 
@@ -29,7 +29,7 @@ An analyst removes the protected attribute of ethnicity from a dataset before ru
 
 </details>
 
-## <a id="q-2113824c"></a>Question 2 · ID 2113824c
+## <a id="q-2113824c"></a>Question 2
 
 *Domain: Prompt Engineering*
 
@@ -54,7 +54,7 @@ A network architect uses the Cisco AI Assistant in Webex to summarize a 40-page 
 
 </details>
 
-## <a id="q-35c77362"></a>Question 3 · ID 35c77362
+## <a id="q-35c77362"></a>Question 3
 
 *Domain: Generative AI Models*
 
@@ -79,7 +79,7 @@ A bank uses Cisco Webex CCAI to power a customer-facing virtual agent. Leadershi
 
 </details>
 
-## <a id="q-27a20d10"></a>Question 4 · ID 27a20d10
+## <a id="q-27a20d10"></a>Question 4
 
 *Domain: Agentic AI*
 
@@ -104,7 +104,7 @@ A governed agentic workflow uses MCP tools that can send customer emails and mod
 
 </details>
 
-## <a id="q-c5438714"></a>Question 5 · ID c5438714
+## <a id="q-c5438714"></a>Question 5
 
 *Domain: Development and Workflow Automation*
 
@@ -129,7 +129,7 @@ A compliance team must be able to demonstrate, during an audit, who used the cor
 
 </details>
 
-## <a id="q-938b3817"></a>Question 6 · ID 938b3817
+## <a id="q-938b3817"></a>Question 6
 
 *Domain: Agentic AI*
 
@@ -154,7 +154,7 @@ An enterprise is onboarding Cisco AI Defense via Security Cloud Control and want
 
 </details>
 
-## <a id="q-cc3a004c"></a>Question 7 · ID cc3a004c
+## <a id="q-cc3a004c"></a>Question 7
 
 *Domain: Development and Workflow Automation*
 
@@ -179,7 +179,7 @@ A team is preparing to integrate third-party models and MCP servers from public 
 
 </details>
 
-## <a id="q-2e96bb95"></a>Question 8 · ID 2e96bb95
+## <a id="q-2e96bb95"></a>Question 8
 
 *Domain: Prompt Engineering*
 
@@ -204,7 +204,7 @@ A network engineer is drafting a prompt for the Cisco Catalyst Center AI Assista
 
 </details>
 
-## <a id="q-7e7d6822"></a>Question 9 · ID 7e7d6822
+## <a id="q-7e7d6822"></a>Question 9
 
 *Domain: Generative AI Models*
 
@@ -229,7 +229,7 @@ A Webex AI product manager is evaluating two candidate multimodal models on Hugg
 
 </details>
 
-## <a id="q-a20233e6"></a>Question 10 · ID a20233e6
+## <a id="q-a20233e6"></a>Question 10
 
 *Domain: Ethics and Security*
 

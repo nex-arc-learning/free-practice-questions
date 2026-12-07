@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/dp>)
 
-## <a id="q-7f9aed62"></a>Question 1 · ID 7f9aed62
+## <a id="q-7f9aed62"></a>Question 1
 
 *Domain: Data Preparation and Ingestion*
 
@@ -29,7 +29,7 @@ Your team needs to perform frequent row-level updates to a large BigQuery table 
 
 </details>
 
-## <a id="q-989bbfe5"></a>Question 2 · ID 989bbfe5
+## <a id="q-989bbfe5"></a>Question 2
 
 *Domain: Data Preparation and Ingestion*
 
@@ -54,7 +54,7 @@ Each night, a partner uploads structured CSV files to a Cloud Storage bucket. Yo
 
 </details>
 
-## <a id="q-9b9ccf8f"></a>Question 3 · ID 9b9ccf8f
+## <a id="q-9b9ccf8f"></a>Question 3
 
 *Domain: Data Pipeline Orchestration*
 
@@ -79,7 +79,7 @@ A data engineer must refresh an aggregated reporting table in BigQuery every 15 
 
 </details>
 
-## <a id="q-3ca359be"></a>Question 4 · ID 3ca359be
+## <a id="q-3ca359be"></a>Question 4
 
 *Domain: Data Preparation and Ingestion*
 
@@ -104,7 +104,7 @@ You are running a Dataflow streaming pipeline that reads from Pub/Sub and writes
 
 </details>
 
-## <a id="q-b613f32c"></a>Question 5 · ID b613f32c
+## <a id="q-b613f32c"></a>Question 5
 
 *Domain: Data Analysis and Presentation*
 
@@ -129,7 +129,7 @@ You are a data analyst using a BigQuery Colab Enterprise notebook to study 24 mo
 
 </details>
 
-## <a id="q-e7784241"></a>Question 6 · ID e7784241
+## <a id="q-e7784241"></a>Question 6
 
 *Domain: Data Analysis and Presentation*
 
@@ -154,7 +154,7 @@ You have created a Looker dashboard and want to enable your team to schedule del
 
 </details>
 
-## <a id="q-374571dc"></a>Question 7 · ID 374571dc
+## <a id="q-374571dc"></a>Question 7
 
 *Domain: Data Pipeline Orchestration*
 
@@ -179,7 +179,7 @@ A data engineer is designing a basic pipeline in which large volumes of already-
 
 </details>
 
-## <a id="q-f966b164"></a>Question 8 · ID f966b164
+## <a id="q-f966b164"></a>Question 8
 
 *Domain: Data Management*
 
@@ -204,7 +204,7 @@ Your team runs a Dataproc cluster in the us-central1 region that processes inter
 
 </details>
 
-## <a id="q-e6dc2a4c"></a>Question 9 · ID e6dc2a4c
+## <a id="q-e6dc2a4c"></a>Question 9
 
 *Domain: Data Analysis and Presentation*
 
@@ -229,7 +229,7 @@ Your finance department needs a monthly revenue report that captures the state o
 
 </details>
 
-## <a id="q-37c71c9c"></a>Question 10 · ID 37c71c9c
+## <a id="q-37c71c9c"></a>Question 10
 
 *Domain: Data Management*
 

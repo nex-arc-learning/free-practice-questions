@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/350-701>)
 
-## <a id="q-504a4c06"></a>Question 1 · ID 504a4c06
+## <a id="q-504a4c06"></a>Question 1
 
 *Domain: Security Concepts*
 
@@ -29,7 +29,7 @@ A breach review concludes that after defeating the perimeter, the attacker reach
 
 </details>
 
-## <a id="q-ad4a921f"></a>Question 2 · ID ad4a921f
+## <a id="q-ad4a921f"></a>Question 2
 
 *Domain: Endpoint Protection and Detection*
 
@@ -54,7 +54,7 @@ In a Cisco Secure Endpoint deployment, an administrator needs to apply different
 
 </details>
 
-## <a id="q-311c78cc"></a>Question 3 · ID 311c78cc
+## <a id="q-311c78cc"></a>Question 3
 
 *Domain: Secure Service Edge*
 
@@ -79,7 +79,7 @@ A security engineer is configuring a remote access VPN connection profile on Cis
 
 </details>
 
-## <a id="q-4e86e965"></a>Question 4 · ID 4e86e965
+## <a id="q-4e86e965"></a>Question 4
 
 *Domain: Security Concepts*
 
@@ -104,7 +104,7 @@ Which Cisco Secure Web Appliance feature assigns a numeric score to a web server
 
 </details>
 
-## <a id="q-549efbbc"></a>Question 5 · ID 549efbbc
+## <a id="q-549efbbc"></a>Question 5
 
 *Domain: Cloud Security*
 
@@ -129,7 +129,7 @@ An organization wants Cisco Secure Cloud Analytics to provide unified visibility
 
 </details>
 
-## <a id="q-bd96e3a4"></a>Question 6 · ID bd96e3a4
+## <a id="q-bd96e3a4"></a>Question 6
 
 *Domain: Network Security*
 
@@ -154,7 +154,7 @@ An engineer is about to remediate two CIS findings on an FMC-managed FTD: disabl
 
 </details>
 
-## <a id="q-79336ecf"></a>Question 7 · ID 79336ecf
+## <a id="q-79336ecf"></a>Question 7
 
 *Domain: Network Security*
 
@@ -179,7 +179,7 @@ A file traversing a Cisco Secure Firewall was permitted because the AMP cloud re
 
 </details>
 
-## <a id="q-ae6f1409"></a>Question 8 · ID ae6f1409
+## <a id="q-ae6f1409"></a>Question 8
 
 *Domain: Network Access, Visibility, and Enforcement*
 
@@ -204,7 +204,7 @@ Contractors on the shared SSID initially match a posture-unknown rule that redir
 
 </details>
 
-## <a id="q-7992fc45"></a>Question 9 · ID 7992fc45
+## <a id="q-7992fc45"></a>Question 9
 
 *Domain: Network Access, Visibility, and Enforcement*
 
@@ -229,7 +229,7 @@ After integrating Cisco Secure Endpoint with ISE over pxGrid, an engineer create
 
 </details>
 
-## <a id="q-afb197eb"></a>Question 10 · ID afb197eb
+## <a id="q-afb197eb"></a>Question 10
 
 *Domain: Cloud Security*
 

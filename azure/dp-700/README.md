@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/dp-700>)
 
-## <a id="q-5bf7893b"></a>Question 1 · ID 5bf7893b
+## <a id="q-5bf7893b"></a>Question 1
 
 *Domain: Monitor and optimize an analytics solution*
 
@@ -29,7 +29,7 @@ You have a Microsoft Fabric workspace that contains a lakehouse named Mixed6. Mi
 
 </details>
 
-## <a id="q-cdde3b55"></a>Question 2 · ID cdde3b55
+## <a id="q-cdde3b55"></a>Question 2
 
 *Domain: Monitor and optimize an analytics solution*
 
@@ -54,7 +54,7 @@ You are the site reliability engineer for a Microsoft Fabric workspace. A schedu
 
 </details>
 
-## <a id="q-bcdbcf3f"></a>Question 3 · ID bcdbcf3f
+## <a id="q-bcdbcf3f"></a>Question 3
 
 *Domain: Implement and manage an analytics solution*
 
@@ -79,7 +79,7 @@ Adventure Works has a Microsoft Fabric workspace named Workspace1 that contains 
 
 </details>
 
-## <a id="q-cef799c6"></a>Question 4 · ID cef799c6
+## <a id="q-cef799c6"></a>Question 4
 
 *Domain: Ingest and transform data*
 
@@ -104,7 +104,7 @@ You have a Microsoft Fabric workspace that contains a warehouse named DW1 and a 
 
 </details>
 
-## <a id="q-c0f00a9c"></a>Question 5 · ID c0f00a9c
+## <a id="q-c0f00a9c"></a>Question 5
 
 *Domain: Monitor and optimize an analytics solution*
 
@@ -129,7 +129,7 @@ You have a Microsoft Fabric workspace that contains 20 scheduled items. A data a
 
 </details>
 
-## <a id="q-37fec0b6"></a>Question 6 · ID 37fec0b6
+## <a id="q-37fec0b6"></a>Question 6
 
 *Domain: Implement and manage an analytics solution*
 
@@ -154,7 +154,7 @@ Contoso, Ltd. plans to put a Microsoft Fabric workspace under source control by 
 
 </details>
 
-## <a id="q-d23cf67c"></a>Question 7 · ID d23cf67c
+## <a id="q-d23cf67c"></a>Question 7
 
 *Domain: Ingest and transform data*
 
@@ -179,7 +179,7 @@ Litware, Inc. mirrors a Snowflake database that contains 300 tables into a Micro
 
 </details>
 
-## <a id="q-cfc09b74"></a>Question 8 · ID cfc09b74
+## <a id="q-cfc09b74"></a>Question 8
 
 *Domain: Monitor and optimize an analytics solution*
 
@@ -204,7 +204,7 @@ You have a Microsoft Fabric workspace named WS1 that contains a Dataflow Gen2 na
 
 </details>
 
-## <a id="q-22a0e9d8"></a>Question 9 · ID 22a0e9d8
+## <a id="q-22a0e9d8"></a>Question 9
 
 *Domain: Ingest and transform data*
 
@@ -229,7 +229,7 @@ You have a Microsoft Fabric eventstream named Stream1 that receives events from 
 
 </details>
 
-## <a id="q-4aeacf7c"></a>Question 10 · ID 4aeacf7c
+## <a id="q-4aeacf7c"></a>Question 10
 
 *Domain: Implement and manage an analytics solution*
 

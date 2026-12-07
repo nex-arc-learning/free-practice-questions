@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/sk0-005>)
 
-## <a id="q-fe08ef01"></a>Question 1 · ID fe08ef01
+## <a id="q-fe08ef01"></a>Question 1
 
 *Domain: Server Administration*
 
@@ -29,7 +29,7 @@ An administrator manages on-premises servers for an e-commerce application. Duri
 
 </details>
 
-## <a id="q-390bc713"></a>Question 2 · ID 390bc713
+## <a id="q-390bc713"></a>Question 2
 
 *Domain: Server Hardware Installation and Management*
 
@@ -54,7 +54,7 @@ An organization stores 20TB of virtual desktop images for 200 employees. Data an
 
 </details>
 
-## <a id="q-be014116"></a>Question 3 · ID be014116
+## <a id="q-be014116"></a>Question 3
 
 *Domain: Server Administration*
 
@@ -79,7 +79,7 @@ A server administrator is writing a Python script that pings a list of 15 server
 
 </details>
 
-## <a id="q-c88c5f4d"></a>Question 4 · ID c88c5f4d
+## <a id="q-c88c5f4d"></a>Question 4
 
 *Domain: Security and Disaster Recovery*
 
@@ -104,7 +104,7 @@ A healthcare organization is configuring retention schedules in the backup softw
 
 </details>
 
-## <a id="q-8585f10b"></a>Question 5 · ID 8585f10b
+## <a id="q-8585f10b"></a>Question 5
 
 *Domain: Troubleshooting*
 
@@ -129,7 +129,7 @@ A server administrator is reviewing disaster recovery metrics after three separa
 
 </details>
 
-## <a id="q-69723ff1"></a>Question 6 · ID 69723ff1
+## <a id="q-69723ff1"></a>Question 6
 
 *Domain: Security and Disaster Recovery*
 
@@ -154,7 +154,7 @@ A security administrator is selecting an MFA method for server administrators wh
 
 </details>
 
-## <a id="q-b7187692"></a>Question 7 · ID b7187692
+## <a id="q-b7187692"></a>Question 7
 
 *Domain: Troubleshooting*
 
@@ -179,7 +179,7 @@ A security team investigating a data breach discovers that an external attacker 
 
 </details>
 
-## <a id="q-33009c5e"></a>Question 8 · ID 33009c5e
+## <a id="q-33009c5e"></a>Question 8
 
 *Domain: Server Administration*
 
@@ -204,7 +204,7 @@ A server administrator writes a Python script to validate backup files across mu
 
 </details>
 
-## <a id="q-92d5e77e"></a>Question 9 · ID 92d5e77e
+## <a id="q-92d5e77e"></a>Question 9
 
 *Domain: Troubleshooting*
 
@@ -229,7 +229,7 @@ A server administrator deploys a file server with a NIC team on a switch port co
 
 </details>
 
-## <a id="q-8d5b6ea6"></a>Question 10 · ID 8d5b6ea6
+## <a id="q-8d5b6ea6"></a>Question 10
 
 *Domain: Server Hardware Installation and Management*
 

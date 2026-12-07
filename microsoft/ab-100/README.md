@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/ab-100>)
 
-## <a id="q-51a48be6"></a>Question 1 · ID 51a48be6
+## <a id="q-51a48be6"></a>Question 1
 
 *Domain: Plan AI-powered business solutions*
 
@@ -29,7 +29,7 @@ Your organization is designing an event-driven data distribution pipeline using 
 
 </details>
 
-## <a id="q-4ebe98e4"></a>Question 2 · ID 4ebe98e4
+## <a id="q-4ebe98e4"></a>Question 2
 
 *Domain: Design AI-powered business solutions*
 
@@ -54,7 +54,7 @@ A Copilot Studio agent using generative orchestration stops returning responses 
 
 </details>
 
-## <a id="q-1ccf50dd"></a>Question 3 · ID 1ccf50dd
+## <a id="q-1ccf50dd"></a>Question 3
 
 *Domain: Design AI-powered business solutions*
 
@@ -79,7 +79,7 @@ You are designing a solution where Copilot Studio agents query finance and opera
 
 </details>
 
-## <a id="q-1ded1e27"></a>Question 4 · ID 1ded1e27
+## <a id="q-1ded1e27"></a>Question 4
 
 *Domain: Deploy AI-powered business solutions*
 
@@ -104,7 +104,7 @@ You are designing a test case generation strategy for a Copilot Studio agent tha
 
 </details>
 
-## <a id="q-4173b59e"></a>Question 5 · ID 4173b59e
+## <a id="q-4173b59e"></a>Question 5
 
 *Domain: Deploy AI-powered business solutions*
 
@@ -129,7 +129,7 @@ You are configuring Azure Monitor alerts for AI agents connected to Application 
 
 </details>
 
-## <a id="q-b51220d9"></a>Question 6 · ID b51220d9
+## <a id="q-b51220d9"></a>Question 6
 
 *Domain: Design AI-powered business solutions*
 
@@ -154,7 +154,7 @@ Fabrikam's Copilot Studio agent currently runs in classic orchestration. The arc
 
 </details>
 
-## <a id="q-84eca67b"></a>Question 7 · ID 84eca67b
+## <a id="q-84eca67b"></a>Question 7
 
 *Domain: Plan AI-powered business solutions*
 
@@ -179,7 +179,7 @@ A marketing team at Contoso wants Copilot in Dynamics 365 Customer Insights - Jo
 
 </details>
 
-## <a id="q-0a209c08"></a>Question 8 · ID 0a209c08
+## <a id="q-0a209c08"></a>Question 8
 
 *Domain: Deploy AI-powered business solutions*
 
@@ -204,7 +204,7 @@ Your AI solution architect team is analyzing Azure OpenAI token usage costs for 
 
 </details>
 
-## <a id="q-67f986fd"></a>Question 9 · ID 67f986fd
+## <a id="q-67f986fd"></a>Question 9
 
 *Domain: Deploy AI-powered business solutions*
 
@@ -229,7 +229,7 @@ Wide World Importers published a Copilot Studio customer service agent, and anal
 
 </details>
 
-## <a id="q-62ed2400"></a>Question 10 · ID 62ed2400
+## <a id="q-62ed2400"></a>Question 10
 
 *Domain: Plan AI-powered business solutions*
 

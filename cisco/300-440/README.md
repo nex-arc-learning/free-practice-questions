@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-440>)
 
-## <a id="q-84fe5d55"></a>Question 1 · ID 84fe5d55
+## <a id="q-84fe5d55"></a>Question 1
 
 *Domain: SD-WAN Cloud Connectivity*
 
@@ -29,7 +29,7 @@ A Cisco Catalyst SD-WAN engineer writes an application-aware routing policy for 
 
 </details>
 
-## <a id="q-e9d993bf"></a>Question 2 · ID e9d993bf
+## <a id="q-e9d993bf"></a>Question 2
 
 *Domain: Architecture Models*
 
@@ -54,7 +54,7 @@ An architect is documenting design trade-offs for terminating an internet-based 
 
 </details>
 
-## <a id="q-1411bba0"></a>Question 3 · ID 1411bba0
+## <a id="q-1411bba0"></a>Question 3
 
 *Domain: IPsec Cloud Connectivity*
 
@@ -79,7 +79,7 @@ After establishing an IKEv2/IPsec VTI tunnel and eBGP session between an on-prem
 
 </details>
 
-## <a id="q-075e0a38"></a>Question 4 · ID 075e0a38
+## <a id="q-075e0a38"></a>Question 4
 
 *Domain: SD-WAN Cloud Connectivity*
 
@@ -104,7 +104,7 @@ A Cisco IOS XE SD-WAN branch edge has three biz-internet transports providing lo
 
 </details>
 
-## <a id="q-c64a2f37"></a>Question 5 · ID c64a2f37
+## <a id="q-c64a2f37"></a>Question 5
 
 *Domain: IPsec Cloud Connectivity*
 
@@ -129,7 +129,7 @@ An engineer terminates two HA VPN tunnels from a Cisco IOS XE router to Google C
 
 </details>
 
-## <a id="q-94d10bcf"></a>Question 6 · ID 94d10bcf
+## <a id="q-94d10bcf"></a>Question 6
 
 *Domain: Operation*
 
@@ -154,7 +154,7 @@ On a Cisco IOS XE router backing up an eBGP session to an AWS Transit Gateway, t
 
 </details>
 
-## <a id="q-c28a640f"></a>Question 7 · ID c28a640f
+## <a id="q-c28a640f"></a>Question 7
 
 *Domain: IPsec Cloud Connectivity*
 
@@ -179,7 +179,7 @@ An engineer wants a BGP session running over an IKEv2/IPsec VTI between an on-pr
 
 </details>
 
-## <a id="q-b2d33acb"></a>Question 8 · ID b2d33acb
+## <a id="q-b2d33acb"></a>Question 8
 
 *Domain: SD-WAN Cloud Connectivity*
 
@@ -204,7 +204,7 @@ An engineer enables Cisco Catalyst SD-WAN Cloud OnRamp for SaaS in Cisco Catalys
 
 </details>
 
-## <a id="q-2761f3ad"></a>Question 9 · ID 2761f3ad
+## <a id="q-2761f3ad"></a>Question 9
 
 *Domain: Operation*
 
@@ -229,7 +229,7 @@ While diagnosing Salesforce performance, an engineer runs 'show sdwan cloudexpre
 
 </details>
 
-## <a id="q-8e7e45b7"></a>Question 10 · ID 8e7e45b7
+## <a id="q-8e7e45b7"></a>Question 10
 
 *Domain: Design*
 

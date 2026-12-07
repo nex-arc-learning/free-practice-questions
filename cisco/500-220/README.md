@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/500-220>)
 
-## <a id="q-f4a2deeb"></a>Question 1 · ID f4a2deeb
+## <a id="q-f4a2deeb"></a>Question 1
 
 *Domain: Monitoring and Troubleshooting*
 
@@ -29,7 +29,7 @@ The change board requires that all stakeholders receive advance written warning 
 
 </details>
 
-## <a id="q-2d9ed110"></a>Question 2 · ID 2d9ed110
+## <a id="q-2d9ed110"></a>Question 2
 
 *Domain: Cisco Meraki Cloud Management*
 
@@ -54,7 +54,7 @@ Why can a Cisco Meraki administrator manage MX, MS, and MR devices at a remote b
 
 </details>
 
-## <a id="q-61bed931"></a>Question 3 · ID 61bed931
+## <a id="q-61bed931"></a>Question 3
 
 *Domain: Monitoring and Troubleshooting*
 
@@ -79,7 +79,7 @@ After staged testing, the engineer establishes that rolling back MR firmware on 
 
 </details>
 
-## <a id="q-0fa495f8"></a>Question 4 · ID 0fa495f8
+## <a id="q-0fa495f8"></a>Question 4
 
 *Domain: Monitoring and Troubleshooting*
 
@@ -104,7 +104,7 @@ The connection log shows a poorly roaming client associating with healthy signal
 
 </details>
 
-## <a id="q-87094920"></a>Question 5 · ID 87094920
+## <a id="q-87094920"></a>Question 5
 
 *Domain: Design*
 
@@ -129,7 +129,7 @@ The corporate SSID design specifies that every individual user must be capped at
 
 </details>
 
-## <a id="q-a156f964"></a>Question 6 · ID a156f964
+## <a id="q-a156f964"></a>Question 6
 
 *Domain: Design*
 
@@ -154,7 +154,7 @@ A network architect coming from a Cisco IOS background wants to design a 'floati
 
 </details>
 
-## <a id="q-2bbc4f78"></a>Question 7 · ID 2bbc4f78
+## <a id="q-2bbc4f78"></a>Question 7
 
 *Domain: Implementation*
 
@@ -179,7 +179,7 @@ An administrator builds a group policy with a custom 50 Mbps per-client limit an
 
 </details>
 
-## <a id="q-b9f56d58"></a>Question 8 · ID b9f56d58
+## <a id="q-b9f56d58"></a>Question 8
 
 *Domain: Cisco Meraki Cloud Management*
 
@@ -204,7 +204,7 @@ A company is provisioning 500 new corporate-owned iPads with supervised Systems 
 
 </details>
 
-## <a id="q-821649fe"></a>Question 9 · ID 821649fe
+## <a id="q-821649fe"></a>Question 9
 
 *Domain: Implementation*
 
@@ -229,7 +229,7 @@ To move the overloaded auditorium MR off a congested channel during events, an e
 
 </details>
 
-## <a id="q-5c17dfbe"></a>Question 10 · ID 5c17dfbe
+## <a id="q-5c17dfbe"></a>Question 10
 
 *Domain: Design*
 

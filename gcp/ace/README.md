@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/ace>)
 
-## <a id="q-790fbb38"></a>Question 1 · ID 790fbb38
+## <a id="q-790fbb38"></a>Question 1
 
 *Domain: Planning and implementing a cloud solution*
 
@@ -29,7 +29,7 @@ Your team is deploying multiple GKE applications that each require small amounts
 
 </details>
 
-## <a id="q-ba32703b"></a>Question 2 · ID ba32703b
+## <a id="q-ba32703b"></a>Question 2
 
 *Domain: Ensuring successful operation of a cloud solution*
 
@@ -54,7 +54,7 @@ You need to configure autohealing for a managed instance group (MIG) that serves
 
 </details>
 
-## <a id="q-bdc351d2"></a>Question 3 · ID bdc351d2
+## <a id="q-bdc351d2"></a>Question 3
 
 *Domain: Setting up a cloud solution environment*
 
@@ -79,7 +79,7 @@ You are configuring Cloud Billing budgets for your organization to prevent unexp
 
 </details>
 
-## <a id="q-8401d79e"></a>Question 4 · ID 8401d79e
+## <a id="q-8401d79e"></a>Question 4
 
 *Domain: Setting up a cloud solution environment*
 
@@ -104,7 +104,7 @@ A new project manager needs to view which projects are linked to a specific Clou
 
 </details>
 
-## <a id="q-bba8c6c7"></a>Question 5 · ID bba8c6c7
+## <a id="q-bba8c6c7"></a>Question 5
 
 *Domain: Ensuring successful operation of a cloud solution*
 
@@ -129,7 +129,7 @@ A critical Cloud SQL for PostgreSQL instance with high availability configured e
 
 </details>
 
-## <a id="q-2a00d98d"></a>Question 6 · ID 2a00d98d
+## <a id="q-2a00d98d"></a>Question 6
 
 *Domain: Ensuring successful operation of a cloud solution*
 
@@ -154,7 +154,7 @@ Your team needs to apply a lifecycle configuration to a Cloud Storage bucket usi
 
 </details>
 
-## <a id="q-de9e001b"></a>Question 7 · ID de9e001b
+## <a id="q-de9e001b"></a>Question 7
 
 *Domain: Planning and implementing a cloud solution*
 
@@ -179,7 +179,7 @@ Your organization runs a Cloud SQL Enterprise edition instance for PostgreSQL. Y
 
 </details>
 
-## <a id="q-ab0f3d13"></a>Question 8 · ID ab0f3d13
+## <a id="q-ab0f3d13"></a>Question 8
 
 *Domain: Configuring access and security*
 
@@ -204,7 +204,7 @@ You accidentally deleted a service account 15 days ago and need to restore it. T
 
 </details>
 
-## <a id="q-4b32e348"></a>Question 9 · ID 4b32e348
+## <a id="q-4b32e348"></a>Question 9
 
 *Domain: Configuring access and security*
 
@@ -229,7 +229,7 @@ Your organization has enabled Workload Identity Federation for GKE on an Autopil
 
 </details>
 
-## <a id="q-0fd949d7"></a>Question 10 · ID 0fd949d7
+## <a id="q-0fd949d7"></a>Question 10
 
 *Domain: Planning and implementing a cloud solution*
 

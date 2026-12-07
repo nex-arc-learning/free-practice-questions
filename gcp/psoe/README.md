@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/psoe>)
 
-## <a id="q-9f9ad328"></a>Question 1 · ID 9f9ad328
+## <a id="q-9f9ad328"></a>Question 1
 
 *Domain: Detection engineering*
 
@@ -29,7 +29,7 @@ Your threat intelligence team has identified new IOCs associated with an advance
 
 </details>
 
-## <a id="q-072d96b3"></a>Question 2 · ID 072d96b3
+## <a id="q-072d96b3"></a>Question 2
 
 *Domain: Threat hunting*
 
@@ -54,7 +54,7 @@ Your security team needs to perform ad-hoc threat hunting by joining your organi
 
 </details>
 
-## <a id="q-943d81ed"></a>Question 3 · ID 943d81ed
+## <a id="q-943d81ed"></a>Question 3
 
 *Domain: Threat hunting*
 
@@ -79,7 +79,7 @@ You are configuring an automated threat hunting pipeline where a Cloud Run funct
 
 </details>
 
-## <a id="q-5fbcb83f"></a>Question 4 · ID 5fbcb83f
+## <a id="q-5fbcb83f"></a>Question 4
 
 *Domain: Data management*
 
@@ -104,7 +104,7 @@ Your organization uses Cloud Identity to manage user identities and wants to det
 
 </details>
 
-## <a id="q-26f6c467"></a>Question 5 · ID 26f6c467
+## <a id="q-26f6c467"></a>Question 5
 
 *Domain: Platform operations*
 
@@ -129,7 +129,7 @@ You have configured a VPC Service Controls perimeter protecting Cloud Storage an
 
 </details>
 
-## <a id="q-92e08328"></a>Question 6 · ID 92e08328
+## <a id="q-92e08328"></a>Question 6
 
 *Domain: Platform operations*
 
@@ -154,7 +154,7 @@ You are configuring Security Command Center to monitor threats across your Googl
 
 </details>
 
-## <a id="q-7fbd5a04"></a>Question 7 · ID 7fbd5a04
+## <a id="q-7fbd5a04"></a>Question 7
 
 *Domain: Detection engineering*
 
@@ -179,7 +179,7 @@ Your security team has discovered that Web Security Scanner identified an XSS vu
 
 </details>
 
-## <a id="q-46e93194"></a>Question 8 · ID 46e93194
+## <a id="q-46e93194"></a>Question 8
 
 *Domain: Incident response*
 
@@ -204,7 +204,7 @@ During incident response, your team needs to isolate a group of GKE nodes that h
 
 </details>
 
-## <a id="q-46f2f646"></a>Question 9 · ID 46f2f646
+## <a id="q-46f2f646"></a>Question 9
 
 *Domain: Observability*
 
@@ -229,7 +229,7 @@ Your organization has configured Security Command Center to export findings to B
 
 </details>
 
-## <a id="q-93de99df"></a>Question 10 · ID 93de99df
+## <a id="q-93de99df"></a>Question 10
 
 *Domain: Incident response*
 

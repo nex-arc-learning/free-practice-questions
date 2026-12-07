@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-415>)
 
-## <a id="q-9eef5175"></a>Question 1 · ID 9eef5175
+## <a id="q-9eef5175"></a>Question 1
 
 *Domain: Management and Operations*
 
@@ -29,7 +29,7 @@ A junior operator on the SD-WAN team has been granted the default 'operator' use
 
 </details>
 
-## <a id="q-a9ff0b9c"></a>Question 2 · ID a9ff0b9c
+## <a id="q-a9ff0b9c"></a>Question 2
 
 *Domain: Policies*
 
@@ -54,7 +54,7 @@ An engineer's centralized data policy bound from-service to a branch site-list c
 
 </details>
 
-## <a id="q-1e64fb5d"></a>Question 3 · ID 1e64fb5d
+## <a id="q-1e64fb5d"></a>Question 3
 
 *Domain: Controller Deployment*
 
@@ -79,7 +79,7 @@ After Cisco PKI has signed and installed certificates on all controllers, an adm
 
 </details>
 
-## <a id="q-09caca08"></a>Question 4 · ID 09caca08
+## <a id="q-09caca08"></a>Question 4
 
 *Domain: Security and Quality of Service*
 
@@ -104,7 +104,7 @@ An engineer protects a real-time control-system application in VPN 50 at a remot
 
 </details>
 
-## <a id="q-59e6f98f"></a>Question 5 · ID 59e6f98f
+## <a id="q-59e6f98f"></a>Question 5
 
 *Domain: Policies*
 
@@ -129,7 +129,7 @@ A branch guest VPN uses local DIA on biz-internet and currently relies on Cisco 
 
 </details>
 
-## <a id="q-14ea1f81"></a>Question 6 · ID 14ea1f81
+## <a id="q-14ea1f81"></a>Question 6
 
 *Domain: Architecture*
 
@@ -154,7 +154,7 @@ In an MRF fabric, branches in access region 2 cannot reach branches in access re
 
 </details>
 
-## <a id="q-e6868dcf"></a>Question 7 · ID e6868dcf
+## <a id="q-e6868dcf"></a>Question 7
 
 *Domain: Security and Quality of Service*
 
@@ -179,7 +179,7 @@ A network engineer wants the Cisco Umbrella integration on a Catalyst SD-WAN WAN
 
 </details>
 
-## <a id="q-58ea9b3a"></a>Question 8 · ID 58ea9b3a
+## <a id="q-58ea9b3a"></a>Question 8
 
 *Domain: Architecture*
 
@@ -204,7 +204,7 @@ In the Cisco Catalyst SD-WAN Cloud OnRamp for IaaS workflow, when an administrat
 
 </details>
 
-## <a id="q-474c4c2c"></a>Question 9 · ID 474c4c2c
+## <a id="q-474c4c2c"></a>Question 9
 
 *Domain: Router Deployment*
 
@@ -229,7 +229,7 @@ During a ZTP rollout of vEdge routers, several branches boot, receive DHCP on th
 
 </details>
 
-## <a id="q-3957bad2"></a>Question 10 · ID 3957bad2
+## <a id="q-3957bad2"></a>Question 10
 
 *Domain: Router Deployment*
 

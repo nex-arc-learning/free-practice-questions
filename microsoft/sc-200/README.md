@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/sc-200>)
 
-## <a id="q-f2e37a95"></a>Question 1 · ID f2e37a95
+## <a id="q-f2e37a95"></a>Question 1
 
 *Domain: Respond to security incidents*
 
@@ -29,7 +29,7 @@ Your company uses Microsoft Purview Insider Risk Management. Investigators finis
 
 </details>
 
-## <a id="q-e33ce810"></a>Question 2 · ID e33ce810
+## <a id="q-e33ce810"></a>Question 2
 
 *Domain: Perform threat hunting*
 
@@ -54,7 +54,7 @@ You have devices onboarded to Microsoft Defender for Endpoint. You need accounts
 
 </details>
 
-## <a id="q-0db2c3db"></a>Question 3 · ID 0db2c3db
+## <a id="q-0db2c3db"></a>Question 3
 
 *Domain: Manage a security operations environment*
 
@@ -79,7 +79,7 @@ You have a Microsoft Sentinel workspace. A firewall named FW1 sends CEF messages
 
 </details>
 
-## <a id="q-655c3876"></a>Question 4 · ID 655c3876
+## <a id="q-655c3876"></a>Question 4
 
 *Domain: Perform threat hunting*
 
@@ -104,7 +104,7 @@ Your company uses Microsoft Defender XDR. A SOC manager wants to assess how prom
 
 </details>
 
-## <a id="q-f8d978dd"></a>Question 5 · ID f8d978dd
+## <a id="q-f8d978dd"></a>Question 5
 
 *Domain: Respond to security incidents*
 
@@ -129,7 +129,7 @@ You have an Azure subscription that uses Microsoft Defender for Cloud. You are c
 
 </details>
 
-## <a id="q-d099a1e1"></a>Question 6 · ID d099a1e1
+## <a id="q-d099a1e1"></a>Question 6
 
 *Domain: Manage a security operations environment*
 
@@ -154,7 +154,7 @@ Your company has a Microsoft Sentinel workspace onboarded to the Microsoft Defen
 
 </details>
 
-## <a id="q-1625de5b"></a>Question 7 · ID 1625de5b
+## <a id="q-1625de5b"></a>Question 7
 
 *Domain: Respond to security incidents*
 
@@ -179,7 +179,7 @@ Your eDiscovery search reports several hundred partially indexed items, includin
 
 </details>
 
-## <a id="q-8107e872"></a>Question 8 · ID 8107e872
+## <a id="q-8107e872"></a>Question 8
 
 *Domain: Manage a security operations environment*
 
@@ -204,7 +204,7 @@ You create an alert tuning rule from an alert raised when Defender for Endpoint 
 
 </details>
 
-## <a id="q-d48e019e"></a>Question 9 · ID d48e019e
+## <a id="q-d48e019e"></a>Question 9
 
 *Domain: Respond to security incidents*
 
@@ -229,7 +229,7 @@ You have a Microsoft 365 E5 subscription that uses Microsoft Defender for Endpoi
 
 </details>
 
-## <a id="q-3f658517"></a>Question 10 · ID 3f658517
+## <a id="q-3f658517"></a>Question 10
 
 *Domain: Manage a security operations environment*
 

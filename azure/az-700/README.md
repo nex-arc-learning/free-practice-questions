@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/az-700>)
 
-## <a id="q-865d8c2e"></a>Question 1 · ID 865d8c2e
+## <a id="q-865d8c2e"></a>Question 1
 
 *Domain: Design and implement core networking infrastructure*
 
@@ -29,7 +29,7 @@ You have an Azure subscription that contains VNet1 with address space 10.0.0.0/1
 
 </details>
 
-## <a id="q-8fee2339"></a>Question 2 · ID 8fee2339
+## <a id="q-8fee2339"></a>Question 2
 
 *Domain: Design and implement core networking infrastructure*
 
@@ -54,7 +54,7 @@ You have an Azure subscription that contains four virtual networks with the foll
 
 </details>
 
-## <a id="q-859941b4"></a>Question 3 · ID 859941b4
+## <a id="q-859941b4"></a>Question 3
 
 *Domain: Design and implement private access to Azure services*
 
@@ -79,7 +79,7 @@ You have an Azure subscription that contains a storage account named storage1 an
 
 </details>
 
-## <a id="q-aa7d290e"></a>Question 4 · ID aa7d290e
+## <a id="q-aa7d290e"></a>Question 4
 
 *Domain: Design, implement, and manage connectivity services*
 
@@ -104,7 +104,7 @@ You have an Azure VPN gateway configured in active-active mode using the VpnGw2A
 
 </details>
 
-## <a id="q-d71e7916"></a>Question 5 · ID d71e7916
+## <a id="q-d71e7916"></a>Question 5
 
 *Domain: Design and implement core networking infrastructure*
 
@@ -129,7 +129,7 @@ You are configuring hybrid DNS resolution using Azure DNS Private Resolver. Azur
 
 </details>
 
-## <a id="q-73b0b5ad"></a>Question 6 · ID 73b0b5ad
+## <a id="q-73b0b5ad"></a>Question 6
 
 *Domain: Design and implement Azure network security services*
 
@@ -154,7 +154,7 @@ Your company deploys a web application protected by Azure Front Door Premium wit
 
 </details>
 
-## <a id="q-8cbecc53"></a>Question 7 · ID 8cbecc53
+## <a id="q-8cbecc53"></a>Question 7
 
 *Domain: Design, implement, and manage connectivity services*
 
@@ -179,7 +179,7 @@ You have configured a Point-to-Site VPN gateway with Microsoft Entra ID authenti
 
 </details>
 
-## <a id="q-a7ae4316"></a>Question 8 · ID a7ae4316
+## <a id="q-a7ae4316"></a>Question 8
 
 *Domain: Design and implement Azure network security services*
 
@@ -204,7 +204,7 @@ You need to view the combined security rules affecting a virtual machine that ha
 
 </details>
 
-## <a id="q-6cb5d891"></a>Question 9 · ID 6cb5d891
+## <a id="q-6cb5d891"></a>Question 9
 
 *Domain: Design and implement application delivery services*
 
@@ -229,7 +229,7 @@ You manage a Standard public Azure Load Balancer with a single frontend IP addre
 
 </details>
 
-## <a id="q-3889ebfd"></a>Question 10 · ID 3889ebfd
+## <a id="q-3889ebfd"></a>Question 10
 
 *Domain: Design and implement application delivery services*
 

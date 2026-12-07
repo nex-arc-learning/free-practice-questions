@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-120>)
 
-## <a id="q-93b638b4"></a>Question 1 · ID 93b638b4
+## <a id="q-93b638b4"></a>Question 1
 
 *Domain: Multicast*
 
@@ -29,7 +29,7 @@ An engineer configures an mDNS service policy on a Cisco Catalyst 9300 service-p
 
 </details>
 
-## <a id="q-632a6557"></a>Question 2 · ID 632a6557
+## <a id="q-632a6557"></a>Question 2
 
 *Domain: Location Services*
 
@@ -54,7 +54,7 @@ During design review, a stakeholder asks the engineer to clarify the practical d
 
 </details>
 
-## <a id="q-c02bb0d4"></a>Question 3 · ID c02bb0d4
+## <a id="q-c02bb0d4"></a>Question 3
 
 *Domain: FlexConnect*
 
@@ -79,7 +79,7 @@ On a Catalyst 9800, an engineer enables OfficeExtend in a Flex Profile and appli
 
 </details>
 
-## <a id="q-20fc2794"></a>Question 4 · ID 20fc2794
+## <a id="q-20fc2794"></a>Question 4
 
 *Domain: QoS on a Wireless Network*
 
@@ -104,7 +104,7 @@ With the default WMM EDCA parameters loaded on a Cisco AP radio for 802.11a/g, w
 
 </details>
 
-## <a id="q-a9516e6b"></a>Question 5 · ID a9516e6b
+## <a id="q-a9516e6b"></a>Question 5
 
 *Domain: Monitoring*
 
@@ -129,7 +129,7 @@ A scheduled Client experience report in Cisco Catalyst Center 2.3.x repeatedly f
 
 </details>
 
-## <a id="q-c0b8890a"></a>Question 6 · ID c0b8890a
+## <a id="q-c0b8890a"></a>Question 6
 
 *Domain: Monitoring*
 
@@ -154,7 +154,7 @@ A wireless engineer must visualize coverage-gap trends, including areas of low R
 
 </details>
 
-## <a id="q-a7ad3ce7"></a>Question 7 · ID a7ad3ce7
+## <a id="q-a7ad3ce7"></a>Question 7
 
 *Domain: Advanced Location Services*
 
@@ -179,7 +179,7 @@ On a Cisco Catalyst Center 2.3.x deployment, an engineer enabled aWIPS but the R
 
 </details>
 
-## <a id="q-3e101c72"></a>Question 8 · ID 3e101c72
+## <a id="q-3e101c72"></a>Question 8
 
 *Domain: Device Hardening*
 
@@ -204,7 +204,7 @@ An administrator wants ISE 3.x to grant read-write access to senior operators an
 
 </details>
 
-## <a id="q-5e5840b4"></a>Question 9 · ID 5e5840b4
+## <a id="q-5e5840b4"></a>Question 9
 
 *Domain: Security for Wireless Client Connectivity*
 
@@ -229,7 +229,7 @@ On a Cisco Catalyst 9800 WLC, an 802.1X WLAN points to Cisco ISE 3.x for authent
 
 </details>
 
-## <a id="q-ea7c4e1b"></a>Question 10 · ID ea7c4e1b
+## <a id="q-ea7c4e1b"></a>Question 10
 
 *Domain: Security for Wireless Client Connectivity*
 

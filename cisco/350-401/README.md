@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/350-401>)
 
-## <a id="q-6abcbe44"></a>Question 1 · ID 6abcbe44
+## <a id="q-6abcbe44"></a>Question 1
 
 *Domain: Infrastructure*
 
@@ -29,7 +29,7 @@ A network architect is designing a multi-area OSPF campus network. One remote bu
 
 </details>
 
-## <a id="q-867688b4"></a>Question 2 · ID 867688b4
+## <a id="q-867688b4"></a>Question 2
 
 *Domain: Network Assurance*
 
@@ -54,7 +54,7 @@ An engineer reviews the Cisco Catalyst Center Assurance Health dashboard and obs
 
 </details>
 
-## <a id="q-c3c969e2"></a>Question 3 · ID c3c969e2
+## <a id="q-c3c969e2"></a>Question 3
 
 *Domain: Infrastructure*
 
@@ -79,7 +79,7 @@ An enterprise network engineer wants to influence outbound traffic to prefer rou
 
 </details>
 
-## <a id="q-34c4c62e"></a>Question 4 · ID 34c4c62e
+## <a id="q-34c4c62e"></a>Question 4
 
 *Domain: Automation and Artificial Intelligence*
 
@@ -104,7 +104,7 @@ After obtaining a JSESSIONID cookie from the Cisco SD-WAN Manager API, an engine
 
 </details>
 
-## <a id="q-1a6c463d"></a>Question 5 · ID 1a6c463d
+## <a id="q-1a6c463d"></a>Question 5
 
 *Domain: Infrastructure*
 
@@ -129,7 +129,7 @@ A network engineer configures 'neighbor 192.168.1.2 weight 500' on Router R1 for
 
 </details>
 
-## <a id="q-2b5a31db"></a>Question 6 · ID 2b5a31db
+## <a id="q-2b5a31db"></a>Question 6
 
 *Domain: Architecture*
 
@@ -154,7 +154,7 @@ In a Cisco Catalyst SD-WAN deployment, an engineer needs to create device config
 
 </details>
 
-## <a id="q-acf35bad"></a>Question 7 · ID acf35bad
+## <a id="q-acf35bad"></a>Question 7
 
 *Domain: Security*
 
@@ -179,7 +179,7 @@ A network engineer enables DHCP snooping on VLAN 10 on a Catalyst 9300 access sw
 
 </details>
 
-## <a id="q-06132a63"></a>Question 8 · ID 06132a63
+## <a id="q-06132a63"></a>Question 8
 
 *Domain: Virtualization*
 
@@ -204,7 +204,7 @@ Two virtual machines on the same ESXi host are assigned to the same distributed 
 
 </details>
 
-## <a id="q-5bfff809"></a>Question 9 · ID 5bfff809
+## <a id="q-5bfff809"></a>Question 9
 
 *Domain: Security*
 
@@ -229,7 +229,7 @@ A Catalyst 9300 switch has DHCP snooping enabled on VLAN 20 and Dynamic ARP Insp
 
 </details>
 
-## <a id="q-1c137302"></a>Question 10 · ID 1c137302
+## <a id="q-1c137302"></a>Question 10
 
 *Domain: Automation and Artificial Intelligence*
 

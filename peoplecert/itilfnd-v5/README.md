@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/peoplecert/itilfnd-v5>)
 
-## <a id="q-7888972d"></a>Question 1 · ID 7888972d
+## <a id="q-7888972d"></a>Question 1
 
 *Domain: Key ITIL terms and definitions*
 
@@ -29,7 +29,7 @@ Some practitioners assume that a change in ITIL (Version 5) only means adding ne
 
 </details>
 
-## <a id="q-8f313f52"></a>Question 2 · ID 8f313f52
+## <a id="q-8f313f52"></a>Question 2
 
 *Domain: The ITIL Value System*
 
@@ -54,7 +54,7 @@ A study group keeps confusing ITIL (Version 5)'s two management practice groups 
 
 </details>
 
-## <a id="q-24242acb"></a>Question 3 · ID 24242acb
+## <a id="q-24242acb"></a>Question 3
 
 *Domain: The ITIL Value System*
 
@@ -79,7 +79,7 @@ In ITIL (Version 5), which statement BEST describes Site Reliability Engineering
 
 </details>
 
-## <a id="q-8a374a99"></a>Question 4 · ID 8a374a99
+## <a id="q-8a374a99"></a>Question 4
 
 *Domain: Key ITIL terms and definitions*
 
@@ -104,7 +104,7 @@ A software company hosts an accounting platform for its clients, continuously op
 
 </details>
 
-## <a id="q-a433cab3"></a>Question 5 · ID a433cab3
+## <a id="q-a433cab3"></a>Question 5
 
 *Domain: The ITIL Value System*
 
@@ -129,7 +129,7 @@ In ITIL (Version 5), which statement BEST explains why a management practice is 
 
 </details>
 
-## <a id="q-aa0e0948"></a>Question 6 · ID aa0e0948
+## <a id="q-aa0e0948"></a>Question 6
 
 *Domain: The ITIL Value System*
 
@@ -154,7 +154,7 @@ In an ITIL (Version 5) organization, delivery teams design, build, and run servi
 
 </details>
 
-## <a id="q-3bd2136c"></a>Question 7 · ID 3bd2136c
+## <a id="q-3bd2136c"></a>Question 7
 
 *Domain: The ITIL Four Dimensions of Product and Service Management*
 
@@ -179,7 +179,7 @@ In ITIL (Version 5), which of the four dimensions of product and service managem
 
 </details>
 
-## <a id="q-d446ea45"></a>Question 8 · ID d446ea45
+## <a id="q-d446ea45"></a>Question 8
 
 *Domain: Key ITIL terms and definitions*
 
@@ -204,7 +204,7 @@ A learner keeps confusing a 'service offering' with a 'service catalogue'. Which
 
 </details>
 
-## <a id="q-1f806d54"></a>Question 9 · ID 1f806d54
+## <a id="q-1f806d54"></a>Question 9
 
 *Domain: The ITIL Product and Service Lifecycle*
 
@@ -229,7 +229,7 @@ A regional bank's team has just sourced new server capacity, software licences, 
 
 </details>
 
-## <a id="q-8ff9cdea"></a>Question 10 · ID 8ff9cdea
+## <a id="q-8ff9cdea"></a>Question 10
 
 *Domain: Value stream identification, mapping, and management*
 

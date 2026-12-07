@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/350-901>)
 
-## <a id="q-10ab60bf"></a>Question 1 · ID 10ab60bf
+## <a id="q-10ab60bf"></a>Question 1
 
 *Domain: Network Automation*
 
@@ -29,7 +29,7 @@ A regional enterprise provisions VLANs, interface descriptions, and OSPF setting
 
 </details>
 
-## <a id="q-c42c2f56"></a>Question 2 · ID c42c2f56
+## <a id="q-c42c2f56"></a>Question 2
 
 *Domain: Network Automation*
 
@@ -54,7 +54,7 @@ A small branch-operations team must deploy a fixed catalog of standardized acces
 
 </details>
 
-## <a id="q-e36d8da9"></a>Question 3 · ID e36d8da9
+## <a id="q-e36d8da9"></a>Question 3
 
 *Domain: Infrastructure as Code*
 
@@ -79,7 +79,7 @@ A raw Python requests client that already holds a valid CML token must confirm t
 
 </details>
 
-## <a id="q-d3ca0872"></a>Question 4 · ID d3ca0872
+## <a id="q-d3ca0872"></a>Question 4
 
 *Domain: Network Automation*
 
@@ -104,7 +104,7 @@ During pre-change review before a maintenance window, an engineer must preview t
 
 </details>
 
-## <a id="q-6a2b2176"></a>Question 5 · ID 6a2b2176
+## <a id="q-6a2b2176"></a>Question 5
 
 *Domain: Operations*
 
@@ -129,7 +129,7 @@ A monitoring script calls an SD-WAN vManage REST endpoint by IP address over HTT
 
 </details>
 
-## <a id="q-012cc32e"></a>Question 6 · ID 012cc32e
+## <a id="q-012cc32e"></a>Question 6
 
 *Domain: Infrastructure as Code*
 
@@ -154,7 +154,7 @@ An engineer wants a GitLab CE pipeline to import a CML lab whose IOSv routers bo
 
 </details>
 
-## <a id="q-f1c7947f"></a>Question 7 · ID f1c7947f
+## <a id="q-f1c7947f"></a>Question 7
 
 *Domain: Infrastructure as Code*
 
@@ -179,7 +179,7 @@ A team runs Ansible for switch configuration and Terraform for firewall policy. 
 
 </details>
 
-## <a id="q-bd7defda"></a>Question 8 · ID bd7defda
+## <a id="q-bd7defda"></a>Question 8
 
 *Domain: AI in Automation*
 
@@ -204,7 +204,7 @@ An AI agent returns a RESTCONF JSON body to add an OSPF area to a Cisco IOS-XE r
 
 </details>
 
-## <a id="q-6e4700c4"></a>Question 9 · ID 6e4700c4
+## <a id="q-6e4700c4"></a>Question 9
 
 *Domain: AI in Automation*
 
@@ -229,7 +229,7 @@ A team migrating a hand-rolled MCP server to FastMCP asks how the framework disc
 
 </details>
 
-## <a id="q-cf14e03d"></a>Question 10 · ID cf14e03d
+## <a id="q-cf14e03d"></a>Question 10
 
 *Domain: Operations*
 

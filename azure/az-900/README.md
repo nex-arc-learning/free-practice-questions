@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/az-900>)
 
-## <a id="q-f5b18acc"></a>Question 1 · ID f5b18acc
+## <a id="q-f5b18acc"></a>Question 1
 
 *Domain: Describe Azure architecture and services*
 
@@ -29,7 +29,7 @@ What is the maximum number of levels of depth that a management group tree can s
 
 </details>
 
-## <a id="q-0280102a"></a>Question 2 · ID 0280102a
+## <a id="q-0280102a"></a>Question 2
 
 *Domain: Describe Azure management and governance*
 
@@ -54,7 +54,7 @@ A company creates an Azure Budget with a <span>$</span>10,000 monthly limit and 
 
 </details>
 
-## <a id="q-1e543896"></a>Question 3 · ID 1e543896
+## <a id="q-1e543896"></a>Question 3
 
 *Domain: Describe Azure management and governance*
 
@@ -79,7 +79,7 @@ Which tool in Microsoft Cost Management allows you to view, filter, and group co
 
 </details>
 
-## <a id="q-a8c73076"></a>Question 4 · ID a8c73076
+## <a id="q-a8c73076"></a>Question 4
 
 *Domain: Describe Azure architecture and services*
 
@@ -104,7 +104,7 @@ In the unlikely event of a geography-wide outage affecting an Azure region pair,
 
 </details>
 
-## <a id="q-5adb0c61"></a>Question 5 · ID 5adb0c61
+## <a id="q-5adb0c61"></a>Question 5
 
 *Domain: Describe cloud concepts*
 
@@ -129,7 +129,7 @@ A company uses Azure App Service with autoscaling configured to add instances du
 
 </details>
 
-## <a id="q-d240e314"></a>Question 6 · ID d240e314
+## <a id="q-d240e314"></a>Question 6
 
 *Domain: Describe cloud concepts*
 
@@ -154,7 +154,7 @@ A company uses an Azure App Service Standard tier plan for their web application
 
 </details>
 
-## <a id="q-ed0c018b"></a>Question 7 · ID ed0c018b
+## <a id="q-ed0c018b"></a>Question 7
 
 *Domain: Describe Azure architecture and services*
 
@@ -179,7 +179,7 @@ Which feature of Azure File Sync stores frequently accessed files locally on the
 
 </details>
 
-## <a id="q-7fb1e566"></a>Question 8 · ID 7fb1e566
+## <a id="q-7fb1e566"></a>Question 8
 
 *Domain: Describe cloud concepts*
 
@@ -204,7 +204,7 @@ Which characteristic of Azure Resource Manager templates directly supports agile
 
 </details>
 
-## <a id="q-7d972148"></a>Question 9 · ID 7d972148
+## <a id="q-7d972148"></a>Question 9
 
 *Domain: Describe cloud concepts*
 
@@ -229,7 +229,7 @@ Which statement accurately describes Azure SQL Database?
 
 </details>
 
-## <a id="q-d0949bde"></a>Question 10 · ID d0949bde
+## <a id="q-d0949bde"></a>Question 10
 
 *Domain: Describe Azure management and governance*
 

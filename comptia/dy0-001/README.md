@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/dy0-001>)
 
-## <a id="q-6d7056d1"></a>Question 1 · ID 6d7056d1
+## <a id="q-6d7056d1"></a>Question 1
 
 *Domain: Modeling, analysis, and outcomes*
 
@@ -29,7 +29,7 @@ After establishing a logistic regression baseline under a frozen protocol, a chu
 
 </details>
 
-## <a id="q-09908f78"></a>Question 2 · ID 09908f78
+## <a id="q-09908f78"></a>Question 2
 
 *Domain: Modeling, analysis, and outcomes*
 
@@ -54,7 +54,7 @@ A data scientist uses Matplotlib to create a bar chart comparing accuracy scores
 
 </details>
 
-## <a id="q-5afe88a7"></a>Question 3 · ID 5afe88a7
+## <a id="q-5afe88a7"></a>Question 3
 
 *Domain: Machine learning*
 
@@ -79,7 +79,7 @@ A data scientist trains a single decision tree (AUC = 0.73), a random forest (AU
 
 </details>
 
-## <a id="q-5ec73217"></a>Question 4 · ID 5ec73217
+## <a id="q-5ec73217"></a>Question 4
 
 *Domain: Machine learning*
 
@@ -104,7 +104,7 @@ A data scientist compares two models for detecting defective products on a manuf
 
 </details>
 
-## <a id="q-dc4637ca"></a>Question 5 · ID dc4637ca
+## <a id="q-dc4637ca"></a>Question 5
 
 *Domain: Mathematics and statistics*
 
@@ -129,7 +129,7 @@ A data scientist is fitting multiple ARIMA models to 5 years of weekly sales dat
 
 </details>
 
-## <a id="q-c151ff9e"></a>Question 6 · ID c151ff9e
+## <a id="q-c151ff9e"></a>Question 6
 
 *Domain: Operations and processes*
 
@@ -154,7 +154,7 @@ A data scientist loads a production dataset into a pandas DataFrame and discover
 
 </details>
 
-## <a id="q-39d2c0ed"></a>Question 7 · ID 39d2c0ed
+## <a id="q-39d2c0ed"></a>Question 7
 
 *Domain: Machine learning*
 
@@ -179,7 +179,7 @@ A data scientist has a fully grown decision tree that overfits a sensor-fault da
 
 </details>
 
-## <a id="q-948fe63d"></a>Question 8 · ID 948fe63d
+## <a id="q-948fe63d"></a>Question 8
 
 *Domain: Operations and processes*
 
@@ -204,7 +204,7 @@ A data scientist writes a PySpark script for a batch ETL pipeline that reads a l
 
 </details>
 
-## <a id="q-92e14bd3"></a>Question 9 · ID 92e14bd3
+## <a id="q-92e14bd3"></a>Question 9
 
 *Domain: Mathematics and statistics*
 
@@ -229,7 +229,7 @@ A data scientist is evaluating feature splits in a decision tree using entropy a
 
 </details>
 
-## <a id="q-3f5f0ba3"></a>Question 10 · ID 3f5f0ba3
+## <a id="q-3f5f0ba3"></a>Question 10
 
 *Domain: Specialized applications of data science*
 

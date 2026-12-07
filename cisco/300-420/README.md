@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-420>)
 
-## <a id="q-dda1bffa"></a>Question 1 · ID dda1bffa
+## <a id="q-dda1bffa"></a>Question 1
 
 *Domain: Network Services*
 
@@ -29,7 +29,7 @@ In a PIM-SM deployment with default Cisco IOS settings, what is the behavior of 
 
 </details>
 
-## <a id="q-f179b32f"></a>Question 2 · ID f179b32f
+## <a id="q-f179b32f"></a>Question 2
 
 *Domain: Advanced Addressing and Routing Solutions*
 
@@ -54,7 +54,7 @@ On an L1L2 border router that has IS-IS route leaking enabled, an engineer confi
 
 </details>
 
-## <a id="q-574c26ff"></a>Question 3 · ID 574c26ff
+## <a id="q-574c26ff"></a>Question 3
 
 *Domain: Network Services*
 
@@ -79,7 +79,7 @@ A design must give the operations team a single Catalyst Center dashboard that s
 
 </details>
 
-## <a id="q-a58f3742"></a>Question 4 · ID a58f3742
+## <a id="q-a58f3742"></a>Question 4
 
 *Domain: Advanced Addressing and Routing Solutions*
 
@@ -104,7 +104,7 @@ A dual-RP enterprise edge router peers iBGP with route reflectors that do not ad
 
 </details>
 
-## <a id="q-7d9bca86"></a>Question 5 · ID 7d9bca86
+## <a id="q-7d9bca86"></a>Question 5
 
 *Domain: WAN for Enterprise Networks*
 
@@ -129,7 +129,7 @@ A Cisco IOS XE FlexVPN hub must terminate IKEv2 site-to-site sessions from sever
 
 </details>
 
-## <a id="q-ead6a15b"></a>Question 6 · ID ead6a15b
+## <a id="q-ead6a15b"></a>Question 6
 
 *Domain: WAN for Enterprise Networks*
 
@@ -154,7 +154,7 @@ A security policy requires DMVPN routers to authenticate NHRP control messages s
 
 </details>
 
-## <a id="q-53264620"></a>Question 7 · ID 53264620
+## <a id="q-53264620"></a>Question 7
 
 *Domain: Automation*
 
@@ -179,7 +179,7 @@ Which underlying protocol does gRPC use to transport model-driven telemetry mess
 
 </details>
 
-## <a id="q-af175762"></a>Question 8 · ID af175762
+## <a id="q-af175762"></a>Question 8
 
 *Domain: Advanced Enterprise Campus Networks*
 
@@ -204,7 +204,7 @@ A campus access port connects to an unmanaged hub serving multiple non-VoIP work
 
 </details>
 
-## <a id="q-527b35a9"></a>Question 9 · ID 527b35a9
+## <a id="q-527b35a9"></a>Question 9
 
 *Domain: Advanced Enterprise Campus Networks*
 
@@ -229,7 +229,7 @@ A campus SD-Access fabric site uses two collocated border nodes that hand off th
 
 </details>
 
-## <a id="q-83798323"></a>Question 10 · ID 83798323
+## <a id="q-83798323"></a>Question 10
 
 *Domain: Advanced Enterprise Campus Networks*
 

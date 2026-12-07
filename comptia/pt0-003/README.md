@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/pt0-003>)
 
-## <a id="q-5293b931"></a>Question 1 · ID 5293b931
+## <a id="q-5293b931"></a>Question 1
 
 *Domain: Post-exploitation and Lateral Movement*
 
@@ -29,7 +29,7 @@ During an internal Active Directory engagement, a penetration tester used Respon
 
 </details>
 
-## <a id="q-c59c9452"></a>Question 2 · ID c59c9452
+## <a id="q-c59c9452"></a>Question 2
 
 *Domain: Attacks and Exploits*
 
@@ -54,7 +54,7 @@ A penetration tester is evaluating an AI agent that accepts image uploads and ha
 
 </details>
 
-## <a id="q-be23d644"></a>Question 3 · ID be23d644
+## <a id="q-be23d644"></a>Question 3
 
 *Domain: Attacks and Exploits*
 
@@ -79,7 +79,7 @@ A penetration tester identifies that the target organization's endpoint protecti
 
 </details>
 
-## <a id="q-e9cbdfaf"></a>Question 4 · ID e9cbdfaf
+## <a id="q-e9cbdfaf"></a>Question 4
 
 *Domain: Attacks and Exploits*
 
@@ -104,7 +104,7 @@ A penetration tester is assessing an internal report-generation application that
 
 </details>
 
-## <a id="q-c104fdae"></a>Question 5 · ID c104fdae
+## <a id="q-c104fdae"></a>Question 5
 
 *Domain: Attacks and Exploits*
 
@@ -129,7 +129,7 @@ After compromising a Linux host, a penetration tester discovers that /usr/bin/fi
 
 </details>
 
-## <a id="q-9055ac7b"></a>Question 6 · ID 9055ac7b
+## <a id="q-9055ac7b"></a>Question 6
 
 *Domain: Vulnerability Discovery and Analysis*
 
@@ -154,7 +154,7 @@ During a DAST assessment using Burp Suite, the automated scanner flags a potenti
 
 </details>
 
-## <a id="q-8cf67557"></a>Question 7 · ID 8cf67557
+## <a id="q-8cf67557"></a>Question 7
 
 *Domain: Reconnaissance and Enumeration*
 
@@ -179,7 +179,7 @@ A penetration tester uses the Metasploit auxiliary/scanner/snmp/snmp\_enum modul
 
 </details>
 
-## <a id="q-4f643363"></a>Question 8 · ID 4f643363
+## <a id="q-4f643363"></a>Question 8
 
 *Domain: Reconnaissance and Enumeration*
 
@@ -204,7 +204,7 @@ During OSINT reconnaissance, a penetration tester uses Maltego to investigate a 
 
 </details>
 
-## <a id="q-f66834ef"></a>Question 9 · ID f66834ef
+## <a id="q-f66834ef"></a>Question 9
 
 *Domain: Engagement Management*
 
@@ -229,7 +229,7 @@ At 02:30, while running an authorized credentialed scan of the in-scope /24 prod
 
 </details>
 
-## <a id="q-8007a49c"></a>Question 10 · ID 8007a49c
+## <a id="q-8007a49c"></a>Question 10
 
 *Domain: Vulnerability Discovery and Analysis*
 

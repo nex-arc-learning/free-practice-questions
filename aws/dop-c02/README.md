@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/dop-c02>)
 
-## <a id="q-47a27df1"></a>Question 1 · ID 47a27df1
+## <a id="q-47a27df1"></a>Question 1
 
 *Domain: Incident and Event Response*
 
@@ -29,7 +29,7 @@ A company runs a microservices application on Amazon EKS. The operations team no
 
 </details>
 
-## <a id="q-1ded8a04"></a>Question 2 · ID 1ded8a04
+## <a id="q-1ded8a04"></a>Question 2
 
 *Domain: Monitoring and Logging*
 
@@ -54,7 +54,7 @@ A company needs to implement a log retention strategy for their CloudWatch Logs 
 
 </details>
 
-## <a id="q-b4a4a13d"></a>Question 3 · ID b4a4a13d
+## <a id="q-b4a4a13d"></a>Question 3
 
 *Domain: Resilient Cloud Solutions*
 
@@ -79,7 +79,7 @@ A DevOps engineer is configuring Route 53 health checks for a web application th
 
 </details>
 
-## <a id="q-747a2807"></a>Question 4 · ID 747a2807
+## <a id="q-747a2807"></a>Question 4
 
 *Domain: Security and Compliance*
 
@@ -104,7 +104,7 @@ A company uses AWS Security Hub with cross-Region aggregation enabled. The aggre
 
 </details>
 
-## <a id="q-3baec163"></a>Question 5 · ID 3baec163
+## <a id="q-3baec163"></a>Question 5
 
 *Domain: SDLC Automation*
 
@@ -129,7 +129,7 @@ A company has a centralized development AWS account where container images are b
 
 </details>
 
-## <a id="q-1d868728"></a>Question 6 · ID 1d868728
+## <a id="q-1d868728"></a>Question 6
 
 *Domain: SDLC Automation*
 
@@ -154,7 +154,7 @@ A DevOps engineer manages a critical application on Amazon EKS that must maintai
 
 </details>
 
-## <a id="q-eb777222"></a>Question 7 · ID eb777222
+## <a id="q-eb777222"></a>Question 7
 
 *Domain: Resilient Cloud Solutions*
 
@@ -179,7 +179,7 @@ A company runs a mission-critical application with an Amazon RDS for MySQL Multi
 
 </details>
 
-## <a id="q-44bbb9a3"></a>Question 8 · ID 44bbb9a3
+## <a id="q-44bbb9a3"></a>Question 8
 
 *Domain: Configuration Management and IaC*
 
@@ -204,7 +204,7 @@ A company uses AWS Control Tower to manage multiple AWS accounts in AWS Organiza
 
 </details>
 
-## <a id="q-959b61d7"></a>Question 9 · ID 959b61d7
+## <a id="q-959b61d7"></a>Question 9
 
 *Domain: Configuration Management and IaC*
 
@@ -229,7 +229,7 @@ A DevOps engineer is implementing a policy enforcement mechanism for an organiza
 
 </details>
 
-## <a id="q-582abde0"></a>Question 10 · ID 582abde0
+## <a id="q-582abde0"></a>Question 10
 
 *Domain: Security and Compliance*
 

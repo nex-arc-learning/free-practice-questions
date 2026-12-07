@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/aib-c01>)
 
-## <a id="q-b07eeb67"></a>Question 1 · ID b07eeb67
+## <a id="q-b07eeb67"></a>Question 1
 
 *Domain: AI Governance and Responsible AI Leadership*
 
@@ -29,7 +29,7 @@ An insurer's AI model automatically sends claim denial notices. A human adjuster
 
 </details>
 
-## <a id="q-cdd43055"></a>Question 2 · ID cdd43055
+## <a id="q-cdd43055"></a>Question 2
 
 *Domain: AI Fundamentals and Literacy*
 
@@ -54,7 +54,7 @@ A communications team asks a model to summarize an earnings report and receives 
 
 </details>
 
-## <a id="q-b1602136"></a>Question 3 · ID b1602136
+## <a id="q-b1602136"></a>Question 3
 
 *Domain: Business Readiness, Leadership, and AI Transformation*
 
@@ -79,7 +79,7 @@ A bank piloted an AI tool that summarizes commercial loan files. Against the doc
 
 </details>
 
-## <a id="q-80564014"></a>Question 4 · ID 80564014
+## <a id="q-80564014"></a>Question 4
 
 *Domain: AI Strategy and Business Value Creation*
 
@@ -104,7 +104,7 @@ A grocery chain's AI forecast is often ignored by planners, who say that promoti
 
 </details>
 
-## <a id="q-ae609cf9"></a>Question 5 · ID ae609cf9
+## <a id="q-ae609cf9"></a>Question 5
 
 *Domain: AI Strategy and Business Value Creation*
 
@@ -129,7 +129,7 @@ A central AI team at a retailer proposes that all 14 AI ideas use one shared ass
 
 </details>
 
-## <a id="q-b8fe9907"></a>Question 6 · ID b8fe9907
+## <a id="q-b8fe9907"></a>Question 6
 
 *Domain: AI Governance and Responsible AI Leadership*
 
@@ -154,7 +154,7 @@ A retailer's pricing, returns, and support workflows all rely on one external AI
 
 </details>
 
-## <a id="q-8b769e44"></a>Question 7 · ID 8b769e44
+## <a id="q-8b769e44"></a>Question 7
 
 *Domain: AI Strategy and Business Value Creation*
 
@@ -179,7 +179,7 @@ An agricultural equipment dealer group wants a lasting lead over rival dealers. 
 
 </details>
 
-## <a id="q-8e474a24"></a>Question 8 · ID 8e474a24
+## <a id="q-8e474a24"></a>Question 8
 
 *Domain: AI Fundamentals and Literacy*
 
@@ -204,7 +204,7 @@ A media company's archive of interview videos is tagged with recording date, loc
 
 </details>
 
-## <a id="q-d770a7a5"></a>Question 9 · ID d770a7a5
+## <a id="q-d770a7a5"></a>Question 9
 
 *Domain: AI Governance and Responsible AI Leadership*
 
@@ -229,7 +229,7 @@ A global software company's AI tool generates product tutorials, and some of the
 
 </details>
 
-## <a id="q-2b9f2d4c"></a>Question 10 · ID 2b9f2d4c
+## <a id="q-2b9f2d4c"></a>Question 10
 
 *Domain: Business Readiness, Leadership, and AI Transformation*
 

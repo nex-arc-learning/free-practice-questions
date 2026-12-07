@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/350-801>)
 
-## <a id="q-3de16f7b"></a>Question 1 · ID 3de16f7b
+## <a id="q-3de16f7b"></a>Question 1
 
 *Domain: Cloud and Hybrid Services*
 
@@ -29,7 +29,7 @@ In a Hybrid Calling for Webex Devices deployment, which protocol does the Webex 
 
 </details>
 
-## <a id="q-d43b7832"></a>Question 2 · ID d43b7832
+## <a id="q-d43b7832"></a>Question 2
 
 *Domain: On-Premises Call Control*
 
@@ -54,7 +54,7 @@ A Cisco Unified Communications Manager administrator must permanently prevent an
 
 </details>
 
-## <a id="q-c42d8eef"></a>Question 3 · ID c42d8eef
+## <a id="q-c42d8eef"></a>Question 3
 
 *Domain: Infrastructure and Design*
 
@@ -79,7 +79,7 @@ After renewing the server certificate on Cisco Expressway-E X14, a B2B SIP TLS c
 
 </details>
 
-## <a id="q-d2692703"></a>Question 4 · ID d2692703
+## <a id="q-d2692703"></a>Question 4
 
 *Domain: Media and QoS*
 
@@ -104,7 +104,7 @@ A network architect is documenting how DSCP markings traverse a Mobile and Remot
 
 </details>
 
-## <a id="q-d462f84d"></a>Question 5 · ID d462f84d
+## <a id="q-d462f84d"></a>Question 5
 
 *Domain: Cloud and Hybrid Services*
 
@@ -129,7 +129,7 @@ A partner administrator is writing an automation that reads and modifies Webex C
 
 </details>
 
-## <a id="q-41370e71"></a>Question 6 · ID 41370e71
+## <a id="q-41370e71"></a>Question 6
 
 *Domain: Protocols and Endpoints*
 
@@ -154,7 +154,7 @@ A Webex Calling customer has many remote and roaming Webex App users on laptops.
 
 </details>
 
-## <a id="q-db2a2595"></a>Question 7 · ID db2a2595
+## <a id="q-db2a2595"></a>Question 7
 
 *Domain: On-Premises Call Control*
 
@@ -179,7 +179,7 @@ While planning delegated administration in Cisco Unified Communications Manager 
 
 </details>
 
-## <a id="q-ce0b1bb2"></a>Question 8 · ID ce0b1bb2
+## <a id="q-ce0b1bb2"></a>Question 8
 
 *Domain: On-Premises Call Control*
 
@@ -204,7 +204,7 @@ An attacker on the PSTN sends an out-of-dialog REFER through an inbound SIP trun
 
 </details>
 
-## <a id="q-ffc2facb"></a>Question 9 · ID ffc2facb
+## <a id="q-ffc2facb"></a>Question 9
 
 *Domain: Cloud and Hybrid Services*
 
@@ -229,7 +229,7 @@ A Webex Calling user has an active call and wants a custom application to park t
 
 </details>
 
-## <a id="q-b268457b"></a>Question 10 · ID b268457b
+## <a id="q-b268457b"></a>Question 10
 
 *Domain: Voice Gateways and Session Border Controllers*
 

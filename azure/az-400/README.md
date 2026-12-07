@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/az-400>)
 
-## <a id="q-92776b37"></a>Question 1 · ID 92776b37
+## <a id="q-92776b37"></a>Question 1
 
 *Domain: Design and implement build and release pipelines*
 
@@ -29,7 +29,7 @@ You are configuring code coverage reporting for a .NET Core project in Azure Pip
 
 </details>
 
-## <a id="q-d8ad903d"></a>Question 2 · ID d8ad903d
+## <a id="q-d8ad903d"></a>Question 2
 
 *Domain: Design and implement build and release pipelines*
 
@@ -54,7 +54,7 @@ You develop a stateless microservice that is packaged with all of its runtime de
 
 </details>
 
-## <a id="q-1f8d691c"></a>Question 3 · ID 1f8d691c
+## <a id="q-1f8d691c"></a>Question 3
 
 *Domain: Design and implement processes and communications*
 
@@ -79,7 +79,7 @@ You need to create a dashboard chart that displays the count of work items group
 
 </details>
 
-## <a id="q-b3b2490d"></a>Question 4 · ID b3b2490d
+## <a id="q-b3b2490d"></a>Question 4
 
 *Domain: Develop a security and compliance plan*
 
@@ -104,7 +104,7 @@ You plan to configure an Azure Pipelines service connection to access secrets st
 
 </details>
 
-## <a id="q-102ce943"></a>Question 5 · ID 102ce943
+## <a id="q-102ce943"></a>Question 5
 
 *Domain: Implement an instrumentation strategy*
 
@@ -129,7 +129,7 @@ You are analyzing container performance data from an Azure Kubernetes Service (A
 
 </details>
 
-## <a id="q-379ebaa1"></a>Question 6 · ID 379ebaa1
+## <a id="q-379ebaa1"></a>Question 6
 
 *Domain: Design and implement build and release pipelines*
 
@@ -154,7 +154,7 @@ You have a classic release pipeline in Azure DevOps with three stages: Dev, QA, 
 
 </details>
 
-## <a id="q-92383f9c"></a>Question 7 · ID 92383f9c
+## <a id="q-92383f9c"></a>Question 7
 
 *Domain: Design and implement build and release pipelines*
 
@@ -179,7 +179,7 @@ You are configuring a GitHub Actions workflow that must run automatically when c
 
 </details>
 
-## <a id="q-c917effd"></a>Question 8 · ID c917effd
+## <a id="q-c917effd"></a>Question 8
 
 *Domain: Design and implement build and release pipelines*
 
@@ -204,7 +204,7 @@ You have an Azure Pipelines YAML pipeline that needs to install npm packages fro
 
 </details>
 
-## <a id="q-cb477298"></a>Question 9 · ID cb477298
+## <a id="q-cb477298"></a>Question 9
 
 *Domain: Design and implement build and release pipelines*
 
@@ -229,7 +229,7 @@ You have an Azure DevOps project that uses Azure Repos for source control. You c
 
 </details>
 
-## <a id="q-6ff6f4f5"></a>Question 10 · ID 6ff6f4f5
+## <a id="q-6ff6f4f5"></a>Question 10
 
 *Domain: Design and implement a source control strategy*
 

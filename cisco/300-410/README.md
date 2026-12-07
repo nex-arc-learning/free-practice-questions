@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-410>)
 
-## <a id="q-10ec715d"></a>Question 1 · ID 10ec715d
+## <a id="q-10ec715d"></a>Question 1
 
 *Domain: Infrastructure Security*
 
@@ -29,7 +29,7 @@ An engineer configures EIGRP named-mode authentication using a key chain with HM
 
 </details>
 
-## <a id="q-17d979f0"></a>Question 2 · ID 17d979f0
+## <a id="q-17d979f0"></a>Question 2
 
 *Domain: Infrastructure Security*
 
@@ -54,7 +54,7 @@ An engineer configures CoPP on a CSR 1000v with the following class-maps in a po
 
 </details>
 
-## <a id="q-64521cf1"></a>Question 3 · ID 64521cf1
+## <a id="q-64521cf1"></a>Question 3
 
 *Domain: Layer 3 Technologies*
 
@@ -79,7 +79,7 @@ A hub-and-spoke DMVPN deployment uses EIGRP over an mGRE tunnel on the hub. Spok
 
 </details>
 
-## <a id="q-8e76759a"></a>Question 4 · ID 8e76759a
+## <a id="q-8e76759a"></a>Question 4
 
 *Domain: Infrastructure Services*
 
@@ -104,7 +104,7 @@ An engineer must obtain accurate one-way source-to-destination and destination-t
 
 </details>
 
-## <a id="q-fd738cee"></a>Question 5 · ID fd738cee
+## <a id="q-fd738cee"></a>Question 5
 
 *Domain: Infrastructure Services*
 
@@ -129,7 +129,7 @@ An engineer configures an IP SLA UDP jitter operation between two branch routers
 
 </details>
 
-## <a id="q-b5f412b8"></a>Question 6 · ID b5f412b8
+## <a id="q-b5f412b8"></a>Question 6
 
 *Domain: VPN Technologies*
 
@@ -154,7 +154,7 @@ A spoke router in a single-hub DMVPN Phase 3 network runs EIGRP over the tunnel 
 
 </details>
 
-## <a id="q-c32eb87a"></a>Question 7 · ID c32eb87a
+## <a id="q-c32eb87a"></a>Question 7
 
 *Domain: VPN Technologies*
 
@@ -179,7 +179,7 @@ An engineer uses the modern multiprotocol VRF syntax ('vrf definition CUSTOMER-A
 
 </details>
 
-## <a id="q-08d468a7"></a>Question 8 · ID 08d468a7
+## <a id="q-08d468a7"></a>Question 8
 
 *Domain: Infrastructure Services*
 
@@ -204,7 +204,7 @@ A network engineer configures SNMPv3 informs from a Cisco router to a remote NMS
 
 </details>
 
-## <a id="q-6230b7b1"></a>Question 9 · ID 6230b7b1
+## <a id="q-6230b7b1"></a>Question 9
 
 *Domain: Layer 3 Technologies*
 
@@ -229,7 +229,7 @@ An engineer configures two equal-cost static default routes, each tracked by an 
 
 </details>
 
-## <a id="q-f1136b7a"></a>Question 10 · ID f1136b7a
+## <a id="q-f1136b7a"></a>Question 10
 
 *Domain: Layer 3 Technologies*
 

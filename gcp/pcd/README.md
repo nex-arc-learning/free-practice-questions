@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pcd>)
 
-## <a id="q-5ea48fe5"></a>Question 1 · ID 5ea48fe5
+## <a id="q-5ea48fe5"></a>Question 1
 
 *Domain: Integrating applications with Google Cloud services*
 
@@ -29,7 +29,7 @@ You are developing an application that frequently lists objects in a Cloud Stora
 
 </details>
 
-## <a id="q-e98a768e"></a>Question 2 · ID e98a768e
+## <a id="q-e98a768e"></a>Question 2
 
 *Domain: Integrating applications with Google Cloud services*
 
@@ -54,7 +54,7 @@ Your GKE-based application reports custom health metrics using Prometheus format
 
 </details>
 
-## <a id="q-d1b67bdb"></a>Question 3 · ID d1b67bdb
+## <a id="q-d1b67bdb"></a>Question 3
 
 *Domain: Building and testing applications*
 
@@ -79,7 +79,7 @@ Your team runs automated integration tests in Cloud Build that occasionally prod
 
 </details>
 
-## <a id="q-ff863268"></a>Question 4 · ID ff863268
+## <a id="q-ff863268"></a>Question 4
 
 *Domain: Designing highly scalable, available, and reliable cloud-native applications*
 
@@ -104,7 +104,7 @@ You are developing a CPU-intensive API using Cloud Run that processes image tran
 
 </details>
 
-## <a id="q-56e8100a"></a>Question 5 · ID 56e8100a
+## <a id="q-56e8100a"></a>Question 5
 
 *Domain: Deploying applications*
 
@@ -129,7 +129,7 @@ Your company has a Cloud Run service that connects to a Cloud SQL instance in a 
 
 </details>
 
-## <a id="q-9bf70841"></a>Question 6 · ID 9bf70841
+## <a id="q-9bf70841"></a>Question 6
 
 *Domain: Designing highly scalable, available, and reliable cloud-native applications*
 
@@ -154,7 +154,7 @@ Your organization uses VPC Service Controls to protect Cloud Storage and BigQuer
 
 </details>
 
-## <a id="q-a0f16dc0"></a>Question 7 · ID a0f16dc0
+## <a id="q-a0f16dc0"></a>Question 7
 
 *Domain: Deploying applications*
 
@@ -179,7 +179,7 @@ You are developing a Cloud Run service that needs to access API keys stored in S
 
 </details>
 
-## <a id="q-7b871db4"></a>Question 8 · ID 7b871db4
+## <a id="q-7b871db4"></a>Question 8
 
 *Domain: Building and testing applications*
 
@@ -204,7 +204,7 @@ Your Cloud Build pipeline reads a secret from Secret Manager during a build step
 
 </details>
 
-## <a id="q-0867a760"></a>Question 9 · ID 0867a760
+## <a id="q-0867a760"></a>Question 9
 
 *Domain: Designing highly scalable, available, and reliable cloud-native applications*
 
@@ -229,7 +229,7 @@ You are operating a social media analytics platform using Cloud Bigtable. Your r
 
 </details>
 
-## <a id="q-164080af"></a>Question 10 · ID 164080af
+## <a id="q-164080af"></a>Question 10
 
 *Domain: Deploying applications*
 

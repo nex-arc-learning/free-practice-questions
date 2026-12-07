@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/azure/ai-200>)
 
-## <a id="q-3e6f0c89"></a>Question 1 · ID 3e6f0c89
+## <a id="q-3e6f0c89"></a>Question 1
 
 *Domain: Connect to and consume Azure services*
 
@@ -29,7 +29,7 @@ A Python function app must call an OCR library that requires a native system pac
 
 </details>
 
-## <a id="q-dc684743"></a>Question 2 · ID dc684743
+## <a id="q-dc684743"></a>Question 2
 
 *Domain: Connect to and consume Azure services*
 
@@ -54,7 +54,7 @@ Your team ships an Azure Functions app that processes claims. The same processin
 
 </details>
 
-## <a id="q-582df64e"></a>Question 3 · ID 582df64e
+## <a id="q-582df64e"></a>Question 3
 
 *Domain: Secure, monitor, and troubleshoot Azure solutions*
 
@@ -79,7 +79,7 @@ Two product teams keep their application secrets in one shared Azure key vault t
 
 </details>
 
-## <a id="q-5b56254d"></a>Question 4 · ID 5b56254d
+## <a id="q-5b56254d"></a>Question 4
 
 *Domain: Develop containerized solutions on Azure*
 
@@ -104,7 +104,7 @@ Your pull request pipeline must confirm that a proposed change to the ingestion 
 
 </details>
 
-## <a id="q-ad2bb3e3"></a>Question 5 · ID ad2bb3e3
+## <a id="q-ad2bb3e3"></a>Question 5
 
 *Domain: Secure, monitor, and troubleshoot Azure solutions*
 
@@ -129,7 +129,7 @@ The front end of an AI assistant writes request telemetry to the AppRequests tab
 
 </details>
 
-## <a id="q-3af96d57"></a>Question 6 · ID 3af96d57
+## <a id="q-3af96d57"></a>Question 6
 
 *Domain: Develop AI solutions by using Azure data management services*
 
@@ -154,7 +154,7 @@ You mirror an Azure Database for PostgreSQL flexible server database into Micros
 
 </details>
 
-## <a id="q-2f20a0a3"></a>Question 7 · ID 2f20a0a3
+## <a id="q-2f20a0a3"></a>Question 7
 
 *Domain: Develop containerized solutions on Azure*
 
@@ -179,7 +179,7 @@ Your organization upgrades an AKS cluster that hosts a document-processing API f
 
 </details>
 
-## <a id="q-15423c3a"></a>Question 8 · ID 15423c3a
+## <a id="q-15423c3a"></a>Question 8
 
 *Domain: Develop AI solutions by using Azure data management services*
 
@@ -204,7 +204,7 @@ You implement a semantic cache for a Python chat API on Azure Managed Redis. For
 
 </details>
 
-## <a id="q-ea1b75fa"></a>Question 9 · ID ea1b75fa
+## <a id="q-ea1b75fa"></a>Question 9
 
 *Domain: Connect to and consume Azure services*
 
@@ -229,7 +229,7 @@ Your deployment pipeline creates an Event Grid event subscription that sends Blo
 
 </details>
 
-## <a id="q-feaa3563"></a>Question 10 · ID feaa3563
+## <a id="q-feaa3563"></a>Question 10
 
 *Domain: Develop AI solutions by using Azure data management services*
 

@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/clf-c02>)
 
-## <a id="q-bcba309e"></a>Question 1 · ID bcba309e
+## <a id="q-bcba309e"></a>Question 1
 
 *Domain: Cloud Technology and Services*
 
@@ -29,7 +29,7 @@ A company archives large datasets that are retrieved only once or twice a year. 
 
 </details>
 
-## <a id="q-358208b1"></a>Question 2 · ID 358208b1
+## <a id="q-358208b1"></a>Question 2
 
 *Domain: Security and Compliance*
 
@@ -54,7 +54,7 @@ A security team is reviewing access controls for an Amazon RDS database deployme
 
 </details>
 
-## <a id="q-3083c237"></a>Question 3 · ID 3083c237
+## <a id="q-3083c237"></a>Question 3
 
 *Domain: Security and Compliance*
 
@@ -79,7 +79,7 @@ A company is migrating from Amazon EC2-based applications to AWS Lambda. The ope
 
 </details>
 
-## <a id="q-cbc5aa35"></a>Question 4 · ID cbc5aa35
+## <a id="q-cbc5aa35"></a>Question 4
 
 *Domain: Cloud Concepts*
 
@@ -104,7 +104,7 @@ A company needs to migrate 200 on-premises servers to AWS with minimal changes t
 
 </details>
 
-## <a id="q-8a7a8898"></a>Question 5 · ID 8a7a8898
+## <a id="q-8a7a8898"></a>Question 5
 
 *Domain: Cloud Technology and Services*
 
@@ -129,7 +129,7 @@ A developer updates an image file on an Amazon S3 origin that is used with an Am
 
 </details>
 
-## <a id="q-983157bd"></a>Question 6 · ID 983157bd
+## <a id="q-983157bd"></a>Question 6
 
 *Domain: Security and Compliance*
 
@@ -154,7 +154,7 @@ A company enabled MFA for their AWS account root user. The security team wants t
 
 </details>
 
-## <a id="q-e9ac8795"></a>Question 7 · ID e9ac8795
+## <a id="q-e9ac8795"></a>Question 7
 
 *Domain: Cloud Concepts*
 
@@ -179,7 +179,7 @@ An online retailer's web application experiences large, unpredictable traffic sp
 
 </details>
 
-## <a id="q-221907fb"></a>Question 8 · ID 221907fb
+## <a id="q-221907fb"></a>Question 8
 
 *Domain: Cloud Technology and Services*
 
@@ -204,7 +204,7 @@ A company records customer service phone calls and wants to automatically conver
 
 </details>
 
-## <a id="q-6ae27c4e"></a>Question 9 · ID 6ae27c4e
+## <a id="q-6ae27c4e"></a>Question 9
 
 *Domain: Cloud Technology and Services*
 
@@ -229,7 +229,7 @@ An operations team currently builds its environments by manually clicking throug
 
 </details>
 
-## <a id="q-61a7526b"></a>Question 10 · ID 61a7526b
+## <a id="q-61a7526b"></a>Question 10
 
 *Domain: Billing, Pricing, and Support*
 

@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/aws/soa-c03>)
 
-## <a id="q-c34f58db"></a>Question 1 · ID c34f58db
+## <a id="q-c34f58db"></a>Question 1
 
 *Domain: Networking and Content Delivery*
 
@@ -29,7 +29,7 @@ A company has an EC2 web server in a public subnet that suddenly became unreacha
 
 </details>
 
-## <a id="q-fa227f9e"></a>Question 2 · ID fa227f9e
+## <a id="q-fa227f9e"></a>Question 2
 
 *Domain: Deployment, Provisioning, and Automation*
 
@@ -54,7 +54,7 @@ A company runs a database application on Amazon EC2 instances with multiple Amaz
 
 </details>
 
-## <a id="q-bf787a9a"></a>Question 3 · ID bf787a9a
+## <a id="q-bf787a9a"></a>Question 3
 
 *Domain: Deployment, Provisioning, and Automation*
 
@@ -79,7 +79,7 @@ A company runs a containerized application on Amazon ECS. The application uses a
 
 </details>
 
-## <a id="q-ae0bf045"></a>Question 4 · ID ae0bf045
+## <a id="q-ae0bf045"></a>Question 4
 
 *Domain: Monitoring, Logging, Analysis, Remediation, and Performance Optimization*
 
@@ -104,7 +104,7 @@ A CloudOps engineer is investigating performance issues in an AWS Lambda functio
 
 </details>
 
-## <a id="q-31c0667d"></a>Question 5 · ID 31c0667d
+## <a id="q-31c0667d"></a>Question 5
 
 *Domain: Networking and Content Delivery*
 
@@ -129,7 +129,7 @@ A CloudOps engineer is configuring a VPC with public and private subnets across 
 
 </details>
 
-## <a id="q-a616e197"></a>Question 6 · ID a616e197
+## <a id="q-a616e197"></a>Question 6
 
 *Domain: Reliability and Business Continuity*
 
@@ -154,7 +154,7 @@ A company runs an Amazon ECS service with multiple target tracking scaling polic
 
 </details>
 
-## <a id="q-64bcc6e4"></a>Question 7 · ID 64bcc6e4
+## <a id="q-64bcc6e4"></a>Question 7
 
 *Domain: Reliability and Business Continuity*
 
@@ -179,7 +179,7 @@ A company runs a database workload on Amazon EC2 instances with multiple Amazon 
 
 </details>
 
-## <a id="q-39ad946c"></a>Question 8 · ID 39ad946c
+## <a id="q-39ad946c"></a>Question 8
 
 *Domain: Monitoring, Logging, Analysis, Remediation, and Performance Optimization*
 
@@ -204,7 +204,7 @@ A CloudOps engineer is troubleshooting a performance issue on an RDS for Postgre
 
 </details>
 
-## <a id="q-b48be614"></a>Question 9 · ID b48be614
+## <a id="q-b48be614"></a>Question 9
 
 *Domain: Security and Compliance*
 
@@ -229,7 +229,7 @@ A company uses Amazon CloudFront to deliver content for a web application. The c
 
 </details>
 
-## <a id="q-cdbb46b8"></a>Question 10 · ID cdbb46b8
+## <a id="q-cdbb46b8"></a>Question 10
 
 *Domain: Security and Compliance*
 

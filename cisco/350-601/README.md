@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/350-601>)
 
-## <a id="q-cf401152"></a>Question 1 · ID cf401152
+## <a id="q-cf401152"></a>Question 1
 
 *Domain: Storage Network*
 
@@ -29,7 +29,7 @@ An administrator creates a new VSAN 50 on a Cisco MDS 9710 switch using 'vsan da
 
 </details>
 
-## <a id="q-86305850"></a>Question 2 · ID 86305850
+## <a id="q-86305850"></a>Question 2
 
 *Domain: Storage Network*
 
@@ -54,7 +54,7 @@ An administrator uses Nexus Dashboard Fabric Controller to upgrade four MDS 9148
 
 </details>
 
-## <a id="q-78dc528f"></a>Question 3 · ID 78dc528f
+## <a id="q-78dc528f"></a>Question 3
 
 *Domain: Compute*
 
@@ -79,7 +79,7 @@ An organization migrating a UCSM B-Series domain to UCS-X in Intersight Managed 
 
 </details>
 
-## <a id="q-b58aab5e"></a>Question 4 · ID b58aab5e
+## <a id="q-b58aab5e"></a>Question 4
 
 *Domain: Compute*
 
@@ -104,7 +104,7 @@ A Cisco UCS C-Series server managed by UCS Manager boots from SAN over FCoE and 
 
 </details>
 
-## <a id="q-e7c12347"></a>Question 5 · ID e7c12347
+## <a id="q-e7c12347"></a>Question 5
 
 *Domain: Security*
 
@@ -129,7 +129,7 @@ A VXLAN EVPN leaf has Dynamic ARP Inspection and DHCP snooping enabled for untru
 
 </details>
 
-## <a id="q-c1a46dbe"></a>Question 6 · ID c1a46dbe
+## <a id="q-c1a46dbe"></a>Question 6
 
 *Domain: Network*
 
@@ -154,7 +154,7 @@ In an NDFC-managed Data Center VXLAN EVPN fabric, a network engineer logs into a
 
 </details>
 
-## <a id="q-49782547"></a>Question 7 · ID 49782547
+## <a id="q-49782547"></a>Question 7
 
 *Domain: Network*
 
@@ -179,7 +179,7 @@ A Nexus 9000 data center border leaf receives the same external prefix 203.0.113
 
 </details>
 
-## <a id="q-8eef94e6"></a>Question 8 · ID 8eef94e6
+## <a id="q-8eef94e6"></a>Question 8
 
 *Domain: Compute*
 
@@ -204,7 +204,7 @@ An administrator needs to perform disaster recovery of Cisco UCS Central after a
 
 </details>
 
-## <a id="q-deb482b2"></a>Question 9 · ID deb482b2
+## <a id="q-deb482b2"></a>Question 9
 
 *Domain: Automation and Artificial Intelligence*
 
@@ -229,7 +229,7 @@ An engineer wants to automate firmware upgrades of UCS C-Series standalone rack 
 
 </details>
 
-## <a id="q-6747f22b"></a>Question 10 · ID 6747f22b
+## <a id="q-6747f22b"></a>Question 10
 
 *Domain: Automation and Artificial Intelligence*
 

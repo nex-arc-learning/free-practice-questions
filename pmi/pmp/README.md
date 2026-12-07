@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/pmi/pmp>)
 
-## <a id="q-c01e98bf"></a>Question 1 · ID c01e98bf
+## <a id="q-c01e98bf"></a>Question 1
 
 *Domain: Business Environment*
 
@@ -29,7 +29,7 @@ A project manager running an agile fintech initiative reads that a competitor wa
 
 </details>
 
-## <a id="q-823ce698"></a>Question 2 · ID 823ce698
+## <a id="q-823ce698"></a>Question 2
 
 *Domain: Process*
 
@@ -54,7 +54,7 @@ Very early in a hybrid program, the sponsor needs a rough order-of-magnitude dur
 
 </details>
 
-## <a id="q-dd35c715"></a>Question 3 · ID dd35c715
+## <a id="q-dd35c715"></a>Question 3
 
 *Domain: Business Environment*
 
@@ -79,7 +79,7 @@ On an agile program, the project manager uses an AI risk-monitoring assistant th
 
 </details>
 
-## <a id="q-b07e4213"></a>Question 4 · ID b07e4213
+## <a id="q-b07e4213"></a>Question 4
 
 *Domain: People*
 
@@ -104,7 +104,7 @@ Two developers on an agile team clash loudly during every daily standup over how
 
 </details>
 
-## <a id="q-d586a688"></a>Question 5 · ID d586a688
+## <a id="q-d586a688"></a>Question 5
 
 *Domain: Process*
 
@@ -129,7 +129,7 @@ A predictive project has built a new field-service mobile app, but one large reg
 
 </details>
 
-## <a id="q-2955b324"></a>Question 6 · ID 2955b324
+## <a id="q-2955b324"></a>Question 6
 
 *Domain: People*
 
@@ -154,7 +154,7 @@ At the acceptance review of a predictive project, a senior business stakeholder 
 
 </details>
 
-## <a id="q-cbf0189a"></a>Question 7 · ID cbf0189a
+## <a id="q-cbf0189a"></a>Question 7
 
 *Domain: People*
 
@@ -179,7 +179,7 @@ On a predictive program, a key external vendor is resisting a new joint governan
 
 </details>
 
-## <a id="q-55d7e609"></a>Question 8 · ID 55d7e609
+## <a id="q-55d7e609"></a>Question 8
 
 *Domain: Business Environment*
 
@@ -204,7 +204,7 @@ To recover a small budget overrun on an agile project, a functional manager pres
 
 </details>
 
-## <a id="q-1ae4465b"></a>Question 9 · ID 1ae4465b
+## <a id="q-1ae4465b"></a>Question 9
 
 *Domain: Process*
 
@@ -229,7 +229,7 @@ Midway through a predictive infrastructure project, the earned value analysis sh
 
 </details>
 
-## <a id="q-b968a09a"></a>Question 10 · ID b968a09a
+## <a id="q-b968a09a"></a>Question 10
 
 *Domain: Process*
 

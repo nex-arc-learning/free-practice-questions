@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-615>)
 
-## <a id="q-571efb5d"></a>Question 1 · ID 571efb5d
+## <a id="q-571efb5d"></a>Question 1
 
 *Domain: Compute Platforms*
 
@@ -29,7 +29,7 @@ An engineer notices that ESXi running from a Cisco FlexFlash mirrored pair on a 
 
 </details>
 
-## <a id="q-b43a70d4"></a>Question 2 · ID b43a70d4
+## <a id="q-b43a70d4"></a>Question 2
 
 *Domain: Network*
 
@@ -54,7 +54,7 @@ In a Cisco NX-OS data center fabric, two Nexus 9000 vPC peers, N9K-1 and N9K-2, 
 
 </details>
 
-## <a id="q-dce6d346"></a>Question 3 · ID dce6d346
+## <a id="q-dce6d346"></a>Question 3
 
 *Domain: Automation*
 
@@ -79,7 +79,7 @@ An engineer imports an existing Cisco ACI tenant into Terraform using terraform 
 
 </details>
 
-## <a id="q-268a92df"></a>Question 4 · ID 268a92df
+## <a id="q-268a92df"></a>Question 4
 
 *Domain: Management and Operations*
 
@@ -104,7 +104,7 @@ A user is mapped to security domain SD-LAB with the tenant-admin role and can fu
 
 </details>
 
-## <a id="q-415c4d51"></a>Question 5 · ID 415c4d51
+## <a id="q-415c4d51"></a>Question 5
 
 *Domain: Network*
 
@@ -129,7 +129,7 @@ In a VXLAN EVPN fabric, an engineer enables 'passive-interface default' under th
 
 </details>
 
-## <a id="q-29fc7ac7"></a>Question 6 · ID 29fc7ac7
+## <a id="q-29fc7ac7"></a>Question 6
 
 *Domain: Network*
 
@@ -154,7 +154,7 @@ In a VXLAN EVPN fabric, hosts can ping their default gateway from any leaf, but 
 
 </details>
 
-## <a id="q-05c953c7"></a>Question 7 · ID 05c953c7
+## <a id="q-05c953c7"></a>Question 7
 
 *Domain: Compute Platforms*
 
@@ -179,7 +179,7 @@ An ESXi host installed on a Cisco UCS C240 M6 rack server with a VIC 1467, integ
 
 </details>
 
-## <a id="q-2c010158"></a>Question 8 · ID 2c010158
+## <a id="q-2c010158"></a>Question 8
 
 *Domain: Management and Operations*
 
@@ -204,7 +204,7 @@ Two Cisco MDS 9000 switches are connected by an EISL that suddenly isolates VSAN
 
 </details>
 
-## <a id="q-e89fe47c"></a>Question 9 · ID e89fe47c
+## <a id="q-e89fe47c"></a>Question 9
 
 *Domain: Compute Platforms*
 
@@ -229,7 +229,7 @@ A UCS domain is configured with a 4-link Chassis Discovery Policy in discrete mo
 
 </details>
 
-## <a id="q-ffd364d1"></a>Question 10 · ID ffd364d1
+## <a id="q-ffd364d1"></a>Question 10
 
 *Domain: Storage Network*
 

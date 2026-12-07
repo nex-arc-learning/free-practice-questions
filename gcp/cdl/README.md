@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/cdl>)
 
-## <a id="q-057fec28"></a>Question 1 · ID 057fec28
+## <a id="q-057fec28"></a>Question 1
 
 *Domain: Scaling with Google Cloud Operations*
 
@@ -29,7 +29,7 @@ An organization is implementing site reliability engineering practices and needs
 
 </details>
 
-## <a id="q-d1aada09"></a>Question 2 · ID d1aada09
+## <a id="q-d1aada09"></a>Question 2
 
 *Domain: Digital Transformation with Google Cloud*
 
@@ -54,7 +54,7 @@ A company is using Cloud SQL to run a critical MySQL database. According to Goog
 
 </details>
 
-## <a id="q-f6c8927e"></a>Question 3 · ID f6c8927e
+## <a id="q-f6c8927e"></a>Question 3
 
 *Domain: Trust and Security with Google Cloud*
 
@@ -79,7 +79,7 @@ An online retailer is concerned that attackers could flood its public-facing web
 
 </details>
 
-## <a id="q-29494af7"></a>Question 4 · ID 29494af7
+## <a id="q-29494af7"></a>Question 4
 
 *Domain: Digital Transformation with Google Cloud*
 
@@ -104,7 +104,7 @@ An organization wants to deploy containerized applications at scale but does not
 
 </details>
 
-## <a id="q-b6838205"></a>Question 5 · ID b6838205
+## <a id="q-b6838205"></a>Question 5
 
 *Domain: Scaling with Google Cloud Operations*
 
@@ -129,7 +129,7 @@ An organization wants their Cloud Billing budget to do more than send email aler
 
 </details>
 
-## <a id="q-6c63c7ae"></a>Question 6 · ID 6c63c7ae
+## <a id="q-6c63c7ae"></a>Question 6
 
 *Domain: Innovating with Google Cloud Artificial Intelligence*
 
@@ -154,7 +154,7 @@ A data analytics team uses dashboards to report on last quarter's sales figures.
 
 </details>
 
-## <a id="q-402f4d52"></a>Question 7 · ID 402f4d52
+## <a id="q-402f4d52"></a>Question 7
 
 *Domain: Exploring Data Transformation with Google Cloud*
 
@@ -179,7 +179,7 @@ A sales manager wants to automatically receive a key Looker dashboard built on B
 
 </details>
 
-## <a id="q-b3bea2e8"></a>Question 8 · ID b3bea2e8
+## <a id="q-b3bea2e8"></a>Question 8
 
 *Domain: Modernize Infrastructure and Applications with Google Cloud*
 
@@ -204,7 +204,7 @@ An organization wants to automate the building of container images whenever deve
 
 </details>
 
-## <a id="q-0c01a7ed"></a>Question 9 · ID 0c01a7ed
+## <a id="q-0c01a7ed"></a>Question 9
 
 *Domain: Trust and Security with Google Cloud*
 
@@ -229,7 +229,7 @@ An application running on Compute Engine needs to authenticate to BigQuery to ru
 
 </details>
 
-## <a id="q-0608be5a"></a>Question 10 · ID 0608be5a
+## <a id="q-0608be5a"></a>Question 10
 
 *Domain: Modernize Infrastructure and Applications with Google Cloud*
 

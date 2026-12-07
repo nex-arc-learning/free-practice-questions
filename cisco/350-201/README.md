@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/350-201>)
 
-## <a id="q-988360d5"></a>Question 1 · ID 988360d5
+## <a id="q-988360d5"></a>Question 1
 
 *Domain: Automation*
 
@@ -29,7 +29,7 @@ An automation script must obtain a fresh bearer token to call the Cisco XDR API.
 
 </details>
 
-## <a id="q-97b68f6e"></a>Question 2 · ID 97b68f6e
+## <a id="q-97b68f6e"></a>Question 2
 
 *Domain: Automation*
 
@@ -54,7 +54,7 @@ A network team has legacy NetFlow v5 exporters and several Cisco Secure Firewall
 
 </details>
 
-## <a id="q-3275249c"></a>Question 3 · ID 3275249c
+## <a id="q-3275249c"></a>Question 3
 
 *Domain: Techniques*
 
@@ -79,7 +79,7 @@ A SOC director is preparing a board update to justify SOAR automation funding. T
 
 </details>
 
-## <a id="q-bde4aa58"></a>Question 4 · ID bde4aa58
+## <a id="q-bde4aa58"></a>Question 4
 
 *Domain: Techniques*
 
@@ -104,7 +104,7 @@ Pre-deployment policy for Cisco Umbrella applied to staging instances built from
 
 </details>
 
-## <a id="q-8ddaca49"></a>Question 5 · ID 8ddaca49
+## <a id="q-8ddaca49"></a>Question 5
 
 *Domain: Techniques*
 
@@ -129,7 +129,7 @@ A messaging engineer is configuring Cisco Secure Email Gateway to use Talos-driv
 
 </details>
 
-## <a id="q-13c9ff44"></a>Question 6 · ID 13c9ff44
+## <a id="q-13c9ff44"></a>Question 6
 
 *Domain: Processes*
 
@@ -154,7 +154,7 @@ After dynamic analysis completes in Cisco Secure Malware Analytics, an analyst m
 
 </details>
 
-## <a id="q-7e39663c"></a>Question 7 · ID 7e39663c
+## <a id="q-7e39663c"></a>Question 7
 
 *Domain: Processes*
 
@@ -179,7 +179,7 @@ A database server in Cisco Secure Network Analytics generates these alarms in or
 
 </details>
 
-## <a id="q-db10eadb"></a>Question 8 · ID db10eadb
+## <a id="q-db10eadb"></a>Question 8
 
 *Domain: Processes*
 
@@ -204,7 +204,7 @@ While documenting detective controls in a threat model, an analyst maps each Cis
 
 </details>
 
-## <a id="q-a53da87c"></a>Question 9 · ID a53da87c
+## <a id="q-a53da87c"></a>Question 9
 
 *Domain: Fundamentals*
 
@@ -229,7 +229,7 @@ A SOC manager observes that one /24 server VLAN has produced zero Cisco Secure N
 
 </details>
 
-## <a id="q-36cf34e3"></a>Question 10 · ID 36cf34e3
+## <a id="q-36cf34e3"></a>Question 10
 
 *Domain: Fundamentals*
 

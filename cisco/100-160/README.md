@@ -4,7 +4,7 @@
 
 10 practice questions from the full exam, with answers and explanations. [10 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/100-160>)
 
-## <a id="q-1c7ef749"></a>Question 1 · ID 1c7ef749
+## <a id="q-1c7ef749"></a>Question 1
 
 *Domain: Incident Handling*
 
@@ -29,7 +29,7 @@ During the Detection and Analysis phase of the NIST SP 800-61 Rev.2 lifecycle, y
 
 </details>
 
-## <a id="q-74158b2f"></a>Question 2 · ID 74158b2f
+## <a id="q-74158b2f"></a>Question 2
 
 *Domain: Vulnerability Assessment and Risk Management*
 
@@ -54,7 +54,7 @@ While documenting disaster recovery controls, you must classify each control as 
 
 </details>
 
-## <a id="q-67c514d0"></a>Question 3 · ID 67c514d0
+## <a id="q-67c514d0"></a>Question 3
 
 *Domain: Vulnerability Assessment and Risk Management*
 
@@ -79,7 +79,7 @@ You are hardening a fleet of Windows 11 endpoints and enable a Microsoft Defende
 
 </details>
 
-## <a id="q-7be5819c"></a>Question 4 · ID 7be5819c
+## <a id="q-7be5819c"></a>Question 4
 
 *Domain: Endpoint Security Concepts*
 
@@ -104,7 +104,7 @@ During an endpoint assessment you want to determine whether any unfamiliar forei
 
 </details>
 
-## <a id="q-406004e3"></a>Question 5 · ID 406004e3
+## <a id="q-406004e3"></a>Question 5
 
 *Domain: Basic Network Security Concepts*
 
@@ -129,7 +129,7 @@ An administrator configures static NAT on a Cisco IOS perimeter router to publis
 
 </details>
 
-## <a id="q-7f42d44a"></a>Question 6 · ID 7f42d44a
+## <a id="q-7f42d44a"></a>Question 6
 
 *Domain: Essential Security Principles*
 
@@ -154,7 +154,7 @@ After compromising a user's workstation through phishing, an attacker uses the s
 
 </details>
 
-## <a id="q-471a0c13"></a>Question 7 · ID 471a0c13
+## <a id="q-471a0c13"></a>Question 7
 
 *Domain: Incident Handling*
 
@@ -179,7 +179,7 @@ During an incident, your team identifies that an unpatched vulnerability on a pa
 
 </details>
 
-## <a id="q-b1dcb643"></a>Question 8 · ID b1dcb643
+## <a id="q-b1dcb643"></a>Question 8
 
 *Domain: Endpoint Security Concepts*
 
@@ -204,7 +204,7 @@ A vendor security advisory for your switch model lists the 'first fixed release'
 
 </details>
 
-## <a id="q-9ae91d5c"></a>Question 9 · ID 9ae91d5c
+## <a id="q-9ae91d5c"></a>Question 9
 
 *Domain: Basic Network Security Concepts*
 
@@ -229,7 +229,7 @@ A logistics company has a regional distribution warehouse in another city that h
 
 </details>
 
-## <a id="q-f53842bc"></a>Question 10 · ID f53842bc
+## <a id="q-f53842bc"></a>Question 10
 
 *Domain: Essential Security Principles*
 
