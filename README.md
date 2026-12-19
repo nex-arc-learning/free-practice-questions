@@ -1,18 +1,18 @@
 # Free IT Certification Practice Questions
 
-1,080 free, original practice questions for 108 IT certification exams, each with the correct answer and an explanation for every option.
+1,100 free, original practice questions for 110 IT certification exams, each with the correct answer and an explanation for every option.
 
 Everything in this repository is free under [CC BY-NC 4.0](<https://creativecommons.org/licenses/by-nc/4.0/>). The full practice exams on <https://nex-arc-learning.com> are paid; each exam page links to more free questions there.
 
-Providers: [AWS](./aws/README.md) · [Azure](./azure/README.md) · [GCP](./gcp/README.md) · [CompTIA](./comptia/README.md) · [Microsoft](./microsoft/README.md) · [Cisco](./cisco/README.md) · [GitHub](./github/README.md) · [HashiCorp](./hashicorp/README.md) · [PeopleCert](./peoplecert/README.md) · [PMI](./pmi/README.md)
+Providers: [AWS](./aws/README.md) · [Azure](./azure/README.md) · [GCP](./gcp/README.md) · [CompTIA](./comptia/README.md) · [Microsoft](./microsoft/README.md) · [Cisco](./cisco/README.md) · [GitHub](./github/README.md) · [HashiCorp](./hashicorp/README.md) · [PeopleCert](./peoplecert/README.md) · [PMI](./pmi/README.md) · [Databricks](./databricks/README.md)
 
 ## How to use
 
 Open an exam, answer each question, then select **Show answer** to check your answer and read why each option is right or wrong.
 
-**Independent and unofficial.** Nex Arc Learning is not affiliated with or endorsed by Amazon Web Services, Microsoft, Google, CompTIA, Cisco, GitHub, HashiCorp, PeopleCert or PMI. All trademarks belong to their owners. These are original practice questions, not real exam questions.
+**Independent and unofficial.** Nex Arc Learning is not affiliated with or endorsed by Amazon Web Services, Microsoft, Google, CompTIA, Cisco, GitHub, HashiCorp, PeopleCert, PMI or Databricks. All trademarks belong to their owners. These are original practice questions, not real exam questions.
 
-**1,080 questions, 108 exams, 10 providers**
+**1,100 questions, 110 exams, 11 providers**
 
 ## Amazon Web Services (AWS)
 
@@ -39,7 +39,7 @@ Open an exam, answer each question, then select **Show answer** to check your an
 | [AZ-900](./azure/az-900/README.md) | Azure Fundamentals | 10 |
 | [AZ-104](./azure/az-104/README.md) | Administrator Associate | 10 |
 | [AZ-305](./azure/az-305/README.md) | Solutions Architect Expert | 10 |
-| [AZ-400](./azure/az-400/README.md) | DevOps Engineer Expert | 10 |
+| [AZ-400](./azure/az-400/README.md) | DevOps Engineer Expert · retires 2027-02-01 | 10 |
 | [AZ-700](./azure/az-700/README.md) | Network Engineer Associate | 10 |
 | [DP-300](./azure/dp-300/README.md) | Database Administrator Associate | 10 |
 | [DP-420](./azure/dp-420/README.md) | Cosmos DB AI Developer Associate | 10 |
@@ -171,6 +171,13 @@ Open an exam, answer each question, then select **Show answer** to check your an
 | Exam | Name | Questions |
 | --- | --- | ---: |
 | [PMP](./pmi/pmp/README.md) | Project Management Professional | 10 |
+| [CAPM](./pmi/capm/README.md) | Certified Associate in Project Management | 10 |
+
+## Databricks
+
+| Exam | Name | Questions |
+| --- | --- | ---: |
+| [DB-CTXENG](./databricks/db-ctxeng/README.md) | Context Engineer Associate | 10 |
 
 ## Report an error
 

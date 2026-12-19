@@ -4,253 +4,253 @@
 
 10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/ab-100>)
 
-## <a id="q-51a48be6"></a>Question 1
+## <a id="q-88853ad1"></a>Question 1
 
 *Domain: Plan AI-powered business solutions*
 
-Your organization is designing an event-driven data distribution pipeline using Azure Event Hubs for a multi-agent business solution. Three agent types - a sales forecasting agent, a customer sentiment agent, and an inventory optimization agent - must independently process the same stream of customer transaction events at their own pace. Which Event Hubs capability should you recommend to enable this pattern?
+A manufacturer's AI steering committee receives agent proposals from sales, HR, and operations. Each business unit scores its own proposals with its own criteria, so leaders can't compare them across units, and two funded pilots were already cancelled after their benefits failed to appear. You need to recommend a prioritization approach that follows the Cloud Adoption Framework guidance for AI agents. What should you recommend?
 
-- **A.** Configure the Event Hub to use push delivery mode so each partition broadcasts events simultaneously to all connected agents
-- **B.** Configure a separate consumer group for each agent type processing the event stream
-- **C.** Create three separate Event Hub instances within the namespace and replicate events across all three using Azure Functions
-- **D.** Deploy all three agent types as consumers within a single shared consumer group using separate partition assignments
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: B**
-
-- **A.** Incorrect. Event Hubs uses a pull model where consumers request events rather than having events pushed to them. There is no push broadcast mode configuration in Event Hubs. Consumer groups are the correct mechanism for multiple independent readers. Reference: <https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-features>
-- **B.** Correct. In Event Hubs, a consumer group is an independent view of the event stream. Each downstream application equates to a consumer group, enabling multiple agent types to read the same events independently at their own pace and offsets without interfering with each other. Reference: <https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-features>
-- **C.** Incorrect. Replicating events across multiple Event Hub instances introduces unnecessary complexity, data duplication costs, and synchronization overhead. Consumer groups are the native Event Hubs mechanism for enabling multiple independent readers of the same event stream. Reference: <https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-features>
-- **D.** Incorrect. Within a single consumer group, each partition can have only one active epoch consumer at a time. Using a single consumer group would mean agents compete for partitions rather than each independently processing all events in the stream. Reference: <https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-features>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%2051a48be6%5D%20Your%20organization%20is%20designing%20an%20event-driven%20data%20distribu&exam=AB-100&question=51a48be6>)
-
-</details>
-
-## <a id="q-4ebe98e4"></a>Question 2
-
-*Domain: Design AI-powered business solutions*
-
-A Copilot Studio agent using generative orchestration stops returning responses after the architect adds complex instructions. The architect suspects the instructions are causing issues. What should the architect do FIRST to diagnose and resolve the problem?
-
-- **A.** Increase the maximum token limit setting for the agent's generative AI model to accommodate longer instructions
-- **B.** Delete the agent entirely and recreate it from scratch with a simplified instruction set and fewer tools
-- **C.** Switch the agent from generative orchestration to classic orchestration to bypass the instruction processing layer
-- **D.** Remove all agent instructions and add them back one at a time, testing between each addition
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: D**
-
-- **A.** Incorrect. Agent instruction issues are not resolved by increasing token limits. The problem typically stems from conflicting or incorrectly structured instructions that prevent the agent from generating valid responses. The systematic removal and re-addition approach is the recommended diagnostic method. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/generative-mode-guidance>
-- **B.** Incorrect. Deleting and recreating the agent is unnecessary and destructive. The recommended approach is incremental removal and re-addition of instructions with testing at each step, which preserves the agent configuration while isolating the problematic instruction. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/generative-mode-guidance>
-- **C.** Incorrect. Switching to classic orchestration changes the agent's fundamental behavior model and removes the LLM-driven planning capabilities. The correct approach is to diagnose which specific instruction causes the failure by systematically testing individual instructions. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/generative-mode-guidance>
-- **D.** Correct. Microsoft recommends that when complex instructions cause response failures, you remove all instructions and add them back individually, testing between each addition. The system treats agent instructions similar to code, and incorrect instructions can break the agent, particularly around citations and response display. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/generative-mode-guidance>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%204ebe98e4%5D%20A%20Copilot%20Studio%20agent%20using%20generative%20orchestration%20stops%20&exam=AB-100&question=4ebe98e4>)
-
-</details>
-
-## <a id="q-1ccf50dd"></a>Question 3
-
-*Domain: Design AI-powered business solutions*
-
-You are designing a solution where Copilot Studio agents query finance and operations data. The organization has existing Azure SQL Database instances containing supplementary transactional data not available through Dataverse virtual entities. Which approach should you recommend for integrating this supplementary data into agent responses?
-
-- **A.** Create Azure Functions with SQL input bindings exposed as agent tools in Copilot Studio
-- **B.** Replicate the entire Azure SQL Database schema into SharePoint lists for Copilot knowledge grounding
-- **C.** Manually export the Azure SQL data to CSV files and upload them as static knowledge sources weekly
-- **D.** Grant the Copilot Studio agent direct SQL Server Management Studio access to run ad-hoc queries
+- **A.** Score every proposal on business impact, user desirability, and technical feasibility
+- **B.** Let each business unit keep its criteria and fund each unit's top proposal
+- **C.** Score every proposal on projected savings and fund the highest savings first
+- **D.** Score every proposal on technical feasibility and fund the most feasible first
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: A**
 
-- **A.** Correct. Azure Functions SQL input bindings provide a declarative way to read data from Azure SQL Database and expose the results through HTTP endpoints. These endpoints can be registered as tools in Copilot Studio, enabling agents to query supplementary transactional data alongside virtual entity knowledge sources. Reference: <https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-azure-sql>
-- **B.** Incorrect. SharePoint lists have row and column limits that make them unsuitable for transactional database volumes. Replicating full database schemas introduces data synchronization complexity, latency, and potential data consistency issues. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/copilot-connectors-in-copilot-studio>
-- **C.** Incorrect. Manual CSV exports introduce data staleness and do not support real-time transactional queries. This approach contradicts the requirement for real-time data access and creates ongoing maintenance overhead without automation benefits. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/copilot-connectors-in-copilot-studio>
-- **D.** Incorrect. Copilot Studio agents cannot directly execute queries through SQL Server Management Studio. SSMS is a developer tool for interactive database management, not an integration surface for AI agents. Agent integrations require API-based connectivity. Reference: <https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-azure-sql>
+- **A.** A consistent approach lets leaders compare proposals from different business units on equal terms, and business impact, user desirability, and technical feasibility should guide prioritization. Funding the wrong candidates wastes budget and erodes executive confidence. Reference: <https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/organizational-readiness>
+- **B.** Separate criteria are what prevent leaders from comparing proposals across business units on equal terms. Reference: <https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/organizational-readiness>
+- **C.** Savings cover only part of business impact. Prioritization should also consider user desirability and technical feasibility. Reference: <https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/organizational-readiness>
+- **D.** Feasibility alone ignores user desirability; an agent that people avoid delivers no value regardless of its technical quality. Reference: <https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/organizational-readiness>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%201ccf50dd%5D%20You%20are%20designing%20a%20solution%20where%20Copilot%20Studio%20agents%20que&exam=AB-100&question=1ccf50dd>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%2088853ad1%5D%20A%20manufacturer's%20AI%20steering%20committee%20receives%20agent%20propos&exam=AB-100&question=88853ad1>)
 
 </details>
 
-## <a id="q-1ded1e27"></a>Question 4
+## <a id="q-f4cc257f"></a>Question 2
 
-*Domain: Deploy AI-powered business solutions*
+*Domain: Plan AI-powered business solutions*
 
-You are designing a test case generation strategy for a Copilot Studio agent that handles customer support across Dynamics 365 Sales. The agent must be validated for both common user scenarios and organization-specific business logic. Which approach BEST achieves comprehensive test coverage?
+Woodgrove Bank's makers build every agent in Microsoft Copilot Studio, while its pro-code team builds some agents in Microsoft Foundry. Two teams recently built overlapping fraud-triage agents on different surfaces, and the agents integrate with the bank's core systems in different ways. The CoE lead wants one role to make the build-surface call consistently. You need to recommend which role decides when to use Copilot Studio and when to use Microsoft Foundry. What should you recommend?
 
-- **A.** Create only manually written test cases because AI-generated queries provide no measurable value for business solution testing
-- **B.** Rely exclusively on AI-generated test queries from the agent metadata because they automatically cover all organization-specific business logic
-- **C.** Combine AI-generated queries for common scenario breadth with manual test cases for domain-specific depth
-- **D.** Deploy the agent without formal test sets and rely exclusively on end-user feedback collected after the production launch to identify quality issues
+- **A.** The service and platform admins who manage Copilot Studio and Foundry licensing
+- **B.** The enterprise and solution architects who set the architecture and integration standards
+- **C.** The makers who build each agent within the CoE's guardrails and golden paths
+- **D.** The executive sponsor who secures the funding and sets the overall ambition for the agent program
 
 <details>
 <summary>Show answer</summary>
 
-**Correct answer: C**
+**Correct answer: B**
 
-- **A.** Incorrect. AI-generated test queries from agent metadata provide significant value by delivering quick visibility into agent quality without requiring manual effort for expected answers. They efficiently test common scenarios before deeper domain-specific manual testing is added. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/sec-gov-phase4>
-- **B.** Incorrect. While AI-generated test queries provide quick visibility into agent quality from the agent metadata and knowledge sources, they do not automatically cover organization-specific business rules. Additional manually created test sets are needed for deeper evaluation of custom scenarios. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/evaluation-checklist>
-- **C.** Correct. Microsoft recommends mixing AI-generated queries with manual or imported test sets to expand coverage. AI-generated queries evaluate breadth by covering common scenarios from agent metadata, while manually added test cases provide depth for organization-specific business logic validation. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/evaluation-checklist>
-- **D.** Incorrect. Enterprise makers need testing that is built-in, automated, and at-scale before deploying agents. Relying solely on post-launch feedback exposes the organization to quality failures and does not meet enterprise-grade agent deployment standards. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/sec-gov-phase4>
+- **A.** Service and platform admins administer services such as Copilot Studio and Microsoft Foundry, including licensing, environments and configuration. They don't decide which surface an agent is built on. Reference: <https://learn.microsoft.com/en-us/agents/center-of-excellence/roles-responsibilities>
+- **B.** Enterprise and solution architects set architecture and integration standards and decide which agent-building surface to use and when. Giving them the Copilot Studio versus Microsoft Foundry decision makes the choice consistent across teams. Reference: <https://learn.microsoft.com/en-us/agents/center-of-excellence/roles-responsibilities>
+- **C.** Makers build and configure agents within the guardrails and golden paths that the CoE provides. Deciding which agent-building surface to use and when is assigned to enterprise and solution architects. Reference: <https://learn.microsoft.com/en-us/agents/center-of-excellence/roles-responsibilities>
+- **D.** The executive sponsor sets the ambition and guardrails, secures funding and removes blockers. The choice of agent-building surface belongs to enterprise and solution architects. Reference: <https://learn.microsoft.com/en-us/agents/center-of-excellence/roles-responsibilities>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%201ded1e27%5D%20You%20are%20designing%20a%20test%20case%20generation%20strategy%20for%20a%20Copi&exam=AB-100&question=1ded1e27>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%20f4cc257f%5D%20Woodgrove%20Bank's%20makers%20build%20every%20agent%20in%20Microsoft%20Copil&exam=AB-100&question=f4cc257f>)
 
 </details>
 
-## <a id="q-4173b59e"></a>Question 5
+## <a id="q-6aef11c3"></a>Question 3
 
-*Domain: Deploy AI-powered business solutions*
+*Domain: Plan AI-powered business solutions*
 
-You are configuring Azure Monitor alerts for AI agents connected to Application Insights. Agent response latency varies significantly between business hours and off-hours due to different usage patterns, and you do not have established baseline thresholds. Which approach should you use when configuring the alert rule condition?
+A Contoso maker in Microsoft Copilot Studio adapts a prompt library template that drafts replies to customer complaints. Each reply must reflect the customer's service tier, which is stored in the Account table in Microsoft Dataverse. The prompt receives the customer's unique account number as an input at run time. The maker wants to keep the template's tested instructions rather than build a new prompt from a blank page. You need to recommend how the maker brings the tier data into the template-based prompt. What should you recommend?
 
-- **A.** Configure a metric alert rule with dynamic thresholds to automatically learn baseline patterns using machine learning
-- **B.** Configure a log search alert rule with a fixed KQL query that runs once every 24 hours to calculate average daily latency
-- **C.** Configure a metric alert rule with a static threshold set to the maximum acceptable latency value across all time periods
-- **D.** Configure an activity log alert rule to monitor resource health change events for the Application Insights resource
+- **A.** Edit the template and add the Account table from the Data used panel.
+- **B.** Raise the Record retrieval value in the template's prompt settings.
+- **C.** Add a Power Fx input that reads Account through a Dataverse connector.
+- **D.** Switch the template's output to JSON with a field for the service tier.
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: A**
 
-- **A.** Correct. Dynamic thresholds use advanced machine learning to learn historical metric behavior, identifying patterns such as hourly and weekly seasonality. They automatically adjust upper and lower bounds as the system learns, making them ideal when latency patterns vary and no established baseline exists. Reference: <https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-dynamic-thresholds>
-- **B.** Incorrect. A 24-hour evaluation frequency is too infrequent to detect real-time agent performance degradation. A fixed KQL query with static comparison logic cannot automatically adapt to seasonal patterns the way dynamic thresholds adjust over time. Reference: <https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-types>
-- **C.** Incorrect. A single static threshold cannot account for variable latency patterns between business hours and off-hours. It would either miss genuine anomalies during high-usage periods or generate false positive alerts during expected low-usage periods when latency naturally differs. Reference: <https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-dynamic-thresholds>
-- **D.** Incorrect. Activity log alerts monitor Azure resource management events such as resource creation and configuration changes. They cannot track application-level performance metrics like agent response latency or adapt to varying performance patterns. Reference: <https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-types>
+- **A.** A prompt library template can be edited, and the Data used panel adds a Dataverse table to it. The maker selects the service tier column and filters the table on the account number input, so the tier comes from the matching account. References: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/prompt-library> and <https://learn.microsoft.com/en-us/microsoft-copilot-studio/use-your-own-prompt-data>
+- **B.** Record retrieval sets the number of records retrieved for the knowledge sources a prompt already has. It doesn't add the Account table to the prompt. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/prompt-model-settings>
+- **C.** Power Fx inputs can use Power Fx functions that aren't related to connectors, so a connector-based read isn't available. Dataverse data is added to a template through its data option. References: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-inputs-prompt> and <https://learn.microsoft.com/en-us/microsoft-copilot-studio/prompt-library>
+- **D.** JSON output changes the structure of the response so agents, cloud flows and apps can process its elements. It doesn't retrieve the tier from Dataverse. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/process-responses-json-output>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%204173b59e%5D%20You%20are%20configuring%20Azure%20Monitor%20alerts%20for%20AI%20agents%20conne&exam=AB-100&question=4173b59e>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%206aef11c3%5D%20A%20Contoso%20maker%20in%20Microsoft%20Copilot%20Studio%20adapts%20a%20prompt%20&exam=AB-100&question=6aef11c3>)
 
 </details>
 
-## <a id="q-b51220d9"></a>Question 6
+## <a id="q-82044fc7"></a>Question 4
+
+*Domain: Plan AI-powered business solutions*
+
+A year ago, Adventure Works introduced strict agent development standards. Every knowledge source needs CoE approval, even when data governance policies already permit it, and every agent must use one centrally approved model. An inventory of agents now shows that many makers have built agents with unapproved third-party tools outside the governed platforms. The CISO wants agent creation back on the governed platforms without leaving risk unmanaged. You need to recommend a change to the standards. What should you recommend?
+
+- **A.** Add a mandatory CoE review of every agent before publication on all governed platforms.
+- **B.** Narrow central restrictions to capabilities that need organizational control, such as noncompliant models.
+- **C.** Block the unapproved third-party tools on the network and keep the current standards in place.
+- **D.** Withdraw the standards and let each business unit govern its own agents independently.
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: B**
+
+- **A.** Adding another central review increases the restriction that CAF says pushes creators toward unapproved tools. CAF recommends that standards set boundaries without central approval for every integration. Reference: <https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/operational-standards>
+- **B.** The Cloud Adoption Framework (CAF) warns that standards that restrict too much push creators toward unapproved tools, while standards that restrict too little leave risk unmanaged. CAF recommends allowing governance-permitted knowledge sources and prohibiting only models that fail organizational requirements, so central control stays on the capabilities that need it. Reference: <https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/operational-standards>
+- **C.** Blocking the tools leaves in place the over-restrictive standards that CAF says push creators toward unapproved tools. CAF lets agents use governance-permitted knowledge sources and keeps other compliant models available, which the current standards don't. Reference: <https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/operational-standards>
+- **D.** CAF says standards that restrict too little leave risk unmanaged and that inconsistent choices across teams multiply risk and support costs. Removing organization-wide standards fails the requirement to keep risk managed. Reference: <https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/operational-standards>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%2082044fc7%5D%20A%20year%20ago%2C%20Adventure%20Works%20introduced%20strict%20agent%20developm&exam=AB-100&question=82044fc7>)
+
+</details>
+
+## <a id="q-4fd95c1a"></a>Question 5
+
+*Domain: Plan AI-powered business solutions*
+
+Proseware's legal operations team runs a Copilot Studio agent that drafts contract summaries. Usage telemetry shows how many summaries the agent produced each week, but leadership doubts the time-saved estimate that the team derived from those counts. The team can add short surveys for the lawyers and keeps full access to the agent's telemetry. You need to recommend how to measure the time that the agent returns. What should you recommend?
+
+- **A.** Combine usage telemetry with time that the lawyers self-report.
+- **B.** Keep telemetry alone, and multiply the summaries by a default time.
+- **C.** Use the number of licensed lawyers as the measure of time returned.
+- **D.** Use the self-reported time alone, and stop collecting telemetry.
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: A**
+
+- **A.** Microsoft recommends combining telemetry with self-reported time: usage telemetry shows what the agent did, and asking people shows how much time it returned and where that reclaimed time now goes. Reference: <https://learn.microsoft.com/en-us/agents/center-of-excellence/measure-report-value>
+- **B.** Multiplying summary counts by a generic time assumption gives an unvalidated estimate for this workflow, and leadership already doubts that figure. With surveys and telemetry both available, Microsoft recommends combining telemetry with self-reported time so that reported time per task grounds the activity data. References: <https://learn.microsoft.com/en-us/agents/center-of-excellence/measure-report-value> and <https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-business-value-measure-impact>
+- **C.** Active users against assigned licenses is an adoption measure that shows whether agents reach people. It doesn't measure the time the agent returned. Reference: <https://learn.microsoft.com/en-us/agents/center-of-excellence/measure-report-value>
+- **D.** Microsoft recommends combining both sources: usage telemetry shows what the agent did, and self-reported time shows what it returned. Dropping telemetry loses the record of agent activity. Reference: <https://learn.microsoft.com/en-us/agents/center-of-excellence/measure-report-value>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%204fd95c1a%5D%20Proseware's%20legal%20operations%20team%20runs%20a%20Copilot%20Studio%20agen&exam=AB-100&question=4fd95c1a>)
+
+</details>
+
+## <a id="q-2ae1225b"></a>Question 6
 
 *Domain: Design AI-powered business solutions*
 
-Fabrikam's Copilot Studio agent currently runs in classic orchestration. The architect wants the agent to call tools from a connected Model Context Protocol server. What design change must the architect make for this to work?
+Litware enabled Extend agent with Copilot Studio for Copilot in Dynamics 365 Customer Service, and a tool in the managed agent answers billing questions from an external system. During the rollout, an administrator cleared the knowledge base option of the Customer Support agent. Pilot users now get no useful answer to general product questions that the billing tool can't answer. Before the rollout, those questions were answered from the Dynamics 365 knowledge base. You need to restore those answers and keep the billing tool. What should you do?
 
-- **A.** Remove the existing data loss prevention policies so the agent can reach the MCP server endpoints
-- **B.** Switch the agent to generative orchestration, which is required before the MCP server tools can be used
-- **C.** Attach a custom small language model so the agent can interpret the MCP server responses
-- **D.** Keep classic orchestration and add the MCP server tools directly to a single fallback topic
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: B**
-
-- **A.** Incorrect. Removing data loss prevention policies weakens governance and is not the requirement for MCP; generative orchestration is. MCP access actually respects connector data policies rather than requiring their removal. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-components-to-agent>
-- **B.** Correct. Copilot Studio requires generative orchestration to be turned on in order to use MCP server tools. Moving the agent from classic to generative orchestration is the prerequisite design change. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp>
-- **C.** Incorrect. Using MCP does not depend on attaching a custom small language model; the gating requirement is generative orchestration. Adding a custom model addresses a different need and would not enable MCP. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp>
-- **D.** Incorrect. MCP cannot be used while the agent remains in classic orchestration, regardless of where the tools are placed. Generative orchestration must be enabled first. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%20b51220d9%5D%20Fabrikam's%20Copilot%20Studio%20agent%20currently%20runs%20in%20classic%20or&exam=AB-100&question=b51220d9>)
-
-</details>
-
-## <a id="q-84eca67b"></a>Question 7
-
-*Domain: Plan AI-powered business solutions*
-
-A marketing team at Contoso wants Copilot in Dynamics 365 Customer Insights - Journeys to generate email content that better aligns with their brand voice. Currently AI-generated suggestions feel generic and disconnected from the company's established tone. What should the architect recommend to improve grounding quality for content generation?
-
-- **A.** Upload all historical customer interaction data directly into Azure OpenAI to create a personalized content generation model for each customer segment
-- **B.** Ensure at least 20 ready-to-send marketing emails exist so Copilot can analyze organizational content patterns and improve relevancy
-- **C.** Deploy a dedicated Azure OpenAI Service resource and fine-tune a custom GPT model specifically trained on the organization's historical marketing dataset
-- **D.** Disable the global cross-geography data flow consent to keep all AI processing local and force Copilot to generate content based solely on regional data sources
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: B**
-
-- **A.** Incorrect. Uploading raw customer interaction data directly into Azure OpenAI is not how the content ideas Copilot works and raises data privacy concerns. The built-in grounding mechanism uses ready-to-send marketing emails, not raw customer data, to improve content relevance while maintaining privacy. Reference: <https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/copilot-consent-journeys>
-- **B.** Correct. The content ideas Copilot analyzes the organization's ready-to-send or live marketing existing emails (minimum 20) in addition to internet sources to increase the relevancy of generated ideas. This one-time analysis process grounds the AI in the organization's established communication style and tone, making suggestions more brand-aligned. Reference: <https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/content-ideas>
-- **C.** Incorrect. Building a custom fine-tuned model is unnecessary and overly complex for this scenario. The built-in content ideas Copilot already provides organizational grounding by analyzing existing ready-to-send emails without requiring a separate Azure OpenAI deployment or custom model training effort. Reference: <https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/content-ideas>
-- **D.** Incorrect. Disabling cross-geography data flow does not improve content relevance and may restrict Copilot features entirely in regions where Azure OpenAI Service is not deployed. Content grounding quality is determined by organizational email analysis, not by data flow configuration settings. Reference: <https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/copilot-consent-journeys>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%2084eca67b%5D%20A%20marketing%20team%20at%20Contoso%20wants%20Copilot%20in%20Dynamics%20365%20Cu&exam=AB-100&question=84eca67b>)
-
-</details>
-
-## <a id="q-0a209c08"></a>Question 8
-
-*Domain: Deploy AI-powered business solutions*
-
-Your AI solution architect team is analyzing Azure OpenAI token usage costs for agents integrated with Dynamics 365 Finance. The agents use lengthy, identical system prompts across all requests. Which Azure OpenAI capability reduces both latency and input token costs for this usage pattern?
-
-- **A.** Response batching, which combines multiple user requests into a single model inference call for bulk processing at reduced cost.
-- **B.** Token compression, which automatically reduces the character-to-token ratio for repetitive system prompt content before model inference.
-- **C.** Dynamic prompt sharding, which splits long system prompts across multiple model instances to reduce individual request processing time.
-- **D.** Prompt caching, which retains processed computations for identical prompt prefixes across subsequent requests.
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: D**
-
-- **A.** Incorrect. Batch processing is designed for non-real-time, large-scale workloads with a 24-hour turnaround target. It does not reduce latency for interactive agent requests and does not cache identical prompt prefixes between requests. The scenario requires real-time responses. Reference: <https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types>
-- **B.** Incorrect. Azure OpenAI does not provide an automatic token compression feature. Token encoding is determined by the model's tokenizer and cannot be modified. Prompt caching is the correct mechanism for reducing costs associated with repetitive prompt content. Reference: <https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/prompt-caching>
-- **C.** Incorrect. Azure OpenAI does not offer a prompt sharding feature that distributes prompts across instances. Prompts are processed as complete units by a single model instance. Prompt caching is the mechanism that addresses repeated identical prompt content. Reference: <https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/prompt-caching>
-- **D.** Correct. Prompt caching 'allows you to reduce overall request latency and cost for longer prompts that have identical content at the beginning of the prompt.' Rather than reprocessing the same input tokens repeatedly, the service retains a temporary cache of processed computations. Reference: <https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/prompt-caching>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%200a209c08%5D%20Your%20AI%20solution%20architect%20team%20is%20analyzing%20Azure%20OpenAI%20to&exam=AB-100&question=0a209c08>)
-
-</details>
-
-## <a id="q-67f986fd"></a>Question 9
-
-*Domain: Deploy AI-powered business solutions*
-
-Wide World Importers published a Copilot Studio customer service agent, and analytics show many users begin conversations but leave before reaching a resolution or being transferred to a human. The architect must identify the signal that pinpoints where users disengage mid-conversation. Which metric should be prioritized FIRST?
-
-- **A.** The abandonment rate reported in Copilot Studio analytics
-- **B.** The average response latency between user input and agent reply
-- **C.** The percentage of allocated Copilot Studio capacity consumed during peak hours
-- **D.** The total number of sessions initiated against the agent over the reporting period
+- **A.** Select the organization's knowledge base again as a knowledge source.
+- **B.** Edit the managed agent's instructions to answer product questions from general knowledge.
+- **C.** Clear the Extend agent with Copilot Studio check box for the Customer Support agent.
+- **D.** Turn on the Deterministic response setting on the Overview tab of the Customer Support agent.
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: A**
 
-- **A.** Correct. Abandonment rate captures sessions where users leave before resolution or escalation, making it the primary signal for diagnosing mid-conversation disengagement and identifying topics or flow steps where users drop off. Reference: <https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/configure-copilot-features>
-- **B.** Incorrect. Response latency is a performance signal that may contribute to a poor experience, but it does not directly identify the conversation points where users disengage without resolution.
-- **C.** Incorrect. Capacity consumption is an infrastructure utilization signal used for licensing and scaling decisions. It does not indicate where users abandon conversations or why effectiveness is declining. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management>
-- **D.** Incorrect. Session volume measures overall usage but reveals nothing about where or why users disengage. A high session count can coexist with poor engagement, so it does not isolate the drop-off point. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview>
+- **A.** When extensibility is on, Copilot shows a confident Copilot Studio response if one exists; otherwise it falls back to its configured knowledge sources if they're enabled. Re-enabling the knowledge base restores the fallback while the billing tool keeps working. References: <https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/extend-copilot-with-copilot-studio> and <https://learn.microsoft.com/en-us/dynamics365/contact-center/administer/copilot-enable-help-pane>
+- **B.** The instructions of the managed Customer Service Copilot Bot can't currently be updated. Answers for questions the extension can't handle come from Copilot's configured knowledge sources when they're enabled. Reference: <https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/extend-copilot-with-copilot-studio>
+- **C.** Clearing the check box turns off Copilot Studio extensibility, which removes the billing tool from Ask a question. The documented fallback to configured knowledge sources works with extensibility on, as long as those sources are enabled. Reference: <https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/extend-copilot-with-copilot-studio>
+- **D.** Deterministic response makes Copilot return consistent, repeatable outputs for the same input. It doesn't add a knowledge source, so questions that the tool can't answer still have no enabled fallback. References: <https://learn.microsoft.com/en-us/dynamics365/contact-center/administer/copilot-enable-help-pane> and <https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/extend-copilot-with-copilot-studio>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%2067f986fd%5D%20Wide%20World%20Importers%20published%20a%20Copilot%20Studio%20customer%20ser&exam=AB-100&question=67f986fd>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%202ae1225b%5D%20Litware%20enabled%20Extend%20agent%20with%20Copilot%20Studio%20for%20Copilot&exam=AB-100&question=2ae1225b>)
 
 </details>
 
-## <a id="q-62ed2400"></a>Question 10
+## <a id="q-426a406a"></a>Question 7
 
-*Domain: Plan AI-powered business solutions*
+*Domain: Design AI-powered business solutions*
 
-You are planning an autonomous data analytics agent using Azure OpenAI Assistants API. Analysts need to iteratively refine their analysis across multiple conversation turns, asking follow-up questions that reference previous results. What architecture characteristic of the Assistants API supports this multi-turn analytics workflow?
+Litware creates an autonomous Copilot Studio agent that uses the Power Apps MCP server with maker-provided credentials and records its completed work with log\_for\_review. The agent is published in the same environment as Litware's procurement model-driven app. System administrators open the procurement app but see no agent feed and none of the agent's tasks. The app hasn't been edited since the agent was created. What should you do?
 
-- **A.** The Assistants API requires an external Azure Cache for Redis instance to persist conversation state between turns
-- **B.** The Assistants API uses stateless request-response patterns that require the client application to manage all state
-- **C.** The Assistants API stores conversation state in an Azure Cosmos DB database that the customer must provision separately
-- **D.** The Assistants API is stateful and uses persistent threads that store message history across conversation turns
+- **A.** Change the agent to use request\_assistance so that its tasks appear in the feed
+- **B.** In the app designer Agents tab, choose Add to feed for the agent, then republish the model-driven app
+- **C.** Add the Power Apps MCP server tool to the agent a second time and republish the agent
+- **D.** Configure the agent as the app assistant agent so that its tasks appear in Copilot Chat
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: B**
+
+- **A.** log\_for\_review tasks already appear in the feed's Completed section. The feed is missing because the agent hasn't been added to the app's feed. References: <https://learn.microsoft.com/en-us/power-apps/user/supervise-agents-with-agent-feed> and <https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/add-agents-to-app>
+- **B.** An agent's tasks appear in an app only after the maker adds the agent to that app's feed: in the app designer Agents tab, select the agent's more options menu and then Add to feed, then save, publish, and play the app to verify it. References: <https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/add-agents-to-app> and <https://learn.microsoft.com/en-us/power-apps/user/supervise-agents-with-agent-feed>
+- **C.** The agent already uses the Power Apps MCP server. Being published in the same environment doesn't add it to an app; the maker must add it to the app's feed in the app designer. Reference: <https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/add-agents-to-app>
+- **D.** The app assistant agent provides topics and knowledge to the app's Copilot Chat; supervising an autonomous agent requires adding it to the app's agent feed. References: <https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/add-app-assistant-agent> and <https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/add-agents-to-app>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%20426a406a%5D%20Litware%20creates%20an%20autonomous%20Copilot%20Studio%20agent%20that%20uses&exam=AB-100&question=426a406a>)
+
+</details>
+
+## <a id="q-afde6060"></a>Question 8
+
+*Domain: Design AI-powered business solutions*
+
+Wingtip Toys builds a Copilot Studio agent powered by the Microsoft Copilot harness to read daily commodity prices from a public industry website that requires no sign-in. The website is served only over HTTP, and its owner has no plans to change that. The admin turned on computer use for the environment and allowed the website, and the agent uses a model that supports computer use. In the Preview tab, the agent can't open the website. You need to identify the cause. What is the cause?
+
+- **A.** The admin must also turn on Enforce HTTPS so that the cloud browser can open the site.
+- **B.** The cloud browser needs a Windows 365 Cloud PC pool assigned to the agent first.
+- **C.** The agent must be published before computer use can open any allowed website.
+- **D.** The cloud browser opens only websites that use HTTPS, and this can't be turned off.
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: D**
 
-- **A.** Incorrect. The Assistants API manages state internally through its built-in thread mechanism stored in secure Microsoft-managed infrastructure. No external caching service is required to maintain conversation context between analytics turns. Reference: <https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/assistants>
-- **B.** Incorrect. The Assistants API is explicitly a stateful API, not stateless. It uses persistent threads to store message history internally. The Chat Completions API is the stateless alternative that requires developers to manage conversation state on the client side. Reference: <https://learn.microsoft.com/en-us/azure/ai-services/openai/faq>
-- **C.** Incorrect. State management is handled internally by the Assistants API using Microsoft-managed storage within the same geography as the resource. Customers do not need to provision any external database for conversation persistence. Reference: <https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy>
-- **D.** Correct. Unlike the Chat Completions API, the Azure OpenAI Assistants API is stateful and retains data. Threads simplify development by storing message history and truncating it when conversation gets too long for the model context, enabling analysts to build on previous results. Reference: <https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/assistants>
+- **A.** Enforce HTTPS is a setting of the standard-harness computer use tool, and turning it on restricts computer use to HTTPS websites rather than opening HTTP ones. On the Microsoft Copilot harness, HTTP websites are always blocked. References: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use> and <https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/computer-use-overview>
+- **B.** Computer use on the Microsoft Copilot harness runs in a Microsoft-hosted cloud browser inside the agent's secure sandbox, so you don't set up or manage a machine. The website fails because HTTP websites are always blocked. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/computer-use-overview>
+- **C.** Microsoft recommends testing computer use in the Preview tab before you publish, where the agent posts screenshots of the pages it opens. Publishing isn't a prerequisite for opening an allowed HTTPS website. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/computer-use-overview>
+- **D.** Computer use on the Microsoft Copilot harness opens only websites that use HTTPS. Websites that use HTTP are blocked, including redirects from HTTPS to HTTP, and this requirement is always on with no setting to turn it off. Reference: <https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/computer-use-overview>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%2062ed2400%5D%20You%20are%20planning%20an%20autonomous%20data%20analytics%20agent%20using%20Az&exam=AB-100&question=62ed2400>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%20afde6060%5D%20Wingtip%20Toys%20builds%20a%20Copilot%20Studio%20agent%20powered%20by%20the%20Mi&exam=AB-100&question=afde6060>)
+
+</details>
+
+## <a id="q-25f51858"></a>Question 9
+
+*Domain: Design AI-powered business solutions*
+
+Relecloud employees spend most of the day in Microsoft Copilot and rarely open Dynamics 365 Finance. The finance director wants them to ask Copilot about structured ERP data, such as open vendor invoices, without switching to the finance and operations app. The IT team also wants to add selected ERP actions for these users later, in the same experience. You need to recommend how to bring the ERP data into Microsoft Copilot. What should you recommend?
+
+- **A.** Upload invoice exports as files to in-app help and guidance knowledge.
+- **B.** Add the ERP data as a knowledge source to the Copilot for finance and operations apps agent.
+- **C.** Add a client plugin global action that returns open vendor invoices.
+- **D.** Create a declarative agent with the ERP knowledge and actions, then publish it to Copilot.
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: D**
+
+- **A.** Files added to generative help and guidance ground the in-app sidecar's out-of-box topic, which assumes all its knowledge is about product functionality. Users in Microsoft Copilot don't use that sidecar. Reference: <https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/extend-copilot-generative-help>
+- **B.** Knowledge added to Copilot for finance and operations apps serves users of the in-app sidecar chat. It doesn't make the data available to users working in Microsoft Copilot. Reference: <https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/chat-with-fno-data>
+- **C.** Client plugins are invoked in the context of the finance and operations client; a global action is available in any form while the app's Copilot chat pane is open, not in Microsoft Copilot. Reference: <https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-client-plugins>
+- **D.** Microsoft documents extending Copilot with finance and operations data by creating a declarative agent, adding the actions and knowledge you want available, and publishing the agent to Copilot. Declarative agents define knowledge and capabilities such as actions for a business scenario. References: <https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/chat-with-fno-data> and <https://learn.microsoft.com/en-us/plugins/overview-declarative-agent>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%2025f51858%5D%20Relecloud%20employees%20spend%20most%20of%20the%20day%20in%20Microsoft%20Copil&exam=AB-100&question=25f51858>)
+
+</details>
+
+## <a id="q-082201be"></a>Question 10
+
+*Domain: Deploy AI-powered business solutions*
+
+Contoso's release pipeline uses a service principal to deploy approved fine-tuned models to a Microsoft Foundry resource. The pipeline already has each model's ID and version and creates or updates Serverless deployments on the target resource; it doesn't use Managed Compute. Data scientists train the models separately. The pipeline identity must not run training jobs, manage projects or assign roles, and custom roles are allowed for automation. You need to grant access to the pipeline's service principal. What should you do?
+
+- **A.** Assign the Foundry Agent Consumer role on the project that calls the model
+- **B.** Assign a custom role with only the deployments/write permission on the target resource
+- **C.** Assign the Foundry Owner role on the target Foundry resource that hosts the model deployments
+- **D.** Assign the Foundry User role on the project where the fine-tuning jobs run
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: B**
+
+- **A.** Foundry Agent Consumer includes only the data action for interacting with agent endpoints. It can't create model deployments. Reference: <https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry>
+- **B.** Deploying a fine-tuned model with Serverless requires the Foundry Owner role or a role with Microsoft.CognitiveServices/accounts/deployments/write on the target resource. A custom role with only that action lets the pipeline create or update these deployments without the project management, development or role-assignment authority that Foundry Owner adds. References: <https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/deploy-fine-tuned-models> and <https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry>
+- **C.** Foundry Owner can deploy, but it also grants access to manage projects and resources, build and develop with projects, and conditionally assign the Foundry User, ACR and monitoring roles. Even that limited role-assignment authority exceeds what the pipeline may hold. References: <https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry> and <https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/deploy-fine-tuned-models>
+- **D.** Foundry User is the role for training and doesn't include model management. A Serverless deployment of the fine-tuned model requires Foundry Owner or the deployments/write permission. References: <https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/fine-tuning> and <https://learn.microsoft.com/en-us/azure/foundry/fine-tuning/deploy-fine-tuned-models>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAB-100%20082201be%5D%20Contoso's%20release%20pipeline%20uses%20a%20service%20principal%20to%20deplo&exam=AB-100&question=082201be>)
 
 </details>
 

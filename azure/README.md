@@ -9,7 +9,7 @@ Free practice questions for 15 Azure exams: 150 questions with answers and expla
 | [AZ-900](./az-900/README.md) | Azure Fundamentals | 10 |
 | [AZ-104](./az-104/README.md) | Administrator Associate | 10 |
 | [AZ-305](./az-305/README.md) | Solutions Architect Expert | 10 |
-| [AZ-400](./az-400/README.md) | DevOps Engineer Expert | 10 |
+| [AZ-400](./az-400/README.md) | DevOps Engineer Expert · retires 2027-02-01 | 10 |
 | [AZ-700](./az-700/README.md) | Network Engineer Associate | 10 |
 | [DP-300](./dp-300/README.md) | Database Administrator Associate | 10 |
 | [DP-420](./dp-420/README.md) | Cosmos DB AI Developer Associate | 10 |

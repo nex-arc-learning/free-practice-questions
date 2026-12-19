@@ -4,253 +4,253 @@
 
 10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/microsoft/sc-100>)
 
-## <a id="q-50420264"></a>Question 1
+## <a id="q-61e6b70d"></a>Question 1
 
 *Domain: Design solutions that align with security best practices and priorities*
 
-You have Azure virtual machines replicated to a secondary region using Azure Site Recovery. You need to run a disaster recovery drill using test failover to validate your replication strategy. The drill must not cause any data loss, downtime, or impact to ongoing replication or the production environment. What should you include in the design for the test failover?
+Fabrikam protects its Recovery Services vaults with MUA. A security admin team owns the Resource Guard in another subscription, and the guard still protects the Modify policy operation. A backup admin who already holds Backup Contributor on the vault needs to reduce retention on one backup policy during an approved change window. The access granted on the Resource Guard must allow only the operations that the Resource Guard protects, must not allow deletion of the Resource Guard, and must expire automatically. What should the security admin do?
 
-- **A.** Shut down the primary virtual machines before initiating the test failover operation
-- **B.** Perform a planned failover to the secondary region and then fail back after the drill is complete
-- **C.** Use the production recovery virtual network to ensure the test accurately simulates a real failover
-- **D.** Select an isolated non-production Azure virtual network for the test failover VMs
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: D**
-
-- **A.** A test failover in Azure Site Recovery does not require shutting down the primary VMs. The primary site continues to run normally during a test failover. Shutting down primary VMs would cause unnecessary downtime and defeat the purpose of a non-disruptive DR drill. Reference: <https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-test-failover-to-azure>
-- **B.** A planned failover is an actual failover operation that transfers workloads to the secondary region, which involves downtime and changes to the production environment. A test failover is the correct mechanism for non-disruptive disaster recovery drills. Reference: <https://learn.microsoft.com/en-us/azure/site-recovery/azure-to-azure-tutorial-dr-drill>
-- **C.** Using the production recovery network for test failover risks having two VMs with the same identity running in the same network simultaneously. Microsoft recommends using an isolated test network to avoid conflicts with production resources. Reference: <https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-test-failover-to-azure>
-- **D.** A test failover does not impact ongoing replication or the production environment. Microsoft recommends using a non-production network so that IP addresses and networking components remain available in production networks for a real disaster. The test network should mimic the production network structure. Reference: <https://learn.microsoft.com/en-us/azure/site-recovery/site-recovery-test-failover-to-azure>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%2050420264%5D%20You%20have%20Azure%20virtual%20machines%20replicated%20to%20a%20secondary%20re&exam=SC-100&question=50420264>)
-
-</details>
-
-## <a id="q-09626316"></a>Question 2
-
-*Domain: Design security solutions for infrastructure*
-
-You have an Azure subscription that contains an Azure Container Registry (ACR) configured with a private endpoint. Public network access is disabled. You enable Microsoft Defender for Containers to perform vulnerability scanning on registry images. You discover that vulnerability assessment results are not being generated. You need to ensure that Microsoft Defender for Cloud can scan images in the network-restricted registry. What should you do?
-
-- **A.** Create an additional private endpoint for the container registry in a subnet dedicated to Microsoft Defender for Cloud
-- **B.** Deploy the Defender sensor as a DaemonSet on a virtual machine connected to the private endpoint virtual network to perform registry scanning
-- **C.** Enable the trusted Azure services network bypass setting on the container registry
-- **D.** Re-enable public network access on the registry and add IP firewall rules for the Microsoft Defender scanning service address ranges
+- **A.** Grant Reader on the Resource Guard via PIM
+- **B.** Grant Contributor just in time via PIM
+- **C.** Grant Backup MUA Operator just in time via PIM
+- **D.** Grant Backup MUA Admin just in time via PIM
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: C**
 
-- **A.** Microsoft Defender for Cloud is a multitenant Azure service that operates from shared Microsoft-managed networks, not from a customer-managed virtual network. Creating an additional private endpoint in a dedicated subnet does not provide Defender for Cloud with the network access required for scanning operations. Reference: <https://learn.microsoft.com/en-us/azure/container-registry/container-registry-private-link>
-- **B.** The Defender sensor is a Kubernetes-specific component deployed as a DaemonSet on cluster nodes for runtime threat protection. It cannot be deployed on a standalone virtual machine and is not used for registry-level container image vulnerability scanning. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-containers-introduction>
-- **C.** When public network access is disabled on a registry, Microsoft Defender for Cloud can access the registry only if the trusted services bypass is enabled. This setting allows trusted Azure services, including Defender for Cloud, to securely bypass the registry network rules and perform operations such as image vulnerability scanning. Reference: <https://learn.microsoft.com/en-us/azure/container-registry/allow-access-trusted-services>
-- **D.** Re-enabling public network access contradicts the security design of keeping the registry accessible only through private endpoints. The trusted services bypass is the recommended approach to allow Defender for Cloud scanning without exposing the registry endpoint publicly. Reference: <https://learn.microsoft.com/en-us/azure/container-registry/scan-images-defender>
+- **A.** Reader on the Resource Guard is the role the backup admin needs to enable MUA on a vault; it doesn't authorize the critical operations that the Resource Guard protects, so the retention change would still fail. Reference: <https://learn.microsoft.com/en-us/azure/backup/multi-user-authorization-concept>
+- **B.** Contributor on the Resource Guard also provides delete permissions on it, which overrides the intent of MUA; Microsoft recommends granting Backup MUA Operator only. Reference: <https://learn.microsoft.com/en-us/azure/backup/multi-user-authorization-concept>
+- **C.** The vault permission lets the backup admin edit the policy, but the protected change also needs permission on the Resource Guard. Backup MUA Operator on that Resource Guard allows only the critical operations it protects and doesn't allow deleting it. Microsoft recommends assigning only this role, just in time through Microsoft Entra Privileged Identity Management with start and end dates. References: <https://learn.microsoft.com/en-us/azure/backup/multi-user-authorization-concept> and <https://learn.microsoft.com/en-us/azure/backup/azure-backup-data-protection-best-practices>
+- **D.** Granting Backup MUA Admin on the Resource Guard, even temporarily, also provides delete permissions on the Resource Guard; Microsoft recommends Backup MUA Operator only. Reference: <https://learn.microsoft.com/en-us/azure/backup/multi-user-authorization-concept>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%2009626316%5D%20You%20have%20an%20Azure%20subscription%20that%20contains%20an%20Azure%20Contai&exam=SC-100&question=09626316>)
-
-</details>
-
-## <a id="q-45ef1b00"></a>Question 3
-
-*Domain: Design security solutions for infrastructure*
-
-Your organization has a hybrid environment with Microsoft Entra joined and Active Directory domain-joined Windows devices. The security team wants to assess which devices are not protected by Windows LAPS to reduce the risk of Pass-the-Hash and lateral movement attacks that exploit shared local administrator credentials. You need to recommend a solution for evaluating LAPS deployment coverage across the environment. What should you recommend?
-
-- **A.** Configure Microsoft Defender for Cloud regulatory compliance dashboard to evaluate Windows LAPS deployment coverage against the Microsoft cloud security benchmark security controls.
-- **B.** Enable Microsoft Entra ID Protection user risk policies to automatically detect sign-ins from devices that have unmanaged local administrator accounts lacking LAPS password rotation.
-- **C.** Deploy Azure Policy guest configuration definitions across Azure subscriptions to audit Windows LAPS configuration compliance on all Azure-hosted virtual machines and domain-joined workstations.
-- **D.** Review the Microsoft LAPS usage security assessment from Microsoft Defender for Identity in Microsoft Secure Score to identify unprotected devices.
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: D**
-
-- **A.** Incorrect. Microsoft Defender for Cloud evaluates cloud resource security posture and regulatory compliance for Azure workloads but does not provide a specific security assessment for Windows LAPS deployment on domain-joined physical workstations. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/regulatory-compliance-dashboard>
-- **B.** Incorrect. Microsoft Entra ID Protection evaluates user and sign-in risk for cloud identities. It does not assess LAPS deployment status or the security posture of local administrator accounts on domain-joined devices across the environment. Reference: <https://learn.microsoft.com/en-us/entra/id-protection/overview-identity-protection>
-- **C.** Incorrect. Azure Policy guest configuration can audit VM configurations within Azure but cannot assess LAPS deployment on domain-joined physical devices. It does not provide the integrated identity security posture assessment delivered by Defender for Identity. Reference: <https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview>
-- **D.** Correct. Microsoft Defender for Identity provides a LAPS usage security assessment that identifies compatible Windows devices not protected by LAPS or that have not had their managed password changed in the last 60 days. Results are surfaced through Microsoft Secure Score. Reference: <https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-laps>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%2045ef1b00%5D%20Your%20organization%20has%20a%20hybrid%20environment%20with%20Microsoft%20En&exam=SC-100&question=45ef1b00>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%2061e6b70d%5D%20Fabrikam%20protects%20its%20Recovery%20Services%20vaults%20with%20MUA.%20A%20s&exam=SC-100&question=61e6b70d>)
 
 </details>
 
-## <a id="q-5320c0c6"></a>Question 4
-
-*Domain: Design security solutions for applications and data*
-
-You have an Azure subscription. Your organization uses Azure DevOps for source code management and CI/CD pipelines. You need to design a solution to protect the software supply chain by identifying vulnerable open-source dependencies in code repositories. The findings must be surfaced in Microsoft Defender for Cloud with remediation guidance for developers. What should you include in the solution?
-
-- **A.** Configure the Microsoft Security DevOps extension with CredScan in each build pipeline to detect and report vulnerable open-source package dependencies
-- **B.** Configure Microsoft Sentinel to ingest Azure DevOps audit logs and create custom analytics rules for identifying open-source dependency vulnerabilities
-- **C.** Enable GitHub Advanced Security for Azure DevOps with dependency scanning and connect Azure DevOps repositories to Defender for Cloud
-- **D.** Deploy Microsoft Defender for Endpoint agents on all Azure DevOps build agents to detect vulnerable open-source components during pipeline execution
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: C**
-
-- **A.** The CredScan tool was designed for scanning secrets in code, not for identifying vulnerable open-source dependencies. Additionally, CredScan within the Microsoft Security DevOps extension was deprecated in September 2023 and replaced by GitHub Advanced Security for Azure DevOps for secret scanning capabilities. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/configure-azure-devops-extension>
-- **B.** Microsoft Sentinel is a SIEM and SOAR solution for security event monitoring and does not provide dependency vulnerability scanning for code repositories. Audit log analysis cannot identify vulnerable open-source components within application code or provide the developer remediation guidance available through GitHub Advanced Security. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-devops-environment-posture-management-overview>
-- **C.** GitHub Advanced Security for Azure DevOps includes dependency scanning that searches for known vulnerabilities in open-source dependencies, both direct and transitive. When Azure DevOps is connected to Defender for Cloud, dependency vulnerability findings are surfaced centrally with recommendations and remediation guidance for developers. Reference: <https://learn.microsoft.com/en-us/azure/devops/repos/security/configure-github-advanced-security-features>
-- **D.** Microsoft Defender for Endpoint provides endpoint protection and threat detection for devices and operating systems, not for analyzing open-source dependencies in code repositories. It does not integrate with CI/CD pipelines to provide dependency vulnerability analysis or developer remediation guidance in Defender for Cloud. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-devops-introduction>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%205320c0c6%5D%20You%20have%20an%20Azure%20subscription.%20Your%20organization%20uses%20Azure&exam=SC-100&question=5320c0c6>)
-
-</details>
-
-## <a id="q-b26515ab"></a>Question 5
-
-*Domain: Design security operations identity and compliance capabilities*
-
-You have GCP projects connected to Microsoft Defender for Cloud with Defender CSPM enabled. You recently enabled the Permissions Management (CIEM) extension for GCP. You need to ensure that GCP identities are fully evaluated for permission risks including detection of unused permissions and dormant identities. What additional step should you perform?
-
-- **A.** Enable Defender for Servers plan on the GCP connector
-- **B.** Deploy Azure Arc agents on all GCP Compute Engine instances
-- **C.** Enable GCP Cloud Logging ingestion using a Pub/Sub subscription
-- **D.** Configure GCP Security Command Center export to Defender for Cloud
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: C**
-
-- **A.** Defender for Servers provides workload protection for GCP Compute Engine instances including vulnerability assessment and endpoint detection. It does not enhance CIEM capabilities or provide identity permission risk evaluation for GCP identities. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-permissions-management>
-- **B.** Azure Arc agents connect GCP virtual machines to Azure for management and workload protection with Defender for Servers. They do not provide identity-level activity signals needed for CIEM permission risk evaluation and dormant identity detection. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/logging-ingestion>
-- **C.** GCP Cloud Logging ingestion improves CIEM insights and permission-usage visibility across Google Cloud environments. You must enable Cloud Logging ingestion to ensure GCP identities are evaluated for permission risks. Without it, CIEM recommendations lack the activity context needed to identify unused permissions and dormant identities. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/logging-ingestion>
-- **D.** GCP Security Command Center provides GCP-native security findings but does not integrate with Defender for Cloud CIEM to provide the identity activity signals required for evaluating permission risks, unused permissions, and dormant identities. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/logging-ingestion>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%20b26515ab%5D%20You%20have%20GCP%20projects%20connected%20to%20Microsoft%20Defender%20for%20Cl&exam=SC-100&question=b26515ab>)
-
-</details>
-
-## <a id="q-dccf86ac"></a>Question 6
-
-*Domain: Design security operations identity and compliance capabilities*
-
-Your company manages 50 Azure Key Vault instances across multiple subscriptions. You plan to migrate from the access policy model to Azure RBAC. Currently, security administrators must maintain individual access policies on each key vault to manage permissions for operators. What is a key advantage of using Azure RBAC for managing key vault permissions at this scale?
-
-- **A.** RBAC enables automatic synchronization of access policies between key vaults across subscriptions by using Azure Policy compliance checks.
-- **B.** RBAC automatically converts existing per-vault access policies into equivalent role definitions that are applied across all key vaults in the tenant.
-- **C.** RBAC provides a centralized dashboard that consolidates and replicates access policies across all key vaults in a subscription.
-- **D.** RBAC role assignments at subscription or resource group scope automatically apply to all key vaults within that scope.
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: D**
-
-- **A.** Azure RBAC does not synchronize access policies between key vaults using Azure Policy. RBAC replaces the access policy model entirely with role assignments. Azure Policy can enforce that key vaults use the RBAC authorization model but does not manage or synchronize permissions. Reference: <https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-migration>
-- **B.** Azure RBAC does not automatically convert existing access policies into role definitions. Migrating from access policies to Azure RBAC requires manually mapping existing policies to equivalent RBAC role assignments using a documented migration process before switching the permission model. Reference: <https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-migration>
-- **C.** Azure RBAC does not provide a centralized dashboard for replicating access policies. RBAC replaces access policies with role assignments that are managed through standard Azure portal, CLI, or PowerShell interfaces rather than through a specialized consolidation dashboard. Reference: <https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-migration>
-- **D.** Azure RBAC allows creating role assignments at management group, subscription, or resource group scope. These assignments automatically apply to all key vaults created under that scope, eliminating the need to maintain individual policies for each key vault and simplifying access management at scale. Reference: <https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-migration>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%20dccf86ac%5D%20Your%20company%20manages%2050%20Azure%20Key%20Vault%20instances%20across%20mul&exam=SC-100&question=dccf86ac>)
-
-</details>
-
-## <a id="q-9e0e82ef"></a>Question 7
-
-*Domain: Design security solutions for applications and data*
-
-You have an Azure subscription with Microsoft Defender for Cloud enabled using only foundational CSPM features. After completing threat modeling for a business-critical application, you need Defender for Cloud recommendations to be prioritized by risk level based on environmental context such as internet exposure, data sensitivity, and lateral movement potential. Currently, risk levels for your resources show as 'Not evaluated'. What should you do?
-
-- **A.** Enable all Microsoft Defender for Cloud workload protection plans
-- **B.** Enable the Defender CSPM plan
-- **C.** Enable Microsoft Defender for Servers Plan 2 on the subscription
-- **D.** Configure Azure Policy to evaluate resource configurations against security baselines
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: B**
-
-- **A.** Enabling all workload protection plans provides threat detection and additional recommendations for protected resource types such as servers, containers, and storage. However, workload protection plans do not activate the context-aware risk-prioritization engine, which specifically requires the Defender CSPM plan. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction>
-- **B.** Risk prioritization in Defender for Cloud requires the Defender CSPM plan. The Not evaluated status indicates Defender CSPM is not enabled. Defender CSPM provides a context-aware risk-prioritization engine that considers internet exposure, data sensitivity, lateral movement potential, and exploitability. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-cloud-security-posture-management>
-- **C.** Defender for Servers Plan 2 provides advanced workload protection including vulnerability assessment and just-in-time VM access for server resources. However, it does not enable the context-aware risk-prioritization engine that considers environmental factors for all recommendation types. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/plan-defender-for-servers>
-- **D.** Azure Policy evaluates resource configurations against defined rules and can enforce compliance standards on Azure resources. However, it does not provide risk-based prioritization of Defender for Cloud recommendations considering environmental context such as internet exposure and lateral movement. Reference: <https://learn.microsoft.com/en-us/azure/governance/policy/overview>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%209e0e82ef%5D%20You%20have%20an%20Azure%20subscription%20with%20Microsoft%20Defender%20for%20C&exam=SC-100&question=9e0e82ef>)
-
-</details>
-
-## <a id="q-be52ad93"></a>Question 8
-
-*Domain: Design security solutions for infrastructure*
-
-You have Amazon Web Services (AWS) EC2 instances and Google Cloud Platform (GCP) Compute Engine virtual machines. You plan to enable Defender for Servers Plan 2 and need all features including file integrity monitoring and OS configuration assessment. You need to recommend an approach for onboarding the multicloud machines to Microsoft Defender for Cloud. What should you recommend?
-
-- **A.** Directly install the Microsoft Defender for Endpoint agent on each multicloud server using direct onboarding without Azure Arc.
-- **B.** Use the Defender for Cloud multicloud connectors to automatically provision the Azure Arc agent on the AWS and GCP servers.
-- **C.** Onboard each multicloud server using the Log Analytics agent connected to a Log Analytics workspace with Defender for Servers enabled.
-- **D.** Configure AWS Security Hub and GCP Security Command Center to forward security findings to Microsoft Defender for Cloud.
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: B**
-
-- **A.** Direct onboarding via the Defender for Endpoint agent provides access to all Plan 1 features but only the premium Defender Vulnerability Management features from Plan 2. Features like file integrity monitoring and OS configuration assessment require Azure Arc for non-Azure machines. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/onboard-machines-with-defender-for-endpoint>
-- **B.** Using Defender for Cloud multicloud connectors automatically provisions the Azure Arc agent on AWS EC2 and GCP compute instances. Onboarding machines as Azure Arc-enabled VMs ensures they can use all Defender for Servers features including file integrity monitoring and OS configuration assessment. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/plan-defender-for-servers-select-plan>
-- **C.** The legacy method for onboarding servers to Defender for Servers using the Log Analytics agent is no longer supported or available in the portal. Defender for Servers features now rely on the Defender for Endpoint integration or agentless scanning capabilities. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/faq-defender-for-servers>
-- **D.** AWS Security Hub and GCP Security Command Center are separate cloud-native security services. They do not onboard EC2 instances or GCP VMs to Defender for Servers and cannot provide Plan 2 features such as file integrity monitoring or OS configuration assessment. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/quickstart-onboard-aws>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%20be52ad93%5D%20You%20have%20Amazon%20Web%20Services%20(AWS)%20EC2%20instances%20and%20Google%20&exam=SC-100&question=be52ad93>)
-
-</details>
-
-## <a id="q-dae02532"></a>Question 9
-
-*Domain: Design security operations identity and compliance capabilities*
-
-Your company has 50 Azure Key Vaults that use the legacy access policy permission model. During a security review, you discover that users with the Contributor role at the resource group level are able to grant themselves data plane access to key vault secrets by modifying access policies. You need to recommend a solution that prevents users with control plane Contributor permissions from self-granting data plane access. What should you recommend?
-
-- **A.** Configure private endpoint connections for all key vaults
-- **B.** Enable Azure RBAC authorization on all key vaults
-- **C.** Remove all Contributor role assignments from the resource group
-- **D.** Enable purge protection on all existing key vaults
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: B**
-
-- **A.** Private endpoints restrict network access to key vaults by routing traffic through a private IP address on a virtual network. While private endpoints improve network security posture, they do not address the authorization model issue where Contributor users can configure access policies to self-grant data plane access. Reference: <https://learn.microsoft.com/en-us/azure/key-vault/general/network-security>
-- **B.** With the access policy model, users with Contributor or any role that includes Microsoft.KeyVault/vaults/write permissions can self-grant data plane access. Azure RBAC restricts data plane permission management to only the Owner and User Access Administrator roles, preventing this escalation path and ensuring clear separation of duties. Reference: <https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-access-policy>
-- **C.** Removing all Contributor role assignments is overly disruptive and prevents legitimate management operations on resources in the resource group. The underlying issue is the access policy authorization model, which should be addressed by migrating to Azure RBAC rather than removing necessary management roles. Reference: <https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-access-policy>
-- **D.** Purge protection prevents permanent deletion of key vault objects during a configurable retention period. While purge protection is an important security feature for data protection, it does not address the access control issue of Contributor users self-granting data plane access through access policies. Reference: <https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%20dae02532%5D%20Your%20company%20has%2050%20Azure%20Key%20Vaults%20that%20use%20the%20legacy%20acc&exam=SC-100&question=dae02532>)
-
-</details>
-
-## <a id="q-a8c0b986"></a>Question 10
+## <a id="q-6972774d"></a>Question 2
 
 *Domain: Design solutions that align with security best practices and priorities*
 
-Your company has an Azure Policy initiative assigned at the Landing Zones management group that requires storage accounts to use encryption in transit. A specific storage account in an application landing zone subscription uses a third-party encryption proxy that satisfies the same security intent, but Azure Policy cannot detect the third-party solution. You need to exempt this resource from the policy while maintaining compliance tracking. Which exemption category should you use?
+Your company uses Microsoft Defender for Cloud to monitor its Azure resources against the Microsoft cloud security benchmark (MCSB) v2. Auditors require evidence that the company meets control BR-4 (Regularly test backup). Unlike BR-1 and BR-2, the BR-4 control has no Azure Policy link. You need to recommend how to verify that the company meets BR-4. What should you recommend?
 
-- **A.** Waiver, because the resource should be temporarily exempted from policy evaluation
-- **B.** Mitigated, because the policy intent is met through an alternative method
-- **C.** DoNotEnforce, to continue compliance reporting without enforcing the effect on this resource
-- **D.** Disabled, to prevent the policy from evaluating this specific storage account resource
+- **A.** Wait for a built-in BR-4 policy definition
+- **B.** Document and review recovery test results
+- **C.** Rely on BR-1 backup policy compliance
+- **D.** Mark BR-4 as not applicable to Azure
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: B**
 
-- **A.** Incorrect. The Waiver category is used when the non-compliance state of a resource is temporarily accepted and the risk is acknowledged but unmitigated. Since the compliance intent is already met through the third-party encryption proxy, the resource is not truly non-compliant in spirit, making Waiver an incorrect characterization of the exemption reason. Reference: <https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure>
-- **B.** Correct. The Mitigated exemption category is used when the policy intent is met through another method that Azure Policy cannot evaluate. Because the third-party encryption proxy satisfies the same security requirement as the policy, Mitigated is the appropriate category. The resource is shown as Exempted in compliance reports, allowing tracking while acknowledging that the compliance objective has been addressed. Reference: <https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure>
-- **C.** Incorrect. DoNotEnforce is an enforcement mode set on a policy assignment, not an exemption category. It applies to the entire assignment scope and cannot be targeted at a specific resource. To exempt individual resources while maintaining compliance tracking, a policy exemption with the appropriate category must be used. Reference: <https://learn.microsoft.com/en-us/azure/governance/policy/concepts/assignment-structure>
-- **D.** Incorrect. Disabled is a policy effect applied to an entire policy definition to prevent evaluation, not an exemption category that can be applied to individual resources. Additionally, setting the effect to Disabled would prevent evaluation for all resources, not just the specific storage account, and would not provide exemption-level compliance tracking. Reference: <https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics>
+- **A.** Controls without an Azure Policy link provide guidance for scenarios that Azure Policy automation can't enforce, so they must be validated in another way. Reference: <https://learn.microsoft.com/en-us/security/benchmark/azure/overview>
+- **B.** Not every MCSB control includes an Azure Policy link, because some cover scenarios that Azure Policy automation can't enforce. BR-4 is met through structured recovery testing whose outcomes, such as success status, actual recovery time and data validation results, are documented. References: <https://learn.microsoft.com/en-us/security/benchmark/azure/overview> and <https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-backup-recovery>
+- **C.** BR-1 covers regular automated backups. Backup jobs can complete successfully yet capture incomplete or corrupted data, which is why BR-4 requires recovery testing. Reference: <https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-backup-recovery>
+- **D.** BR-4 includes Azure-specific implementation guidance and an Azure example that uses Azure Backup and Azure Site Recovery, so it applies to Azure workloads. Reference: <https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-backup-recovery>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%20a8c0b986%5D%20Your%20company%20has%20an%20Azure%20Policy%20initiative%20assigned%20at%20the%20&exam=SC-100&question=a8c0b986>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%206972774d%5D%20Your%20company%20uses%20Microsoft%20Defender%20for%20Cloud%20to%20monitor%20it&exam=SC-100&question=6972774d>)
+
+</details>
+
+## <a id="q-1f5b439a"></a>Question 3
+
+*Domain: Design solutions that align with security best practices and priorities*
+
+Contoso's new workload design verifies every request through Microsoft Entra ID, inspects all egress traffic with Azure Firewall, and validates client certificates against a certificate revocation list. The reliability team asks how this security design affects the workload's reliability according to the Well-Architected Framework. What should you tell the reliability team?
+
+- **A.** It adds critical dependencies that can fail
+- **B.** It makes disaster recovery simpler
+- **C.** It can only improve the reliability
+- **D.** It changes the cost but leaves reliability unchanged
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: A**
+
+- **A.** WAF lists increased critical dependencies as a security tradeoff with Reliability: identity providers such as Entra ID, ingress and egress firewalls and certificate revocation lists can become single points of failure that leave the workload degraded. Reference: <https://learn.microsoft.com/en-us/azure/well-architected/security/tradeoffs>
+- **B.** WAF lists increased complexity of disaster recovery as a security tradeoff, because security controls can extend recovery time. Reference: <https://learn.microsoft.com/en-us/azure/well-architected/security/tradeoffs>
+- **C.** WAF notes that security controls add critical dependencies and misconfiguration risk that can disrupt the service. Reference: <https://learn.microsoft.com/en-us/azure/well-architected/security/tradeoffs>
+- **D.** WAF lists reliability tradeoffs of security, including increased complexity and critical dependencies such as identity providers and firewalls. Reference: <https://learn.microsoft.com/en-us/azure/well-architected/security/tradeoffs>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%201f5b439a%5D%20Contoso's%20new%20workload%20design%20verifies%20every%20request%20through&exam=SC-100&question=1f5b439a>)
+
+</details>
+
+## <a id="q-607acd8b"></a>Question 4
+
+*Domain: Design security operations, identity, and compliance capabilities*
+
+Contoso uses Microsoft Entra External ID in a tenant with an external configuration for its customer ordering portal. Contoso now wants 300 purchasing staff from business customers to also use Contoso's Microsoft Teams teams and SharePoint Online sites by signing in once with their existing portal accounts. You need to identify which capability the existing external tenant can't provide for this plan. Which capability should you identify?
+
+- **A.** Multifactor authentication for customer sign-ins
+- **B.** SSO to Microsoft Teams and SharePoint Online
+- **C.** Self-service sign-up for business customers
+- **D.** Company branding on the customer sign-in pages
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: B**
+
+- **A.** External tenants can enforce MFA for customers through a Conditional Access policy, with methods such as email one-time passcode, SMS, TOTP, and passkeys. Reference: <https://learn.microsoft.com/en-us/entra/external-id/external-identities-overview>
+- **B.** In an external tenant, SSO is supported to apps registered in that tenant, but SSO to Microsoft 365 or other Microsoft SaaS apps isn't supported. A workforce tenant with B2B collaboration provides SSO to Microsoft 365. Reference: <https://learn.microsoft.com/en-us/entra/external-id/external-identities-overview>
+- **C.** Self-service sign-up flows are a core capability of external tenants, which serve both consumers and business customers. Reference: <https://learn.microsoft.com/en-us/entra/external-id/external-identities-overview>
+- **D.** For Microsoft-hosted authentication, administrators can customize the branding of an external tenant for the organization or per application. Reference: <https://learn.microsoft.com/en-us/entra/external-id/external-identities-overview>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%20607acd8b%5D%20Contoso%20uses%20Microsoft%20Entra%20External%20ID%20in%20a%20tenant%20with%20an&exam=SC-100&question=607acd8b>)
+
+</details>
+
+## <a id="q-1d4b8374"></a>Question 5
+
+*Domain: Design security operations, identity, and compliance capabilities*
+
+Litware, Inc. grants access to a confidential research application through a Microsoft 365 group that the research team also uses for Microsoft Teams. Litware wants to use a restricted management administrative unit so that only two named research IT administrators can change who has access to the application. Tenant-scoped Groups Administrators must not be able to change that access. You need to recommend which group should grant access to the application. What should you recommend?
+
+- **A.** A new distribution group
+- **B.** The existing Microsoft 365 group
+- **C.** A new mail-enabled security group
+- **D.** A new security group
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: D**
+
+- **A.** Distribution groups can be members of regular administrative units but not of restricted management administrative units. Reference: <https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/admin-units-restricted-management>
+- **B.** Microsoft 365 groups can be members of regular administrative units but not of restricted management administrative units, so the existing group can't be protected this way. Reference: <https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/admin-units-restricted-management>
+- **C.** Mail-enabled security groups can be members of regular administrative units but not of restricted management administrative units. Reference: <https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/admin-units-restricted-management>
+- **D.** Restricted management administrative units accept users, devices and security groups as members. If the application is assigned to a new security group that is placed in the unit, only administrators assigned at the unit's scope can change its members, and tenant-scoped Groups Administrators are blocked. Reference: <https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/admin-units-restricted-management>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%201d4b8374%5D%20Litware%2C%20Inc.%20grants%20access%20to%20a%20confidential%20research%20appli&exam=SC-100&question=1d4b8374>)
+
+</details>
+
+## <a id="q-80d7538f"></a>Question 6
+
+*Domain: Design security solutions for infrastructure*
+
+Your company has an Azure subscription named Sub1 that currently contains only Azure SQL databases and Azure Cosmos DB accounts. An administrator signs in to Microsoft Defender for Cloud, opens Environment settings for Sub1, and switches the Databases plan to On without changing any other setting. A compliance auditor asks you which Defender plans this action turned on for Sub1. What should you report?
+
+- **A.** All four Defender for Databases plans
+- **B.** Only the Azure SQL and Cosmos DB plans
+- **C.** Only Defender for Azure SQL Databases
+- **D.** All four database plans and Defender for Storage
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: A**
+
+- **A.** Turning on the Databases plan activates all four Defender for Databases plans: Azure SQL Databases, SQL Servers on Machines, open-source relational databases and Azure Cosmos DB. They protect all supported databases in the subscription, whether or not each database type exists in it today. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/tutorial-enable-databases-plan>
+- **B.** The Databases plan isn't scoped to the database types already deployed. Enabling it activates all four Defender plans, including SQL Servers on Machines and open-source relational databases. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/tutorial-enable-databases-plan>
+- **C.** Defender for Azure SQL Databases is one of four plans that the Databases plan turns on. The other three, including Defender for Azure Cosmos DB, are enabled at the same time. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/tutorial-enable-databases-plan>
+- **D.** Defender for Storage is a separate Defender for Cloud plan for storage accounts, and switching the Databases plan to On doesn't activate it. The Databases plan toggle activates only the four database protection plans. References: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/tutorial-enable-databases-plan> and <https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-storage-introduction>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%2080d7538f%5D%20Your%20company%20has%20an%20Azure%20subscription%20named%20Sub1%20that%20curre&exam=SC-100&question=80d7538f>)
+
+</details>
+
+## <a id="q-991dc20e"></a>Question 7
+
+*Domain: Design security solutions for infrastructure*
+
+Tailspin Toys has 250 servers in a private cloud and in Oracle Cloud Infrastructure. All the servers run the Microsoft Defender for Endpoint sensor and report healthy telemetry. None of the servers is registered with Azure Arc. Tailspin wants the servers covered by Microsoft Defender for Servers Plan 1, including endpoint detection and response. No Arc-dependent capabilities are required, and the operations team won't deploy any additional agent to the servers. You need to recommend how to bring the servers into Defender for Servers. What should you recommend?
+
+- **A.** Enable Direct onboarding with a designated subscription
+- **B.** Create a multicloud connector for each environment
+- **C.** Enable agentless machine scanning for the servers
+- **D.** Enable Plan 1 per machine by using the pricing API
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: A**
+
+- **A.** Direct onboarding brings servers already protected by Defender for Endpoint, including on-premises servers and servers in other clouds, into Defender for Servers Plan 1 with endpoint detection and response. It uses the existing agent and bills Plan 1 per server-hour through the designated subscription. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/onboard-machines-with-defender-for-endpoint>
+- **B.** Defender for Servers can be enabled for an Azure subscription, an AWS account, or a GCP project. A private cloud and Oracle Cloud Infrastructure aren't environments that these connectors onboard. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/tutorial-enable-servers-plan>
+- **C.** Agentless scanning is a Plan 2 capability listed for Azure, AWS, and GCP machines. It doesn't bring servers in a private cloud or Oracle Cloud Infrastructure into Plan 1 coverage. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-servers-overview>
+- **D.** Resource-level enablement applies to eligible Azure resources: Azure VMs, Azure Arc-enabled servers, and Virtual Machine Scale Sets. These servers aren't Azure VMs and aren't registered with Azure Arc, so there's no eligible resource to configure. Reference: <https://learn.microsoft.com/en-us/azure/defender-for-cloud/tutorial-enable-servers-plan>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%20991dc20e%5D%20Tailspin%20Toys%20has%20250%20servers%20in%20a%20private%20cloud%20and%20in%20Orac&exam=SC-100&question=991dc20e>)
+
+</details>
+
+## <a id="q-8a3adf70"></a>Question 8
+
+*Domain: Design security solutions for infrastructure*
+
+Fabrikam runs two applications in separate namespaces of one AKS cluster that uses Microsoft Entra Workload ID. Each app runs under its own Kubernetes service account. The payments app must read only Key Vault A, and the reporting app must read only Key Vault B. An audit requires least privilege between the apps. You need to recommend an identity design. What should you recommend?
+
+- **A.** The kubelet identity with read access to both vaults
+- **B.** A pod-managed identity in each app's namespace
+- **C.** One shared identity federated to both service accounts
+- **D.** Separate identities federated to each app's service account
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: D**
+
+- **A.** The kubelet identity is a cluster identity used by the kubelet for services such as Azure Container Registry, not a per-application identity. Granting it both vaults wouldn't separate the apps. Reference: <https://learn.microsoft.com/en-us/azure/aks/concepts-identity>
+- **B.** Pod-managed identity is deprecated and archived, and its AKS add-on support ended in September 2025. Reference: <https://learn.microsoft.com/en-us/azure/aks/use-azure-ad-pod-identity>
+- **C.** If both service accounts federate to the same identity, both apps receive the union of its permissions, so each could read the other app's vault. Reference: <https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview>
+- **D.** Workload ID assigns identities to workloads through annotated service accounts federated with a Microsoft Entra application or user-assigned managed identity. Giving each app's service account its own identity, with a role only on its own vault, keeps each app to the minimum privileges it needs. References: <https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview> and <https://learn.microsoft.com/en-us/azure/aks/developer-best-practices-pod-security>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%208a3adf70%5D%20Fabrikam%20runs%20two%20applications%20in%20separate%20namespaces%20of%20one&exam=SC-100&question=8a3adf70>)
+
+</details>
+
+## <a id="q-0870b3c2"></a>Question 9
+
+*Domain: Design security solutions for applications and data*
+
+Tailspin Toys' Application Gateway WAF\_v2 policy runs in prevention mode with the Default Rule Set 2.2. An administrator added a custom rule with the Allow action that matches all requests from a partner's IP address range. A request from that IP address range contains a SQL injection payload that matches a Critical managed rule. What happens to the request?
+
+- **A.** It's blocked by the managed SQL injection rule
+- **B.** It's allowed and forwarded to the back end
+- **C.** It gets a 403 from the custom rule
+- **D.** It's blocked once the anomaly score reaches 5
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: B**
+
+- **A.** After a custom rule triggers an allow action, managed rules aren't enforced for the request; any managed-rule log events for it can be safely ignored. Reference: <https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/custom-waf-rules-overview>
+- **B.** Custom rules are processed before managed rule sets. If a custom rule triggers an allow action, the WAF doesn't take any further action from custom or managed rules, so the request reaches the back end even though it matches a managed rule. References: <https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview> and <https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/custom-waf-rules-overview>
+- **C.** The matching custom rule's action is Allow, which passes the request through to the back end, so the WAF doesn't generate a block response for this request. Reference: <https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/custom-waf-rules-overview>
+- **D.** Only matches on rules configured with the Anomaly score action add to the anomaly score. The custom Allow rule is processed first and prevents any further action from custom or managed rules, so managed anomaly scoring can't block this request. References: <https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview> and <https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/custom-waf-rules-overview>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%200870b3c2%5D%20Tailspin%20Toys'%20Application%20Gateway%20WAF_v2%20policy%20runs%20in%20pre&exam=SC-100&question=0870b3c2>)
+
+</details>
+
+## <a id="q-04f936d2"></a>Question 10
+
+*Domain: Design security solutions for applications and data*
+
+Contoso, a health insurer, has a Microsoft 365 E5 subscription. You plan to create an exact data match (EDM) sensitive information type that detects member IDs from an on-premises member database. A privacy requirement states that member values must never be readable by Microsoft or stored unprotected in the cloud. You need to recommend how the sensitive information source table is provided to Microsoft Purview. What should you recommend?
+
+- **A.** Grant Purview read access to the live database
+- **B.** Upload the table to a restricted SharePoint site
+- **C.** Hash the table locally and upload only hashes
+- **D.** Encrypt it with a customer-managed key
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: C**
+
+- **A.** EDM matches content against values in a sensitive information source table that is hashed and uploaded, by comparing one-way hashes. It doesn't use a connection to a live database. Reference: <https://learn.microsoft.com/en-us/purview/sit-learn-about-exact-data-match-based-sits>
+- **B.** EDM compares content against a sensitive information source table whose values are hashed with a salt before upload, so only hashed values reach the service. Storing the plaintext table in SharePoint would place readable member values in the cloud. Reference: <https://learn.microsoft.com/en-us/purview/sit-learn-about-exact-data-match-based-sits>
+- **C.** The EDM schema is created separately and holds only field definitions. The EDM Upload Agent hashes the sensitive information source table's values with a salt and uploads the hashed data, so the values are never uploaded in plaintext; matching compares one-way cryptographic hashes. References: <https://learn.microsoft.com/en-us/purview/sit-get-started-exact-data-match-hash-upload> and <https://learn.microsoft.com/en-us/purview/sit-learn-about-exact-data-match-based-sits>
+- **D.** EDM's documented process uses the EDM Upload Agent to hash the source table's values with a salt and upload the hashed data, and custom hashing isn't supported. Encrypting and uploading the table isn't part of that process. References: <https://learn.microsoft.com/en-us/purview/sit-get-started-exact-data-match-hash-upload> and <https://learn.microsoft.com/en-us/purview/sit-learn-about-exact-data-match-based-sits>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BSC-100%2004f936d2%5D%20Contoso%2C%20a%20health%20insurer%2C%20has%20a%20Microsoft%20365%20E5%20subscripti&exam=SC-100&question=04f936d2>)
 
 </details>
 
