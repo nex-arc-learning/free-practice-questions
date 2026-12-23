@@ -4,253 +4,253 @@
 
 10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/200-301>)
 
-## <a id="q-2f078349"></a>Question 1
+## <a id="q-2495cd8b"></a>Question 1
 
-*Domain: IP Connectivity*
+*Domain: Network Infrastructure and Connectivity*
 
-A network engineer configures the following on a Cisco ISR 4000 router: router ospf 1 ; network 10.10.10.0 0.0.0.255 area 0 ; passive-interface GigabitEthernet0/1. Interface GigabitEthernet0/1 has IP address 10.10.10.1/24. What is the effect of the passive-interface command on this OSPF-enabled interface?
+On the serial link between R1 and R2, Serial0/1/0 of R1 is configured with "ip address 10.1.12.10 255.255.255.254". R1 must not be changed. Which command must be entered on the serial interface of R2?
 
-- **A.** OSPF advertises the 10.10.10.0/24 subnet in LSAs but suppresses Hello packets on GigabitEthernet0/1, preventing neighbor formation.
-- **B.** OSPF advertises the 10.10.10.0/24 subnet and forms neighbor adjacencies normally but blocks LSA flooding through that interface.
-- **C.** OSPF continues sending Hello packets on GigabitEthernet0/1 but filters all incoming OSPF protocol packets from neighboring routers.
-- **D.** OSPF removes GigabitEthernet0/1 from the OSPF process entirely, and the 10.10.10.0/24 subnet is no longer advertised in any LSA.
+- **A.** ip address 10.1.12.11 255.255.255.254
+- **B.** ip address 10.1.12.9 255.255.255.252
+- **C.** ip address 10.1.12.9 255.255.255.254
+- **D.** ip address 10.1.12.11 255.255.255.252
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: A**
 
-- **A.** The passive-interface command stops OSPF Hello packet transmission on the specified interface while still including the interface subnet in the router LSA advertisements. Because no Hellos are sent, no neighbor adjacency can form on that interface, making it appropriate for networks connected to end hosts or other non-OSPF segments. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book/iro-cfg.html>
-- **B.** This describes route filtering behavior, not passive-interface functionality. A passive interface prevents adjacency formation entirely by suppressing Hello packets. It does not allow adjacencies to form while restricting LSA exchange through the link. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book/iro-cfg.html>
-- **C.** A passive interface completely suppresses outgoing Hello packet transmission rather than selectively filtering incoming packets. There is no one-directional filtering behavior with the passive-interface command; it fully prevents the Hello exchange needed for neighbor discovery on that interface. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book/iro-cfg.html>
-- **D.** The passive-interface command does not remove the interface from the OSPF process or stop prefix advertisement. The network statement still matches the interface and its subnet continues to appear as a stub network in the router type 1 LSA. Only the Hello protocol operation is suppressed on that interface. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/configuration/xe-16/iro-xe-16-book/iro-cfg.html>
+- **A.** A /31 pair starts with an even number, so 10.1.12.10 and 10.1.12.11 form one subnet. On a point-to-point link, both are host addresses. References: <https://www.rfc-editor.org/rfc/rfc3021.txt> and <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-ipv4-addr-0.html>
+- **B.** This would suit a /30 link, 10.1.12.8/30. R1 uses a /31 with the addresses 10.1.12.10 and 10.1.12.11, so 10.1.12.9 is outside the subnet of R1. Reference: <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-ipv4-addr-0.html>
+- **C.** With a /31 mask, 10.1.12.9 belongs to the pair 10.1.12.8 and 10.1.12.9. R1 is in the next pair, so the two ends would be in different subnets. Reference: <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-ipv4-addr-0.html>
+- **D.** The address is right, but the mask is wrong. In 10.1.12.8/30, 10.1.12.11 is the all-ones broadcast address and not a host address. Reference: <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_config-ipv4-addr-0.html>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%202f078349%5D%20A%20network%20engineer%20configures%20the%20following%20on%20a%20Cisco%20ISR%204&exam=200-301&question=2f078349>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%202495cd8b%5D%20On%20the%20serial%20link%20between%20R1%20and%20R2%2C%20Serial0%2F1%2F0%20of%20R1%20is%20c&exam=200-301&question=2495cd8b>)
 
 </details>
 
-## <a id="q-a438f69d"></a>Question 2
+## <a id="q-a313a269"></a>Question 2
 
-*Domain: Network Fundamentals*
+*Domain: Network Infrastructure and Connectivity*
 
-In the show interfaces command output on a Cisco Catalyst switch, what does the 'runts' counter represent?
+An inventory tool accepts IPv6 addresses only with all eight fields written. A router shows the interface address 2001:DB8:A::5, which must be added to the inventory. Which value must be entered in the tool?
 
-- **A.** Frames dropped because the interface input hardware buffer was full when they arrived at the port
-- **B.** Received frames with a valid length between 64 and 1518 bytes but with a failed Frame Check Sequence
-- **C.** Received frames smaller than the IEEE 802.3 minimum of 64 bytes
-- **D.** Received frames exceeding the maximum 1518-byte standard Ethernet frame size
+- **A.** 2001:db8:a:0:0:0:0:0:5
+- **B.** 2001:db8:a000:0:0:0:0:5
+- **C.** 2001:db8:a:0:0:0:0:5
+- **D.** 2001:db8:a:0:0:0:5
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: C**
 
-- **A.** Frames dropped due to input buffer exhaustion are tracked by the 'overrun' and 'no buffer' counters, not the runts counter. Overruns occur when the interface receives frames faster than the hardware can process them, while no buffer indicates system-level buffer exhaustion, both independent of frame size. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s2.html>
-- **B.** Frames that are correctly sized but fail the FCS/CRC check are counted by the 'CRC' counter, not the 'runts' counter. The CRC counter specifically tracks frames that pass size validation but have corrupted data detected through the cyclic redundancy check calculation. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s2.html>
-- **C.** In Cisco IOS, the runts counter counts received frames that are smaller than the minimum Ethernet frame size of 64 bytes. Common causes include collision fragments from half-duplex links, a duplex mismatch where the full-duplex side receives truncated frames, or a malfunctioning NIC on the sending device. The runts counter is included in the total input errors sum. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s2.html>
-- **D.** Frames exceeding the maximum Ethernet frame size of 1518 bytes (or 1522 with an 802.1Q tag) are counted by the 'giants' counter, not the 'runts' counter. Runts and giants represent opposite size violations: runts are undersized frames below 64 bytes, while giants are oversized frames above the maximum allowed size. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-s2.html>
+- **A.** This value has nine fields, one more than an IPv6 address contains. Reference: <https://www.rfc-editor.org/rfc/rfc4291.txt>
+- **B.** The field a means 000a, because only leading zeros may be left out. The value a000 is different. Reference: <https://www.rfc-editor.org/rfc/rfc4291.txt>
+- **C.** Four fields are written, so the double colon stands for four zero fields. The complete address then has eight 16-bit fields. Reference: <https://www.rfc-editor.org/rfc/rfc4291.txt>
+- **D.** This value has only seven fields. An IPv6 address consists of eight 16-bit fields. Reference: <https://www.rfc-editor.org/rfc/rfc4291.txt>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%20a438f69d%5D%20In%20the%20show%20interfaces%20command%20output%20on%20a%20Cisco%20Catalyst%20sw&exam=200-301&question=a438f69d>)
-
-</details>
-
-## <a id="q-edbd1c0d"></a>Question 3
-
-*Domain: Network Access*
-
-A network engineer enables LAG on a Cisco WLC connecting to a Catalyst 9300 switch using four Gigabit Ethernet links. What must be configured on the Catalyst switch to support this connection?
-
-- **A.** A port-channel configured as an 802.1Q trunk with the four interfaces as members
-- **B.** Four separate trunk ports operating independently without any port-channel bundling configuration
-- **C.** A port-channel bundle using PAgP desirable mode for automatic negotiation with the WLC LAG interface
-- **D.** Four independent access ports each assigned to the WLC management VLAN
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: A**
-
-- **A.** When LAG is enabled on the WLC, the connecting switch must have a corresponding port-channel bundle configured with matching member ports. The port-channel interface must also be set as an 802.1Q trunk to carry tagged VLAN traffic for the WLC management and WLAN dynamic interfaces. Reference: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17.6/configuration_guide/lag/b_176_lag_9300_cg.html>
-- **B.** Although individual trunks can carry multiple VLANs, four independent trunks without a port-channel bundle do not match the LAG on the WLC side. Both the switch and WLC must agree on port-channel membership for the aggregation to form and operate correctly. Reference: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17.6/configuration_guide/lag/b_176_lag_9300_cg.html>
-- **C.** PAgP is a Cisco-proprietary EtherChannel negotiation protocol designed for switch-to-switch links. Cisco WLCs do not support PAgP; the Catalyst 9800 uses standard LACP for negotiation, while AireOS WLCs require static on mode on the switch side. Reference: <https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-6/config-guide/b_wl_17_6_cg/m-lag.html>
-- **D.** Individual access ports do not form a logical aggregate channel and each carries only a single VLAN. This configuration fails to match the LAG bundle on the WLC, causes port-channel negotiation failures, and prevents multi-VLAN traffic from reaching the controller. Reference: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17.6/configuration_guide/lag/b_176_lag_9300_cg.html>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%20edbd1c0d%5D%20A%20network%20engineer%20enables%20LAG%20on%20a%20Cisco%20WLC%20connecting%20to%20&exam=200-301&question=edbd1c0d>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%20a313a269%5D%20An%20inventory%20tool%20accepts%20IPv6%20addresses%20only%20with%20all%20eight&exam=200-301&question=a313a269>)
 
 </details>
 
-## <a id="q-68456afe"></a>Question 4
+## <a id="q-be885589"></a>Question 3
 
-*Domain: Network Access*
+*Domain: Network Infrastructure and Connectivity*
 
-Which statement correctly describes the Cisco Meraki cloud-managed wireless architecture?
+A WPA2 WLAN with AES serves new laptops that support 802.11w and older scanners that do not. The laptops should use PMF, and the scanners must stay connected. Which setting is correct?
 
-- **A.** Meraki APs are configured and monitored through a cloud-hosted Dashboard without requiring an on-premises wireless LAN controller.
-- **B.** Meraki APs use CAPWAP tunnels to forward both management and client data traffic to the cloud Dashboard for centralized processing and switching.
-- **C.** Meraki APs require a locally installed Cisco Catalyst 9800 WLC to translate cloud Dashboard policies into device-specific wireless configurations.
-- **D.** Meraki APs function as autonomous access points that independently manage their own configuration without any centralized management platform or external connectivity.
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: A**
-
-- **A.** In the Cisco Meraki architecture, all devices are managed through a cloud-hosted software platform known as the Meraki Dashboard, which provides centralized configuration, monitoring, and troubleshooting through a single pane of glass. No on-premises WLC is needed because the cloud Dashboard serves as the management platform. Reference: <https://documentation.meraki.com/Wireless>
-- **B.** Meraki APs do not use CAPWAP; that protocol is specific to lightweight APs communicating with WLCs. Additionally, Meraki client data traffic is switched locally by the AP rather than being tunneled to the cloud. Only management plane traffic communicates with the Meraki cloud Dashboard. Reference: <https://documentation.meraki.com/Wireless>
-- **C.** Meraki APs communicate directly with the Meraki cloud Dashboard and do not require any on-premises wireless LAN controller for policy translation. The Cisco Catalyst 9800 WLC is part of a separate controller-based architecture that uses CAPWAP with lightweight APs, not Meraki devices. Reference: <https://www.cisco.com/c/en/us/products/wireless/catalyst-9800-series-wireless-controllers/index.html>
-- **D.** This describes the autonomous AP model, not Meraki. Autonomous APs are self-contained with locally managed configurations. Meraki APs specifically rely on the cloud-hosted Meraki Dashboard for centralized configuration delivery and ongoing management, requiring internet connectivity for management functions. Reference: <https://documentation.meraki.com/Wireless>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%2068456afe%5D%20Which%20statement%20correctly%20describes%20the%20Cisco%20Meraki%20cloud-m&exam=200-301&question=68456afe>)
-
-</details>
-
-## <a id="q-70f2a617"></a>Question 5
-
-*Domain: Network Fundamentals*
-
-An engineer uses the command 'copy tftp: flash:' to download an IOS image to a Cisco Catalyst 9200 switch over a WAN link. Although TFTP uses connectionless UDP as its transport, the file transfers completely. How does TFTP ensure reliable delivery?
-
-- **A.** TFTP relies solely on the UDP checksum field to detect errors and provides no retransmission capability for lost datagrams
-- **B.** TFTP uses a lock-step acknowledgment where each data block must be acknowledged before the next is sent
-- **C.** TFTP transparently switches from UDP to TCP after the initial connection is established on UDP port 69 to guarantee delivery
-- **D.** TFTP implements a sliding window protocol at the application layer that allows multiple unacknowledged blocks to be in transit simultaneously
+- **A.** Set PMF to Disabled
+- **B.** Set PMF to Optional
+- **C.** Replace AES with TKIP
+- **D.** Set PMF to Required
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: B**
 
-- **A.** While UDP checksums detect corruption within individual datagrams, TFTP also implements its own acknowledgment and retransmission mechanism at the application layer. Without this stop-and-wait scheme, any lost datagrams during an IOS image transfer would result in an incomplete or corrupted file on the switch. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sys-image-mgmt/configuration/xe-17/sysimgmgmt-xe-17-book.html>
-- **B.** Although TFTP uses connectionless UDP, it implements its own application-layer reliability through a stop-and-wait (lock-step) mechanism defined in RFC 1350. Each 512-byte data block requires an acknowledgment before the next block is transmitted, and unacknowledged blocks are retransmitted after a timeout. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sys-image-mgmt/configuration/xe-17/sysimgmgmt-xe-17-book.html>
-- **C.** TFTP does not switch to TCP at any point during the file transfer. The entire transfer process, from the initial request on UDP port 69 through all subsequent data and acknowledgment exchanges on dynamically assigned UDP ports, remains exclusively over UDP throughout. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sys-image-mgmt/configuration/xe-17/sysimgmgmt-xe-17-book.html>
-- **D.** TFTP does not use a sliding window mechanism. Its stop-and-wait (lock-step) design permits only one outstanding unacknowledged data block at a time. While this makes TFTP slower than protocols using sliding windows, it greatly simplifies the implementation since no packet reordering is required. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sys-image-mgmt/configuration/xe-17/sysimgmgmt-xe-17-book.html>
+- **A.** With PMF disabled, the scanners stay connected, but the laptops cannot use the protection for their management frames. Reference: <https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-16/config-guide/b_wl_17_16_cg/m_vewlc_802_11w.html>
+- **B.** With Optional, clients that support 802.11w can negotiate PMF, and clients without this support are still allowed to connect. Reference: <https://www.cisco.com/c/en/us/support/docs/wireless-mobility/wireless-lan-wlan/212576-configure-802-11w-management-frame-prote.html>
+- **C.** 802\.11w cannot be used with TKIP-encrypted WLANs, so the laptops could not use PMF. Reference: <https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-16/config-guide/b_wl_17_16_cg/m_vewlc_802_11w.html>
+- **D.** With Required, a client that does not support 802.11w is not allowed to connect. The scanners would lose access. Reference: <https://www.cisco.com/c/en/us/support/docs/wireless-mobility/wireless-lan-wlan/212576-configure-802-11w-management-frame-prote.html>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%2070f2a617%5D%20An%20engineer%20uses%20the%20command%20'copy%20tftp%3A%20flash%3A'%20to%20download&exam=200-301&question=70f2a617>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%20be885589%5D%20A%20WPA2%20WLAN%20with%20AES%20serves%20new%20laptops%20that%20support%20802.11w&exam=200-301&question=be885589>)
 
 </details>
 
-## <a id="q-f1781a21"></a>Question 6
+## <a id="q-f5b7109e"></a>Question 4
 
-*Domain: Security Fundamentals*
+*Domain: Switching and Network Access*
 
-Which statement correctly describes the role of a crypto map in a Cisco IOS site-to-site IPsec VPN configuration?
+GigabitEthernet1/0/1 on a Catalyst 9300 switch still has its default configuration. The port itself must hold 10.1.1.1/30 for a link to a router. Which commands must an engineer enter under the interface, in this order?
 
-- **A.** It configures the ESP encapsulation mode as either tunnel or transport and defines the outer IP header addressing
-- **B.** It associates the IPsec peer, transform set, and traffic-matching ACL, and is applied to an interface
-- **C.** It generates the Diffie-Hellman public and private key pair required for the IKE key exchange process
-- **D.** It defines the IKE Phase 1 encryption, hash, DH group, and authentication method for ISAKMP negotiation
+- **A.** no switchport, then ip address 10.1.1.1 255.255.255.252
+- **B.** no switchport, then ip address 10.1.1.1 255.255.255.0
+- **C.** ip address 10.1.1.1 255.255.255.252, then no switchport
+- **D.** switchport mode access, then ip address 10.1.1.1 255.255.255.252
 
 <details>
 <summary>Show answer</summary>
 
-**Correct answer: B**
+**Correct answer: A**
 
-- **A.** The ESP encapsulation mode defaults to tunnel and can be changed within the transform set configuration using the 'mode' subcommand, not within the crypto map itself. The crypto map does not directly configure ESP encapsulation modes or outer header addressing. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_vpnips/configuration/xe-16/sec-sec-for-vpns-w-ipsec-xe-16-book.html>
-- **B.** A crypto map entry combines the remote peer address (set peer), the Phase 2 algorithms (set transform-set), and the ACL identifying interesting traffic (match address). The completed crypto map is applied to the outgoing physical interface to activate IPsec processing for matching traffic flows. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_vpnips/configuration/xe-16/sec-sec-for-vpns-w-ipsec-xe-16-book.html>
-- **C.** Diffie-Hellman key pairs are generated dynamically during the IKE negotiation process based on the DH group specified in the ISAKMP policy. The crypto map does not generate cryptographic keys; it links configuration elements needed for IPsec tunnel establishment. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_ikevpn/configuration/xe-16/sec-ike-for-ipsec-vpns-xe-16-book.html>
-- **D.** Phase 1 ISAKMP parameters such as encryption, hash, DH group, and authentication method are configured under the 'crypto isakmp policy' command, not the crypto map. The crypto map is responsible for Phase 2 associations including peer, transform set, and traffic selectors. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_conn_ikevpn/configuration/xe-16/sec-ike-for-ipsec-vpns-xe-16-book.html>
+- **A.** The port starts in Layer 2 mode, so no switchport has to make it a routed port before the address is assigned. The mask 255.255.255.252 is a /30. Reference: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.html>
+- **B.** The order is right, but 255.255.255.0 is a /24 mask, not the required /30. The ip address command sets the subnet of the routed port through this mask. Reference: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/configuration_guide/int_hw/b_1715_int_and_hw_9300_cg/configuring_interface_characteristics.html>
+- **C.** The order is wrong. While the port is still in Layer 2 mode it is not a routed port, and no switchport must be entered before the IP address is assigned. Reference: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.html>
+- **D.** Access mode keeps the port a Layer 2 interface. An address on the port itself requires Layer 3 mode, which no switchport sets. Reference: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-15/command_reference/b_1715_9300_cr/layer_2_3_commands.html>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%20f1781a21%5D%20Which%20statement%20correctly%20describes%20the%20role%20of%20a%20crypto%20map&exam=200-301&question=f1781a21>)
-
-</details>
-
-## <a id="q-4a3bd0e8"></a>Question 7
-
-*Domain: Security Fundamentals*
-
-Which statement best describes why network switches and routers in an enterprise should be installed in locked wiring closets with restricted badge access?
-
-- **A.** Badge access to wiring closets is required only to prevent theft of the physical equipment for its resale value
-- **B.** Physical security of network devices is only necessary in data centers and not in branch office wiring closets
-- **C.** Locked wiring closets primarily prevent electromagnetic interference from degrading network performance
-- **D.** Physical access to devices enables console port connections that can bypass logical security controls such as passwords
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: D**
-
-- **A.** While equipment theft is a concern, the greater risk from unsecured wiring closets is unauthorized network access. An attacker can connect rogue devices to switch ports, access console ports for password recovery, or capture traffic, all without removing any equipment from the facility. Reference: <https://www.cisco.com/c/en/us/support/docs/routers/2800-series-integrated-services-routers/112033-c2900-password-recovery-00.html>
-- **B.** All locations housing network infrastructure equipment require physical access controls regardless of size. Branch office wiring closets contain switches and routers that provide network access and could be exploited by an attacker who gains physical access, just as in a data center environment. Reference: <https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Security/Baseline_Security/securitytopology.html>
-- **C.** While proper environmental controls in wiring closets can reduce interference, the primary security purpose of locking wiring closets and restricting badge access is to prevent unauthorized personnel from physically interacting with network infrastructure devices, not to mitigate EMI. Reference: <https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Security/Baseline_Security/securitytopology.html>
-- **D.** An attacker with physical access to a network device can connect to the console port and initiate password recovery procedures to gain full administrative control, completely bypassing enable secrets, SSH authentication, and AAA configurations. Locked wiring closets with badge access prevent this by restricting who can physically reach the equipment. Reference: <https://www.cisco.com/c/en/us/support/docs/routers/2800-series-integrated-services-routers/112033-c2900-password-recovery-00.html>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%204a3bd0e8%5D%20Which%20statement%20best%20describes%20why%20network%20switches%20and%20rout&exam=200-301&question=4a3bd0e8>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%20f5b7109e%5D%20GigabitEthernet1%2F0%2F1%20on%20a%20Catalyst%209300%20switch%20still%20has%20its&exam=200-301&question=f5b7109e>)
 
 </details>
 
-## <a id="q-e2883f64"></a>Question 8
+## <a id="q-8cec2a58"></a>Question 5
 
-*Domain: IP Connectivity*
+*Domain: Switching and Network Access*
 
-What is the primary purpose of the HSRP virtual IP address configured on a standby group?
+All data interfaces of an ASA Active/Standby pair are connected to switch SW1. Which connection for the failover link prevents both units from becoming active when SW1 fails?
 
-- **A.** It is used as the source IP address in HSRP hello messages between group members
-- **B.** It identifies the HSRP group number within the VLAN for multicast communication
-- **C.** It replaces the physical IP addresses on both the active and standby routers
-- **D.** It serves as the default gateway address for hosts on the LAN segment
+- **A.** A dedicated VLAN for the link on SW1
+- **B.** A port channel for the link on SW1
+- **C.** A subinterface on the inside interface of each unit
+- **D.** A direct cable between the two ASA units
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: D**
 
-- **A.** HSRP routers use their real physical interface IP addresses as the source address for hello messages, not the virtual IP address. Using real addresses allows HSRP peers to uniquely identify each other and compare priorities during the election process. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-17/fhp-xe-17-book/fhp-hsrp.html>
-- **B.** The HSRP group number is a separate numeric identifier configured in the standby command and encoded in the hello message header. The virtual IP address identifies the logical gateway, not the group membership or multicast communication channel. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-17/fhp-xe-17-book/fhp-hsrp.html>
-- **C.** The virtual IP address does not replace the physical interface IP addresses. Each HSRP router retains its own unique interface IP address for routing and management purposes while sharing the virtual IP that only the active router responds to for gateway traffic. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-17/fhp-xe-17-book/fhp-hsrp.html>
-- **D.** Hosts configure the HSRP virtual IP address as their default gateway. This address is shared between the active and standby routers, allowing transparent failover because hosts do not need to change their gateway configuration when the active router fails. Reference: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-17/fhp-xe-17-book/fhp-hsrp.html>
+- **A.** The link would fail together with the data interfaces when SW1 fails. With no path left between them, both units become active. Reference: <https://www.cisco.com/c/en/us/td/docs/security/asa/asa924/configuration/general/asa-924-general-config/ha-failover.html>
+- **B.** Several member links help against a cable fault, but all of them fail when SW1 fails, and both units become active. Reference: <https://www.cisco.com/c/en/us/td/docs/security/asa/asa924/configuration/general/asa-924-general-config/ha-failover.html>
+- **C.** The ASA does not support sharing an interface between user data and the failover link. This path would also depend on SW1. Reference: <https://www.cisco.com/c/en/us/td/docs/security/asa/asa924/configuration/general/asa-924-general-config/ha-failover.html>
+- **D.** The failover link then does not depend on SW1. Cisco recommends a different switch or a direct cable instead of the switch for the data interfaces. Reference: <https://www.cisco.com/c/en/us/td/docs/security/asa/asa924/configuration/general/asa-924-general-config/ha-failover.html>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%20e2883f64%5D%20What%20is%20the%20primary%20purpose%20of%20the%20HSRP%20virtual%20IP%20address%20c&exam=200-301&question=e2883f64>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%208cec2a58%5D%20All%20data%20interfaces%20of%20an%20ASA%20Active%2FStandby%20pair%20are%20connec&exam=200-301&question=8cec2a58>)
 
 </details>
 
-## <a id="q-61d81897"></a>Question 9
+## <a id="q-412c6480"></a>Question 6
 
-*Domain: IP Services*
+*Domain: IP Routing*
 
-A Cisco IOS router is configured with 'logging facility local6'. When the router generates a Warning-level syslog message, what decimal priority value is included in the syslog packet header sent to the remote server?
+The IP SLA operation 1 of a branch router sometimes returns OverThreshold because the provider is slow. The tracked primary route must stay installed in this case, but it must be removed when the probe target stops answering. Which command creates the suitable object?
 
-- **A.** 52
-- **B.** 188
-- **C.** 180
-- **D.** 176
+- **A.** track 1 interface Gi0/0/1 ip routing
+- **B.** track 1 interface Gi0/0/1 line-protocol
+- **C.** track 1 ip sla 1 state
+- **D.** track 1 ip sla 1 reachability
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: D**
+
+- **A.** This object follows the IP routing state of an interface. It does not use the result of the IP SLA operation. Reference: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/ip/b_1717_ip_9600_cg/configuring_enhanced___object_tracking.html>
+- **B.** This object follows the line protocol of an interface, which can stay up when a remote target stops answering. References: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/ip/b_1717_ip_9600_cg/configuring_enhanced___object_tracking.html> and <https://www.cisco.com/c/en/us/support/docs/ip/ip-routing/200785-ISP-Failover-with-default-routes-using-I.html>
+- **C.** With state, the object is up only for the return code OK. OverThreshold would take the object down and remove the route. Reference: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/ip/b_1717_ip_9600_cg/configuring_enhanced___object_tracking.html>
+- **D.** With reachability, the object is up for the return codes OK and OverThreshold. It goes down when the target cannot be reached. Reference: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9600/software/release/17-17/configuration_guide/ip/b_1717_ip_9600_cg/configuring_enhanced___object_tracking.html>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%20412c6480%5D%20The%20IP%20SLA%20operation%201%20of%20a%20branch%20router%20sometimes%20returns%20&exam=200-301&question=412c6480>)
+
+</details>
+
+## <a id="q-627ff22f"></a>Question 7
+
+*Domain: IP Routing*
+
+R1 runs OSPFv2 with network statements. An engineer now needs OSPFv3 process 1 for IPv6 in area 0 on GigabitEthernet0/0/1. IPv6 routing is on, and the interface has an IPv6 address. Which configuration is correct?
+
+- **A.** "interface GigabitEthernet0/0/1" then "ipv6 ospf 1 area 0"
+- **B.** "interface GigabitEthernet0/0/1" then "ip ospf 1 area 0"
+- **C.** "ipv6 router ospf 1" then "network 2001:db8:1::/64 area 0"
+- **D.** "router ospfv3 1" then "network GigabitEthernet0/0/1 area 0"
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: A**
+
+- **A.** OSPFv3 is enabled with commands in interface configuration mode. This command assigns the interface to process 1 and area 0. References: <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ip6-route-ospfv3-xe.html> and <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipv6/command/ipv6-cr-book/ipv6-i3.html>
+- **B.** This command is valid on the interface, but it enables OSPFv2. IPv6 prefixes need OSPFv3. References: <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/iproute_ospf/command/iro-cr-book/m_ospf-a1.html> and <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ip6-route-ospfv3-xe.html>
+- **C.** OSPFv3 does not select interfaces by prefix in router configuration mode. Each interface is enabled directly. Reference: <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ip6-route-ospfv3-xe.html>
+- **D.** Interfaces are not listed under the OSPFv3 process. They are enabled in interface configuration mode. Reference: <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ip6-route-ospfv3-xe.html>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%20627ff22f%5D%20R1%20runs%20OSPFv2%20with%20network%20statements.%20An%20engineer%20now%20need&exam=200-301&question=627ff22f>)
+
+</details>
+
+## <a id="q-418b3061"></a>Question 8
+
+*Domain: Network Services and Security*
+
+A router has "aaa authentication login default group tacacs+" and "aaa authorization exec default group tacacs+". SSH users get the privilege level from their server profile, but the same users do not get it on the console. What is the reason?
+
+- **A.** Console logins cannot be sent to a TACACS+ server
+- **B.** EXEC authorization needs an encrypted SSH session
+- **C.** AAA authorization is disabled on the console by default
+- **D.** Default method lists do not apply to the console line
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: C**
 
-- **A.** A value of 52 results from incorrectly using the digit 6 from the name 'local6' as the facility code: (6 x 8) + 4 = 52. The actual syslog facility code for local6 is 22, as local use facilities range from 16 (local0) through 23 (local7) per RFC 5424. Reference: <https://datatracker.ietf.org/doc/html/rfc5424>
-- **B.** A value of 188 results from using facility code 23 (local7) instead of 22 (local6) in the calculation: (23 x 8) + 4 = 188. While local7 is the default Cisco IOS facility, the question states the facility was explicitly changed to local6 (code 22). Reference: <https://datatracker.ietf.org/doc/html/rfc5424>
-- **C.** The syslog priority value is calculated as (facility code x 8) + severity per RFC 5424. Local6 has facility code 22, and Warning is severity 4. Therefore the priority value is (22 x 8) + 4 = 176 + 4 = 180, which appears in the PRI field of the syslog packet. Reference: <https://datatracker.ietf.org/doc/html/rfc5424>
-- **D.** A value of 176 results from computing only the facility portion (22 x 8 = 176) without adding the severity value. The complete syslog priority calculation requires multiplying the facility code by 8 and then adding the numerical severity: (22 x 8) + 4 = 180. Reference: <https://datatracker.ietf.org/doc/html/rfc5424>
+- **A.** Login authentication with the TACACS+ group can be used on the console as well. The missing part is authorization, which is off on the console by default. References: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_authentication.html> and <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authorizatn-0.html>
+- **B.** EXEC authorization applies to the attributes of a user's EXEC terminal session. SSH is not a condition, and the console can use it after aaa authorization console. References: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-12/configuration_guide/sec/b_1712_sec_9200_cg/configuring_authorization.html> and <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html>
+- **C.** The console does not use AAA authorization until it is turned on with the global command aaa authorization console. After that, the EXEC authorization list also applies to console logins. References: <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authorizatn-0.html> and <https://www.cisco.com/c/en/us/td/docs/routers/sdwan/command/iosxe/qualified-cli-command-reference-guide/m-aaa-commands.html>
+- **D.** A default list applies automatically to all lines without a named list. The console login already uses the default authentication list; only authorization is off there. References: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/configuring_authentication.html> and <https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-authorizatn-0.html>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%2061d81897%5D%20A%20Cisco%20IOS%20router%20is%20configured%20with%20'logging%20facility%20loca&exam=200-301&question=61d81897>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%20418b3061%5D%20A%20router%20has%20%22aaa%20authentication%20login%20default%20group%20tacacs%2B&exam=200-301&question=418b3061>)
 
 </details>
 
-## <a id="q-c2f5defd"></a>Question 10
+## <a id="q-29fd8159"></a>Question 9
 
-*Domain: Automation and Programmability*
+*Domain: Network Services and Security*
 
-A network engineer receives the following JSON response from a RESTCONF GET request to an IOS XE router: {"ietf-interfaces:interface": {"name": "GigabitEthernet1", "enabled": true, "mtu": 1500}}. Which statement correctly identifies the JSON data types of the 'enabled' and 'mtu' values?
+Secure port Gi1/0/15 has already learned the MAC address 0000.0200.0004 dynamically. An engineer now enters 'switchport port-security mac-address sticky' on this port. What happens to the address that is already learned?
 
-- **A.** The 'enabled' value is a JSON boolean and 'mtu' is a JSON string
-- **B.** The 'enabled' value is a JSON string and 'mtu' is a JSON string
-- **C.** The 'enabled' value is a JSON boolean and 'mtu' is a JSON number
-- **D.** The 'enabled' value is a JSON string and 'mtu' is a JSON number
+- **A.** It is deleted and must be learned a second time as a sticky address
+- **B.** It is written to the startup configuration as a static secure address
+- **C.** It is converted to a sticky address in the running configuration
+- **D.** It stays dynamic, and only new addresses become sticky
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: C**
 
-- **A.** The value 1500 appears without quotes, identifying it as a JSON number. If mtu were a JSON string, it would appear as "1500" with enclosing quotes. YANG integer types such as uint16 and uint32 are encoded as unquoted JSON numbers per RFC 7951 encoding rules. Reference: <https://www.rfc-editor.org/rfc/rfc7951>
-- **B.** Neither value uses enclosing quotes in the response. Without quotes, true is a JSON boolean literal and 1500 is a JSON number. JSON string values always require enclosing double quotes, which are absent for both of these values in the RESTCONF response. Reference: <https://www.rfc-editor.org/rfc/rfc7951>
-- **C.** In YANG-modeled JSON per RFC 7951, a YANG boolean type maps to the unquoted JSON literals true or false, and YANG numeric types such as uint16 map to unquoted JSON numbers. The value true without quotes is a boolean literal, and 1500 without quotes is a number, both correctly identified by their lack of enclosing quotes. Reference: <https://www.rfc-editor.org/rfc/rfc7951>
-- **D.** A JSON string value must be enclosed in double quotes. The value true appears without quotes in the response, making it a JSON boolean literal, not a string. Per RFC 7951, a YANG boolean type always maps to the JSON boolean literal true or false without quotes. Reference: <https://www.rfc-editor.org/rfc/rfc7951>
+- **A.** The existing dynamic address is converted, so the port does not have to learn it again. Reference: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/port_security.html>
+- **B.** Sticky addresses are added to the running configuration. They do not automatically become part of the startup configuration. Reference: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/port_security.html>
+- **C.** The interface converts all dynamic secure addresses to sticky ones, including those learned before sticky learning was enabled, and adds them to the running configuration. Reference: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/port_security.html>
+- **D.** The conversion includes addresses that were learned dynamically before sticky learning was enabled. Reference: <https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-17/configuration_guide/sec/b_1717_sec_9300_cg/port_security.html>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%20c2f5defd%5D%20A%20network%20engineer%20receives%20the%20following%20JSON%20response%20from&exam=200-301&question=c2f5defd>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%2029fd8159%5D%20Secure%20port%20Gi1%2F0%2F15%20has%20already%20learned%20the%20MAC%20address%20000&exam=200-301&question=29fd8159>)
+
+</details>
+
+## <a id="q-bcfba4c0"></a>Question 10
+
+*Domain: AI, and Network Operations and Management*
+
+A ticketing application asks a network controller for the list of access points that are offline. Which statement describes the interface that the application uses for this request?
+
+- **A.** A southbound API, which connects applications with access points
+- **B.** A southbound API, which connects applications with the controller
+- **C.** A northbound API, which connects core routers with the controller
+- **D.** A northbound API, which connects applications with the controller
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: D**
+
+- **A.** A southbound API connects the controller with devices such as access points. The application talks to the controller. Reference: <https://www.cisco.com/c/en/us/solutions/software-defined-networking/overview.html>
+- **B.** The path is right, but the name is wrong. Southbound APIs connect the controller with the network devices. Reference: <https://www.cisco.com/c/en/us/solutions/software-defined-networking/overview.html>
+- **C.** The direction does not refer to the network hierarchy. Routers are network devices and are reached through southbound APIs. Reference: <https://www.cisco.com/c/en/us/solutions/software-defined-networking/overview.html>
+- **D.** Northbound APIs carry information between the controller and applications. A ticketing system is such an application. Reference: <https://www.cisco.com/c/en/us/solutions/software-defined-networking/overview.html>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B200-301%20bcfba4c0%5D%20A%20ticketing%20application%20asks%20a%20network%20controller%20for%20the%20li&exam=200-301&question=bcfba4c0>)
 
 </details>
 

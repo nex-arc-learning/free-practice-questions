@@ -2,7 +2,7 @@
 
 # Microsoft Azure
 
-Free practice questions for 15 Azure exams: 150 questions with answers and explanations.
+Free practice questions for 17 Azure exams: 170 questions with answers and explanations.
 
 | Exam | Name | Questions |
 | --- | --- | ---: |
@@ -21,3 +21,5 @@ Free practice questions for 15 Azure exams: 150 questions with answers and expla
 | [SC-500](./sc-500/README.md) | Cloud and AI Security Controls on Azure | 10 |
 | [AI-901](./ai-901/README.md) | Azure AI Fundamentals | 10 |
 | [DP-700](./dp-700/README.md) | Fabric Data Engineer Associate | 10 |
+| [PL-300](./pl-300/README.md) | Power BI Data Analyst Associate | 10 |
+| [AI-500](./ai-500/README.md) | Multi-Agent AI Solutions Expert | 10 |

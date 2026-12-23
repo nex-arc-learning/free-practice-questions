@@ -4,253 +4,253 @@
 
 10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/gcp/pcne>)
 
-## <a id="q-a24b414b"></a>Question 1
+## <a id="q-d409d017"></a>Question 1
 
-*Domain: Configuring, implementing and managing a cloud network security solution*
+*Domain: Designing and planning a Google Cloud VPC network*
 
-Your organization operates workloads in the us-east1 region across multiple subnets in a single VPC. You need to configure Packet Mirroring to send all traffic from instances with the network tag 'web-tier' to collector instances running intrusion detection software. The collector instances are deployed in us-west1 where your security operations center is located. What should you do to implement this requirement?
+Two regional external Application Load Balancers are joined by a health-checked Cloud DNS failover policy. The record has a TTL of 300 seconds. The health check runs every 60 seconds and marks an endpoint unhealthy after 5 failed probes, so the documented formula estimates an outage of up to 10 minutes. Both load balancers are external endpoints for the health check. A new availability objective limits the estimated outage to 3 minutes, and the failover must remain automatic. Which settings meet the objective?
 
-- **A.** Deploy new collector instances and an internal passthrough Network Load Balancer in us-east1, and create a Packet Mirroring policy that uses network tags to select mirrored sources.
-- **B.** Create a Packet Mirroring policy in us-east1 with network tag 'web-tier' as the mirrored source and specify the us-west1 collector load balancer as the destination.
-- **C.** Enable VPC global routing and create a cross-region Packet Mirroring policy that references both the us-east1 mirrored sources and us-west1 collector destination.
-- **D.** Configure VPC Network Peering between networks in both regions and create a Packet Mirroring policy to forward traffic to the peered network collectors.
+- **A.** TTL of 60 seconds, check interval of 30 seconds, unhealthy threshold of 3
+- **B.** TTL of 30 seconds, check interval of 60 seconds, unhealthy threshold of 3
+- **C.** TTL of 120 seconds, check interval of 30 seconds, unhealthy threshold of 3
+- **D.** TTL of 60 seconds, check interval of 10 seconds, unhealthy threshold of 10
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: A**
 
-- **A.** Correct. Mirrored sources and collector destinations must be in the same region. You cannot mirror traffic from instances in us-east1 to collectors in us-west1. You must deploy collectors in the same region as the mirrored sources. Reference: <https://cloud.google.com/vpc/docs/packet-mirroring>
-- **B.** Incorrect. Packet Mirroring requires that the collector destination be in the same region as the mirrored sources. A policy cannot span regions. Reference: <https://cloud.google.com/vpc/docs/packet-mirroring>
-- **C.** Incorrect. Packet Mirroring is a regional service and does not support cross-region configurations. VPC global routing does not extend Packet Mirroring capabilities across regions. Reference: <https://cloud.google.com/vpc/docs/packet-mirroring>
-- **D.** Incorrect. While Packet Mirroring supports peered VPCs, the collector and mirrored sources must still be in the same region regardless of whether they are in peered networks. Reference: <https://cloud.google.com/vpc/docs/packet-mirroring>
+- **A.** The outage is estimated as DNS TTL plus check interval times unhealthy threshold. Here that is 60 + 30 x 3 = 150 seconds, which is below the 180 seconds allowed. Reference: <https://docs.cloud.google.com/load-balancing/docs/https/reg-applb-ha-overview>
+- **B.** The estimate is 30 + 60 x 3 = 210 seconds. The short TTL doesn't make up for the time that detection takes with an interval of 60 seconds. Reference: <https://docs.cloud.google.com/load-balancing/docs/https/reg-applb-ha-overview>
+- **C.** The estimate is 120 + 30 x 3 = 210 seconds. A resolver may cache the primary address just before Cloud DNS marks it as unhealthy after about 90 seconds, and then serve it for another 120 seconds. Reference: <https://docs.cloud.google.com/load-balancing/docs/https/reg-applb-ha-overview>
+- **D.** The formula gives 160 seconds, but these settings are not possible. For external endpoints, Cloud DNS needs a health check interval between 30 and 300 seconds. Reference: <https://docs.cloud.google.com/dns/docs/routing-policies-overview>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%20a24b414b%5D%20Your%20organization%20operates%20workloads%20in%20the%20us-east1%20region%20&exam=PCNE&question=a24b414b>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%20d409d017%5D%20Two%20regional%20external%20Application%20Load%20Balancers%20are%20joined%20&exam=PCNE&question=d409d017>)
 
 </details>
 
-## <a id="q-fab3a8da"></a>Question 2
+## <a id="q-37850efa"></a>Question 2
 
-*Domain: Configuring and implementing hybrid and multi-cloud network interconnectivity*
+*Domain: Designing and planning a Google Cloud VPC network*
 
-You already operate a Network Connectivity Center hub providing site-to-site data transfer between three on-premises sites: two attached as HA VPN hybrid spokes and one as a Dedicated Interconnect VLAN attachment hybrid spoke, all in one transit VPC network. A fourth branch connects through third-party SD-WAN router appliance VMs that you deployed in the same transit VPC network. You want this branch to participate in the same any-to-any transit fabric across Google's backbone without creating a separate routing domain. What should you do?
+A new test lab in your data center uses 10.20.4.128/25. The on-premises routers announce this prefix over established BGP sessions, together with other on-premises prefixes that work. VMs in Google Cloud can't reach the lab, and the VPC network shows no dynamic route for it. The VPC network has a regular subnet with the range 10.20.4.0/24. What should you do?
 
-- **A.** Create a producer spoke that references the Router appliance VMs and enable site-to-site data transfer.
-- **B.** Deploy a second NCC hub for the router appliance, peer it with the first hub by using VPC Network Peering, and configure custom route export and import so the two hubs can exchange the branch routes.
-- **C.** Create a hybrid spoke that references the Router appliance VMs on the same hub, and enable site-to-site data transfer on that spoke.
-- **D.** Add the transit VPC network as a VPC spoke on the hub so the router appliance routes propagate to the other spokes.
+- **A.** Renumber the lab network to a prefix that lies outside the subnet ranges of the VPC network.
+- **B.** Announce the lab prefix from the on-premises routers with a MED value lower than that of the others.
+- **C.** Add the lab prefix as a custom learned route to the BGP sessions of the Cloud Router.
+- **D.** Create a static route for 10.20.4.128/25 whose next hop is a router appliance VM.
 
 <details>
 <summary>Show answer</summary>
 
-**Correct answer: C**
+**Correct answer: A**
 
-- **A.** Incorrect because producer spokes are reserved for Private Service Connect producers and cannot represent Router appliance VMs. Reference: <https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview>
-- **B.** Incorrect because it creates a separate routing domain and adds unnecessary complexity; a single hub already supports adding the router appliance as a hybrid spoke. Reference: <https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/site-to-cloud>
-- **C.** Correct because Router appliance VMs are a supported hybrid spoke resource, and enabling data transfer lets their learned routes be re-advertised to the existing HA VPN and Interconnect spokes on the same hub. Reference: <https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/site-to-cloud>
-- **D.** Incorrect because a VPC spoke represents the VPC network itself and is not the construct used to bring router appliance hybrid connectivity into site-to-site data transfer. Reference: <https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview>
+- **A.** Google Cloud creates no dynamic route for a received prefix that matches or fits within a subnet route. 10.20.4.128/25 fits within 10.20.4.0/24, so the addressing has to change. Reference: <https://docs.cloud.google.com/vpc/docs/routes>
+- **B.** MED ranks routes to the same destination. For a prefix that fits within a subnet route, no dynamic route is created, whatever its MED value is. Reference: <https://docs.cloud.google.com/vpc/docs/routes>
+- **C.** A custom learned route is processed like a received BGP route. The prefix still fits within the subnet range, so no dynamic route is created for it. Reference: <https://docs.cloud.google.com/network-connectivity/docs/router/concepts/learned-routes>
+- **D.** Google Cloud doesn't let you create a static route whose destination fits within an existing subnet route, so 10.20.4.128/25 is refused. Reference: <https://docs.cloud.google.com/vpc/docs/routes>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%20fab3a8da%5D%20You%20already%20operate%20a%20Network%20Connectivity%20Center%20hub%20provid&exam=PCNE&question=fab3a8da>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%2037850efa%5D%20A%20new%20test%20lab%20in%20your%20data%20center%20uses%2010.20.4.128%2F25.%20The%20&exam=PCNE&question=37850efa>)
 
 </details>
 
-## <a id="q-d9d647a3"></a>Question 3
+## <a id="q-0e4aaf86"></a>Question 3
 
-*Domain: Designing and planning a Google Cloud Virtual Private Cloud (VPC) network*
+*Domain: Implementing a VPC network*
 
-You are deploying an internal Application Load Balancer using GKE Ingress to expose services within your VPC. After creating the Ingress resource with the kubernetes.io/ingress.class: 'gce-internal' annotation, you observe that health checks to your Pods are failing and traffic is not reaching the backend endpoints. What is the most likely cause?
+Two of your VPC networks, prod and shared-services, are connected by VPC Network Peering, and different teams manage their subnets. You try to expand a subnet in prod from 10.90.0.0/22 to 10.90.0.0/21, and Google Cloud returns an error because the new range overlaps another one. You have confirmed that no primary or secondary range of any subnet, no allocated range and no static route in prod uses any part of 10.90.4.0/22. You need to find the conflicting range. What should you do next?
 
-- **A.** The cluster is using routes-based networking instead of VPC-native networking, which prevents container-native load balancing from being enabled.
-- **B.** You have not created firewall rules to allow traffic from the proxy-only subnet to your Pod's container port, and you must allow the load balancer health check probe IP ranges.
-- **C.** The Service type is set to ClusterIP, which is not compatible with internal Application Load Balancers and must be changed to NodePort.
-- **D.** You specified an IP address from the proxy-only subnet for the Ingress forwarding rule, which is reserved for load balancer proxies.
+- **A.** Check whether prod exports custom routes to shared-services.
+- **B.** Check whether a subnet range in shared-services overlaps 10.90.4.0/22.
+- **C.** Check whether an alias IP range of a VM in prod overlaps 10.90.4.0/22.
+- **D.** Check whether a firewall rule in prod denies traffic from 10.90.4.0/22.
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: B**
 
-- **A.** Incorrect. While routes-based clusters cannot use container-native load balancing for external Ingress, internal Ingress always requires VPC-native clusters and NEGs. The error would be different if this were the issue - you would see errors about NEGs not being supported rather than health check failures. Reference: <https://cloud.google.com/kubernetes-engine/docs/concepts/ingress>
-- **B.** Correct. Internal Application Load Balancers use Envoy proxies that send traffic from the proxy-only subnet. You must create firewall rules to allow traffic from the proxy-only subnet to your Pods. Additionally, health check traffic comes from Google's health check probe IP ranges (130.211.0.0/22 and 35.191.0.0/16), which also require firewall rules. Reference: <https://cloud.google.com/kubernetes-engine/docs/how-to/internal-load-balance-ingress>
-- **C.** Incorrect. Internal Application Load Balancers with NEG backends do not require NodePort Services. With container-native load balancing, the load balancer targets Pod IP addresses directly through NEGs, so ClusterIP Services work correctly. The issue is firewall configuration, not Service type. Reference: <https://cloud.google.com/kubernetes-engine/docs/concepts/ingress-ilb>
-- **D.** Incorrect. The Ingress controller allocates IP addresses from the GKE node subnet, not the proxy-only subnet. Attempting to use a proxy-only subnet IP for the forwarding rule would cause a different error during resource creation. Health check failures indicate traffic connectivity issues, typically caused by missing firewall rules. Reference: <https://cloud.google.com/load-balancing/docs/proxy-only-subnets>
+- **A.** This setting controls the exchange of static and dynamic routes. It does not show which range conflicts with the expanded subnet. Reference: <https://docs.cloud.google.com/vpc/docs/vpc-peering>
+- **B.** While networks are peered, the expansion of a primary range returns an error if the result overlaps a subnet range of the peer network. Reference: <https://docs.cloud.google.com/vpc/docs/vpc-peering>
+- **C.** Alias IP ranges are always taken from the primary or secondary ranges of subnets. These ranges have already been checked in prod, so an alias IP range there cannot be the conflict. Reference: <https://docs.cloud.google.com/vpc/docs/configure-alias-ip-ranges>
+- **D.** Firewall rules can name any range and do not reserve address space. They cannot cause an overlap error. Reference: <https://docs.cloud.google.com/firewall/docs/firewalls>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%20d9d647a3%5D%20You%20are%20deploying%20an%20internal%20Application%20Load%20Balancer%20usin&exam=PCNE&question=d9d647a3>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%200e4aaf86%5D%20Two%20of%20your%20VPC%20networks%2C%20prod%20and%20shared-services%2C%20are%20conn&exam=PCNE&question=0e4aaf86>)
 
 </details>
 
-## <a id="q-469d7eb2"></a>Question 4
+## <a id="q-940e4dd8"></a>Question 4
 
-*Domain: Configuring and implementing hybrid and multi-cloud network interconnectivity*
+*Domain: Implementing a VPC network*
 
-Your organization has a Dedicated Interconnect connection to Google Cloud and requires faster failure detection to reduce network convergence time. You want to implement Bidirectional Forwarding Detection (BFD) on the Cloud Router BGP sessions. What requirement must be met before you can enable BFD?
+In a GKE cluster that enforces network policies, one policy lets every Pod connect to the orders database. You added a second policy that selects the same database Pods and admits only the checkout Pods. Pods of other applications can still open new connections to the database, which must stop. What should you do?
 
-- **A.** The BGP sessions must be configured with HA VPN tunnels instead of VLAN attachments.
-- **B.** The Cloud Router must be configured with global dynamic routing mode.
-- **C.** The VLAN attachments must be using Dataplane version 2.
-- **D.** The on-premises router must support BGP MD5 authentication.
+- **A.** Add the type Egress without any rules to the second policy.
+- **B.** Re-create the database Pods so that the second policy applies to them.
+- **C.** Delete both policies, and create the second policy before the first one.
+- **D.** Narrow the ingress rule of the first policy to the checkout Pods.
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: D**
+
+- **A.** This would isolate the database Pods for outbound connections. It has no effect on the incoming connections that the first policy allows. Reference: <https://kubernetes.io/docs/concepts/services-networking/network-policies/>
+- **B.** The second policy already selects the running Pods. New Pods with the same labels would still accept the connections that the first policy allows. Reference: <https://kubernetes.io/docs/concepts/services-networking/network-policies/>
+- **C.** The order in which policies are created or evaluated doesn't matter. The result is always the union of what all applicable policies allow. Reference: <https://kubernetes.io/docs/concepts/services-networking/network-policies/>
+- **D.** Network policies are additive: the database Pods accept whatever any applicable policy allows. As long as the broad rule exists, a narrower policy can't take its connections back. Reference: <https://kubernetes.io/docs/concepts/services-networking/network-policies/>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%20940e4dd8%5D%20In%20a%20GKE%20cluster%20that%20enforces%20network%20policies%2C%20one%20policy%20&exam=PCNE&question=940e4dd8>)
+
+</details>
+
+## <a id="q-e67f1208"></a>Question 5
+
+*Domain: Configuring managed network services*
+
+One backend service of a global external Application Load Balancer has four instance groups of the same fixed size, two in us-east1 and two in europe-west1. All use RATE mode with a target of 100 requests per second per instance. VMs in us-east1 become slow above 60, while the healthy VMs in europe-west1 have free capacity. Distribution settings are at their defaults. Spillover to Europe should begin when the us-east1 VMs receive about 60 requests per second each on average. What should you do?
+
+- **A.** Raise maxRatePerInstance to 200 on both instance groups in europe-west1.
+- **B.** Lower maxRatePerInstance to 60 on one instance group in us-east1.
+- **C.** Set the capacity scaler to 0 for both groups in us-east1.
+- **D.** Lower maxRatePerInstance to 60 on both instance groups in us-east1.
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: D**
+
+- **A.** A higher target in the distant region doesn't start the spillover earlier, because the backends in us-east1 keep their target of 100. Reference: <https://docs.cloud.google.com/load-balancing/docs/https/request-distribution>
+- **B.** The second group would keep its target of 100. The region would reach its capacity only at an average of about 80 requests per second per instance. Reference: <https://docs.cloud.google.com/load-balancing/docs/https/request-distribution>
+- **C.** A region whose backends all have zero capacity is excluded. All new requests would go to Europe at any load. Reference: <https://docs.cloud.google.com/load-balancing/docs/https/request-distribution>
+- **D.** Requests can spill over when all backends in the first-choice region are at capacity. With the lower target on both groups, us-east1 reaches its capacity at about 60 instead of 100 requests per second per instance. Reference: <https://docs.cloud.google.com/load-balancing/docs/https/request-distribution>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%20e67f1208%5D%20One%20backend%20service%20of%20a%20global%20external%20Application%20Load%20Ba&exam=PCNE&question=e67f1208>)
+
+</details>
+
+## <a id="q-b4be2dd6"></a>Question 6
+
+*Domain: Configuring managed network services*
+
+A subsidiary no longer needs DNSSEC for its registered domain, but the public zone in Cloud DNS must stay in use. The zone holds 400 record sets, and many customers of the subsidiary use validating resolvers. You have to turn off signing without any interruption of name resolution. What should you do first?
+
+- **A.** Set the DNSSEC state of the managed zone to Off.
+- **B.** Remove the DNSKEY and RRSIG records from the managed zone.
+- **C.** Remove the DS records of the domain at its registrar.
+- **D.** Set the DNSSEC state of the managed zone to Transfer.
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: C**
 
-- **A.** Incorrect because BFD is not supported in BGP sessions configured for HA VPN tunnels. BFD can only be enabled in BGP sessions configured for VLAN attachments in Dedicated Interconnect or Partner Interconnect. Reference: <https://cloud.google.com/network-connectivity/docs/router/concepts/bfd>
-- **B.** Incorrect because the VPC dynamic routing mode (regional or global) is not a requirement for enabling BFD. BFD is a forwarding path failure detection mechanism that operates independently of the dynamic routing mode configuration. The key requirement is Dataplane version 2 on VLAN attachments. Reference: <https://cloud.google.com/network-connectivity/docs/router/concepts/bfd>
-- **C.** Correct because BFD can only be enabled on provisioned VLAN attachments that use Dataplane version 2. You can verify the dataplaneVersion for a VLAN attachment by using the interconnectAttachments.get API method or the gcloud compute interconnects attachments describe command. If the dataplaneVersion field shows version 1 or is absent, the attachment cannot be used with BFD. Reference: <https://cloud.google.com/network-connectivity/docs/router/concepts/bfd>
-- **D.** Incorrect because MD5 authentication and BFD are separate features. While both can be configured on BGP sessions, MD5 authentication is not a prerequisite for enabling BFD. The requirement is that VLAN attachments use Dataplane version 2. Reference: <https://cloud.google.com/network-connectivity/docs/router/how-to/configuring-bfd>
+- **A.** With the DS record still in the parent zone, validating resolvers would reject the unsigned answers, and the names would stop resolving for their users. Reference: <https://docs.cloud.google.com/dns/docs/dnssec-config>
+- **B.** Cloud DNS creates and manages these records while DNSSEC is on. Without them, validation would fail for as long as the parent zone has a DS record. Reference: <https://docs.cloud.google.com/dns/docs/dnssec>
+- **C.** While the parent zone holds a DS record, validating resolvers expect a signed zone. Remove the DS records first, wait until they've disappeared from resolver caches, and then disable DNSSEC. Reference: <https://docs.cloud.google.com/dns/docs/registrars>
+- **D.** The Transfer state is for moving a signed zone to or from another DNS operator. The zone stays signed, and the DS record stays in the parent zone. Reference: <https://docs.cloud.google.com/dns/docs/dnssec-migrate>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%20469d7eb2%5D%20Your%20organization%20has%20a%20Dedicated%20Interconnect%20connection%20to&exam=PCNE&question=469d7eb2>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%20b4be2dd6%5D%20A%20subsidiary%20no%20longer%20needs%20DNSSEC%20for%20its%20registered%20domai&exam=PCNE&question=b4be2dd6>)
 
 </details>
 
-## <a id="q-fca1dcbb"></a>Question 5
+## <a id="q-90bbdf68"></a>Question 7
+
+*Domain: Configuring and implementing hybrid and multicloud network interconnectivity*
+
+Your Cloud Router advertises all subnets and the custom ranges 10.200.0.0/16 and 10.201.0.0/16 to four on-premises peers. All BGP sessions use default advertisement mode. Only the peer in Frankfurt must additionally receive 10.202.0.0/16. The other peers must not learn this range, and no peer may lose a route that it receives today. How should you configure the advertisement for the Frankfurt peer?
+
+- **A.** Default mode on its session, with 10.202.0.0/16 added to the Cloud Router
+- **B.** Custom mode on its session, with all subnets and the range 10.202.0.0/16
+- **C.** Custom mode on its session, with only the range 10.202.0.0/16
+- **D.** Custom mode on its session, with all subnets and all three ranges
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: D**
+
+- **A.** All four sessions inherit the advertisement of the router. The other three peers would learn 10.202.0.0/16 as well, which isn't allowed. Reference: <https://docs.cloud.google.com/network-connectivity/docs/router/concepts/advertised-routes>
+- **B.** The session no longer inherits the ranges of the router. The Frankfurt peer would lose 10.200.0.0/16 and 10.201.0.0/16. Reference: <https://docs.cloud.google.com/network-connectivity/docs/router/how-to/advertising-custom-ip>
+- **C.** The session settings replace those of the router instead of extending them. The Frankfurt peer would lose the subnet routes and both existing ranges. Reference: <https://docs.cloud.google.com/network-connectivity/docs/router/how-to/advertising-custom-ip>
+- **D.** A session with its own custom advertisement ignores the configuration of the Cloud Router. It has to repeat the subnets and both existing ranges in addition to the new range. Reference: <https://docs.cloud.google.com/network-connectivity/docs/router/concepts/advertised-routes>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%2090bbdf68%5D%20Your%20Cloud%20Router%20advertises%20all%20subnets%20and%20the%20custom%20rang&exam=PCNE&question=90bbdf68>)
+
+</details>
+
+## <a id="q-ee326a67"></a>Question 8
 
 *Domain: Managing, monitoring, and troubleshooting network operations*
 
-Your organization runs a regulated payments subnet that requires full-fidelity VPC Flow Logs for forensic audit, alongside several development and analytics subnets that generate enormous east-west traffic. The Cloud Logging bill has grown sharply because flow logging is uniformly enabled. You must preserve complete forensic capture on the payments subnet while reducing the cost generated by the chatty subnets, following Google-recommended practices. What should you do?
+Before you migrate a trading application, you have to measure the latency and the path MTU between your data center and your VPC network. The traffic uses a VLAN attachment on a Dedicated Interconnect connection. The BGP session is established, and no workload runs in the VPC network yet. A first test with pings from the data center to the link-local address of the Cloud Router gave results that varied widely. You need reliable measurements. What should you do?
 
-- **A.** Configure VPC Flow Logs per subnet: keep 100% sampling with a short aggregation interval on the payments subnet, and on the chatty subnets lower the secondary sampling rate and increase the aggregation interval to reduce log volume.
-- **B.** Disable VPC Flow Logs on the chatty subnets entirely, and enable it only on the payments subnet at 100% sampling with a short aggregation interval.
-- **C.** Apply one organization-wide VPC Flow Logs configuration with a long aggregation interval and a low sampling rate to every subnet, then rely on Logs Explorer queries and saved searches to reconstruct the complete set of flows for the payments subnet whenever the auditors request them.
-- **D.** Keep all subnets at the default sampling rate, and add Cloud Logging exclusion filters on the chatty subnets to drop most flow logs after they are generated.
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: A**
-
-- **A.** Correct because VPC Flow Logs is configured at the subnet level, letting you tune sampling rate and aggregation interval independently so the sensitive subnet stays at full fidelity while chatty subnets emit far fewer, coarser entries. Reference: <https://cloud.google.com/vpc/docs/using-flow-logs>
-- **B.** Incorrect because fully disabling logging on the other subnets removes all network visibility there; lowering sampling and lengthening the interval controls cost while retaining some visibility. Reference: <https://cloud.google.com/vpc/docs/using-flow-logs>
-- **C.** Incorrect because a single low-fidelity configuration applied everywhere would undersample the payments subnet, and queries cannot reconstruct flows that were never captured. Reference: <https://cloud.google.com/vpc/docs/using-flow-logs>
-- **D.** Incorrect because the recommended cost lever for flow logs is the source sampling rate and aggregation interval; relying solely on exclusion filters is a less effective and indirect approach to reducing flow log volume. Reference: <https://cloud.google.com/vpc/docs/using-flow-logs>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%20fca1dcbb%5D%20Your%20organization%20runs%20a%20regulated%20payments%20subnet%20that%20requ&exam=PCNE&question=fca1dcbb>)
-
-</details>
-
-## <a id="q-5115e710"></a>Question 6
-
-*Domain: Designing and planning a Google Cloud Virtual Private Cloud (VPC) network*
-
-Your company uses Network Connectivity Center to connect branch offices in multiple regions to Google Cloud. You have configured HA VPN tunnels from each branch office to a single VPC network, and you want to enable site-to-site data transfer so branch offices can communicate through Google's network. What configuration requirements must you meet to successfully implement this solution?
-
-- **A.** Create separate VPC networks for each branch office connection, enable site-to-site data transfer on all hybrid spokes, and configure VPC Network Peering between the VPC networks.
-- **B.** Enable site-to-site data transfer on the hub, ensure each branch office uses a different ASN for route isolation, and configure the VPC network with regional dynamic routing mode.
-- **C.** Enable site-to-site data transfer only on hybrid spokes that need inter-branch connectivity, use different ASNs for each Cloud Router to identify branch offices, and enable global routing mode on all VPC networks.
-- **D.** Enable site-to-site data transfer on each hybrid spoke, ensure all Cloud Routers use the same ASN, and verify that all HA VPN tunnels are in the same VPC network with global dynamic routing mode enabled.
+- **A.** Run get-diagnostics for the connection every minute, and derive the latency and the path MTU from the optical power and LACP values of the links.
+- **B.** Create a VM in the VPC network, install the required performance tools on it, and run the measurements between the data center and the internal IP address of this VM.
+- **C.** Keep the Cloud Router address as the target, send several thousand pings of different sizes at night, and use the average of all of the results.
+- **D.** Create a second VLAN attachment on the same connection, and compare the ping results of the two Cloud Router addresses during business hours.
 
 <details>
 <summary>Show answer</summary>
 
-**Correct answer: D**
+**Correct answer: B**
 
-- **A.** Incorrect because when site-to-site data transfer is enabled, all connectivity resources must be part of a single VPC network. Using separate VPC networks violates this requirement. Reference: <https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/data-transfer>
-- **B.** Incorrect because site-to-site data transfer is enabled per spoke, not on the hub. All Cloud Routers connected to the same hub must use the same ASN, not different ASNs. Regional dynamic routing mode would prevent route exchange between spokes in different regions. Reference: <https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/asn-requirements>
-- **C.** Incorrect because all Cloud Routers in hybrid spokes attached to the same hub must use the same ASN, not different ones. Using different ASNs would violate NCC requirements. Additionally, if any spokes use site-to-site data transfer, all associated resources must be in the same VPC network. Reference: <https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/asn-requirements>
-- **D.** Correct because site-to-site data transfer requires all connectivity resources in spokes with this feature enabled to be in the same VPC network. Additionally, global dynamic routing mode is required to exchange routes between spokes in multiple regions. All Cloud Routers in hybrid spokes connected to the same hub must use the same ASN for proper route advertisement. Reference: <https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/data-transfer> and <https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/asn-requirements>
+- **A.** Diagnostics show the optical, LACP and ARP state of the links from Google's side. They contain neither latency nor path MTU values. Reference: <https://docs.cloud.google.com/network-connectivity/docs/interconnect/how-to/dedicated/getting-diagnostics>
+- **B.** Google recommends testing the performance of a VLAN attachment with a VM in the VPC network. Tests against the link-local address of the Cloud Router can give unpredictable results. Reference: <https://docs.cloud.google.com/network-connectivity/docs/interconnect/support/troubleshooting>
+- **C.** The Cloud Router address isn't a suitable target for latency or path MTU tests. More pings and an average don't remove the unpredictable behavior. Reference: <https://docs.cloud.google.com/network-connectivity/docs/interconnect/support/troubleshooting>
+- **D.** The second attachment would only add another link-local address on Cloud Router. Tests against such addresses remain unpredictable. Reference: <https://docs.cloud.google.com/network-connectivity/docs/interconnect/support/troubleshooting>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%205115e710%5D%20Your%20company%20uses%20Network%20Connectivity%20Center%20to%20connect%20bra&exam=PCNE&question=5115e710>)
-
-</details>
-
-## <a id="q-0c9bc1c1"></a>Question 7
-
-*Domain: Implementing a VPC network*
-
-Your company uses a Network Connectivity Center hub with the star topology to connect multiple VPC networks. You have hybrid spokes with site-to-site data transfer enabled connecting to on-premises networks. When trying to add these hybrid spokes to the edge spoke group, the operation fails. What is causing this issue?
-
-- **A.** Hybrid spokes with site-to-site data transfer enabled must be placed in the center spoke group, not the edge spoke group.
-- **B.** The edge spoke group only accepts VPC spokes from the same project as the hub and cannot accept cross-project hybrid spokes.
-- **C.** Site-to-site data transfer must be disabled before adding any spoke to the edge group in a star topology configuration.
-- **D.** The star topology does not support hybrid spokes at all; you must switch to mesh topology.
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: A**
-
-- **A.** Correct because a hub configured to use the star topology enforces limitations on its hybrid spokes. Specifically, hybrid spokes with site-to-site data transfer enabled must be in the center spoke group. Only hybrid spokes without site-to-site data transfer enabled can be in either the center or edge spoke group. Reference: <https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/vpc-spokes-overview>
-- **B.** Incorrect because the edge group supports hybrid spokes, but with the restriction that hybrid spokes with site-to-site data transfer enabled must be in the center group. The project location is not the limiting factor. Reference: <https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/connectivity-topologies>
-- **C.** Incorrect because hybrid spokes without site-to-site data transfer enabled can be in either the center or edge spoke group. The issue is specifically that hybrid spokes with site-to-site data transfer enabled must be in the center group. Reference: <https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/connectivity-topologies>
-- **D.** Incorrect because star topology does support hybrid spokes. The limitation is that hybrid spokes with site-to-site data transfer enabled must be in the center spoke group, not that they are unsupported entirely. Reference: <https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/connectivity-topologies>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%200c9bc1c1%5D%20Your%20company%20uses%20a%20Network%20Connectivity%20Center%20hub%20with%20the&exam=PCNE&question=0c9bc1c1>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%20ee326a67%5D%20Before%20you%20migrate%20a%20trading%20application%2C%20you%20have%20to%20measur&exam=PCNE&question=ee326a67>)
 
 </details>
 
-## <a id="q-6d5b11e8"></a>Question 8
+## <a id="q-d4be8107"></a>Question 9
 
-*Domain: Configuring managed network services*
+*Domain: Managing, monitoring, and troubleshooting network operations*
 
-Your organization has deployed a regional internal Application Load Balancer in the us-east1 region. Client VMs in the asia-southeast1 region need to access services behind this load balancer. The client VMs currently cannot reach the load balancer's IP address. What should you do to enable cross-region client access while minimizing configuration changes?
+After a migration, clients in your VPC network receive the error "connection refused" from an internal web application on TCP port 8080. You run a connectivity test from one of these clients to the application VM with the same protocol and port. The result is Reachable, and all live data plane probes arrived. What should you check next?
 
-- **A.** Configure VPC Network Peering between the regions and export the load balancer route to enable cross-region connectivity.
-- **B.** Create a new regional internal Application Load Balancer in asia-southeast1 with backends that point to the us-east1 backends.
-- **C.** Convert the regional internal Application Load Balancer to a cross-region internal Application Load Balancer and deploy new backends in asia-southeast1.
-- **D.** Enable global access on the regional internal Application Load Balancer's forwarding rule.
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: D**
-
-- **A.** Incorrect because VPC Network Peering connects different VPC networks, not different regions within the same network. Cross-region access for regional internal Application Load Balancers is controlled by the global access setting on the forwarding rule, not by network peering. Reference: <https://cloud.google.com/load-balancing/docs/l7-internal>
-- **B.** Incorrect because regional internal Application Load Balancers require backends to be in the same region. You cannot configure a regional load balancer in asia-southeast1 with backends located in us-east1. This would require deploying new backends in asia-southeast1. Reference: <https://cloud.google.com/load-balancing/docs/l7-internal>
-- **C.** Incorrect because this approach requires significant infrastructure changes including deploying new backends. If the requirement is only to enable client access from asia-southeast1 to existing backends in us-east1, enabling global access on the regional load balancer is the simpler solution. Reference: <https://cloud.google.com/load-balancing/docs/l7-internal>
-- **D.** Correct because for regional internal Application Load Balancers, clients must be in the same region as the load balancer by default. Enabling global access allows clients from any region in the VPC to access the load balancer. This is a simple configuration change that requires modifying the forwarding rule's allowGlobalAccess flag to true. Reference: <https://cloud.google.com/load-balancing/docs/l7-internal>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%206d5b11e8%5D%20Your%20organization%20has%20deployed%20a%20regional%20internal%20Applicati&exam=PCNE&question=6d5b11e8>)
-
-</details>
-
-## <a id="q-4857337b"></a>Question 9
-
-*Domain: Implementing a VPC network*
-
-Your organization has a Shared VPC with a host project and three service projects, each containing GKE clusters. Private Google Access is enabled on the shared subnet. You need to configure the clusters in the service projects to access Google APIs and services using private IP addresses without routing traffic through the internet. What additional configuration is required in this Shared VPC environment?
-
-- **A.** Configure Cloud NAT in the host project and create firewall rules to allow traffic from the service projects' clusters to the NAT gateway.
-- **B.** Enable Private Google Access separately in each service project by configuring DNS forwarding to private.googleapis.com for all clusters.
-- **C.** No additional configuration is required for Private Google Access since it is already enabled on the subnet and GKE clusters in service projects can use it directly.
-- **D.** Create Private Service Connect endpoints in each service project and configure the GKE clusters to use these endpoints for Google API access.
+- **A.** The VPC firewall rules that apply to the application VM
+- **B.** The route between the client and the application subnet
+- **C.** The service and the firewall inside the application VM
+- **D.** The packet loss between the zones of the client and the application
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: C**
 
-- **A.** Incorrect because Cloud NAT is not required for accessing Google APIs and services. Private Google Access provides direct connectivity to Google APIs using private IP addresses without requiring NAT. Cloud NAT is only needed for external internet access. Reference: <https://cloud.google.com/kubernetes-engine/docs/best-practices/networking>
-- **B.** Incorrect because Private Google Access is a subnet-level setting in the host project, not a project-level setting. Once enabled on the shared subnet, clusters using that subnet automatically benefit from it without requiring DNS forwarding configuration. Reference: <https://cloud.google.com/kubernetes-engine/docs/best-practices/networking>
-- **C.** Correct because when Private Google Access is enabled on the shared subnet in the host project, GKE clusters in service projects using that subnet can access Google APIs and services using private IP addresses without additional configuration. The clusters inherit the Private Google Access setting from the shared subnet. Reference: <https://cloud.google.com/kubernetes-engine/docs/best-practices/networking>
-- **D.** Incorrect because Private Service Connect endpoints are not required when Private Google Access is enabled on the subnet. While Private Service Connect is an alternative approach, the question states that Private Google Access is already enabled, which is sufficient for private access to Google APIs. Reference: <https://cloud.google.com/kubernetes-engine/docs/best-practices/networking>
+- **A.** The configuration analysis evaluated the VPC firewall rules for exactly this flow and found no obstacle. Reference: <https://docs.cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/reachability>
+- **B.** The analysis evaluates the routes as well, and all probes reached the destination. Reference: <https://docs.cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/reachability>
+- **C.** Connectivity Tests doesn't check whether a server is running at the destination or whether the operating system firewall blocks the traffic. Both are the next points to verify. Reference: <https://docs.cloud.google.com/network-intelligence-center/docs/connectivity-tests/concepts/reachability>
+- **D.** Performance Dashboard would show loss for a zone pair. All probes arrived, and loss wouldn't cause a refused connection. Reference: <https://docs.cloud.google.com/network-intelligence-center/docs/performance-dashboard/concepts/overview>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%204857337b%5D%20Your%20organization%20has%20a%20Shared%20VPC%20with%20a%20host%20project%20and%20t&exam=PCNE&question=4857337b>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%20d4be8107%5D%20After%20a%20migration%2C%20clients%20in%20your%20VPC%20network%20receive%20the%20e&exam=PCNE&question=d4be8107>)
 
 </details>
 
-## <a id="q-a813f8d0"></a>Question 10
+## <a id="q-ed4e490f"></a>Question 10
 
-*Domain: Configuring managed network services*
+*Domain: Configuring, implementing and managing a cloud network security solution*
 
-Your organization uses a VPC network with subnets in us-east1, us-west1, and europe-west1 regions. You create a Cloud DNS inbound server policy for this VPC to allow your on-premises data center in New York to resolve Cloud DNS private zones. The on-premises network connects via Cloud Interconnect with a VLAN attachment in us-east1. Which inbound server policy entry point should you use for optimal DNS resolution?
+You are converting the VPC firewall rules of a network into one new global network firewall policy. Many of the old rules use the default priority of 1000, and some allow and deny rules with this number overlap. When you add the second rule with priority 1000 to the policy, the request is rejected. The policy must treat all traffic in the same way as the old rules do today, and it will be the only policy of this network. What should you do?
 
-- **A.** Create a global internal load balancer with backends in all three regions and use its IP address as the single forwarding target for on-premises DNS servers.
-- **B.** Use any of the three entry point IP addresses because Cloud DNS automatically load balances queries across all regions regardless of the ingress point.
-- **C.** Use the entry point IP address from the europe-west1 subnet because Cloud DNS resolves queries faster from regions geographically distant from the on-premises location.
-- **D.** Use the entry point IP address from the us-east1 subnet because it is in the same region as the Cloud Interconnect VLAN attachment, which is the recommended best practice.
+- **A.** Keep the priority number 1000 for the rules in the policy, and give each of the rules a different name to make them unique.
+- **B.** Give every rule its own priority number in the old order, and place deny rules ahead of the allow rules that had the same number as they did.
+- **C.** Give every rule its own priority number in the old order, and place allow rules ahead of the deny rules that had the same number.
+- **D.** Keep the priority number 1000 for the rules, and distribute them over several global policies that you associate with the same network.
 
 <details>
 <summary>Show answer</summary>
 
-**Correct answer: D**
+**Correct answer: B**
 
-- **A.** Incorrect because Cloud DNS inbound server policy entry points cannot be placed behind a load balancer. You must use the direct entry point IP addresses created by Cloud DNS in each subnet. Reference: <https://cloud.google.com/dns/docs/server-policies-overview>
-- **B.** Incorrect because while all entry points can receive queries, the associated region for a DNS query is the region of the VLAN attachment receiving the packets. Using a different region entry point could affect geolocation-based routing policies. Reference: <https://cloud.google.com/dns/docs/server-policies-overview>
-- **C.** Incorrect because using a distant region does not improve performance. The best practice is to use the entry point in the same region as the hybrid connectivity (VLAN attachment or VPN tunnel) to ensure correct region association for DNS queries. Reference: <https://cloud.google.com/dns/docs/server-policies-overview>
-- **D.** Correct because Google recommends sending DNS queries to the inbound server policy entry point in the same region as the Cloud VPN tunnel or Cloud Interconnect VLAN attachment. The associated region for geolocation routing policies is determined by where packets enter the VPC. Reference: <https://cloud.google.com/dns/docs/server-policies-overview>
+- **A.** A different name doesn't make a duplicate number possible. Each rule in a firewall policy must have a unique priority. Reference: <https://docs.cloud.google.com/firewall/docs/firewall-policies-rule-details>
+- **B.** Priorities must be unique within a firewall policy, and the order of rules with different numbers must stay the same. Among VPC firewall rules with equal priority, the deny rule wins, so it has to come first within such a group. Reference: <https://docs.cloud.google.com/firewall/docs/network-firewall-policies>
+- **C.** Unique numbers are necessary, but this order reverses the result. Overlapping traffic that the old deny rules blocked would be allowed. Reference: <https://docs.cloud.google.com/firewall/docs/firewalls>
+- **D.** A VPC network can be associated with only one global network firewall policy, so the rules can't be split in this way. Reference: <https://docs.cloud.google.com/firewall/docs/network-firewall-policies>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%20a813f8d0%5D%20Your%20organization%20uses%20a%20VPC%20network%20with%20subnets%20in%20us-east&exam=PCNE&question=a813f8d0>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BPCNE%20ed4e490f%5D%20You%20are%20converting%20the%20VPC%20firewall%20rules%20of%20a%20network%20into%20&exam=PCNE&question=ed4e490f>)
 
 </details>
 

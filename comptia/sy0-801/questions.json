@@ -1,0 +1,359 @@
+{
+  "provider": "comptia",
+  "exam": "SY0-801",
+  "title": "Security+",
+  "url": "https://nex-arc-learning.com/comptia/sy0-801",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "0f2d7a51",
+      "number": 1,
+      "question": "A small finance team cannot separate the duties of entering and approving payments. As a substitute, an outside accountant checks all completed payments each day for fraud. Which of the following combinations describes the daily check?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Compensating and detective",
+          "explanation": "The check stands in for the separation of duties that the team cannot apply, so it is compensating. It finds fraud in payments that are already completed, so it is also detective. Reference: https://www.cisa.gov/sites/default/files/c3vp/crr_resources_guides/CRR_Resource_Guide-CM.pdf",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Corrective and detective",
+          "explanation": "Finding fraud is detective, but the check does not limit or reverse the damage. Its second role is to make up for the missing separation of duties. Reference: https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286r1.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Corrective and preventive",
+          "explanation": "The check neither repairs damage nor keeps a fraudulent payment from being made. It looks for fraud after the payment, in place of a control that is missing. Reference: https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286r1.pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Compensating and preventive",
+          "explanation": "The check does replace a missing control. It is not preventive, however, because the payments have been completed before the accountant looks at them. Reference: https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286r1.pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "General Security Concepts"
+    },
+    {
+      "id": "f6c4398a",
+      "number": 2,
+      "question": "An upgrade gave a menu option in the backup software a new function. Operators who follow the documented steps exactly now delete older backups. Which of the following should the company do to correct the cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Retrain the operators.",
+          "explanation": "Training helps when staff do not know or do not follow the right steps. These operators follow the document exactly, so training on the same document would repeat the error. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-12r1.pdf",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Extend data retention.",
+          "explanation": "Retention schedules set how long backups are kept. A stricter setting might limit the damage if it blocks deletion, but the documented steps would still be wrong. Reference: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Update the procedure.",
+          "explanation": "The upgrade made the documented steps wrong, so everyone who follows them repeats the mistake. Correcting the procedure through change control removes the cause. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Reinstall the software.",
+          "explanation": "Installing the same version again would bring back the same menu. The documented steps would still not match it, and operators would continue to delete older backups. Reference: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-128.pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "General Security Concepts"
+    },
+    {
+      "id": "676bb680",
+      "number": 3,
+      "question": "A vendor states that its file encryption product is safer than others because the vendor keeps the encryption algorithm secret. A security administrator rejects this argument. Which of the following should the protection of the encrypted files depend on instead?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Secrecy of the source code",
+          "explanation": "Hiding the source code is the same reliance on obscurity as hiding the algorithm. Reverse engineering of the program can reveal how it works. Reference: https://cwe.mitre.org/data/definitions/656.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Secrecy of the salt",
+          "explanation": "A salt is a non-secret value that makes the same password produce different keys. The files must stay protected even when an attacker knows the salt. Reference: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Secrecy of the nonce",
+          "explanation": "A nonce generally does not have to be secret and may be stored or sent with the ciphertext. Schemes such as AES-GCM need a nonce that is unique for each encryption under a key, not a hidden one. Reference: https://www.rfc-editor.org/rfc/rfc5116.txt",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Secrecy of the key",
+          "explanation": "The protection of encrypted data should rest on keeping the key secret, because the algorithm may become public. Someone who knows the algorithm but lacks the key should still be unable to decrypt the files. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "General Security Concepts"
+    },
+    {
+      "id": "d5254159",
+      "number": 4,
+      "question": "Which of the following should a company do first to find out which threat information it is missing before it pays for an external threat intelligence feed?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Inventory internal logs and sensors",
+          "explanation": "An inventory of internal sources of threat information helps an organization to identify its knowledge gaps. It can then choose an external source that fills those gaps. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-150.pdf",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Subscribe to open-source feeds",
+          "explanation": "Open-source feeds are an external source that can fill a gap. The company first has to find out which gap it has. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-150.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Join every available sharing group",
+          "explanation": "Sharing groups supply external information, but joining all of them does not reveal what is missing. It also brings in more data than the company may be able to act on. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-150.pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Compare prices of commercial feeds",
+          "explanation": "Prices matter once the company knows what it needs. A comparison of offers does not show which information its own tools already provide. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-150.pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Threats, Vulnerabilities, and Attacks"
+    },
+    {
+      "id": "a12ed697",
+      "number": 5,
+      "question": "An analyst rates a state as a minor threat because its own cyber program is small. The state regularly pays skilled intrusion specialists from abroad. Which of the following is the main flaw in this rating?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It treats past attacks as current",
+          "explanation": "The rating rests on the present size of the program. No earlier attack is used as evidence, so outdated events are not the problem. Reference: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "It leaves out capability that is hired",
+          "explanation": "States without a developed cyber program can use commercial tools and the global pool of talent for sophisticated activity. The specialists it can draw on belong in the assessment. Reference: https://www.cyber.gc.ca/en/guidance/introduction-cyber-threat-environment",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "It confuses capability with intent",
+          "explanation": "Confusing the two would mean judging ability by what the state wants. The analyst did look at ability but counted only the state's own program. Reference: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "It attributes attacks without proof",
+          "explanation": "Attribution determines who is responsible for a particular activity. The analyst rates a possible threat and does not assign any attack to the state. Reference: https://www.cyber.gc.ca/en/guidance/introduction-cyber-threat-environment",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Threats, Vulnerabilities, and Attacks"
+    },
+    {
+      "id": "7cea42a6",
+      "number": 6,
+      "question": "A utility sends sensor values to its control center over an untrusted IP network. The sensor protocol cannot detect altered messages and cannot be replaced. Which of the following should the utility add to protect the values in transit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Traffic prioritization",
+          "explanation": "Prioritization gives important packets preferred delivery. An altered value would be delivered with the same preference. Reference: https://csrc.nist.gov/glossary/term/quality_of_service",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Encrypted database of readings",
+          "explanation": "Database encryption protects values after they are stored. The values could already have been altered on the way to the control center. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Authenticated IPsec tunnel",
+          "explanation": "IPsec works below the sensor protocol, so that protocol can stay in place. With integrity protection enabled, the receiving side can detect and discard altered packets. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Redundant network path",
+          "explanation": "A second path helps when a connection fails. Messages on either path could still be altered without detection. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Threats, Vulnerabilities, and Attacks"
+    },
+    {
+      "id": "75980d09",
+      "number": 7,
+      "question": "An engineer designs the networks of a chemical plant. One of them connects only the devices that support the emergency shutdown system. Which of the following is the best choice for this network because of its high criticality?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Separate subnet on office routers",
+          "explanation": "A subnet on a shared router is still a logical separation. The safety devices would share hardware with the office network. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Dedicated physical switches",
+          "explanation": "Physically separate switches should be considered for high-criticality devices, such as those that support safety systems. A VLAN error on a shared switch then cannot join this network to others. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Encrypted tunnel over office Wi-Fi",
+          "explanation": "Encryption protects the content of the traffic, but the safety devices would depend on the shared office network. It offers no separate hardware. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Separate VLAN on shared switches",
+          "explanation": "A VLAN can be a cost-effective solution for less critical systems. Here the separation would depend on the configuration of a shared switch. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Security Architecture"
+    },
+    {
+      "id": "55ba4317",
+      "number": 8,
+      "question": "Which of the following failure behaviors should a company choose for the sensor that stops a metal press when a worker's hand is inside, so that a broken sensor cannot lead to an injury?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Fail-open",
+          "explanation": "A fail-open control lets activity continue without the check. The press would keep running although the sensor could no longer detect a hand. Reference: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-dns-firewall-vpc-configuration.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Fail-safe",
+          "explanation": "A fail-safe design ends in a condition that prevents harm to people and equipment. If the sensor breaks, the press stops instead of running without protection. Reference: https://csrc.nist.gov/glossary/term/fail_safe",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Fail-soft",
+          "explanation": "A fail-soft design shuts down nonessential functions and keeps the rest running. It does not ensure that the press stops when its protective sensor is broken. Reference: https://csrc.nist.gov/glossary/term/fail_soft",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Fail-secure",
+          "explanation": "A fail-secure design preserves the secure state of a system, even if something may be damaged. The company needs protection from injury, not from unauthorized access. Reference: https://csrc.nist.gov/glossary/term/fail_secure",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Security Architecture"
+    },
+    {
+      "id": "7079b58f",
+      "number": 9,
+      "question": "A contract under the General Data Protection Regulation (GDPR) gives a processor general authorization to use subprocessors. The processor now plans to replace one of them. Which of the following must the processor do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Notify the controller in advance",
+          "explanation": "With general authorization, the processor must inform the controller of an intended change. The controller then has the opportunity to object. Reference: https://www.edpb.europa.eu/system/files/documents/2023-10/EDPB_guidelines_202007_controllerprocessor_final_en.pdf",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Request a new written authorization",
+          "explanation": "A general authorization already covers the use of subprocessors. A separate authorization for each company belongs to the specific form. Reference: https://www.edpb.europa.eu/system/files/documents/2023-10/EDPB_guidelines_202007_controllerprocessor_final_en.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Notify the controller afterward",
+          "explanation": "A notice after the replacement comes too late. The controller must be able to object to the intended change. Reference: https://www.edpb.europa.eu/system/files/documents/2023-10/EDPB_guidelines_202007_controllerprocessor_final_en.pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Notify the supervisory authority",
+          "explanation": "The duty to announce an intended replacement is owed to the controller. The rule does not require a notice to the authority. Reference: https://www.edpb.europa.eu/system/files/documents/2023-10/EDPB_guidelines_202007_controllerprocessor_final_en.pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Security Architecture"
+    },
+    {
+      "id": "9dfdb1a0",
+      "number": 10,
+      "question": "Some employees turned off the antivirus software on their laptops, and other laptops had outdated signatures. Nobody noticed until an infection occurred. Which of the following would best prevent this?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Daily full-disk antivirus scans",
+          "explanation": "A daily scan needs working software with current signatures. It does not run on a laptop where the software was turned off. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-83r1.pdf",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Network-based antivirus scanning",
+          "explanation": "Network-based scanning checks files in transit, for example at an email server. It does not stop users from turning off the software on their laptops. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-83r1.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "User security awareness training",
+          "explanation": "Training can reduce risky behavior. It neither updates the signatures nor shows the security team which laptops are unprotected. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-83r1.pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Centrally managed antivirus software",
+          "explanation": "With central management, administrators control the settings and see which hosts are outdated. Users should not be able to disable the software. Reference: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-83r1.pdf",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Security Operations"
+    }
+  ]
+}

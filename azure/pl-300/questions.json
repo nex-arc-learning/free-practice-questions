@@ -1,0 +1,359 @@
+{
+  "provider": "azure",
+  "exam": "PL-300",
+  "title": "Power BI Data Analyst Associate",
+  "url": "https://nex-arc-learning.com/azure/pl-300",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "18225775",
+      "number": 1,
+      "question": "You plan a report on a data source that you haven't used before. In Power BI Desktop, the connection dialog of this source offers no choice between Import and DirectQuery. Before you design the semantic model, you need to find out whether this source supports DirectQuery. What should you check?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The workspace type of the target workspace",
+          "explanation": "DirectQuery is available with any Fabric or Power BI license, provided that the connector supports it. The type of the workspace therefore doesn't answer the question. Reference: https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The storage mode of the table after you load it",
+          "explanation": "The property shows how the loaded table is currently configured. It may not show every mode that the connector supports, and you need the answer before you design the model. Reference: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The supported capabilities in the connector's article",
+          "explanation": "Support depends on the connector. If DirectQuery isn't listed in the supported capabilities of the connector's article, that connector doesn't support it. Reference: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-use-directquery",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The DirectQuery options for the current file",
+          "explanation": "These options hold the maximum number of connections per data source. They tune the queries to a source that is already used in DirectQuery mode and don't add DirectQuery support to a connector. Reference: https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-directquery-about",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Prepare the data"
+    },
+    {
+      "id": "819e1275",
+      "number": 2,
+      "question": "The Source step of a query contains a Name column of the type Text. You add the following Power Query M step: = Table.SplitColumn(Source, \"Name\", Splitter.SplitTextByDelimiter(\" \"), {\"First\", \"Last\"}). In one row, Name contains only Paul. What does the Last column contain for this row?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A conversion error",
+          "explanation": "A missing part does not cause an error in Table.SplitColumn. The function fills the new column with the default value, which is null. Reference: https://learn.microsoft.com/en-us/powerquery-m/table-splitcolumn",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "An empty text value",
+          "explanation": "An empty text would have to be passed as the default argument. Without this argument, Table.SplitColumn uses null for missing parts. Reference: https://learn.microsoft.com/en-us/powerquery-m/table-splitcolumn",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The value null",
+          "explanation": "The splitter returns only one part for this row. The default argument of Table.SplitColumn is not set, so the missing part is filled with null. Reference: https://learn.microsoft.com/en-us/powerquery-m/table-splitcolumn",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "The value Paul",
+          "explanation": "The only part goes into the first new column, so First contains Paul. Table.SplitColumn does not repeat it in the second column. Reference: https://learn.microsoft.com/en-us/powerquery-m/table-splitcolumn",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Prepare the data"
+    },
+    {
+      "id": "c4f0f73c",
+      "number": 3,
+      "question": "A table visual lists the Amount of two products and a total. Both products have one row in the Sales table, and no filters are applied. Amount is a decimal number, uses the default summarization Sum, and has the format string #,##0. The visual shows 1 for each product and 3 as the total. A user reports the total as wrong. How should you explain the result?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The format string rounds the stored values before they are summed.",
+          "explanation": "If the stored values were rounded to 1 first, the total would be 2. The calculation uses the full values. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-format-strings-overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The format string converts the values to text, and the total counts them.",
+          "explanation": "A format string keeps the number type, so Amount is still summed. A count of the two rows would also return 2, not 3. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-format-strings-overview",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The format string rounds the total, and the rows show the full values.",
+          "explanation": "The same format string applies to the rows and to the total. The rows show 1 because their decimals are hidden as well. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-format-strings-overview",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The format string hides decimals, and the total sums the full values.",
+          "explanation": "A format string doesn't change the stored values. For example, 1.4 and 1.4 both appear as 1, but their sum is 2.8 and appears as 3. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-format-strings-overview",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Model the data"
+    },
+    {
+      "id": "92de13d5",
+      "number": 4,
+      "question": "You have the following measure: Blue Sales = VAR s = [Total Sales] RETURN CALCULATE(s, 'Product'[Color] = \"Blue\"). A table visual shows the measure by 'Product'[Category]. In the Bikes category, total sales are 500, of which 120 are for blue products. Across all categories, total sales are 2,000, of which 300 are for blue products. No other filters apply. A colleague expects the measure to return the sales of blue bikes. Which value does Blue Sales show in the Bikes row?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "2,000",
+          "explanation": "The variable is evaluated in the filter context of the row, which contains the Bikes category. Nothing in the measure removes this filter, so the total of all categories is not returned. Reference: https://learn.microsoft.com/en-us/dax/var-dax",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "500",
+          "explanation": "The variable is evaluated where it is defined, in the filter context of the Bikes row, and stores 500. The filter on Blue inside CALCULATE does not change a stored value. Reference: https://learn.microsoft.com/en-us/dax/best-practices/dax-variables",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "300",
+          "explanation": "This is the blue total of all categories. The row still filters by Bikes, and the filter on Blue has no effect on the stored value of the variable. Reference: https://learn.microsoft.com/en-us/dax/best-practices/dax-variables",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "120",
+          "explanation": "120 would be the result of CALCULATE([Total Sales], 'Product'[Color] = \"Blue\"). Here, CALCULATE receives a variable whose value was already calculated before the color filter applied. Reference: https://learn.microsoft.com/en-us/dax/best-practices/dax-variables",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Model the data"
+    },
+    {
+      "id": "7fce9c29",
+      "number": 5,
+      "question": "Authors of your company's reports often format table columns with a color scale that has a middle color. When they select the Gradient style in the conditional formatting dialog, three company colors should already be proposed. You need to provide these colors in the JSON theme file. Which properties should you set?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "foreground, background and tableAccent",
+          "explanation": "foreground, background and tableAccent are structural colors for elements such as text, backgrounds and the outline of a table grid. They do not define the colors of a color scale. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/report-themes-create-custom",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "minColor, midColor and maxColor",
+          "explanation": "minColor, midColor and maxColor are the names by which a DAX measure refers to these theme colors. The theme file itself uses other property names for them, so these names do not meet the requirement for the JSON file. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/report-themes-create-custom",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "minimum, center and maximum",
+          "explanation": "In the theme file, minimum, center and maximum set the gradient colors that the conditional formatting dialog uses, so authors start from the company colors for low, middle and high values. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/report-themes-create-custom",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "bad, neutral and good",
+          "explanation": "bad, neutral and good are the status colors of the KPI visual and the waterfall chart. They do not supply the gradient colors of the conditional formatting dialog. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/report-themes-create-custom",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Visualize and analyze the data"
+    },
+    {
+      "id": "14842b8a",
+      "number": 6,
+      "question": "You arranged five visuals by hand in the mobile layout of a report page. Later, you add a card to the page in the web layout. The card doesn't appear in the mobile layout. You need to show the card to phone users and keep your existing arrangement of the five visuals. What should you do in the mobile layout?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Discard the mobile formatting changes of the five visuals.",
+          "explanation": "Discarding connects format settings to the desktop layout again. It doesn't add a visual to the canvas. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-create-mobile-optimized-report-format-visuals",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Drag the card from the Page visuals pane to the canvas.",
+          "explanation": "The Page visuals pane lists the visuals of the report page. Dragging the card adds it to the existing mobile layout, and the five visuals stay where they are. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-create-mobile-optimized-report-initial-layout",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Use the auto-create option on the Page visuals pane.",
+          "explanation": "Auto-create would place the card, but it first removes the layout on the canvas and then generates a new one. Your arrangement by hand would be replaced. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-create-mobile-optimized-report-mobile-layout-view",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Show the card with the eye icon in the Selection pane.",
+          "explanation": "In the mobile layout, the Selection pane lists the visuals that are already on the canvas, and visibility can't be changed there. The card isn't on the canvas yet. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-create-mobile-optimized-report-order-layers",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Visualize and analyze the data"
+    },
+    {
+      "id": "ea63318f",
+      "number": 7,
+      "question": "You have a chart that shows sales by quarter for six countries. The USA accounts for 98% of sales in quarter 1 and in quarter 2, and most of the growth between the quarters comes from the USA. You run Explain the increase on quarter 2. The result shows columns such as Category but doesn't highlight the USA. What is the most likely reason?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The share of the USA in total sales hardly changed.",
+          "explanation": "The analysis looks for changes in the relative contribution to the total. The USA contributed 98% before and after, so it isn't considered interesting, although it accounts for most of the growth. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-insights",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "The Country column has too many values to be included.",
+          "explanation": "A column with a large number of values is considered less interesting. Here, the column has six countries, which is a small number. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-insights",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Sales of the USA grew less than sales elsewhere.",
+          "explanation": "The USA accounts for most of the growth. Its growth rate must also be close to the overall rate, because its share stayed at 98%. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-insights",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The analysis was run on the wrong quarter of the chart.",
+          "explanation": "The analysis compares the selected data point with the previous one. Selecting quarter 2 is right for the growth from quarter 1 to quarter 2. Reference: https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-insights",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Visualize and analyze the data"
+    },
+    {
+      "id": "c2266984",
+      "number": 8,
+      "question": "Guest1 is an external B2B guest user with a Pro license and the Contributor role in Workspace1. Workspace1 is on a paid Fabric capacity, and the tenant settings allow guests to create subscriptions. Guest1 is asked to subscribe three internal colleagues to a report but can't add them. User1, an internal employee with a Pro license, is also a Contributor in Workspace1. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Assign Guest1 the Admin role in Workspace1.",
+          "explanation": "The restriction concerns guest users and not the level of the role. Guest1 could still subscribe only themselves. Reference: https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-subscribe",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Assign Guest1 a Pro license from your own organization.",
+          "explanation": "Guest1 already has a Pro license. Another license doesn't make a guest part of the organization, which is needed to subscribe others. Reference: https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-subscribe",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Allow Guest1 to send subscriptions to external users.",
+          "explanation": "The colleagues are internal, so a setting for external recipients doesn't apply. As a guest, Guest1 still can't subscribe others. Reference: https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-subscribe",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Have User1 create the subscription for the colleagues.",
+          "explanation": "B2B guest users can subscribe only themselves. User1 belongs to the organization and has the license and role that are needed to subscribe others. Reference: https://learn.microsoft.com/en-us/power-bi/collaborate-share/end-user-subscribe",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Manage and secure Power BI"
+    },
+    {
+      "id": "15d83fd6",
+      "number": 9,
+      "question": "A table named Account has two active relationships with the cross filter direction Both, one with AccountUser and one with AccountBranch. Row-level security rules exist on both of these tables. You plan to select Apply security filter in both directions for each relationship. What should you expect?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "You can select the option for both relationships, because both are active.",
+          "explanation": "Being active is necessary for the security filter to pass, but it does not lift the limit. The option is available for one of the bidirectional relationships of a table. Reference: https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "You can select the option for neither of the two relationships.",
+          "explanation": "Several bidirectional relationships do not rule out the option. It can still be selected for one of them. Reference: https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "You can select the option for only one of the two relationships.",
+          "explanation": "If a table takes part in several bidirectional relationships, the option can be selected for one of them only. The other rule needs a different design. Reference: https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "You can select the option for both relationships if each rule has its own role.",
+          "explanation": "The limit applies to the relationships of the table and not to the roles. Splitting the rules over two roles does not allow a second selection. Reference: https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Manage and secure Power BI"
+    },
+    {
+      "id": "63b36fa1",
+      "number": 10,
+      "question": "To reduce the size of an Import model, a company plans one semantic model for each of eight countries. Each model will load only the rows of its country from the same cloud database and will be shared only with the team there. All teams need the same report pages. Which additional work results from this design?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Installing and maintaining a gateway for each country",
+          "explanation": "A gateway is used when the Power BI service can't access a source directly over the internet. All models read the same source, so the split by country doesn't create a need for one gateway per country. Reference: https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Creating and joining a fact table for each country",
+          "explanation": "Each model loads its rows into the same table structure. Nobody asked for a model that joins the countries again. Reference: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Granting access and copying the report for each country",
+          "explanation": "Each semantic model needs its own permissions, and a duplicate report has to connect to each model. Parameters and template files can simplify this work. Reference: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Defining roles and testing row filters for each country",
+          "explanation": "A model holds only the rows that its team may see. The split can therefore eliminate the need for row-level security. Reference: https://learn.microsoft.com/en-us/power-bi/guidance/import-modeling-data-reduction",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Model the data"
+    }
+  ]
+}

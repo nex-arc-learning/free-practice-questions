@@ -1,0 +1,359 @@
+{
+  "provider": "comptia",
+  "exam": "DS0-002",
+  "title": "DataSys+",
+  "url": "https://nex-arc-learning.com/comptia/ds0-002",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "6c4285b0",
+      "number": 1,
+      "question": "A team repeatedly moves its growing database to a more powerful server. Which of the following eventually limits this approach?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cross-shard query cost",
+          "explanation": "Queries across shards add latency and complexity when data is divided among servers. With scaling up, all data remains on one machine. Reference: https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Replica synchronization delay",
+          "explanation": "A replication delay concerns copies of the data on other servers. It does not determine how powerful the main server can become. Reference: https://www.mongodb.com/docs/manual/replication/",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Number of shard keys",
+          "explanation": "A shard key decides how data is distributed among several servers. A database that stays on one server does not use this mechanism. Reference: https://www.mongodb.com/docs/manual/sharding/",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Largest available hardware",
+          "explanation": "Scaling up increases the capacity of one server. The hardware and the cloud configurations on the market set a practical maximum, after which the load has to be divided. Reference: https://www.mongodb.com/docs/manual/sharding/",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Database Fundamentals"
+    },
+    {
+      "id": "d8706e28",
+      "number": 2,
+      "question": "In PostgreSQL, a sales table holds one row per day. Each row should also show the total of all sales up to and including that day. Which of the following expressions returns this total?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SUM(amount) OVER (ORDER BY amount)",
+          "explanation": "This window adds the amounts from the smallest to the largest. The total would not follow the calendar. Reference: https://www.postgresql.org/docs/current/tutorial-window.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "COUNT(*) OVER (ORDER BY sale_date)",
+          "explanation": "COUNT(*) counts the rows up to the current date. It shows how many daily rows there are so far, not how much was sold. Reference: https://www.postgresql.org/docs/current/functions-aggregate.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "SUM(amount) with GROUP BY sale_date",
+          "explanation": "GROUP BY returns one sum for each date. With one row per day, that is only the amount of the day itself. Reference: https://www.postgresql.org/docs/current/queries-table-expressions.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "SUM(amount) OVER (ORDER BY sale_date)",
+          "explanation": "With ORDER BY in the window, the default frame runs from the first row to the current one. Each day's row therefore shows the sum of all amounts through that day. Reference: https://www.postgresql.org/docs/current/functions-window.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Database Fundamentals"
+    },
+    {
+      "id": "ea269338",
+      "number": 3,
+      "question": "A company runs its databases at two public cloud providers and operates no infrastructure of its own. Which of the following terms best describes this environment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hybrid deployment",
+          "explanation": "The most common hybrid deployment connects a cloud with existing on-premises infrastructure. This company operates none. Reference: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Private deployment",
+          "explanation": "A private cloud is provisioned for the exclusive use of one organization. The providers in the stem offer public clouds. Reference: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "On-premises deployment",
+          "explanation": "An on-premises deployment runs on resources in the organization's own facility. All databases in the stem run at cloud providers. Reference: https://docs.aws.amazon.com/whitepapers/latest/aws-overview/types-of-cloud-computing.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Multicloud deployment",
+          "explanation": "Using the services of two public cloud providers is a multicloud deployment. No infrastructure outside the cloud is involved. Reference: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns/drivers",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Database Deployment"
+    },
+    {
+      "id": "64780d8e",
+      "number": 4,
+      "question": "An edit to a post in a distributed database is confirmed. Briefly, some replicas still return the old version, and later all return the new one. Which of the following does this describe?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Serializable isolation",
+          "explanation": "Serializable isolation gives concurrent transactions the same effect as running them one after another. It does not describe replicas that converge after a delay. Reference: https://www.postgresql.org/docs/current/transaction-iso.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Eventual consistency",
+          "explanation": "The replicas may differ while the edit is still being propagated. Once it has reached all of them, every reader sees the same version. Reference: https://aws.amazon.com/compare/the-difference-between-acid-and-base-database/",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Strong consistency",
+          "explanation": "A strongly consistent read that starts after the edit was confirmed would already return the new version. Reference: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Referential integrity",
+          "explanation": "Referential integrity requires that a reference points to an existing row. It does not describe when copies of a post match. Reference: https://www.postgresql.org/docs/current/ddl-constraints.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Database Deployment"
+    },
+    {
+      "id": "def1233c",
+      "number": 5,
+      "question": "Which of the following should be placed in front of a web tier to send requests for /reports and /orders to different server groups?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "DNS-based load balancer",
+          "explanation": "It answers name queries with a suitable endpoint before the client connects. The path is not part of that name query. Reference: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Layer 4 TCP load balancer",
+          "explanation": "A Layer 4 load balancer selects a target from protocol data such as addresses and ports. It does not evaluate the URL path. Reference: https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Passthrough load balancer",
+          "explanation": "This type forwards the packets without ending the client connection. It does not read the path of an HTTP request. Reference: https://docs.cloud.google.com/load-balancing/docs/choosing-load-balancer",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Layer 7 HTTP load balancer",
+          "explanation": "A Layer 7 load balancer reads the HTTP request, so its rules can select a server group by the path in the URL. Reference: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Database Deployment"
+    },
+    {
+      "id": "28fcc5fd",
+      "number": 6,
+      "question": "Server A normally runs at 85 percent CPU and server B at 20 percent. Both servers now show 85 percent. Which of the following deviates from its baseline and should be investigated?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Neither server",
+          "explanation": "This would be right if server B normally used this much CPU too. Its usage is about four times as high as usual. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_BestPractices.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Only server B",
+          "explanation": "The value of 85 percent is normal for server A but far above the usual 20 percent of server B. Only server B deviates from its baseline. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_BestPractices.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Both servers",
+          "explanation": "The same reading has to be compared with the baseline of each server. For server A there is no deviation. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_BestPractices.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Only server A",
+          "explanation": "Server A runs at its usual level. High CPU usage can be appropriate if it is expected for the workload. Reference: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_BestPractices.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Database Management and Maintenance"
+    },
+    {
+      "id": "4566e3b2",
+      "number": 7,
+      "question": "To save time, a team filters routine entries out of its daily database log report. Which of the following should happen to these entries in the original log during its retention period?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "They are deleted soon",
+          "explanation": "Routine entries can explain other entries in a later investigation. Deleting them early removes this context. Reference: https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-92.pdf",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "They remain unchanged",
+          "explanation": "Filtering limits what is analyzed and does not alter the original log. The filtered entries may be needed later for context or for trend analysis. Reference: https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-92.pdf",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "They are merged into counts",
+          "explanation": "Aggregation replaces similar entries with one entry and a count. In the original log, this would remove details that may be needed later. Reference: https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-92.pdf",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "They are overwritten",
+          "explanation": "Overwriting is an option for a full log of low priority. It is not a consequence of filtering a report. Reference: https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-92.pdf",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Database Management and Maintenance"
+    },
+    {
+      "id": "5b9a9a7d",
+      "number": 8,
+      "question": "A PostgreSQL column has received a new default value. Selected existing rows must now take this default. Which of the following should the administrator use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ALTER COLUMN with SET DEFAULT",
+          "explanation": "SET DEFAULT changes the value used by future INSERT commands. It does not affect rows that are already in the table. Reference: https://www.postgresql.org/docs/current/ddl-alter.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "UPDATE with DEFAULT keyword",
+          "explanation": "UPDATE can set a column to DEFAULT, and a WHERE clause limits the change to the selected rows. This stores the current default in rows that already exist. Reference: https://www.postgresql.org/docs/current/sql-update.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "SELECT with COALESCE function",
+          "explanation": "COALESCE replaces NULL with another value in the query result. It does not change what is stored in the rows. Reference: https://www.postgresql.org/docs/current/functions-conditional.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "INSERT with DEFAULT keyword",
+          "explanation": "INSERT can also use the keyword DEFAULT, but it adds new rows. The selected rows already exist and must be changed. Reference: https://www.postgresql.org/docs/current/sql-insert.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Database Management and Maintenance"
+    },
+    {
+      "id": "23b6333f",
+      "number": 9,
+      "question": "A hard-coded database password, not known to be exposed outside the code, was moved to a secrets manager and rotated. Which of the following needs to retrieve it for normal application logins?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "All application developers",
+          "explanation": "Developers can change the code without knowing the production password. Access for all of them would violate least privilege. Reference: https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Database backup operators",
+          "explanation": "Backup operators work with their own permissions. They do not need the password of the application. Reference: https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Role used by the application",
+          "explanation": "The application assumes this role and reads the current password when it logs in. The role needs read permission for this secret only. A rotation function has its own permissions. Reference: https://docs.aws.amazon.com/secretsmanager/latest/userguide/hardcoded-db-creds.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Every database account",
+          "explanation": "Access for all accounts would expose the password widely again. Access to secrets should follow least privilege. Reference: https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Data and Database Security"
+    },
+    {
+      "id": "ba761c5f",
+      "number": 10,
+      "question": "A company has no further purpose for its identifiable customer rows but still wants regional sales figures. Which of the following may it keep under the GDPR?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Pseudonymized rows",
+          "explanation": "Data that can be linked to a person with additional information still concerns an identifiable person. It stays under the storage limitation principle. Reference: https://gdpr-info.eu/recitals/no-26/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Anonymous totals",
+          "explanation": "The data protection principles do not apply to anonymous information. Totals that no longer identify anyone may stay after the customer rows have been erased. Reference: https://gdpr-info.eu/recitals/no-26/",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Encrypted customer rows",
+          "explanation": "Encryption is a security measure for personal data. With the key, the rows still identify customers, so the storage limit continues to apply. Reference: https://gdpr-info.eu/art-32-gdpr/",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Rows without surnames",
+          "explanation": "Removing one field does not make a row anonymous. A customer can remain identifiable through other details, such as an address or a customer number. Reference: https://gdpr-info.eu/recitals/no-26/",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Data and Database Security"
+    }
+  ]
+}

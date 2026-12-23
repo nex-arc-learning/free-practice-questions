@@ -2,7 +2,7 @@
 
 # CompTIA
 
-Free practice questions for 17 CompTIA exams: 170 questions with answers and explanations.
+Free practice questions for 19 CompTIA exams: 190 questions with answers and explanations.
 
 | Exam | Name | Questions |
 | --- | --- | ---: |
@@ -23,3 +23,5 @@ Free practice questions for 17 CompTIA exams: 170 questions with answers and exp
 | [CAS-005](./cas-005/README.md) | SecurityX | 10 |
 | [DY0-001](./dy0-001/README.md) | DataAI | 10 |
 | [DS0-001](./ds0-001/README.md) | DataSys+ | 10 |
+| [SY0-801](./sy0-801/README.md) | Security+ | 10 |
+| [DS0-002](./ds0-002/README.md) | DataSys+ | 10 |

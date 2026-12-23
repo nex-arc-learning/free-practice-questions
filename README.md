@@ -1,6 +1,6 @@
 # Free IT Certification Practice Questions
 
-1,100 free, original practice questions for 110 IT certification exams, each with the correct answer and an explanation for every option.
+1,140 free, original practice questions for 114 IT certification exams, each with the correct answer and an explanation for every option.
 
 Everything in this repository is free under [CC BY-NC 4.0](<https://creativecommons.org/licenses/by-nc/4.0/>). The full practice exams on <https://nex-arc-learning.com> are paid; each exam page links to more free questions there.
 
@@ -12,7 +12,7 @@ Open an exam, answer each question, then select **Show answer** to check your an
 
 **Independent and unofficial.** Nex Arc Learning is not affiliated with or endorsed by Amazon Web Services, Microsoft, Google, CompTIA, Cisco, GitHub, HashiCorp, PeopleCert, PMI or Databricks. All trademarks belong to their owners. These are original practice questions, not real exam questions.
 
-**1,100 questions, 110 exams, 11 providers**
+**1,140 questions, 114 exams, 11 providers**
 
 ## Amazon Web Services (AWS)
 
@@ -51,6 +51,8 @@ Open an exam, answer each question, then select **Show answer** to check your an
 | [SC-500](./azure/sc-500/README.md) | Cloud and AI Security Controls on Azure | 10 |
 | [AI-901](./azure/ai-901/README.md) | Azure AI Fundamentals | 10 |
 | [DP-700](./azure/dp-700/README.md) | Fabric Data Engineer Associate | 10 |
+| [PL-300](./azure/pl-300/README.md) | Power BI Data Analyst Associate | 10 |
+| [AI-500](./azure/ai-500/README.md) | Multi-Agent AI Solutions Expert | 10 |
 
 ## Google Cloud (GCP)
 
@@ -92,6 +94,8 @@ Open an exam, answer each question, then select **Show answer** to check your an
 | [CAS-005](./comptia/cas-005/README.md) | SecurityX | 10 |
 | [DY0-001](./comptia/dy0-001/README.md) | DataAI | 10 |
 | [DS0-001](./comptia/ds0-001/README.md) | DataSys+ | 10 |
+| [SY0-801](./comptia/sy0-801/README.md) | Security+ | 10 |
+| [DS0-002](./comptia/ds0-002/README.md) | DataSys+ | 10 |
 
 ## Microsoft (Security &amp; Dynamics)
 
