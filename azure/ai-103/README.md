@@ -179,28 +179,28 @@ Your Microsoft Foundry chat application concatenates retrieved web pages into th
 
 </details>
 
-## <a id="q-3e16728b"></a>Question 8
+## <a id="q-53e6a539"></a>Question 8
 
 *Domain: Implement computer vision solutions*
 
-You are editing an approved product photo with the gpt-image-1 image edits endpoint in Azure OpenAI in Microsoft Foundry Models. Marketing needs the bottle's front label swapped for a new design, while the bottle shape, background, and studio lighting stay pixel-identical to the signed-off shot. You submit the original photo and an edit prompt. Which approach limits the model's repaint to only the label region and leaves every other pixel untouched?
+You are editing an approved product photo with the image edits endpoint of a GPT-image deployment in Azure OpenAI in Microsoft Foundry Models. Marketing needs the bottle's front label swapped for a new design, while the bottle shape, background, and studio lighting should stay close to the signed-off shot. You have the original photo and an edit prompt, and a designer checks every result. Which approach tells the model to edit only the label region?
 
-- **A.** Supply a mask that paints the label area solid white and the surrounding pixels solid black, then upscale that mask to the model's output resolution before submitting the edit.
-- **B.** Run Azure AI Vision Image Analysis to segment the label boundary, then have that service regenerate the replacement label inside the region.
-- **C.** Supply a PNG mask the same size as the photo with only the label area fully transparent (alpha zero) and every other pixel left opaque.
-- **D.** Pass the product photo to the Sora 2 remix operation and request that only the label region change while the rest stays fixed.
+- **A.** Send a prompt to the image generations endpoint that describes the photo with the new label in full detail.
+- **B.** Run Image Analysis in Azure Vision to find the label boundary, then have that service regenerate the replacement label inside the region.
+- **C.** Supply a PNG mask the same size as the photo with only the label area fully transparent and every other pixel opaque.
+- **D.** Supply a mask that paints the label area solid white and the rest solid black, at the output size of the model.
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: C**
 
-- **A.** This both inverts and resizes the mask. Editable area is marked by transparent pixels, not by painting white or black, so a solid label on a black field asks the model to keep the label and change everything else, and a mask scaled away from the source is invalid because it must share the input image's exact dimensions. Reference: <https://learn.microsoft.com/en-us/azure/foundry/openai/reference-preview>
-- **B.** Azure AI Vision Image Analysis extracts insights such as captions, tags, objects, and OCR from an existing image; it does not synthesize or repaint pixels, so it cannot produce a new label, and its retired background-removal segmentation never edited image content. Reference: <https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-image-analysis>
-- **C.** On an edit call the mask's fully transparent pixels (alpha of zero) define the only region the model may repaint, and every opaque pixel is preserved unchanged; the mask must be a PNG matching the input image's dimensions. Making just the label transparent confines the edit there, so the signed-off bottle, background, and lighting survive. Reference: <https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e>
-- **D.** Sora 2 remix edits a previously generated video by its video ID, holding the clip's layout while applying one change. It operates on generated video rather than a still photo sent to the image edits endpoint, so it cannot perform this masked still-image edit. Reference: <https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/video-generation>
+- **A.** The generations endpoint creates a picture from text, and its request has no field for the photo. It can't edit the signed-off shot. Reference: <https://learn.microsoft.com/en-us/azure/foundry/reference/rest/images-create-image>
+- **B.** Image Analysis reads visual features from an existing image, such as captions, tags, objects, and text. It doesn't generate or repaint pixels, so it can't create the new label. Reference: <https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-image-analysis>
+- **C.** The fully transparent pixels of a mask mark the area that the model should edit. The mask must be a PNG file with the same dimensions as the input image. The model uses it as guidance, so the designer's check stays useful. References: <https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/dall-e> and <https://developers.openai.com/api/docs/guides/image-generation>
+- **D.** The edit area is marked by transparent pixels, not by white or black, so this mask marks nothing. A mask in another size also breaks the rule that it must have the same dimensions as the photo. Reference: <https://learn.microsoft.com/en-us/azure/foundry/openai/reference-preview>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAI-103%203e16728b%5D%20You%20are%20editing%20an%20approved%20product%20photo%20with%20the%20gpt-image&exam=AI-103&question=3e16728b>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5BAI-103%2053e6a539%5D%20You%20are%20editing%20an%20approved%20product%20photo%20with%20the%20image%20edi&exam=AI-103&question=53e6a539>)
 
 </details>
 

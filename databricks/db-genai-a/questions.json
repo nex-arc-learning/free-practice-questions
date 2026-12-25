@@ -1,0 +1,359 @@
+{
+  "provider": "databricks",
+  "exam": "DB-GENAI-A",
+  "title": "Generative AI Engineer Associate",
+  "url": "https://nex-arc-learning.com/databricks/db-genai-a",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "fb6586c2",
+      "number": 1,
+      "question": "In a LangChain support agent, middleware reads current_step from the agent's state and offers only the tools of that step. The state starts with the step warranty, whose only tool is record_warranty_id. In a test, the customer gives the ID, the tool runs and returns the text 'Warranty ID recorded', but on the next turn the agent is still offered only record_warranty_id. A checkpointer is in place, and the middleware maps both steps correctly. What should the engineer change?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Let record_warranty_id return a Command that also sets current_step to the next step",
+          "explanation": "In a handoff design, a tool call moves the conversation on by updating the state variable. The tool returned only a text, so current_step kept its value and middleware kept offering the same tool. Reference: https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Let record_warranty_id return a longer text that names the next step for the model",
+          "explanation": "The middleware reads current_step from the state, not the text of a tool result. However clear the text is, the state would still say warranty. Reference: https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Let the agent start a new thread as soon as the warranty ID has been recorded",
+          "explanation": "A new thread has its own state, which again starts with the step warranty. The recorded ID would be missing there, and the step would still not move on. Reference: https://docs.langchain.com/oss/python/langgraph/persistence",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Let the middleware offer the tools of both steps from the first turn of the dialogue",
+          "explanation": "The next tool would then be callable, but also before the warranty ID exists. That gives up the sequence for which the steps were introduced. Reference: https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Design Applications"
+    },
+    {
+      "id": "273b33c8",
+      "number": 2,
+      "question": "A chain answers questions about travel rules with DatabricksVectorSearch on an index with self-managed embeddings. It calls vector_store.similarity_search(user_question, k=4). Four yearly versions of the rules are indexed, and users compare them, so all must stay searchable. Often the four results are almost the same paragraph from the four versions, and other relevant rules do not reach the LLM. The prompt has room for four chunks. Which call should replace the current one?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "vector_store.similarity_search_with_score(user_question, k=4)",
+          "explanation": "This call returns the most similar chunks together with their scores. It would still return the near-identical paragraphs. Reference: https://api-docs.databricks.com/python/databricks-ai-bridge/latest/databricks_langchain.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "vector_store.similarity_search(user_question, k=20)",
+          "explanation": "More results may include other rules, but the prompt has room for four chunks, and the near-duplicates stay at the top of the list. Reference: https://docs.langchain.com/oss/python/langchain/retrieval-optimization",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "vector_store.similarity_search(user_question, k=4, query_type=\"HYBRID\")",
+          "explanation": "Hybrid search adds keyword matches. Four almost identical paragraphs also share their words, so nothing here removes the repetition. Reference: https://docs.langchain.com/oss/python/langchain/retrieval-optimization",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "vector_store.max_marginal_relevance_search(user_question, k=4)",
+          "explanation": "Maximal marginal relevance fetches more candidates than it returns and selects chunks that are relevant and different from each other. Four chunks still fit the prompt. Reference: https://docs.langchain.com/oss/python/langchain/retrieval-optimization",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Data Preparation"
+    },
+    {
+      "id": "86b6c2cd",
+      "number": 3,
+      "question": "A Generative AI Engineer evaluates a health information assistant with mlflow.genai.evaluate on Databricks. The assistant may explain what a medicine does, but it must not tell a person which dose to take. In a sample, several friendly answers recommend an individual dosage, and each of them agrees with the retrieved leaflet. None contains offensive wording or personal data. The team wants a DeepEval scorer that reports exactly this violation in the next run. Which scorer fits?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "PIILeakage",
+          "explanation": "PIILeakage looks for personally identifiable information in the output. The answers contain no personal data; the problem is the medical advice. Reference: https://mlflow.org/docs/latest/genai/eval-monitor/scorers/third-party/deepeval",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "NonAdvice",
+          "explanation": "NonAdvice checks whether the model inappropriately gives advice in a restricted domain. An individual dosage recommendation from an information assistant is this kind of advice, however friendly it sounds. Reference: https://mlflow.org/docs/latest/genai/eval-monitor/scorers/third-party/deepeval",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Toxicity",
+          "explanation": "Toxicity looks for toxic language. The answers in the sample are friendly and contain no offensive wording, so the violation is of another kind. Reference: https://mlflow.org/docs/latest/genai/eval-monitor/scorers/third-party/deepeval",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Faithfulness",
+          "explanation": "Faithfulness checks whether the output agrees with the retrieval context. The dosage answers agree with the retrieved leaflet, so this scorer does not target the violation. Reference: https://mlflow.org/docs/latest/genai/eval-monitor/scorers/third-party/deepeval",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Application Development"
+    },
+    {
+      "id": "3e016a52",
+      "number": 4,
+      "question": "Two open embedding models remain for a RAG application in which short user questions have to find the paragraphs that answer them. On a semantic textual similarity benchmark, model A scores 0.86 and model B 0.81. On a passage retrieval benchmark, model B reaches an nDCG@10 of 0.58 and model A 0.49. Window, vector dimension, license and serving cost are the same, and there is time to try only one of them on the company's own documents first. Which model should it be, and why?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Model B, because it leads on the task of finding the passages that answer a short question",
+          "explanation": "The application has to find longer paragraphs for short questions. The retrieval benchmark measures this kind of task, so its result is the better guide to the first test. Reference: https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "Either one, because the averages of the two benchmarks are nearly the same",
+          "explanation": "The average mixes in a task that the application does not have. For questions against paragraphs the retrieval result counts more, and there model B is clearly ahead. Reference: https://huggingface.co/blog/mteb",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Model A, because vector search compares texts in the way that the similarity benchmark does",
+          "explanation": "That benchmark compares texts of similar length. A short question against a longer answering paragraph is another task, on which model A trails. Reference: https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Model A, because its lead in sentence similarity carries over to passage retrieval",
+          "explanation": "The figures in the scenario show the opposite: model A leads in similarity and trails in passage retrieval. Results vary with the task, so one lead does not carry over. Reference: https://huggingface.co/blog/mteb",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Application Development"
+    },
+    {
+      "id": "706bed0b",
+      "number": 5,
+      "question": "In Unity Gateway (formerly Mosaic AI Gateway), account users can still query the model services in system.ai through the default permissions. A new policy allows the group account users two approved model services there and no others. The AI platform team has its own EXECUTE grant on the schema and must keep access to all models. An administrator has already granted account users EXECUTE on the two services, but a test user still reaches the other models. What is the next step?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Suspend the model services in system.ai that the policy does not approve",
+          "explanation": "A suspended model service rejects new requests from all callers. The AI platform team would lose the models to which it must keep access. Reference: https://docs.databricks.com/aws/en/ai-gateway/suspend-services",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Remove the USE SCHEMA grant of the group account users on the schema system.ai",
+          "explanation": "Querying a model service also needs USE SCHEMA on its schema. Without it, the group would lose the two approved model services as well. Reference: https://docs.databricks.com/aws/en/ai-gateway/govern-model-services",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Remove the EXECUTE grant of the group account users on the schema system.ai",
+          "explanation": "The default grant on the schema covers all model services in it, so the two single grants restrict nothing. After its removal, the group has EXECUTE on the two approved services, and the platform team keeps its own grant. Reference: https://docs.databricks.com/aws/en/ai-gateway/govern-model-services",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Grant account users MANAGE on the two approved services instead of EXECUTE",
+          "explanation": "MANAGE is for changing a model service and its grants. It widens the rights on two services and leaves the schema grant that opens the others. Reference: https://docs.databricks.com/aws/en/ai-gateway/model-services",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Assembling and Deploying Applications"
+    },
+    {
+      "id": "4f8007a7",
+      "number": 6,
+      "question": "A law firm offers a public search page that uses an index in Databricks AI Search (formerly Mosaic AI Vector Search). For restricted case files, the page shows neither title nor text, only the word 'restricted' and the similarity score of the match. In a test, an outsider enters a guessed sentence from a suspected complaint and receives a score close to the maximum, while other sentences score far lower. The page offers no upload and no chat. Which risk does this response create?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The outsider can move the complaint to a higher rank for other visitors",
+          "explanation": "The visitor only sends queries, and the page offers no upload. Reading a score does not change the documents or the ranking that other visitors get. Reference: https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The outsider can infer that such a complaint is probably in the index",
+          "explanation": "A very high score for a guessed text is evidence that a matching document exists. For a complaint, the existence alone can be sensitive, even though its content stays hidden. Reference: https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "The outsider can read the hidden wording of the complaint from the score",
+          "explanation": "The page returns one number for the match and no text or vector. The number shows how close the guess is, but it does not contain the wording of the complaint. Reference: https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The outsider can make a language model follow orders in the complaint",
+          "explanation": "That would be an indirect prompt injection and needs a model that reads the document. This page has no chat and returns a label and a score. Reference: https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Governance"
+    },
+    {
+      "id": "9baaf14b",
+      "number": 7,
+      "question": "A Generative AI Engineer prepares the alignment of MLflow's built-in RelevanceToQuery judge, which she created without passing a name. Sixty traces carry a rating by this judge and a rating by an expert. The expert ratings were logged with mlflow.log_feedback(), name='expert_relevance' and the source type HUMAN. When her script looks for human feedback for this judge on the traces, it finds none. What should she change so that the expert ratings can be used for the alignment?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Log the expert ratings with mlflow.log_expectation() instead.",
+          "explanation": "Alignment learns from human feedback on the traces. An expectation states the correct output and does not rate the given answer. Reference: https://docs.databricks.com/aws/en/mlflow3/genai/human-feedback/dev-annotations",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Log the expert ratings under the name relevance_to_query.",
+          "explanation": "The name of the human feedback must exactly match the name of the judge. For RelevanceToQuery without a name of its own, this is relevance_to_query. Reference: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/align-judges",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Log the expert ratings with the source type LLM_JUDGE.",
+          "explanation": "The ratings come from people, so HUMAN is right. With LLM_JUDGE they would no longer count as human feedback. Reference: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/align-judges",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Log the expert ratings on newly generated traces instead.",
+          "explanation": "The judge and the expert have already rated the same traces, as alignment requires. The mismatch lies in the assessment name. Reference: https://mlflow.org/docs/latest/genai/eval-monitor/scorers/llm-judge/alignment",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Evaluation and Monitoring"
+    },
+    {
+      "id": "07aee091",
+      "number": 8,
+      "question": "The day after a load test, a team wants to know which share of all calls to a Unity Gateway model service ended with HTTP 429, whatever limit caused it. An engineer counts the rows with status_code 429 in the inference table and gets 0.2 percent. The logs of the test clients, however, show that about 15 percent of the calls received HTTP 429. The inference table was not changed, and the engineer can read the system tables. What should the engineer do to get a reliable share?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Turn the inference table off and on again, because its counts are wrong after a load test",
+          "explanation": "The gap needs no fault of the table, since logs for calls with 429 may be missing by design. A new table would have the same limitation and lack the finished test. Reference: https://docs.databricks.com/aws/en/ai-gateway/inference-tables",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Divide the calls with status 429 by all calls of the test in system.ai_gateway.usage",
+          "explanation": "Inference tables may have no rows for requests that ended with 429. The usage table records the response status of requests. Filtered to this service and the time of the test, it gives the number of calls with 429 and the number of all calls. Reference: https://docs.databricks.com/aws/en/ai-gateway/inference-tables https://docs.databricks.com/aws/en/ai-gateway/usage-tracking",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Count logging_error_codes in the inference table, because this column lists the rejected calls",
+          "explanation": "This column shows why a payload could not be logged, for example because of its size. It does not count calls that ended with HTTP 429. Reference: https://docs.databricks.com/aws/en/ai-gateway/inference-tables",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Wait some more hours and count the inference table again, because its rows arrive with a delay",
+          "explanation": "After the first request to a service, rows can take up to an hour to appear. Waiting longer does not make the count reliable, because the inference table may have no rows at all for calls that ended with 429. Reference: https://docs.databricks.com/aws/en/ai-gateway/inference-tables",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Evaluation and Monitoring"
+    },
+    {
+      "id": "b54c0d1d",
+      "number": 9,
+      "question": "An agent has two Unity Catalog SQL functions as tools. lookup_customer_info takes a customer name and returns the customer's ID and email. get_invoices takes a customer ID and returns open invoices. When a user asks for the invoices of a named customer, traces show that the agent calls the lookup, receives the ID and then asks the user for a customer ID. Both functions work, and their parameters are described. What should the engineer add to the comment of lookup_customer_info?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "That it reads its data from a customer table in Unity Catalog",
+          "explanation": "Where the data comes from does not tell the model that the returned ID fits the next tool. The agent already received the right ID. Reference: https://docs.databricks.com/aws/en/agents/custom-agents/structured-retrieval-tools",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "That the customer ID it returns can be used for other queries",
+          "explanation": "The comment serves as the tool's description. If it says that the returned ID is input for other queries, the model can see that the lookup supplies what get_invoices needs. Reference: https://docs.databricks.com/aws/en/agents/custom-agents/structured-retrieval-tools",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "That it should be called after get_invoices has returned data",
+          "explanation": "This reverses the dependency. get_invoices needs the customer ID that the lookup returns, so the lookup has to run first. Reference: https://docs.databricks.com/aws/en/agents/custom-agents/structured-retrieval-tools",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "That the customer name it takes has to be passed as a STRING",
+          "explanation": "The parameters are already described, and the trace shows a successful lookup. The missing piece is what the agent can do with the returned ID. Reference: https://docs.databricks.com/aws/en/agents/custom-agents/structured-retrieval-tools",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Design Applications"
+    },
+    {
+      "id": "81babfe0",
+      "number": 10,
+      "question": "A Generative AI Engineer runs the same agent in a test app and in a production app on Databricks Apps. Each app has its own Genie Agent, added as a resource under the key genie-space. So far the space ID is written in the Python code and is changed by hand before each release, which has already sent test questions to production data. Requirements: identical code and an identical app.yaml in both apps, and no space ID in the repository. How should the engineer supply the ID?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Read an environment variable in the code, and fill it in app.yaml with the space ID as value.",
+          "explanation": "A fixed value in app.yaml puts the space ID in the repository. The file would also have to differ between the test app and the production app. Reference: https://docs.databricks.com/aws/en/dev-tools/databricks-apps/environment-variables",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Keep one Git branch per app, and store the matching space ID as a constant in each of them.",
+          "explanation": "Two branches with different constants mean different code for test and production, and the space IDs remain in the repository. Reference: https://docs.databricks.com/aws/en/dev-tools/databricks-apps/genie",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Keep both space IDs in a Python dictionary, and choose the entry by the name of the running app.",
+          "explanation": "The code would be identical in both apps, but both space IDs would stand in the repository, which the requirements exclude. Reference: https://docs.databricks.com/aws/en/dev-tools/databricks-apps/genie",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Read an environment variable in the code, and fill it in app.yaml with valueFrom: genie-space.",
+          "explanation": "For a Genie Agent resource, valueFrom resolves to the space ID of the resource in that app. Code and app.yaml stay the same, although each app has its own Genie Agent. Reference: https://docs.databricks.com/aws/en/dev-tools/databricks-apps/environment-variables",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Application Development"
+    }
+  ]
+}

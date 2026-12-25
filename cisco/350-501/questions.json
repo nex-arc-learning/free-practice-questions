@@ -6,67 +6,67 @@
   "license": "CC BY-NC 4.0",
   "questions": [
     {
-      "id": "6e0e2443",
+      "id": "01bc802c",
       "number": 1,
-      "question": "An SR-TE explicit segment list on a Cisco IOS XR ASR 9000 headend is built between PE1 and PE6 across a core where two ABRs (ABR1 and ABR2) share an anycast loopback advertising the same Prefix-SID (anycast SID 16100). The operator pushes a label stack of {16100, 16006} into the segment list. Which behavior does this design provide?",
+      "question": "Unfragmented UDP packets from source port 123 of many changing hosts flood random destination ports of the server 203.0.113.10. Its TCP service and its UDP services must keep working, and their clients do not send from port 123. The border routers install flowspec rules and can match the UDP header of these packets, and no other rule or QoS policy conflicts. Which measure do you distribute through BGP?",
       "options": [
         {
           "letter": "A",
-          "text": "Traffic is pinned to ABR1 because the lower router ID always wins anycast SID resolution",
-          "explanation": "Anycast SID resolution follows IGP shortest-path, not router-ID tie-breaking. Multiple equal-cost paths to the anycast prefix are installed as ECMP. Reference: https://datatracker.ietf.org/doc/html/rfc8402",
+          "text": "A flowspec rule for the server address, UDP and destination port 123, with traffic-rate 0",
+          "explanation": "The destination ports of the flood are random, so a rule for destination port 123 would match only a small part of the flood. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-bgp-flowspec.html",
           "correct": false
         },
         {
           "letter": "B",
-          "text": "The headend automatically pushes an additional Adjacency-SID to disambiguate which ABR is used",
-          "explanation": "Adjacency-SIDs are added only when explicitly configured in the segment list. The headend does not auto-insert SIDs to disambiguate anycast destinations. Reference: https://datatracker.ietf.org/doc/html/rfc8402",
+          "text": "A blackhole route for the server address, with a next hop that the border routers discard",
+          "explanation": "The participating border routers would discard the traffic that they receive for 203.0.113.10, whatever its protocol and port are. The clients that reach the server through them would lose its TCP and UDP services. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-bgp-flowspec.html",
           "correct": false
         },
         {
           "letter": "C",
-          "text": "Traffic is ECMP load-balanced across whichever ABR is reachable, and survives the loss of one ABR without re-signaling the policy",
-          "explanation": "An anycast Prefix-SID is advertised by multiple nodes with the same prefix and SID. Forwarding to that SID uses the IGP shortest path, which naturally ECMP-load-balances across the anycast group and converges via IGP if one node fails, without changing the segment list.",
-          "correct": true
+          "text": "A flowspec rule for the server address and UDP without a port, with traffic-rate 0",
+          "explanation": "This rule stops the flood, but it discards all UDP traffic to the server, whatever its ports are. The UDP services of the server must keep working. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-bgp-flowspec.html",
+          "correct": false
         },
         {
           "letter": "D",
-          "text": "The policy is rejected at validation because two nodes advertising the same Prefix-SID violate SR uniqueness rules",
-          "explanation": "Anycast SIDs are an explicit, supported SR construct in which multiple nodes intentionally share the same Prefix-SID. They do not violate SR architecture and are not rejected. Reference: https://datatracker.ietf.org/doc/html/rfc8402",
-          "correct": false
+          "text": "A flowspec rule for the server address, UDP and source port 123, with traffic-rate 0",
+          "explanation": "The rule matches the packets that have all three properties, and a traffic-rate of 0 discards them at the border. TCP traffic and UDP traffic from other source ports do not match this rule. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-bgp-flowspec.html",
+          "correct": true
         }
       ],
       "correct": [
-        "C"
+        "D"
       ],
-      "domain": "MPLS and Segment Routing"
+      "domain": "Architecture"
     },
     {
-      "id": "4949593f",
+      "id": "76cbfbb3",
       "number": 2,
-      "question": "A Cisco IOS XR Level-1-only router in a multi-level IS-IS topology has two upstream L1/L2 routers, R1 and R2, both setting the ATT bit in their Level-1 LSPs. No Level-2 prefixes are leaked into Level-1. Which statement describes how the L1 router forwards traffic destined to a prefix that exists only in Level-2?",
+      "question": "In a Level 2 only network with narrow metrics, IPv4 static routes are redistributed into IS-IS with an external metric type, so that Level 2 intra-area routes with an internal metric type rank first. After the move to wide metrics, all these routes are advertised in TLV 135. What happens to the ranking by metric type?",
       "options": [
         {
           "letter": "A",
-          "text": "It installs a default route via the L1/L2 neighbor with the lowest IS-IS metric path and forwards traffic via the closest-exit",
-          "explanation": "With no Level-2 leaking, the L1 router has no specific routes for L2 prefixes. It installs an IS-IS default route (0.0.0.0/0) pointing to the L1/L2 router whose ATT bit is reachable via the lowest IS-IS metric, achieving closest-exit routing toward the backbone. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/routing/configuration/guide/b-routing-cg-asr9000-711x/implementing-is-is.html",
+          "text": "It is lost, because TLV 135 does not separate internal from external metrics",
+          "explanation": "The old TLVs marked a metric as internal or external. TLV 135 does not support this distinction. Level 2 intra-area and Level 2 external routes share one preference class, so within it the metric value decides. Reference: https://www.rfc-editor.org/rfc/rfc7775.html",
           "correct": true
         },
         {
           "letter": "B",
-          "text": "It drops the traffic because Level-1 routers cannot reach Level-2 prefixes without explicit route leaking",
-          "explanation": "Level-1 routers do not need explicit leaking to forward traffic out of the area; the ATT bit mechanism provides a default route to the nearest L1/L2 router, ensuring reachability to Level-2 destinations. Reference: https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/711x/configuration/guide/b-routing-cg-ncs5500-711x/implementing-isis.html",
+          "text": "It is lost, because TLV 135 carries a metric for internal prefixes only",
+          "explanation": "TLV 135 carries a 32-bit metric for each prefix, also for redistributed ones. What is missing is the internal or external type of the metric. Reference: https://www.rfc-editor.org/rfc/rfc7775.html",
           "correct": false
         },
         {
           "letter": "C",
-          "text": "It installs equal-cost default routes via both R1 and R2 regardless of IS-IS path metric",
-          "explanation": "The default route generated from the ATT bit follows the lowest-metric path to an ATT-bit setter. ECMP is only used when the IS-IS path metrics to R1 and R2 are equal, not unconditionally. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/routing/configuration/guide/b-routing-cg-asr9000-711x/implementing-is-is.html",
+          "text": "It remains, because TLV 135 keeps the metric type field of TLV 130 unchanged",
+          "explanation": "The internal and external metric type of TLVs 128 and 130 is one of the attributes that TLV 135 does not support. Reference: https://www.rfc-editor.org/rfc/rfc7775.html",
           "correct": false
         },
         {
           "letter": "D",
-          "text": "It floods a Level-2 LSP request to R1 and R2 to learn the missing prefix on demand",
-          "explanation": "IS-IS does not perform on-demand prefix learning across levels. A Level-1 router cannot request specific Level-2 LSPs; reachability depends on either the ATT-bit default or explicit route leaking by the L1/L2 router. Reference: https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/710x/configuration/guide/b-routing-cg-ncs5500-710x/implementing-isis.html",
+          "text": "It remains, because external routes are still advertised in TLV 130",
+          "explanation": "The scenario says that the routes are now in TLV 135. With wide metrics alone, the old TLV 130 is no longer generated. Reference: https://www.rfc-editor.org/rfc/rfc3787.html",
           "correct": false
         }
       ],
@@ -76,67 +76,32 @@
       "domain": "Networking"
     },
     {
-      "id": "37b8c581",
+      "id": "03af5ab8",
       "number": 3,
-      "question": "RFC 6888 mandates that a carrier-grade NAT support a specific NAT behavior to permit peer-to-peer applications such as SIP and online gaming to function consistently across multiple destinations. Which behavior is required and must be enabled in CGNAT deployments on the ASR 9000?",
+      "question": "An IOS XR router reaches three OSPFv2 peers through full-mesh circuits that carry no multicast. The primary addresses of all four interfaces are in one subnet with the same mask, and pings succeed. All use network non-broadcast with matching area and timers. The neighbor table is empty, and no neighbor-specific OSPF configuration exists. What is missing?",
       "options": [
         {
           "letter": "A",
-          "text": "Symmetric NAT mapping",
-          "explanation": "Symmetric NAT assigns a different outside port for each destination, which actively breaks STUN-based hole punching for P2P. RFC 6888 prohibits this behavior as the default for CGNs. Reference: https://datatracker.ietf.org/doc/html/rfc6888",
+          "text": "A virtual link that names the router ID of each peer in the area",
+          "explanation": "A virtual link connects an area to the backbone through a transit area when it has no direct connection. The peers here share a subnet and an area, so discovery on the nonbroadcast circuits is the problem. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-ospf.html",
           "correct": false
         },
         {
           "letter": "B",
-          "text": "Endpoint-Independent Mapping (EIM)",
-          "explanation": "RFC 6888 requires CGNs to implement Endpoint-Independent Mapping so that all sessions from a given inside address/port are mapped to the same outside address/port regardless of the destination. This is what allows STUN-based P2P and SIP applications to traverse the CGN, and it must be explicitly enabled on ASR 9000 CGv6. Reference: https://datatracker.ietf.org/doc/html/rfc6888",
-          "correct": true
-        },
-        {
-          "letter": "C",
-          "text": "Port-Restricted Cone NAT",
-          "explanation": "Port-restricted cone is a legacy behavior classification from RFC 3489; current standards (RFC 4787/6888) describe NAT behavior using mapping and filtering attributes rather than the deprecated cone taxonomy. Reference: https://datatracker.ietf.org/doc/html/rfc4787",
-          "correct": false
-        },
-        {
-          "letter": "D",
-          "text": "Address-Dependent Filtering with port restriction",
-          "explanation": "Address-dependent filtering controls which inbound packets are accepted, not how the outside mapping is chosen. It does not provide the consistent outside endpoint that P2P applications require for hole punching. Reference: https://datatracker.ietf.org/doc/html/rfc4787",
-          "correct": false
-        }
-      ],
-      "correct": [
-        "B"
-      ],
-      "domain": "Networking"
-    },
-    {
-      "id": "2d677cc0",
-      "number": 4,
-      "question": "An IOS XR PE router has the following inbound RPL applied to an eBGP customer session: 'route-policy CUST_IN if destination in PERMITTED then set local-preference 150 endif end-policy'. After deployment, the operator notices that customer prefixes outside the PERMITTED prefix-set are missing from the BGP table even though they arrive on the session. What is the cause?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "Inbound RPL is only evaluated for prefixes contained in the prefix-set referenced by the policy; other prefixes bypass BGP installation",
-          "explanation": "All received prefixes are evaluated against the inbound policy as a whole; there is no concept of bypassing BGP installation based on which prefix-set is referenced inside the policy logic.",
-          "correct": false
-        },
-        {
-          "letter": "B",
-          "text": "Local preference is an iBGP-only attribute, so applying it inbound on an eBGP session causes the BGP process to reject the prefixes",
-          "explanation": "Setting local-preference on inbound eBGP updates is a standard and supported practice for influencing iBGP best-path selection inside the AS; it does not cause the prefixes to be rejected. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/710x/routing/configuration/guide/b-routing-cg-asr9000-710x/implementing-bgp.html",
+          "text": "A network statement that covers the shared subnet with a wildcard mask",
+          "explanation": "On IOS XR the network command under OSPF selects the network type and takes no address range. The interface is already in the area, but no peer addresses are known on the nonbroadcast circuits. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospf-commands.html",
           "correct": false
         },
         {
           "letter": "C",
-          "text": "The 'set local-preference' statement implicitly drops any prefix that is not modified by a set action",
-          "explanation": "Set actions modify attributes on matched prefixes; they do not influence accept or drop semantics for prefixes that do not enter the if-branch. The drop is caused by the absence of a pass at end-of-policy, not by the set statement. Reference: https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/routing/77x/b-routing-cg-ncs5500-77x/implementing-routing-policy.html",
+          "text": "A priority of 255 on one router so that it becomes the DR",
+          "explanation": "Priority influences which router wins the election among neighbors that exchange Hellos. Without configured neighbors no Hellos reach the peers, so the neighbor table stays empty. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospf-commands.html",
           "correct": false
         },
         {
           "letter": "D",
-          "text": "RPL applies an implicit drop when no branch performs an explicit pass, so prefixes not matched by the if-clause are discarded",
-          "explanation": "Unlike IOS classic route-maps where unmatched prefixes typically take the default action of the next sequence, IOS XR RPL evaluates the policy and applies an implicit drop if the policy completes without executing a pass action. Prefixes not matching the condition reach the end of the policy with no pass and are dropped. Reference: https://datatracker.ietf.org/doc/html/rfc4271",
+          "text": "A static neighbor entry for each peer under the OSPFv2 interface",
+          "explanation": "On a nonbroadcast network IOS XR needs one neighbor entry for each known neighbor. Entries for peers that may become DR or BDR should carry their nonzero priority, because the default in the entry is 0 and at startup Hellos go only to neighbors with a nonzero priority. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/ospf-commands.html",
           "correct": true
         }
       ],
@@ -146,212 +111,247 @@
       "domain": "Networking"
     },
     {
-      "id": "72e7c6f7",
-      "number": 5,
-      "question": "On a Cisco IOS XR ASR 9000, an engineer configures 'mpls ldp sync' under OSPF area 0 for interface TenGigE0/0/0/2 but neglects to add the same interface under the 'mpls ldp / interface TenGigE0/0/0/2' stanza. The OSPF adjacency comes up immediately. What is the operational result on this interface?",
+      "id": "62339469",
+      "number": 4,
+      "question": "An IOS XR router in AS 64500 has redistribute bgp 64500 under router ospf 1, without a route policy. Prefixes learned from eBGP peers appear in OSPF, but the iBGP prefixes in the default IPv4 routing table do not. A review has approved advertising them as well. Which configuration command enables their redistribution?",
       "options": [
         {
           "letter": "A",
-          "text": "IOS XR auto-enables LDP on the interface because 'mpls ldp sync' is configured under OSPF",
-          "explanation": "Configuring sync under OSPF does not auto-enable LDP on the interface. LDP auto-config is a separate feature ('mpls ldp / interface auto-config' or 'igp auto-config' under an IGP) that must be explicitly configured. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-7/mpls/configuration/guide/b-mpls-cg-asr9000-77x/implementing-mpls-ldp.html",
-          "correct": false
+          "text": "bgp redistribute-internal under router bgp 64500",
+          "explanation": "By default, iBGP routes are not redistributed into an IGP. This command allows it. After the commit, IOS XR requires clear route * to reinstall the existing BGP routes. Cisco advises caution, because iBGP routes in an IGP can cause routing loops inside the AS. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/bgp-commands.html",
+          "correct": true
         },
         {
           "letter": "B",
-          "text": "OSPF advertises max-metric (0xFFFF) indefinitely because LDP never reaches in-sync",
-          "explanation": "Sync only declares 'Not Achieved' (and applies max-metric) when LDP is enabled on the interface but the session is not yet up. With LDP not enabled at all, sync state is 'Not enabled' and max-metric is not applied. Reference: https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/mpls/76x/b-mpls-cg-ncs5500-76x/implementing-mpls-ldp.html",
+          "text": "redistribute ospf 1 match internal under BGP IPv4 unicast",
+          "explanation": "This statement brings OSPF internal routes into BGP. The iBGP prefixes have to go in the other direction, from BGP into OSPF, and internal here refers to OSPF route types. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/bgp-commands.html",
           "correct": false
         },
         {
           "letter": "C",
-          "text": "Sync has no effect; OSPF advertises the configured cost and no LDP session is attempted",
-          "explanation": "LDP-IGP sync only operates on interfaces where LDP is actually enabled. If the interface is not under 'mpls ldp / interface', LDP never tries to discover a peer there, so the sync state is reported as 'Not enabled' (or absent) and OSPF advertises its normal configured cost. Sync is not a substitute for enabling LDP on the link. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-7/mpls/configuration/guide/b-mpls-cg-asr9000-77x/implementing-mpls-ldp.html",
-          "correct": true
+          "text": "default-information originate under router bgp 64500",
+          "explanation": "This command concerns a default route that is redistributed into BGP. The missing prefixes are iBGP routes that should leave BGP toward OSPF. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/bgp-commands.html",
+          "correct": false
         },
         {
           "letter": "D",
-          "text": "OSPF refuses to bring the adjacency up until LDP is enabled on the interface",
-          "explanation": "OSPF adjacency formation is independent of LDP and of LDP-IGP sync state. Sync only manipulates the advertised cost; it never blocks the adjacency itself from reaching Full. Reference: https://www.rfc-editor.org/rfc/rfc2328",
+          "text": "route-reflector-client under IPv4 unicast of the neighbors",
+          "explanation": "This command decides whether routes from iBGP peers are reflected to other iBGP peers. It does not affect redistribution from BGP into OSPF. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/routing/command/reference/b-routing-cr-asr9000/bgp-commands.html",
           "correct": false
         }
       ],
       "correct": [
-        "C"
+        "A"
+      ],
+      "domain": "Networking"
+    },
+    {
+      "id": "935be9ca",
+      "number": 5,
+      "question": "MPLS OAM is enabled in a Unified MPLS network. Two IOS XR PEs in different IGP domains know the loopback 192.0.2.44/32 in the default VRF through BGP labeled unicast, and LDP supplies the transport labels inside each domain. LSP ping with the matching FEC type fails. Which command tests the labeled path hop by hop against the FEC type known at both PEs?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "traceroute mpls ipv4 192.0.2.44/32 fec-type bgp",
+          "explanation": "LSP traceroute supports BGP signaled LSPs for IPv4 unicast prefixes in the default VRF, also in combination with LDP. The option states BGP as the type that both PEs use for this prefix. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-oam.html",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "traceroute mpls ipv4 192.0.2.44/32 fec-type ldp",
+          "explanation": "This states LDP as the target FEC type, but both PEs know this loopback through BGP labeled unicast. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-oam.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "traceroute 192.0.2.44 source Loopback0",
+          "explanation": "An IP traceroute sends IP probes. The target FEC that the routers can check is carried in an MPLS echo request, so this test does not check the BGP FEC of the prefix. Reference: https://www.rfc-editor.org/rfc/rfc8029.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "ping mpls ipv4 192.0.2.44/32 fec-type bgp repeat 100",
+          "explanation": "The FEC type matches, but LSP ping checks the LSP end to end. More requests do not show the hop at which the path breaks. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/mpls/command/reference/b-mpls-cr-asr9000/mpls-oam-commands.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
       ],
       "domain": "MPLS and Segment Routing"
     },
     {
-      "id": "4879662f",
+      "id": "ec0ffb04",
       "number": 6,
-      "question": "On an IOS XR Anycast-RP deployment, an engineer must protect the MSDP session between two RPs across an untrusted segment by adding cryptographic authentication on the TCP transport. Which IOS XR configuration achieves this?",
+      "question": "An RSVP-TE link between two IOS XR routers is an Ethernet bundle with eight members. The loss of two members is acceptable. When a third member fails, Fast Reroute should move the protected LSPs to a backup tunnel on a separate path, although the other five links still work. The bundle may go down in this case. What provides this trigger?",
       "options": [
         {
           "letter": "A",
-          "text": "Configure 'sa-filter in' with a route-policy to authenticate the peer",
-          "explanation": "sa-filter in controls which Source-Active messages are accepted from a peer by group or source criteria; it filters content but performs no peer authentication on the TCP transport. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/multicast/configuration/guide/b-multicast-cg-asr9k-711x/Implementing-layer3-multicast.html",
+          "text": "An RSVP bandwidth limit on the bundle",
+          "explanation": "This value sets the bandwidth that RSVP can reserve on the interface. It is not the threshold that compares the number of active members. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html",
           "correct": false
         },
         {
           "letter": "B",
-          "text": "Configure 'ttl-threshold' under the MSDP peer to enforce IPsec on the session",
-          "explanation": "ttl-threshold limits which SA messages are forwarded based on the encapsulated data TTL; it does not provide authentication or any cryptographic protection of the MSDP TCP session itself. Reference: https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/multicast/711x/configuration/guide/b-multicast-cg-ncs55k-711x/implementing-multicast.html",
+          "text": "BFD over the VLANs that use this bundle",
+          "explanation": "BFD checks the forwarding connectivity to the neighbor and does not enforce a number of active members. A member failure that leaves the bundled VLAN up does not by itself bring down the BFD session. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/routing/configuration/guide/b-routing-cg-asr9000-26xx/implementing-bfd.html",
           "correct": false
         },
         {
           "letter": "C",
-          "text": "Configure 'password' under the MSDP peer to enable TCP MD5 authentication",
-          "explanation": "MSDP runs over TCP/639 and IOS XR supports TCP MD5 authentication on a per-peer basis using the 'password' command under 'router msdp peer'. The same key must be configured on both sides or the TCP session will not establish. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/multicast/command/reference/b-multicast-cr-asr9000/m_mr_msdp.html",
-          "correct": true
+          "text": "Node protection for the TE tunnels",
+          "explanation": "Node protection asks for a backup path that avoids the next router. It does not define how many bundle members may fail before FRR starts. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/mpls/command/reference/b-mpls-cr-asr9000/mpls-traffic-engineering-commands.html",
+          "correct": false
         },
         {
           "letter": "D",
-          "text": "Configure 'mesh-group' under the MSDP peer to enable IPsec authentication",
-          "explanation": "mesh-group is an SA loop-prevention and flooding optimization mechanism among fully meshed MSDP peers; it has no relationship to authentication of the underlying TCP session. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/multicast/configuration/guide/b-multicast-cg-asr9k-711x/Implementing-layer3-multicast.html",
-          "correct": false
+          "text": "A minimum-links threshold on the bundle",
+          "explanation": "IOS XR can use minimum links as a threshold that triggers FRR over a bundle interface. With a minimum of six active links, the third failure leaves five links and takes the bundle down. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/mpls/configuration/guide/b-mpls-cg-asr9000-26xx/implementing-mpls-te.html",
+          "correct": true
         }
       ],
       "correct": [
-        "C"
+        "D"
       ],
-      "domain": "Services"
+      "domain": "MPLS and Segment Routing"
     },
     {
-      "id": "aeeaf726",
+      "id": "4130326f",
       "number": 7,
-      "question": "In a service provider QoS design where the PE-CE link is the trust boundary, what is the recommended role of the ingress PE on an IOS XR platform such as ASR 9000 or NCS 5500 with respect to customer-marked DSCP?",
+      "question": "Each subnet of a tenant has hosts behind one EVPN PE only, and hosts in different subnets must reach each other. A PE should have bridge tables and IRB interfaces only for subnets with local hosts, and it must not keep ARP entries for remote hosts. Which integrated routing and bridging (IRB) design meets this?",
       "options": [
         {
           "letter": "A",
-          "text": "Apply 'set mpls experimental topmost' on the core-facing interface of the ingress PE so that EXP is rewritten after the labels have been imposed by the linecard",
-          "explanation": "While 'set mpls experimental topmost' exists, the SP trust-boundary best practice is to classify and mark at the customer-facing ingress on imposition, not to rely on a second remarking step on the core-facing interface after the fact. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/711x/qos/configuration/guide/b-qos-cg-asr9k-711x/config-mod-qos-service-packet-classification.html",
+          "text": "Symmetric IRB, with all tenant subnets on each PE",
+          "explanation": "Symmetric IRB does not need subnets without local hosts on a PE. Bridge tables and IRB interfaces for all tenant subnets would go against the provisioning requirement. Reference: https://www.rfc-editor.org/rfc/rfc9135.html",
           "correct": false
         },
         {
           "letter": "B",
-          "text": "Re-classify customer DSCP against the SP class model and remark EXP on imposition, optionally rewriting DSCP, so that core forwarding uses SP-controlled EXP rather than untrusted customer markings",
-          "explanation": "Because customer DSCP cannot be trusted at the SP edge, the ingress PE acts as the trust boundary: it classifies incoming traffic against the SP class-of-service model and writes EXP on the imposed labels so the P-routers schedule based on SP-controlled values. DSCP may also be remarked depending on the chosen tunneling mode. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r6-3/qos/configuration/guide/b-qos-cg-asr9000-63x/m_modular-qos-overview.html",
+          "text": "Symmetric IRB, with only the local subnets on each PE",
+          "explanation": "Both PEs route in symmetric IRB. A PE then keeps ARP entries for its local hosts and bridge tables for its locally configured subnets. Reference: https://www.rfc-editor.org/rfc/rfc9135.html",
           "correct": true
         },
         {
           "letter": "C",
-          "text": "Trust customer DSCP unconditionally and let P-routers classify directly on the inner IP header at every hop to preserve end-to-end PHBs",
-          "explanation": "P-routers forward based on the topmost label and read its EXP/TC field; they do not classify on the inner IP DSCP in normal MPLS forwarding. Trusting customer DSCP without re-classification at the edge also violates standard SP trust-boundary practice. Reference: https://www.rfc-editor.org/rfc/rfc3270.html",
+          "text": "Asymmetric IRB, with only the local subnets on each PE",
+          "explanation": "In asymmetric IRB, the ingress PE delivers into the destination subnet itself. It needs all subnets of the tenant, including those that are not local. Reference: https://www.rfc-editor.org/rfc/rfc9135.html",
           "correct": false
         },
         {
           "letter": "D",
-          "text": "Disable any QoS policy on the PE-CE interface and rely on the egress P-router to mark EXP based on the source customer VRF",
-          "explanation": "The egress P-router cannot determine the customer VRF and does not perform per-customer classification; classification and marking must be enforced at the PE on the customer-facing interface where the trust boundary is defined. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r6-2/qos/configuration/guide/b-qos-cg-asr9000-62x/b-qos-cg-asr9000-62x_chapter_0110.html",
+          "text": "Asymmetric IRB, with all tenant subnets on each PE",
+          "explanation": "Asymmetric IRB could route between the subnets this way, but each PE would have subnets without local hosts and would keep ARP entries for remote hosts. Reference: https://www.rfc-editor.org/rfc/rfc9135.html",
           "correct": false
         }
       ],
       "correct": [
         "B"
       ],
-      "domain": "Architecture"
-    },
-    {
-      "id": "46afb267",
-      "number": 8,
-      "question": "On a Cisco IOS XR ASR 9000 PE being prepared to replace VPLS with EVPN-MPLS, which BGP address family must be activated globally and under each PE-PE neighbor so that EVPN NLRI (route types 1-4) can be exchanged?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "address-family l2vpn evpn",
-          "explanation": "BGP EVPN uses AFI 25 (L2VPN) and SAFI 70 (EVPN), which on IOS XR is configured with 'address-family l2vpn evpn' globally and under each neighbor. Without this AFI/SAFI activated on both sides, RT-1 through RT-4 cannot be exchanged and EVPN signaling will not come up. Reference: https://datatracker.ietf.org/doc/html/rfc7432",
-          "correct": true
-        },
-        {
-          "letter": "B",
-          "text": "address-family vpnv4 unicast",
-          "explanation": "The vpnv4 unicast address family carries MPLS L3VPN prefixes per RFC 4364 and is unrelated to EVPN Layer 2 services. It cannot signal MAC/IP routes or Ethernet Segment routes. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/routing/configuration/guide/b-routing-cg-asr9000-79x/implementing-bgp.html",
-          "correct": false
-        },
-        {
-          "letter": "C",
-          "text": "address-family l2vpn vpls-vpws",
-          "explanation": "The l2vpn vpls-vpws address family carries BGP auto-discovery and signaling for legacy VPLS/VPWS as defined in RFC 4761 and is not used to carry EVPN route types. Activating it does not enable EVPN NLRI exchange. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/asr9k-r7-9/lxvpn/configuration/guide/b-l2vpn-cg-asr9000-79x/implementing-multipoint-layer-2-services.html",
-          "correct": false
-        },
-        {
-          "letter": "D",
-          "text": "address-family ipv4 mdt",
-          "explanation": "The ipv4 mdt address family is used for multicast VPN auto-discovery (MVPN), not for EVPN. It cannot carry the EVPN NLRI used for MAC-VRF and Ethernet Segment signaling.",
-          "correct": false
-        }
-      ],
-      "correct": [
-        "A"
-      ],
       "domain": "Services"
     },
     {
-      "id": "23ab8277",
-      "number": 9,
-      "question": "An IOS XR automation team is selecting a YANG model family for cross-vendor BGP and interface configuration that uses vendor-neutral schemas hosted by an industry working group. Which YANG model family on Cisco IOS XR best fits this requirement?",
+      "id": "9d230075",
+      "number": 8,
+      "question": "An ASR 9000 port has three EFPs: .1 with encapsulation dot1q 100, .2 with encapsulation dot1q 100 second-dot1q 20, and .3 with encapsulation default. The port uses the default QinQ EtherType. A frame arrives with two 802.1Q tags (EtherType 0x8100), outer VLAN 100 and inner VLAN 20. Which EFP processes it?",
       "options": [
         {
           "letter": "A",
-          "text": "OpenConfig models such as openconfig-bgp and openconfig-interfaces",
-          "explanation": "OpenConfig models are vendor-neutral YANG modules maintained by the OpenConfig working group and are supported on IOS XR alongside native and IETF models. They are designed for multi-vendor SP automation of BGP, interfaces, routing-policy, and telemetry. Reference: https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/programmability/711x/configuration/guide/b-programmability-cg-ncs5500-711x/drive-network-automation-using-programmable-yang-data-models.html",
-          "correct": true
-        },
-        {
-          "letter": "B",
-          "text": "IETF models such as ietf-interfaces and ietf-routing",
-          "explanation": "IETF models are standards-based but published by IETF working groups (RFC 8343, RFC 8349) and on IOS XR cover a smaller surface than OpenConfig; the question specifically calls out an 'industry working group' producing the vendor-neutral schemas, which describes OpenConfig. Reference: https://datatracker.ietf.org/doc/html/rfc8343",
-          "correct": false
-        },
-        {
-          "letter": "C",
-          "text": "Cisco-IOS-XR-* native models maintained per platform release",
-          "explanation": "Native Cisco-IOS-XR-* models cover the full IOS XR feature set but are vendor-specific schemas tied to the platform, not vendor-neutral models hosted by a multi-vendor working group. Reference: https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/programmability/711x/configuration/guide/b-programmability-cg-ncs5500-711x/drive-network-automation-using-programmable-yang-data-models.html",
-          "correct": false
-        },
-        {
-          "letter": "D",
-          "text": "Cisco-IOS-XE-* unified models loaded via NETCONF",
-          "explanation": "Cisco-IOS-XE-* models are the native YANG schemas for IOS XE platforms, not IOS XR, and cannot be loaded on an IOS XR router. Reference: https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/prog/configuration/173/b_173_programmability_cg/configuring_yang_datamodel.html",
-          "correct": false
-        }
-      ],
-      "correct": [
-        "A"
-      ],
-      "domain": "Automation and Assurance"
-    },
-    {
-      "id": "a3fff30d",
-      "number": 10,
-      "question": "On Cisco ASR 9000 and NCS 5500 platforms performing Secure ZTP per RFC 8572, which credential built into the router at manufacturing time is used to prove the device identity to the bootstrap server during the TLS handshake?",
-      "options": [
-        {
-          "letter": "A",
-          "text": "The owner certificate retrieved from the conveyed information bundle delivered by the bootstrap server",
-          "explanation": "The Owner Certificate is provided by the bootstrap server to the device as part of the signed artifacts; it identifies the owner, not the device, and cannot be used by the router to authenticate itself to the server before download. Reference: https://datatracker.ietf.org/doc/html/rfc8572#section-3.3",
+          "text": "EFP .3, because two EFPs match the same outer tag",
+          "explanation": "The default EFP receives traffic that matches no other EFP of the port. This frame matches .2, and overlapping EFPs are allowed when an order can be determined. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/carrier-ethernet-model.html",
           "correct": false
         },
         {
           "letter": "B",
-          "text": "A pre-shared key configured by the technician via the console before the router is powered on",
-          "explanation": "Secure ZTP is explicitly a zero-touch flow with no console preconfiguration; authentication relies on the factory-installed IDevID/SUDI and not on operator-provisioned PSKs.",
+          "text": "EFPs .1 and .2, because both of them match the frame",
+          "explanation": "A frame is processed by one EFP and is not copied to all that could match. The more specific match in .2 is applied before the one in .1. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/carrier-ethernet-model.html",
           "correct": false
         },
         {
           "letter": "C",
-          "text": "The IEEE 802.1AR Secure Unique Device Identifier (SUDI/IDevID) certificate installed in the TAM/TPM",
-          "explanation": "Cisco IOS XR platforms ship with an IEEE 802.1AR-compliant IDevID, marketed by Cisco as the SUDI, that is provisioned at manufacturing and stored in the Trust Anchor Module/TPM. During Secure ZTP the router presents this SUDI as its TLS client certificate so the bootstrap server can cryptographically authenticate the device before delivering any artifacts. Reference: https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/system-security/77x/b-system-security-cg-77x-ncs5500/m-implementing-secure-ztp.html",
+          "text": "EFP .2, because its match is more specific",
+          "explanation": "IOS XR processes more specific matches before less specific ones. EFP .2 names both tags of the frame, while .1 names only the outer tag. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/carrier-ethernet-model.html",
           "correct": true
         },
         {
           "letter": "D",
-          "text": "A locally generated self-signed RSA certificate created on first boot before contacting the bootstrap server",
-          "explanation": "A self-signed certificate generated on first boot has no chain to a manufacturer trust anchor, so the bootstrap server cannot validate that it really belongs to a genuine Cisco device. RFC 8572 explicitly requires a manufacturer-installed IDevID for this authentication step. Reference: https://datatracker.ietf.org/doc/html/rfc8572",
+          "text": "EFP .1, because the outer tag is matched first",
+          "explanation": "EFP .1 also matches the outer tag, but the order follows how specific the match is. The match on two tags in .2 comes before the match on one tag. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/l2vpn/configuration/guide/b-l2vpn-cg-asr9000-26xx/carrier-ethernet-model.html",
           "correct": false
         }
       ],
       "correct": [
         "C"
+      ],
+      "domain": "Services"
+    },
+    {
+      "id": "a4440329",
+      "number": 9,
+      "question": "An IOS XR edge interface must continuously forward the high-rate video channel of source 192.0.2.10 and group 232.1.1.10 to a device that sends no IGMP reports. The packets arrive on the correct RPF interface and must not be punted to the route processor. Which command under this interface in router igmp meets the requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "explicit-tracking VIDEO-CHANNEL-LIST",
+          "explanation": "Explicit tracking records which IGMPv3 hosts joined a group, which lowers the leave latency. The attached device sends no reports, so there is no membership to track. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/multicast/command/reference/b-multicast-cr-asr9000/m-igmp.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "access-group VIDEO-CHANNELS",
+          "explanation": "The access-group command limits the groups that hosts on the interface may join. It creates no forwarding state for a device that sends no reports. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/multicast/command/reference/b-multicast-cr-asr9000/m-igmp.html",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "static-group 232.1.1.10 192.0.2.10",
+          "explanation": "The static-group command switches the packets of the channel out of the interface without a host report, provided that they arrive on the correct RPF interface. It has no impact on system performance. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/multicast/command/reference/b-multicast-cr-asr9000/m-igmp.html",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "join-group 232.1.1.10 192.0.2.10",
+          "explanation": "The join-group command makes the router itself a member, so the packets of the group are punted to the route processor. The requirement rules this out for the high-rate channel. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/multicast/command/reference/b-multicast-cr-asr9000/m-igmp.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Services"
+    },
+    {
+      "id": "721e0de1",
+      "number": 10,
+      "question": "A gNMI collector wants to stream an OpenConfig interfaces path that an IOS XR router supports. gRPC, TLS and the authorization of the collector already work, but the router configuration contains nothing under telemetry model-driven. What defines the sensor path and the stream mode for this subscription?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The destination group that is configured on the router",
+          "explanation": "A destination group holds the address and the transport of a collector for dial-out. Here the collector opens the session and subscribes by gNMI. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/programmability/configuration/guide/b-telemetry-cg-asr9000-26xx/dial-out-telemetry-session-from-router-to-destination.html",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The subscription request that the collector sends",
+          "explanation": "gNMI does not require a sensor path to be configured on the router beforehand. The collector requests the sensor paths and can specify a subscription mode for each path. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/programmability/configuration/guide/b-programmability-cg-asr9000-26xx/use-grpc-protocol-to-define-network-operation-with-data-models.html",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "The gRPC server block that is configured on the router",
+          "explanation": "The gRPC settings make the gNMI service available to the collector. The paths and their modes are part of the request that the collector sends over this session. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/programmability/configuration/guide/b-programmability-cg-asr9000-26xx/use-grpc-protocol-to-define-network-operation-with-data-models.html",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The sensor group that is configured on the router",
+          "explanation": "A sensor group lists the paths for subscriptions that are configured on the router. A gNMI collector requests its paths itself, so this configuration is not needed here. Reference: https://www.cisco.com/c/en/us/td/docs/routers/asr9000/software/26xx/programmability/configuration/guide/b-programmability-cg-asr9000-26xx/use-grpc-protocol-to-define-network-operation-with-data-models.html",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
       ],
       "domain": "Automation and Assurance"
     }

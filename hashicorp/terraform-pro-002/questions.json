@@ -1,0 +1,359 @@
+{
+  "provider": "hashicorp",
+  "exam": "TERRAFORM-PRO-002",
+  "title": "Terraform Infrastructure Engineer Professional",
+  "url": "https://nex-arc-learning.com/hashicorp/terraform-pro-002",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "a1ccad72",
+      "number": 1,
+      "question": "A root module has the output key_fingerprint with value = sha256(var.license_key). The variable is marked as sensitive, and terraform plan reports \"Error: Output refers to sensitive values\". A security review has approved the hash, but not the key, for display in clear text, so that teams can compare environments directly in the normal output of terraform apply. Which change resolves the error and fits this decision?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Add sensitive = true to the output block and keep value = sha256(var.license_key) without a change.",
+          "explanation": "The error disappears, but the normal output of terraform apply then redacts the hash. Teams would need a separate terraform output call to read the approved value. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/block/output",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Set value = nonsensitive(sha256(var.license_key)) in the output and keep the variable sensitive.",
+          "explanation": "The hash inherits the marking of its input. nonsensitive() around the finished hash states that this derived value is safe to show, while the key stays sensitive. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/functions/nonsensitive",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Assign sha256(var.license_key) to a local value and refer to this local value in the output.",
+          "explanation": "A local value that is derived from a sensitive variable is sensitive as well. The output would still refer to a sensitive value, and the plan would report the same error. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/functions/nonsensitive",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Set value = base64encode(var.license_key) in the output and keep the variable sensitive.",
+          "explanation": "The encoded result inherits the marking of its input, so the same error remains. Base64 can also be decoded again, so it is no substitute for the approved hash. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/expressions/function-calls",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Scalable Terraform Configuration Design"
+    },
+    {
+      "id": "3f214717",
+      "number": 2,
+      "question": "A resource uses for_each = var.apps, and each map value has a string prefix and a list of objects named settings. Each settings object has the attribute name. The resource contains a dynamic block with the label setting, for_each = each.value.settings and no iterator argument. The name in its content block must join the prefix of the app with the name of the current setting. Which argument is correct?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "name = \"${each.value.prefix}-${setting.value.name}\"",
+          "explanation": "The iterator of a dynamic block has the name of its label, so setting.value is the current setting. each.value is still the current element of the resource, which holds the prefix. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/expressions/dynamic-blocks",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "name = \"${setting.value.prefix}-${each.value.name}\"",
+          "explanation": "This reads the prefix from the current setting and the name from the app. The argument needs them the other way around: the prefix of the app and the name of the setting. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/expressions/dynamic-blocks",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "name = \"${each.value.prefix}-${each.value.name}\"",
+          "explanation": "Inside the dynamic block, each still refers to the element of the resource. It holds the prefix, but the name belongs to the current setting. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/expressions/dynamic-blocks",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "name = \"${setting.value.prefix}-${setting.value.name}\"",
+          "explanation": "setting.value refers to the current element of the settings list. That object has a name, but the prefix is an attribute of the app. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/expressions/dynamic-blocks",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Scalable Terraform Configuration Design"
+    },
+    {
+      "id": "a8fa1ab8",
+      "number": 3,
+      "question": "A configuration management agent is part of a custom machine image that Packer builds. Each server must register its agent with a central server under the identity of its own cloud instance, so registration needs only the address of that central server, which Terraform knows. The CI runner cannot reach the servers, neither directly nor through a bastion host or proxy. When and how should the registration happen?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "When: during the image build; How: by Packer, with the address passed as a variable of the build",
+          "explanation": "A registration during the build belongs to the temporary build system. Each final server has to register under its own identity, so the step must be delayed until it boots. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/post-apply-operations",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "When: after server creation; How: with a file provisioner that uploads the address to the agent",
+          "explanation": "The file provisioner copies files over a connection to the new server, directly or through a bastion host or proxy. The CI runner has no such path, so the upload cannot take place. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/provisioners",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "When: after server creation; How: with a remote-exec provisioner that runs the agent command",
+          "explanation": "remote-exec needs a working connection from the machine that runs Terraform to the server, directly or through a bastion host or proxy. The CI runner has no such path, so the command cannot be sent. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/provisioners",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "When: at first boot of the server; How: by the agent, with the address passed as instance data",
+          "explanation": "Registration has to wait until the final system boots from the custom image. Terraform can pass the address to the resource as instance data, so the agent registers itself at boot and the server accepts no commands from Terraform. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/post-apply-operations",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Scalable Terraform Configuration Design"
+    },
+    {
+      "id": "89fac297",
+      "number": 4,
+      "question": "The project payments in HCP Terraform holds nine workspaces, and teams add more every month. All of them, including workspaces created later, must read outputs of the workspace shared-services in the same project through terraform_remote_state in remote runs. Workspaces in other projects must have no access, and new workspaces should need no change to the setting. Which remote state sharing setting should shared-services use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Share with specific workspaces, with the nine current names on the list",
+          "explanation": "The list would cover the present workspaces only. Each workspace created later would have to be added, and the scenario rules out such a change. Reference: https://developer.hashicorp.com/terraform/cloud-docs/workspaces/state",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Share with all workspaces in this project, which also covers later additions",
+          "explanation": "The project option lets the other workspaces of the same project read the state during runs. Workspaces added to payments later are included without an edit, and other projects stay excluded. Reference: https://developer.hashicorp.com/terraform/cloud-docs/workspaces/state",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Share with all workspaces in this organization, which also covers later ones",
+          "explanation": "The organization option would cover later workspaces, but it would also open the state to workspaces in other projects, which must have no access. Reference: https://developer.hashicorp.com/terraform/cloud-docs/workspaces/state",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Share with specific workspaces, with an empty list that excludes no workspace",
+          "explanation": "An empty list is the default for new workspaces and means that other workspaces cannot access the state. The nine workspaces could not read the outputs. Reference: https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Terraform State and Backend Operations"
+    },
+    {
+      "id": "0cd1c183",
+      "number": 5,
+      "question": "A pull request contains one configuration change: a new module block for a registry module with an exact version. In an initialized directory on the base commit, terraform init leaves .terraform.lock.hcl unchanged. After a switch to the pull request in the same directory, a normal init keeps all other modules, but the file gains a provider block for hashicorp/tls, and the other blocks stay the same. What should the reviewer conclude from the additional block?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The new module brought in this provider, so the provider has to be part of this review.",
+          "explanation": "When an added external module has a provider dependency of its own, terraform init selects a version of that provider and records it as a new provider block. The base commit needs no such block and the other modules are unchanged, so the new module or a module that it calls brought in this dependency. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/files/dependency-lock",
+          "correct": true
+        },
+        {
+          "letter": "B",
+          "text": "The block shows an upgrade of the existing providers, so their constraints need a limit.",
+          "explanation": "An upgrade of an existing provider changes the version inside its own provider block. Here the existing blocks are unchanged, and the diff only adds a block for another provider. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/files/dependency-lock",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The block records the release of the new module, so later runs install the same one.",
+          "explanation": "The dependency lock file tracks only providers and stores no module selections. The new module stays on one release because the pull request sets an exact version, not because of this block. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/files/dependency-lock",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The block is a leftover of an older configuration, so delete it before the merge.",
+          "explanation": "The base commit gives no change in the lock file, so the older configuration does not need this provider. It came with the new module, and without the block the next init would have to select a version of it again. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/files/dependency-lock",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "A"
+      ],
+      "domain": "Terraform State and Backend Operations"
+    },
+    {
+      "id": "57d02608",
+      "number": 6,
+      "question": "In a shared test environment, terraform destroy fails with Error: Instance cannot be destroyed, because the database sets prevent_destroy = true. As a one-time exception, the three application servers have to be destroyed now. The servers and the database do not refer to each other. The database has to remain managed in this state, and its protection must stay in the configuration at all times. What should the engineer do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Run terraform destroy with the -auto-approve option for the environment.",
+          "explanation": "The option only skips the approval. The plan would still include the protected database, so it is rejected with the same error. Reference: https://developer.hashicorp.com/terraform/cli/v1.15.x/commands/apply",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Run terraform state rm for the database and then run terraform destroy.",
+          "explanation": "The database would no longer be part of the state. The requirement is that it remains managed there. Reference: https://developer.hashicorp.com/terraform/cli/v1.15.x/commands/state/rm",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Set prevent_destroy = false for the database and run terraform destroy again.",
+          "explanation": "The plan would then be accepted, but it would destroy the database too. The protection has to stay in the configuration at all times. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/meta-arguments/lifecycle",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Run terraform destroy with a -target option for each application server.",
+          "explanation": "The error message suggests reducing the scope of the plan with -target. The plan then covers the servers and not the database, whose rule stays in place. Reference: https://developer.hashicorp.com/terraform/tutorials/state/resource-lifecycle",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Infrastructure Lifecycle and Operations"
+    },
+    {
+      "id": "597357ba",
+      "number": 7,
+      "question": "All modules of an organization are in one repository, and single-repository publishing is enabled in HCP Terraform. The private registry publishes them with the tag-based type, and each module already has the right source directory. After a tag such as v1.4.0, every module gets a new version, even if only one has changed. The team wants to keep releasing by tag and to version each module separately. What should it do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set a different version constraint in each calling module block and keep tags such as v1.4.1.",
+          "explanation": "A version constraint selects among the versions that the registry already offers. Each tag without a prefix would still publish a new version of every module. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/modules/configuration",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Switch each module to the branch-based type and create tags such as v1.4.1.",
+          "explanation": "With the branch-based type, a new version is published by selecting a commit and assigning a version. The team wants to keep releasing by tag. Reference: https://developer.hashicorp.com/terraform/cloud-docs/registry/publish-modules",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Set a different module tag prefix for each module and create tags such as app-v1.4.1.",
+          "explanation": "The prefix filters the Git tags of the repository. A tag with the prefix of one module publishes a new version of that module only. Reference: https://developer.hashicorp.com/terraform/cloud-docs/registry/publish-modules",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Set a different required_version in each module and create tags such as v1.4.1.",
+          "explanation": "The setting required_version states which Terraform CLI versions may run the module. It has no influence on the versions in the registry. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/block/terraform",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Infrastructure Lifecycle and Operations"
+    },
+    {
+      "id": "400aa038",
+      "number": 8,
+      "question": "A team moves an HCP Terraform workspace with remote execution from static AWS keys to dynamic credentials. It deleted the keys, and the OIDC provider, role and trust policy in AWS follow the documentation. The workspace has TFC_AWS_RUN_ROLE_ARN with the correct role, but no other TFC_AWS variable, not even from a variable set. The only aws provider block sets just region. The next plan finds no AWS credentials. What is the cause?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "TFC_AWS_WORKLOAD_IDENTITY_AUDIENCE is missing, so the token carries no audience for AWS.",
+          "explanation": "This variable is optional too. The audience defaults to aws.workload.identity, the value that the documented AWS setup expects. Reference: https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials/aws-configuration",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The shared_config_files argument is missing, so the provider cannot find the role.",
+          "explanation": "The documentation uses this argument for additional provider configurations with aliases or tagged variables. This workspace has one provider block and the default variables, so region is enough there. Reference: https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials/aws-configuration",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "TFC_AWS_PLAN_ROLE_ARN is missing, so HCP Terraform has no role to assume in a plan.",
+          "explanation": "This variable is optional. A plan falls back to TFC_AWS_RUN_ROLE_ARN, which the workspace sets to the correct role. Reference: https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials/aws-configuration",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "TFC_AWS_PROVIDER_AUTH is missing, so HCP Terraform does not try to authenticate to AWS.",
+          "explanation": "TFC_AWS_PROVIDER_AUTH must be present and set to true. Without it HCP Terraform makes no attempt to authenticate to AWS, even though the role variable is correct. Reference: https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials/aws-configuration",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Terraform Security and Governance"
+    },
+    {
+      "id": "7b0c8b7d",
+      "number": 9,
+      "question": "A security team accepts a new virtual machine only if the plan already shows its AMI ID. A Sentinel policy filter selects the managed aws_instance entries in resource_changes of tfplan/v2 with the actions [\"create\"]. The ami argument always receives an AMI ID and no parameter reference. An ID from a workspace variable is fine, but the ID of an AMI built in the same apply must be rejected. Which condition has to hold for each selected entry rc?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "rc.change.after.ami else \"\" is not null and rc.change.actions is [\"create\"]",
+          "explanation": "If the AMI ID is unknown, the else operator supplies an empty string, which is not null. The condition then accepts the AMI that is still being built, and that must be rejected. Reference: https://developer.hashicorp.com/sentinel/docs/language/undefined",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "rc.change.after.ami else null is not null and rc.change.after_unknown.ami else false is false",
+          "explanation": "The first part demands a known AMI ID in change.after, and the second part demands that ami has no unknown marker in change.after_unknown. An ID from a variable passes, and an ID that is only known after the apply does not. Reference: https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement/import-reference/tfplan-v2",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "rc.change.before.ami else null is not null and rc.change.after_unknown.ami else false is false",
+          "explanation": "For a create action, change.before is generally null, so it does not hold the planned AMI ID. The planned value has to be read from change.after. Reference: https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement/import-reference/tfplan-v2",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "rc.change.after.ami else null is null and rc.change.after_unknown.ami else false is true",
+          "explanation": "This condition is the reverse of the requirement: it demands that the AMI ID is missing in change.after and is marked as unknown. Reference: https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement/import-reference/tfplan-v2",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "HCP Terraform / Enterprise Operations"
+    },
+    {
+      "id": "02f653f8",
+      "number": 10,
+      "question": "In a test file, the provider \"aws\" block takes access_key and secret_key from outputs of the run vault_setup. The first run, app, applies the main configuration with this provider. The second run, vault_setup, executes a helper module that uses only the vault provider. terraform test, with its default sequential order, ends with an error before app runs. The keys must still come from Vault. What fixes the test?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Set the same state_key in the two runs vault_setup and app.",
+          "explanation": "A common state_key makes both runs work on one state. The run app would still need a provider whose keys come from a run that has not been executed. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/tests",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Remove the two keys from the provider \"aws\" block of the file.",
+          "explanation": "Without them the provider would use its default settings, for example environment variables. The keys would then no longer come from Vault. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/tests",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Set command = plan in the run app of the main configuration.",
+          "explanation": "A plan of the main configuration needs the aws provider as well. Its keys would still depend on outputs of the later run vault_setup. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/tests",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Place the run vault_setup before the run app in the test file.",
+          "explanation": "A provider block may read outputs of a run, but that run must have been executed before another run needs the provider. The helper module does not use aws, so vault_setup can run first and supply the keys. Reference: https://developer.hashicorp.com/terraform/language/v1.15.x/tests",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Advanced Module Usage and Registry Practices"
+    }
+  ]
+}

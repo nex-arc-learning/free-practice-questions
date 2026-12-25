@@ -4,253 +4,253 @@
 
 10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/cisco/300-710>)
 
-## <a id="q-646a4a3f"></a>Question 1
+## <a id="q-e665c89a"></a>Question 1
 
 *Domain: Deployment*
 
-An enterprise must inspect east-west traffic among dozens of application subnets spread across multiple spoke VPCs in AWS. The solution must integrate with the cloud's native load distribution, scale the FTDv fleet elastically, and avoid editing return route tables on every subnet. Which deployment pattern best satisfies these cloud routing constraints?
+A transparent firewall with a decryption policy proxies TLS 1.3 sessions between remote clients and remote servers, but it has a route only to the servers. What must be added for the keepalives of the firewall in idle sessions?
 
-- **A.** A dedicated FTDv deployed in transparent firewall mode inside every spoke VPC, bridging each pair of application subnets at Layer 2 and relying on spanning tree to maintain redundant inspection paths
-- **B.** A centralized security VPC hosting an auto-scaled FTDv fleet behind a Gateway Load Balancer, with Gateway Load Balancer endpoints steering spoke traffic for inspection
-- **C.** A single FTDv per subnet in routed mode with static return routes added manually to each subnet route table
-- **D.** Host-based agents on each workload forwarding mirrored traffic to a passive FTDv for analysis
+- **A.** A route to the client networks
+- **B.** A BVI in the client network
+- **C.** A static MAC entry for each client
+- **D.** An access rule for TCP ACKs
 
 <details>
 <summary>Show answer</summary>
 
-**Correct answer: B**
+**Correct answer: A**
 
-- **A.** Transparent Layer 2 bridging and spanning tree are on-premises constructs that the cloud SDN fabric does not support; FTDv in public cloud uses routed mode, so this pattern is invalid. Reference: <https://www.cisco.com/c/en/us/td/docs/security/firepower/quick_start/aws/ftdv-aws-gsg/ftdv-aws-deploy.html>
-- **B.** A centralized security VPC with an auto-scaled FTDv fleet behind a GWLB, fronted by GWLB endpoints in each spoke, integrates native load distribution and uses flow tracking to keep return traffic symmetric, eliminating manual per-subnet route management. Reference: <https://www.cisco.com/c/en/us/td/docs/security/firepower/quick_start/aws/ftdv-aws-gsg/ftdv-aws-gwlb.html>
-- **C.** Deploying one FTDv per subnet with manual static return routes violates the requirement to avoid editing return route tables and does not scale elastically across dozens of subnets. Reference: <https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html>
-- **D.** Host-based mirroring to a passive FTDv provides detection only, not inline enforcement, and does not integrate with the cloud's native load distribution for scalable east-west inspection. Reference: <https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/getting-started.html>
+- **A.** The firewall sends keepalives toward the client or the server, depending on the state of the connection. It therefore needs routes for the addresses on both sides. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/get-started-tfw.html>
+- **B.** The clients are in remote networks, and the BVI address must be in the subnet of the bridge group members. The keepalives need a route. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/get-started-tfw.html>
+- **C.** Remote clients are reached through a router, so their own MAC addresses are not used in the bridge group. The firewall needs a route to find the next hop. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/get-started-tfw.html>
+- **D.** The keepalives originate on the firewall and are not passthrough packets. The documented solution is a route for the client and server addresses. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/get-started-tfw.html>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%20646a4a3f%5D%20An%20enterprise%20must%20inspect%20east-west%20traffic%20among%20dozens%20of&exam=300-710&question=646a4a3f>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%20e665c89a%5D%20A%20transparent%20firewall%20with%20a%20decryption%20policy%20proxies%20TLS%20&exam=300-710&question=e665c89a>)
 
 </details>
 
-## <a id="q-fa8cb83e"></a>Question 2
+## <a id="q-6f97a898"></a>Question 2
 
 *Domain: Deployment*
 
-A network engineer deploys a Cisco FTD device with two interfaces configured in an inline set with Tap Mode enabled. A user reports that a known malicious file traversed the device and was not blocked, even though the intrusion policy contains a rule set to drop the matching traffic. What explains this behavior?
+Asymmetric flows that return through another FTD device show tcp-not-syn drops on an inline set without tap mode, although no decryption policy is in use; which access control policy setting was most likely just enabled?
 
-- **A.** Strict TCP Enforcement was disabled, allowing the malicious flow to bypass inspection
-- **B.** In Tap Mode the device inspects a copy of the traffic and cannot drop or modify the original packets
-- **C.** The intrusion policy must be applied directly to the inline set rather than the access control policy
-- **D.** Hardware bypass automatically engaged because Snort was overloaded
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: B**
-
-- **A.** Strict TCP Enforcement controls how out-of-state TCP packets are handled. Disabling it does not cause file or intrusion drops to be ignored.
-- **B.** When an inline set is configured with Tap Mode, the FTD forwards original packets through the inline pair without modification and inspects only a copy. Drop actions in the intrusion policy generate would have dropped events but cannot affect the live traffic. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/interfaces-settings-inline-sets.html>
-- **C.** Intrusion policies are always invoked from access control rules and are not assigned directly to inline sets. The lack of enforcement in this scenario is unrelated to where the policy is applied. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/access-control-policies.html> Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/interfaces-settings-inline-sets.html>
-- **D.** Hardware bypass only engages on supported FTD platforms when the device is powered down or fails, not because of Snort load. The reported behavior matches Tap Mode operation, not bypass.
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%20fa8cb83e%5D%20A%20network%20engineer%20deploys%20a%20Cisco%20FTD%20device%20with%20two%20inter&exam=300-710&question=fa8cb83e>)
-
-</details>
-
-## <a id="q-739dc3c5"></a>Question 3
-
-*Domain: Deployment*
-
-A colleague proposes scaling out by deploying several standalone Firepower 9300 devices and using ECMP on the adjacent routers to spread traffic across them instead of building a cluster. The stated requirement is a single logical firewall that load-shares connections and shares connection state so any device can fail without dropping established flows. Why does the ECMP-only approach fail to meet this requirement?
-
-- **A.** ECMP cannot be configured on FTD devices at all, so the adjacent routers would have no way to balance traffic among the firewalls
-- **B.** ECMP forces all traffic through one primary firewall at a time, providing redundancy but no aggregate throughput increase
-- **C.** ECMP distributes packets across independent firewalls that do not share connection state, so a device failure or an asymmetric path causes the flows that device was handling to be dropped
-- **D.** ECMP produces a single logical firewall identical to a cluster but additionally requires the routers to run a first-hop redundancy protocol and synchronize their routing tables so that connection state is replicated between the firewalls on each routing update
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: C**
-
-- **A.** FTD and adjacent routers do support ECMP for load distribution; the reason the design falls short is the lack of shared state and a single logical device, not an inability to configure ECMP. Reference: <https://www.cisco.com/c/en/us/td/docs/security/firepower/640/configuration/guide/fpmc-config-guide-v64/clustering_for_the_firepower_threat_defense.html>
-- **B.** ECMP actively spreads traffic across multiple equal-cost next hops rather than pinning it to one device; its shortcoming here is the absence of state sharing, not a lack of load distribution. Reference: <https://www.cisco.com/c/en/us/td/docs/security/firepower/640/configuration/guide/fpmc-config-guide-v64/clustering_for_the_firepower_threat_defense.html>
-- **C.** ECMP only spreads routed traffic across separate, unsynchronized firewalls; without shared flow state and a single logical device, a member failure or asymmetric forwarding breaks existing connections, which is exactly what clustering is designed to prevent. Reference: <https://www.cisco.com/c/en/us/td/docs/security/firepower/640/configuration/guide/fpmc-config-guide-v64/clustering_for_the_firepower_threat_defense.html>
-- **D.** ECMP does not create one logical firewall, and routers cannot replicate firewall connection state through routing updates or FHRP; state sharing is a clustering function, not a routing-protocol behavior. Reference: <https://www.cisco.com/c/en/us/td/docs/security/firepower/640/configuration/guide/fpmc-config-guide-v64/clustering_for_the_firepower_threat_defense.html>
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%20739dc3c5%5D%20A%20colleague%20proposes%20scaling%20out%20by%20deploying%20several%20standa&exam=300-710&question=739dc3c5>)
-
-</details>
-
-## <a id="q-912ea36f"></a>Question 4
-
-*Domain: Configuration*
-
-An engineer configured a Decrypt - Resign rule in the SSL policy of Cisco Secure Firewall Management Center, but internal users now receive browser certificate warnings when visiting HTTPS sites. What must be done to eliminate these warnings?
-
-- **A.** Add the destination server certificates as Trusted CA objects in FMC
-- **B.** Distribute the internal CA certificate used by the SSL rule to client trust stores
-- **C.** Change the SSL rule action to Decrypt - Known Key for the affected sites
-- **D.** Enable the Replace Key Only option on the Decrypt - Resign rule
-
-<details>
-<summary>Show answer</summary>
-
-**Correct answer: B**
-
-- **A.** Trusted CA objects govern how the FTD validates upstream server certificates. They have no effect on the certificate that the FTD presents to clients during resign. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/reusable-objects.html>
-- **B.** With Decrypt - Resign the FTD generates a new server certificate signed by the configured internal CA. Browsers display warnings unless that internal CA certificate is installed as a trusted root in each client's certificate store, typically via Group Policy or MDM. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/encrypted-traffic-ssl-rules.html>
-- **C.** Decrypt - Known Key requires possession of each destination server's private key, which is impossible for arbitrary external HTTPS sites. It does not address client trust of resigned certificates. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/encrypted-traffic-ssl-rules.html>
-- **D.** There is no 'Replace Key Only' option for resign rules. The rule offers a checkbox to replace the key only if the certificate is self-signed, which does not address trust warnings on CA-signed certificates.
-
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%20912ea36f%5D%20An%20engineer%20configured%20a%20Decrypt%20-%20Resign%20rule%20in%20the%20SSL%20po&exam=300-710&question=912ea36f>)
-
-</details>
-
-## <a id="q-80ffca74"></a>Question 5
-
-*Domain: Management and Troubleshooting*
-
-An analyst is reviewing the FMC Connection Events table and notices that a large percentage of allowed connections are matching the Access Control Policy default action rather than any explicit rule. Which conclusion best describes this finding from a policy gap perspective?
-
-- **A.** The Security Intelligence feed is failing to populate, forcing all traffic through the default action
-- **B.** The connection events are being misclassified because the default action does not appear in connection logs
-- **C.** The default action is functioning correctly because all unmatched traffic must hit it, so no policy change is required
-- **D.** Explicit rules are missing or misordered, allowing traffic to fall through to the default action without classification or deep inspection
+- **A.** Adaptive profile updates
+- **B.** Elephant flow detection
+- **C.** Latency-based packet handling
+- **D.** TLS server identity discovery
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: D**
 
-- **A.** Security Intelligence operates before the rule set evaluation and only blocks or monitors specific known-bad indicators. An SI feed failure does not push traffic to the ACP default action; it would simply reduce SI hits in the events table.
-- **B.** The default action does appear in connection events when logging is enabled on it, and the AccessControlRuleName field is populated with 'Default Action'. The events are accurate, not misclassified.
-- **C.** While unmatched traffic does hit the default action by design, a high percentage of business traffic falling through indicates rules are not adequately scoped. This is a classic policy gap, not normal behavior, and should drive rule tuning. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/access-policies.html> Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/access-control-security-intelligence.html>
-- **D.** When traffic consistently matches the default action, it indicates the rule set does not classify or inspect that traffic explicitly. The default action typically performs limited inspection (often Network Discovery only) compared to an Allow rule with associated intrusion or file policies, exposing a visibility and policy gap that should be closed by adding targeted rules. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/access-policies.html> Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/740/management-center-admin-74/events-conn.html>
+- **A.** These updates adapt traffic processing to host information. They do not turn on TCP state checks for inline sets. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/advanced-access-settings.html>
+- **B.** Detection identifies very large flows, and bypassing or throttling them needs separately configured remediation. Neither of them disables the default TCP State Bypass of inline sets. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/advanced-access-elephant-flow.html>
+- **C.** Packet latency thresholding stops the inspection of a packet that takes too long. It does not enforce TCP state checks. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/advanced-access-settings.html>
+- **D.** Its application and URL detection option disables the default TCP State Bypass of inline sets. FTD then enforces TCP state checks, so a non-SYN packet that arrives without a matching connection can be dropped as tcp-not-syn. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/advanced-access-settings.html>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%2080ffca74%5D%20An%20analyst%20is%20reviewing%20the%20FMC%20Connection%20Events%20table%20and%20&exam=300-710&question=80ffca74>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%206f97a898%5D%20Asymmetric%20flows%20that%20return%20through%20another%20FTD%20device%20show&exam=300-710&question=6f97a898>)
 
 </details>
 
-## <a id="q-24e7482f"></a>Question 6
+## <a id="q-01b946d3"></a>Question 3
 
-*Domain: Management and Troubleshooting*
+*Domain: Deployment*
 
-An incident responder must investigate an alert by viewing the related connection, intrusion, file, and Security Intelligence events for a single host on a single timeline in the Secure Firewall Management Center. Which FMC feature presents these different event types together in one chronological view?
+An adapter was added at the end of the adapter list of a powered-off Threat Defense Virtual on VMware that the device manager manages. After the start, the new interface is missing. What should the engineer do next?
 
-- **A.** Custom Dashboard with event widgets
-- **B.** Context Explorer
-- **C.** Unified Event Viewer
-- **D.** Correlation Events page
+- **A.** Scan for interface changes in the device manager
+- **B.** Restore the latest backup of the configuration
+- **C.** Deploy the pending changes to the firewall
+- **D.** Migrate the last interface to the missing interface
 
 <details>
 <summary>Show answer</summary>
 
-**Correct answer: C**
+**Correct answer: A**
 
-- **A.** Dashboard widgets show summarized counts and top-N data per event type but do not provide a single chronological event list that combines connection, intrusion, file, and malware records for pivoting. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/740/management-center-admin-74/dashboards.html>
-- **B.** Context Explorer presents interactive graphical summaries of host, application, threat, and URL data over a selected interval, but it does not list individual events of multiple types in a single table for drill-down investigation.
-- **C.** The Unified Event Viewer (Analysis &gt; Unified Events) consolidates connection, intrusion, file, malware, and Security Intelligence events into a single, time-ordered table so an analyst can pivot between event types without opening separate workflows. It is the intended starting point for incident investigation in modern FMC versions. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/740/management-center-admin-74/events-analysis-event-viewer.html>
-- **D.** The Correlation Events page only shows events generated by triggered correlation rules; it does not aggregate raw connection, intrusion, file, and malware events for a host on a single timeline. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/740/management-center-admin-74/correlation-policies.html>
+- **A.** The scan detects added and removed interfaces. The new interface can be configured and deployed after it. Reference: <https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/fdm/fptd-fdm-config-guide-10-0/fptd-fdm-interfaces.html>
+- **B.** A restored backup brings back the old interface information, and the scan must then be performed again. Reference: <https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/fdm/fptd-fdm-config-guide-10-0/fptd-fdm-interfaces.html>
+- **C.** Deployment is blocked until an interface scan has been performed, so it cannot bring in the new interface. Reference: <https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/fdm/fptd-fdm-config-guide-10-0/fptd-fdm-interfaces.html>
+- **D.** Migration changes the security policy from one interface to another known interface. The scan must detect the new one first. Reference: <https://www.cisco.com/c/en/us/td/docs/security/firepower/10-0/fdm/fptd-fdm-config-guide-10-0/fptd-fdm-interfaces.html>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%2024e7482f%5D%20An%20incident%20responder%20must%20investigate%20an%20alert%20by%20viewing%20t&exam=300-710&question=24e7482f>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%2001b946d3%5D%20An%20adapter%20was%20added%20at%20the%20end%20of%20the%20adapter%20list%20of%20a%20pow&exam=300-710&question=01b946d3>)
 
 </details>
 
-## <a id="q-7073e45d"></a>Question 7
+## <a id="q-4e5c5416"></a>Question 4
 
 *Domain: Configuration*
 
-After configuring an LDAP external authentication object on FMC and selecting it as the authentication method for the web interface, an engineer finds that LDAP users still cannot log in to the FMC Linux shell over SSH. What additional configuration is required to enable shell access for LDAP-authenticated users?
+Browsers are redirected to the captive portal on a routed interface but time out, because no rule permits this traffic before the final Block All rule; which access control rule is missing for the default portal port?
 
-- **A.** Enable LDAP referral chasing in the authentication object's Advanced tab and redeploy the configuration
-- **B.** Map the LDAP users to the Administrator role through Group Controlled Access Roles configuration
-- **C.** Configure a Shell Access Filter on the authentication object and enable it for CLI access in System Policy
-- **D.** Add each LDAP user to the FMC local user database with the Linux shell access privilege manually enabled
+- **A.** Allow TCP 80 to the routed interface
+- **B.** Allow TCP 8443 to the routed interface
+- **C.** Allow TCP 885 to the routed interface
+- **D.** Allow TCP 389 to the AD directory
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: C**
 
-- **A.** Referral chasing controls how LDAP refers queries between domain controllers and is unrelated to enabling shell access for authenticated users. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/730/management-center-admin-73/system-users.html>
-- **B.** Role mapping in Group Controlled Access Roles affects web GUI permissions; it does not by itself grant Linux shell access. A Shell Access Filter and System Policy enablement are still required. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/730/management-center-admin-73/system-users.html>
-- **C.** FMC requires a separate Shell Access Filter (or 'Same as Base Filter' option) on the LDAP authentication object to identify which LDAP users may log in to the Linux shell, and the object must be enabled for CLI/shell authentication in the System Configuration. Web access alone is insufficient. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/730/management-center-admin-73/system-users.html>
-- **D.** Manually creating local users defeats the purpose of external authentication; FMC supports external shell authentication directly when a Shell Access Filter is set. Local accounts are not required for each LDAP user. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/730/management-center-admin-73/system-users.html>
+- **A.** The portal does not use port 80. It supports port 885, which is the default, and ports 1025 through 65535. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/identity-captive-portal.html>
+- **B.** Port 8443 is in the range that an administrator can choose for the portal, but the default port is in use here. The rule must match the configured port. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/identity-captive-portal.html>
+- **C.** The captive portal listens on TCP 885 by default. An access control rule must allow traffic to the address and port of the device that hosts the portal. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/identity-captive-portal.html>
+- **D.** This rule would allow LDAP from the clients to the directory. The browsers wait for the login page on the device, which uses TCP 885 by default. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/identity-captive-portal.html>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%207073e45d%5D%20After%20configuring%20an%20LDAP%20external%20authentication%20object%20on%20&exam=300-710&question=7073e45d>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%204e5c5416%5D%20Browsers%20are%20redirected%20to%20the%20captive%20portal%20on%20a%20routed%20in&exam=300-710&question=4e5c5416>)
 
 </details>
 
-## <a id="q-6d6eedce"></a>Question 8
+## <a id="q-ccc19594"></a>Question 5
 
 *Domain: Configuration*
 
-Having automatically blocked Talos-curated malicious IP addresses with the Cisco-provided Network Security Intelligence feed, an engineer now must also block connections to domain names that Cisco identifies as malicious, again using a single auto-updating Cisco-curated source rather than a hand-maintained list. Which FMC configuration enforces Cisco-curated malicious domain reputation that updates automatically?
+EVE in version 10 runs in Protect mode at level High and blocks legitimate clients rated High, while clients rated Very High in the same networks must stay blocked. Which change is needed?
 
-- **A.** Add the malicious domains to a static URL object referenced by an access control rule
-- **B.** Reference the Cisco-provided Network Security Intelligence feed on the Networks Block list of the access control policy
-- **C.** Reference the Cisco-provided DNS Security Intelligence feed within a DNS policy
-- **D.** Build a custom network object group of the resolved IP addresses for each malicious domain and schedule an administrator to refresh those mappings whenever the domains change hosting
+- **A.** Disable logging in the Allow rules
+- **B.** Switch the policy to Monitor mode
+- **C.** Exempt the client source networks
+- **D.** Change the block level to Very High
 
 <details>
 <summary>Show answer</summary>
 
-**Correct answer: C**
+**Correct answer: D**
 
-- **A.** A static URL object must be maintained by hand and is not a Cisco-curated auto-updating domain reputation source. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/objects-object-mgmt.html>
-- **B.** The Network feed blocks by IP reputation, not by domain name, so it cannot enforce malicious domain reputation. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/access-security-intelligence.html>
-- **C.** Cisco-curated malicious domain reputation is delivered by the DNS Security Intelligence feed, which is enforced through a DNS policy and updates automatically on its configured schedule. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/710/management-center-device-config-71/access-dns.html>
-- **D.** Resolving domains to IPs and manually refreshing the mappings is fragile and not auto-updating; the DNS feed evaluates the domains themselves automatically.
+- **A.** Logging decides which connections appear in events and on the EVE dashboard. It does not change what EVE blocks. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/encrypted-traffic-eve.html>
+- **B.** Monitor mode shows verdicts but does not block by threat confidence. EVE would no longer block the clients rated Very High. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/roadmap/management-center-new-features-by-release.html>
+- **C.** An exception lifts the EVE block verdict for all matching connections. Clients rated Very High in the same networks would pass as well. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/encrypted-traffic-eve.html>
+- **D.** At this level EVE blocks only connections in the highest band. Connections rated High pass EVE, while those rated Very High are still blocked. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/encrypted-traffic-eve.html>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%206d6eedce%5D%20Having%20automatically%20blocked%20Talos-curated%20malicious%20IP%20addr&exam=300-710&question=6d6eedce>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%20ccc19594%5D%20EVE%20in%20version%2010%20runs%20in%20Protect%20mode%20at%20level%20High%20and%20blo&exam=300-710&question=ccc19594>)
 
 </details>
 
-## <a id="q-eaccacee"></a>Question 9
+## <a id="q-5752b07d"></a>Question 6
 
-*Domain: Integration*
+*Domain: Configuration*
 
-While performing daily triage in the FMC console, analysts repeatedly encounter suspicious IP addresses and file hashes inside intrusion and malware events. Leadership wants analysts to collect, annotate, and retain these observables in one place so the same set can later be carried into a cross-product investigation spanning Secure Endpoint and other Cisco tools, without manually copying values between consoles. The SecureX ribbon is already enabled in FMC. Which SecureX ribbon feature should analysts use to capture and preserve these observables during triage?
+In routed mode, a static identity NAT rule with the same source object on both sides has inside and outside selected as interfaces. Its packets leave through outside, although their active route uses DMZ. Which advanced option corrects this?
 
-- **A.** The pivot menu, which launches enrichment queries against configured modules
-- **B.** Casebook, which stores and annotates observables for later reuse in investigations
-- **C.** The orchestration workflow builder, which automatically ingests every observable seen in FMC events, enriches each one against all configured threat intelligence sources, and persists them into a shared incident repository for analysts to review later
-- **D.** Tiles, which display aggregated operational metrics on the SecureX dashboard
+- **A.** Fallthrough to Interface PAT (Destination Interface)
+- **B.** Perform Route Lookup for Destination Interface
+- **C.** Translate DNS replies that match this rule
+- **D.** Do not proxy ARP on Destination Interface
 
 <details>
 <summary>Show answer</summary>
 
 **Correct answer: B**
 
-- **A.** The pivot menu initiates immediate enrichment or investigation actions on a single observable, but it does not persist and annotate a working set of observables the way casebook does.
-- **B.** Casebook is the ribbon component that lets analysts save, group, and annotate observables (IPs, hashes, domains, URLs) collected while working in any integrated console, then reuse that set during a cross-product investigation. This directly meets the requirement to capture observables in FMC and carry them forward. Reference: <https://www.cisco.com/c/en/us/products/security/securex/index.html>
-- **C.** Orchestration automates multi-step response playbooks; it is not the mechanism analysts use to manually collect and annotate observables during triage. It also does not automatically harvest every FMC observable as described. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/intrusion-tuning-rules.html>
-- **D.** Tiles surface summary metrics and health data on the dashboard for at-a-glance triage; they do not store or annotate individual observables for reuse in an investigation. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/710/management-center-device-config-71/network-malware-protection.html>
+- **A.** This option is for dynamic rules and uses the interface address as a backup when the other mapped addresses are allocated. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/network-policies-nat.html>
+- **B.** The option is available because both interfaces are selected and the source object is the same on both sides. The active route then sets the egress interface, here DMZ. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/network-policies-nat.html>
+- **C.** This option rewrites addresses in DNS replies and should not be configured for identity NAT. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/network-policies-nat.html>
+- **D.** This option stops the ARP replies for the mapped addresses. It does not affect the egress interface. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/network-policies-nat.html>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%20eaccacee%5D%20While%20performing%20daily%20triage%20in%20the%20FMC%20console%2C%20analysts%20r&exam=300-710&question=eaccacee>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%205752b07d%5D%20In%20routed%20mode%2C%20a%20static%20identity%20NAT%20rule%20with%20the%20same%20sou&exam=300-710&question=5752b07d>)
 
 </details>
 
-## <a id="q-4a2c097e"></a>Question 10
+## <a id="q-e61f67c1"></a>Question 7
 
-*Domain: Integration*
+*Domain: Management and Troubleshooting*
 
-During a containment design review, the team agrees that when Rapid Threat Containment fires, Cisco Secure Firewall Management Center hands the quarantine to ISE over pxGrid using Adaptive Network Control. The engineer must document the actual signal that forces the offending host off its current level of access at the access switch or WLC. Which mechanism does ISE use to enforce the quarantine at the network access device once it receives the ANC request?
+A management center has a new reachable IP address but cannot contact a device behind PAT, which was added with only a NAT ID and still uses the old address. How is the connection restored without resetting the device?
 
-- **A.** FMC redeploys the access control policy to every managed FTD so the datapath drops the host's flows by source IP until the host is remediated and the rule is later removed by an administrator
-- **B.** It instructs the FTD to terminate the host's existing connections in the conn table
-- **C.** It sends a RADIUS Change of Authorization to the switch or WLC where the endpoint is authenticated
-- **D.** It sends a TACACS+ re-authorization message to the access switch hosting the endpoint
+- **A.** Edit the manager address at the CLI of the device
+- **B.** Edit the host address of the device in the management center
+- **C.** Wait until the device finds the new address of the management center
+- **D.** Delete the manager at the CLI of the device and register it again
 
 <details>
 <summary>Show answer</summary>
 
-**Correct answer: C**
+**Correct answer: A**
 
-- **A.** This describes a Security Intelligence or access control block enforced on the FTD datapath, not RTC. RTC does not redeploy FTD policy; enforcement happens at the access layer through ISE, leaving the firewall configuration unchanged. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/access-security-intelligence.html>
-- **B.** Clearing entries from the FTD conn table only drops current flows on the firewall datapath and does not change the endpoint's authorization at the switch. RTC enforcement is performed by ISE at the access device, not by FTD. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/access-troubleshooting.html>
-- **C.** ANC quarantine changes the authorization state of an active session, and ISE enforces that change by issuing a RADIUS Change of Authorization (CoA) to the network access device, which reauthorizes the endpoint into a restricted profile. Reference: <https://www.cisco.com/c/en/us/td/docs/security/ise/3-3/admin_guide/b_ise_admin_3_3/b_ISE_admin_33_maintain_monitor.html>
-- **D.** TACACS+ is used for device administration authorization, not for changing the network access state of an authenticated endpoint session. ISE uses RADIUS CoA, not TACACS+, to enforce ANC quarantine. Reference: <https://www.cisco.com/c/en/us/td/docs/security/ise/3-3/admin_guide/b_ise_admin_3_3/b_ISE_admin_33_maintain_monitor.html>
+- **A.** The device has to start the connection, so it needs the new address. "configure manager edit" with the identifier, "hostname" and the new IP address updates the manager entry. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/interfaces-settings-device.html>
+- **B.** The device is behind PAT, so there is no reachable device address that could be entered in the management center. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/interfaces-settings-device.html>
+- **C.** The device keeps trying the old IP address in its manager entry until this entry is updated at its CLI. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/interfaces-settings-device.html>
+- **D.** "configure manager delete" resets the threat defense configuration to the factory default. A change of the manager entry is enough. Reference: <https://www.cisco.com/c/en/us/td/docs/security/firepower/command_ref/b_Command_Reference_for_Firepower_Threat_Defense/c_3.html>
 
-[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%204a2c097e%5D%20During%20a%20containment%20design%20review%2C%20the%20team%20agrees%20that%20whe&exam=300-710&question=4a2c097e>)
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%20e61f67c1%5D%20A%20management%20center%20has%20a%20new%20reachable%20IP%20address%20but%20canno&exam=300-710&question=e61f67c1>)
+
+</details>
+
+## <a id="q-b2a10dce"></a>Question 8
+
+*Domain: Management and Troubleshooting*
+
+One test connection must show at the FTD CLI both the detailed evaluation of the access control rules and the verdict for each packet sent to Snort. How can this be done with a single command run?
+
+- **A.** Run system support trace and answer y to the prompt for firewall-engine-debug
+- **B.** Run capture-traffic on the data interfaces and add the option for verbose output
+- **C.** Run system support trace and answer n to the prompt for firewall-engine-debug as well
+- **D.** Run system support firewall-engine-debug and set a filter for the client
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: A**
+
+- **A.** The trace reports the verdicts for the packets that are sent to Snort, and the enabled firewall engine debug adds the evaluation of the access control rules. Reference: <https://www.cisco.com/c/en/us/support/docs/security/firepower-ngfw/212321-clarify-the-firepower-threat-defense-acc.html>
+- **B.** This tool shows the packets that reach Snort. It shows neither the rule evaluation nor the verdict. Reference: <https://www.cisco.com/c/en/us/support/docs/security/firepower-ngfw/212321-clarify-the-firepower-threat-defense-acc.html>
+- **C.** The trace alone shows the verdict, but it leaves out the detailed evaluation of the rules that firewall engine debug adds. Reference: <https://www.cisco.com/c/en/us/support/docs/security/firepower-ngfw/212321-clarify-the-firepower-threat-defense-acc.html>
+- **D.** This debug shows why an access control rule is matched or missed. The verdict for each packet comes from the trace. Reference: <https://www.cisco.com/c/en/us/support/docs/security/firepower-ngfw/214577-firepower-data-path-troubleshooting-phas.html>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%20b2a10dce%5D%20One%20test%20connection%20must%20show%20at%20the%20FTD%20CLI%20both%20the%20detail&exam=300-710&question=b2a10dce>)
+
+</details>
+
+## <a id="q-d56ab0b2"></a>Question 9
+
+*Domain: Management and Troubleshooting*
+
+Both the beginning and the end of the connections that match an Allow rule are logged, and an analyst wants to evaluate the applications in use. Which events are the reliable source?
+
+- **A.** The beginning-of-connection events for this traffic
+- **B.** The end-of-connection events for this traffic
+- **C.** The intrusion events for this traffic
+- **D.** The security-related events for this traffic
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: B**
+
+- **A.** These events hold only what the first packets reveal. They are not guaranteed to contain the application. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/100/management-center-admin-10-0/events-connection-secint.html>
+- **B.** Application data is not guaranteed at the beginning. The end-of-connection event adds what the system learned during the session. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/100/management-center-admin-10-0/events-connection-secint.html>
+- **C.** This view covers only connections for which intrusion inspection logged an event. Connections without a logged intrusion event, for example because of a suppression, are missing. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/100/management-center-admin-10-0/events-intrusion.html>, <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html>
+- **D.** These events are only a subset, such as Security Intelligence matches and some connections with intrusion or malware events. They do not cover all traffic of the rule. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/100/management-center-admin-10-0/events-connection-secint.html>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%20d56ab0b2%5D%20Both%20the%20beginning%20and%20the%20end%20of%20the%20connections%20that%20match&exam=300-710&question=d56ab0b2>)
+
+</details>
+
+## <a id="q-52d2c52b"></a>Question 10
+
+*Domain: Integration*
+
+An inline device is holding a file for the pending cloud lookup of a Block Malware rule, and no other verdict or policy blocks it. What happens if the nonzero waiting time ends without a disposition?
+
+- **A.** It is blocked once the time has elapsed
+- **B.** It passes once the configured time has elapsed
+- **C.** It is held until the AMP cloud answers
+- **D.** It is added to the custom detection list
+
+<details>
+<summary>Show answer</summary>
+
+**Correct answer: B**
+
+- **A.** When the waiting time for this lookup ends without a disposition, the setting allows the file. The timeout itself is not a reason to block it. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/advanced-access-file.html>
+- **B.** The device holds the file for this lookup only up to the configured time. If that time ends without a disposition, the transfer can complete. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/advanced-access-file.html>
+- **C.** The device holds the last byte only up to the configured time and not without a limit. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/advanced-access-file.html>
+- **D.** An administrator adds files to the custom detection list. A lookup that times out does not add an entry. Reference: <https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/100/management-center-device-config-10-0/advanced-access-file.html>
+
+[Report an error](<https://github.com/nex-arc-learning/free-practice-questions/issues/new?template=report-question-error.yml&title=%5B300-710%2052d2c52b%5D%20An%20inline%20device%20is%20holding%20a%20file%20for%20the%20pending%20cloud%20loo&exam=300-710&question=52d2c52b>)
 
 </details>
 

@@ -216,32 +216,32 @@
       "domain": "AI Governance and Responsible AI Leadership"
     },
     {
-      "id": "8b769e44",
+      "id": "22890f34",
       "number": 7,
-      "question": "An agricultural equipment dealer group wants a lasting lead over rival dealers. Every rival can license the same commercial foundation model, so the board will reject any plan that rivals could copy within a quarter. The group holds 20 years of private repair records, and its senior technicians can explain which repairs actually fixed each fault. Which approach will meet these requirements?",
+      "question": "An agricultural equipment dealer group wants a lasting lead over rival dealers. Every rival can license the same commercial foundation model, so the board will approve only a plan that builds on assets that rivals do not have. The group holds 20 years of private repair records, and its senior technicians can explain which repairs actually fixed each fault. Which approach will meet these requirements?",
       "options": [
         {
           "letter": "A",
-          "text": "Sign a multi-year license for the same model at a lower rate than rival dealers pay today.",
-          "explanation": "A lower rate changes cost but not access. AWS describes a defensive moat as rare and costly, and a model that rivals can license is neither. Reference: https://docs.aws.amazon.com/whitepapers/latest/aws-caf-for-ai/business-perspective-the-ai-strategy-in-the-age-of-aiml.html",
+          "text": "Publish the repair records openly, so that a wider community can improve the shared diagnostics.",
+          "explanation": "Publishing hands the records to rivals, so the group would no longer hold an asset that they lack. AWS ties differentiation to the organization's data strategy. Reference: https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-caf-for-ai/aws-caf-for-ai.pdf",
           "correct": false
         },
         {
           "letter": "B",
-          "text": "Add more AI features to the dealer website than any rival has advertised so far in this year.",
-          "explanation": "Advertised features are easy to copy and say little about value. AWS reports that successful organizations favor business outcomes over technical feature comparison. Reference: https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-economics/implementation.html",
+          "text": "Sign a multi-year license for the same model at a lower rate than rival dealers pay today.",
+          "explanation": "The price changes, but every rival can still license the same model, so the plan builds on no asset that rivals lack. AWS notes that differentiation will largely rely on the data strategy. Reference: https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-caf-for-ai/aws-caf-for-ai.pdf",
           "correct": false
         },
         {
           "letter": "C",
-          "text": "Publish the repair records openly, so that a wider community can improve the shared diagnostics.",
-          "explanation": "Publishing removes the rarity of the records, so rivals could copy the result. For an ML approach, AWS points to relevant, high-quality data, and this plan gives that asset to everyone. References: https://docs.aws.amazon.com/whitepapers/latest/aws-caf-for-ai/business-perspective-the-ai-strategy-in-the-age-of-aiml.html and https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/business-goal-identification.html",
+          "text": "Use the licensed model to add more AI features to the dealer website than any rival has advertised this year.",
+          "explanation": "These features rest on the model that every rival can license. AWS reports that successful organizations favor business outcomes over technical feature comparison. Reference: https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-economics/implementation.html",
           "correct": false
         },
         {
           "letter": "D",
           "text": "Tune the licensed model with private repair records and the technicians' fault knowledge.",
-          "explanation": "The private records are rare and costly for rivals to reproduce, and AWS notes that model value often comes from contextualizing a pre-trained model with domain data. Reference: https://docs.aws.amazon.com/whitepapers/latest/aws-caf-for-ai/business-perspective-the-ai-strategy-in-the-age-of-aiml.html",
+          "explanation": "The private records and the technicians' knowledge are assets that rivals do not have. AWS notes that model value often comes from contextualizing a pre-trained model with domain data. Reference: https://docs.aws.amazon.com/pdfs/whitepapers/latest/aws-caf-for-ai/aws-caf-for-ai.pdf",
           "correct": true
         }
       ],

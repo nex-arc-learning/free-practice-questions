@@ -1,0 +1,359 @@
+{
+  "provider": "microsoft",
+  "exam": "AB-650",
+  "title": "M365 & AI Services Administrator Associate",
+  "url": "https://nex-arc-learning.com/microsoft/ab-650",
+  "license": "CC BY-NC 4.0",
+  "questions": [
+    {
+      "id": "33042ee0",
+      "number": 1,
+      "question": "Guests from Tailspin Toys sign in to Contoso's shared sites with accounts from their own Microsoft Entra tenant. Contoso has company branding, but Tailspin Toys has none. When these guests are asked for their password, they see Microsoft's default look. Which change would show them a customized page at this point?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Contoso adds a browser language version for the guests' language",
+          "explanation": "A browser language version belongs to Contoso's company branding. The guests are shown the branding of their home tenant, which has none. Reference: https://learn.microsoft.com/en-us/entra/fundamentals/how-to-customize-branding",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Contoso maps a group theme to a Microsoft 365 group with the guests",
+          "explanation": "A group theme appears in the Microsoft 365 navigation bar. It doesn't change the page on which the guests are asked for their password. Reference: https://learn.microsoft.com/en-us/microsoft-365/admin/setup/customize-your-organization-theme",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Contoso adds the Tailspin Toys logo to its default sign-in experience",
+          "explanation": "The guests see the branding of their home tenant when they sign in across tenants. Contoso's default sign-in experience isn't used in place of the missing branding. Reference: https://learn.microsoft.com/en-us/entra/fundamentals/how-to-customize-branding",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Tailspin Toys configures company branding in its own tenant",
+          "explanation": "For cross-tenant sign-ins of B2B collaboration users, the home tenant's branding appears, even if none is configured there. Only branding in the Tailspin Toys tenant changes what these guests see. Reference: https://learn.microsoft.com/en-us/entra/fundamentals/how-to-customize-branding",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Configure and manage Microsoft 365 tenants and workloads"
+    },
+    {
+      "id": "066f0f73",
+      "number": 2,
+      "question": "The marketing group has a custom Teams meeting policy with transcription turned off, and its regular meetings aren't transcribed. Webinars with about 300 attendees that the same users organize are still transcribed. These webinars should no longer be transcribed. None of the users has a directly assigned policy or a policy from another group. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Turn off transcription in the Global meeting policy of the tenant",
+          "explanation": "The Global meeting policy covers meetings of users without another assignment. Transcription of webinars is set in an events policy. Reference: https://learn.microsoft.com/en-us/microsoftteams/meeting-transcription-captions",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Assign the group a meeting policy with live captions turned off",
+          "explanation": "Live captions are a separate setting and are not saved. Turning them off does not change whether webinars are transcribed. Reference: https://learn.microsoft.com/en-us/microsoftteams/meeting-transcription-captions",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Assign the group an events policy with transcription turned off",
+          "explanation": "Webinars are controlled by the events policy, which has a setting for transcription of events with up to 1,000 attendees. If it is off for the organizer, the webinar cannot be transcribed. Reference: https://learn.microsoft.com/en-us/microsoftteams/meeting-transcription-captions",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Assign the attendees a meeting policy with transcription turned off",
+          "explanation": "The attendees' meeting policy is not the place for webinar transcription. The events policy decides whether transcription can be enabled for events that the group organizes. Reference: https://learn.microsoft.com/en-us/microsoftteams/meeting-transcription-captions",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Configure and manage Microsoft 365 tenants and workloads"
+    },
+    {
+      "id": "7b36f81d",
+      "number": 3,
+      "question": "Activation of Exchange Administrator in PIM requires ticket information. A user activated the role with a ticket number that does not exist in the service desk system. In the future, an activation must not take effect until someone has verified the ticket. What should you configure for the role?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Require an authentication context, and keep the ticket information",
+          "explanation": "An authentication context enforces Conditional Access requirements, such as a method or a compliant device. It does not make someone verify the ticket in the service desk system. Reference: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Require approval, and have the approvers verify the ticket number",
+          "explanation": "Requiring ticket information alone does not validate the number, because the field is for information only. With approval required, the activation waits for an approver, who can check the ticket in the service desk system before approving. Reference: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Require multifactor authentication, and keep the ticket information",
+          "explanation": "Multifactor authentication verifies the identity of the user. A user with a ticket number that does not exist could still activate the role. Reference: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Require justification, and have users enter the ticket number there",
+          "explanation": "A justification is text that the user enters when activating the role. Nobody has to verify the ticket before the activation takes effect. Reference: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Govern and secure Microsoft 365 tenants and workloads"
+    },
+    {
+      "id": "af50a86e",
+      "number": 4,
+      "question": "A user moved from the group New Hires to the group Field Staff and then received a Temporary Access Pass. The pass is valid and unused, but the user isn't asked for it at sign-in. The Temporary Access Pass method is enabled for New Hires. All members of Field Staff should be able to use passes. What should the administrator do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create another pass with a longer lifetime for the user in Field Staff",
+          "explanation": "The existing pass is valid and unused, so its lifetime isn't the cause. The user would still be out of scope. Reference: https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Include the group Field Staff in the registration campaign of the tenant",
+          "explanation": "A campaign prompts users to set up a passkey or Microsoft Authenticator. It doesn't put them in scope for passes. Reference: https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-registration-campaign",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Include the group Field Staff in the Temporary Access Pass method",
+          "explanation": "A pass is offered to users who are in scope of the method. After the move, the user is no longer in an included group. Reference: https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Set One-time use to False in the Temporary Access Pass method",
+          "explanation": "This allows passes for multiple use. It doesn't bring the group Field Staff into the scope of the method. Reference: https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Govern and secure Microsoft 365 tenants and workloads"
+    },
+    {
+      "id": "fe464b0f",
+      "number": 5,
+      "question": "A default alert policy raises alerts for an activity from any location. Your team wants alerts for this activity from one IP address range and no longer from elsewhere. The activity can also be selected in custom alert policies, where a condition for IP addresses is available. What should you do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a custom policy with the IP address range and keep the default policy on",
+          "explanation": "The custom policy covers the range, but the default policy would still raise alerts for the activity from elsewhere. The team no longer wants those. Reference: https://learn.microsoft.com/en-us/defender-xdr/alert-policies",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Edit the default policy and add the IP address range to its conditions",
+          "explanation": "The activity and the conditions of a default policy can't be edited. Its status, recipients and daily notification limit can be changed. Reference: https://learn.microsoft.com/en-us/defender-xdr/alert-policies",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Create a custom policy with the IP address range and turn off the default policy",
+          "explanation": "The conditions of a default policy can't be edited, so the range belongs in a custom policy. Turning off the default policy stops its alerts for activity from elsewhere. Reference: https://learn.microsoft.com/en-us/defender-xdr/alert-policies",
+          "correct": true
+        },
+        {
+          "letter": "D",
+          "text": "Edit the default policy and set a daily limit for its notification emails",
+          "explanation": "The limit reduces emails from the policy. Alerts for the activity from other locations would still be raised. Reference: https://learn.microsoft.com/en-us/defender-xdr/alert-policies",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "C"
+      ],
+      "domain": "Govern and secure Microsoft 365 tenants and workloads"
+    },
+    {
+      "id": "96fac2a6",
+      "number": 6,
+      "question": "An item-level scan in a data risk assessment flags a SharePoint file with an anonymous sharing link. A business partner might still use the link. The site owner knows the background and should decide what happens. Until then, access must not be interrupted. Which action should the administrator select for the file?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Remove sharing link, so that the site owner can share the file again",
+          "explanation": "The existing link would stop working at once. The partner's access must not be interrupted before the site owner has decided. Reference: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Notify, so that the site owner learns of the flagged item by email",
+          "explanation": "Notify sends the site owner an email with information about the potentially overshared items. The link keeps working until the owner decides. Reference: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Apply sensitivity label, so that the site owner notices the file",
+          "explanation": "A label classifies the file and can add protection. The action for informing the site owner about the item is a different one. Reference: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Resolve, so that the flagged item no longer needs a decision",
+          "explanation": "Resolve is meant for items that aren't considered at risk. Here, the decision is still open and belongs to the site owner. Reference: https://learn.microsoft.com/en-us/purview/data-security-posture-management-oversharing",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Govern and secure Microsoft 365 tenants and workloads"
+    },
+    {
+      "id": "2b3fce80",
+      "number": 7,
+      "question": "Tailspin Toys set OpenAI to No users under AI providers operating as Microsoft subprocessors. Several days later, users still see GPT models in Microsoft Copilot, and the security team suspects that the setting has failed. How should the administrator explain the result?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The setting removes GPT models only after all other subprocessors are turned off",
+          "explanation": "The setting for OpenAI doesn't depend on other subprocessors. Even with all of them turned off, OpenAI models operated by Microsoft stay available in Copilot. Reference: https://learn.microsoft.com/en-us/copilot/implement/openai-subprocessor",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The setting takes effect for a user only after the Copilot license is reassigned",
+          "explanation": "The setting is made for the provider and needs no license change. The GPT models remain because Microsoft operates OpenAI models itself. Reference: https://learn.microsoft.com/en-us/copilot/implement/openai-subprocessor",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "The setting covers agents in Copilot Studio, but it isn't enforced in the Copilot apps",
+          "explanation": "Provider assignments are enforced in Copilot and in Copilot Studio. The visible GPT models are explained by the OpenAI models that Microsoft operates. Reference: https://learn.microsoft.com/en-us/copilot/implement/openai-subprocessor",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "OpenAI models that Microsoft operates remain available whatever the setting is",
+          "explanation": "The setting controls only the models that OpenAI operates itself as a subprocessor. OpenAI models operated by Microsoft in Azure aren't affected, so GPT models in Copilot are expected. Reference: https://learn.microsoft.com/en-us/copilot/implement/openai-subprocessor",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Manage and secure AI services in Microsoft 365"
+    },
+    {
+      "id": "964803f8",
+      "number": 8,
+      "question": "Employees use many agents from external publishers. After a security finding, one of these agents must no longer be usable by anyone in the organization. All other external agents, including new ones, should remain available. What should the administrator do?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Turn off agents built by external publishers in \"Agent and plugin access\"",
+          "explanation": "This works on the whole publisher type. The other external agents would disappear from the Agent Store too, although they should remain available. Reference: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Unpin the agent for all users in the list of pinned agents",
+          "explanation": "Pinning makes an agent more prominent in Copilot. Without the pin, users can still find and use the agent, although nobody should be able to use it. Reference: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview",
+          "correct": false
+        },
+        {
+          "letter": "C",
+          "text": "Set \"User access\" to no users until the publisher has corrected the agent",
+          "explanation": "This option withdraws agents and plugins from all users in general. The other external agents would no longer be available. Reference: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Block the agent in the agent registry of the Microsoft 365 admin center",
+          "explanation": "Blocking restricts access to this agent across the organization and prevents any user from using it. The publisher type stays allowed, so the other external agents remain available. Reference: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-actions",
+          "correct": true
+        }
+      ],
+      "correct": [
+        "D"
+      ],
+      "domain": "Manage and secure AI services in Microsoft 365"
+    },
+    {
+      "id": "fd705feb",
+      "number": 9,
+      "question": "A single-tenant Copilot Studio agent serves employees, who sign in, and visitors, who use it without signing in. In the eligible tenant, Agent 365 shows the employees' sessions, but no session of a visitor appears. What explains the difference?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Telemetry is captured for multitenant agents, which excludes this agent.",
+          "explanation": "It is the other way around: multitenant agents are excluded. This agent is single-tenant, and its employee sessions do appear. Reference: https://learn.microsoft.com/en-us/microsoft-agent-365/builder/observability",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "Telemetry is captured for authenticated sessions, which excludes the visitors.",
+          "explanation": "Copilot Studio captures telemetry only for authenticated sessions. The visitors don't sign in, so their sessions are missing. Reference: https://learn.microsoft.com/en-us/microsoft-agent-365/builder/observability",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "Telemetry is captured for sessions that the maker instruments with an SDK.",
+          "explanation": "Copilot Studio needs no SDK, because its runtime sends the telemetry. The employees' sessions show that sending works for this agent. Reference: https://learn.microsoft.com/en-us/microsoft-agent-365/builder/observability",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "Telemetry is captured for users to whom an Agent 365 license is assigned.",
+          "explanation": "At least one user in the tenant needs the license, but that user doesn't have to be the person who calls the agent. Reference: https://learn.microsoft.com/en-us/microsoft-agent-365/developer/observability-concepts",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Manage and secure AI services in Microsoft 365"
+    },
+    {
+      "id": "0d3e9866",
+      "number": 10,
+      "question": "An HR agent in Copilot Studio is covered by a resource-based spending policy with a limit of 10,000 credits per agent. A recruiter who runs the agent is covered by an identity-based policy with a limit of 3,000 credits per user. No other spending policy applies. Which limit governs the recruiter's use of the HR agent?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The 3,000 credits of the identity-based policy",
+          "explanation": "The identity-based policy of the recruiter ranks behind the policy that covers the agent, so its limit does not govern this usage. Reference: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
+          "correct": false
+        },
+        {
+          "letter": "B",
+          "text": "The 10,000 credits of the resource-based policy",
+          "explanation": "A policy for the agent takes precedence over a policy for the person who uses the agent. It applies regardless of who runs the agent. Reference: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
+          "correct": true
+        },
+        {
+          "letter": "C",
+          "text": "The 7,000 credits by which the limits differ",
+          "explanation": "The limits are not offset against each other. The policy that covers the agent takes precedence and applies with its own limit. Reference: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
+          "correct": false
+        },
+        {
+          "letter": "D",
+          "text": "The 13,000 credits of both policies combined",
+          "explanation": "Spending limits from overlapping policies are not combined. The resource-based policy of the agent applies to this usage. Reference: https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-studio-costs",
+          "correct": false
+        }
+      ],
+      "correct": [
+        "B"
+      ],
+      "domain": "Manage and secure AI services in Microsoft 365"
+    }
+  ]
+}

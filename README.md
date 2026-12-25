@@ -1,6 +1,6 @@
 # Free IT Certification Practice Questions
 
-1,140 free, original practice questions for 114 IT certification exams, each with the correct answer and an explanation for every option.
+1,200 free, original practice questions for 120 IT certification exams, each with the correct answer and an explanation for every option.
 
 Everything in this repository is free under [CC BY-NC 4.0](<https://creativecommons.org/licenses/by-nc/4.0/>). The full practice exams on <https://nex-arc-learning.com> are paid; each exam page links to more free questions there.
 
@@ -12,7 +12,7 @@ Open an exam, answer each question, then select **Show answer** to check your an
 
 **Independent and unofficial.** Nex Arc Learning is not affiliated with or endorsed by Amazon Web Services, Microsoft, Google, CompTIA, Cisco, GitHub, HashiCorp, PeopleCert, PMI or Databricks. All trademarks belong to their owners. These are original practice questions, not real exam questions.
 
-**1,140 questions, 114 exams, 11 providers**
+**1,200 questions, 120 exams, 11 providers**
 
 ## Amazon Web Services (AWS)
 
@@ -53,6 +53,7 @@ Open an exam, answer each question, then select **Show answer** to check your an
 | [DP-700](./azure/dp-700/README.md) | Fabric Data Engineer Associate | 10 |
 | [PL-300](./azure/pl-300/README.md) | Power BI Data Analyst Associate | 10 |
 | [AI-500](./azure/ai-500/README.md) | Multi-Agent AI Solutions Expert | 10 |
+| [DP-800](./azure/dp-800/README.md) | SQL AI Developer Associate | 10 |
 
 ## Google Cloud (GCP)
 
@@ -77,7 +78,7 @@ Open an exam, answer each question, then select **Show answer** to check your an
 
 | Exam | Name | Questions |
 | --- | --- | ---: |
-| [SY0-701](./comptia/sy0-701/README.md) | Security+ | 10 |
+| [SY0-701](./comptia/sy0-701/README.md) | Security+ · replaced by SY0-801 · retires 2027-06-11 | 10 |
 | [N10-009](./comptia/n10-009/README.md) | Network+ | 10 |
 | [220-1201](./comptia/220-1201/README.md) | A+ Core 1 | 10 |
 | [220-1202](./comptia/220-1202/README.md) | A+ Core 2 | 10 |
@@ -93,7 +94,7 @@ Open an exam, answer each question, then select **Show answer** to check your an
 | [CY0-001](./comptia/cy0-001/README.md) | SecAI+ | 10 |
 | [CAS-005](./comptia/cas-005/README.md) | SecurityX | 10 |
 | [DY0-001](./comptia/dy0-001/README.md) | DataAI | 10 |
-| [DS0-001](./comptia/ds0-001/README.md) | DataSys+ | 10 |
+| [DS0-001](./comptia/ds0-001/README.md) | DataSys+ · replaced by DS0-002 · retires 2027-04-16 | 10 |
 | [SY0-801](./comptia/sy0-801/README.md) | Security+ | 10 |
 | [DS0-002](./comptia/ds0-002/README.md) | DataSys+ | 10 |
 
@@ -104,6 +105,7 @@ Open an exam, answer each question, then select **Show answer** to check your an
 | [AB-900](./microsoft/ab-900/README.md) | Copilot &amp; Agent Admin Fundamentals | 10 |
 | [AB-100](./microsoft/ab-100/README.md) | Agentic AI Business Solutions Architect | 10 |
 | [AB-730](./microsoft/ab-730/README.md) | AI Business Professional | 10 |
+| [AB-400](./microsoft/ab-400/README.md) | Power Platform Developer Associate | 10 |
 | [AB-731](./microsoft/ab-731/README.md) | AI Transformation Leader | 10 |
 | [SC-900](./microsoft/sc-900/README.md) | Security, Compliance &amp; Identity | 10 |
 | [SC-100](./microsoft/sc-100/README.md) | Cybersecurity Architect Expert | 10 |
@@ -112,6 +114,7 @@ Open an exam, answer each question, then select **Show answer** to check your an
 | [SC-401](./microsoft/sc-401/README.md) | Information Security Administrator Associate | 10 |
 | [AB-620](./microsoft/ab-620/README.md) | AI Agent Builder Associate | 10 |
 | [AB-410](./microsoft/ab-410/README.md) | Intelligent Apps Builder Associate | 10 |
+| [AB-650](./microsoft/ab-650/README.md) | M365 &amp; AI Services Administrator Associate | 10 |
 
 ## Cisco
 
@@ -157,12 +160,14 @@ Open an exam, answer each question, then select **Show answer** to check your an
 | --- | --- | ---: |
 | [GH-600](./github/gh-600/README.md) | Developing in Agentic AI Systems | 10 |
 | [GH-300](./github/gh-300/README.md) | GitHub Copilot | 10 |
+| [GH-500](./github/gh-500/README.md) | GitHub Advanced Security | 10 |
 
 ## HashiCorp
 
 | Exam | Name | Questions |
 | --- | --- | ---: |
 | [TA-004](./hashicorp/ta-004/README.md) | Terraform Associate | 10 |
+| [TERRAFORM-PRO-002](./hashicorp/terraform-pro-002/README.md) | Terraform Infrastructure Engineer Professional | 10 |
 
 ## PeopleCert
 
@@ -182,6 +187,7 @@ Open an exam, answer each question, then select **Show answer** to check your an
 | Exam | Name | Questions |
 | --- | --- | ---: |
 | [DB-CTXENG](./databricks/db-ctxeng/README.md) | Context Engineer Associate | 10 |
+| [DB-GENAI-A](./databricks/db-genai-a/README.md) | Generative AI Engineer Associate | 10 |
 
 ## Report an error
 
