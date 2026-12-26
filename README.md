@@ -6,6 +6,10 @@ Everything in this repository is free under [CC BY-NC 4.0](<https://creativecomm
 
 Providers: [AWS](./aws/README.md) · [Azure](./azure/README.md) · [GCP](./gcp/README.md) · [CompTIA](./comptia/README.md) · [Microsoft](./microsoft/README.md) · [Cisco](./cisco/README.md) · [GitHub](./github/README.md) · [HashiCorp](./hashicorp/README.md) · [PeopleCert](./peoplecert/README.md) · [PMI](./pmi/README.md) · [Databricks](./databricks/README.md)
 
+## Study worksheets
+
+- [What changed from SY0-701 to SY0-801: study worksheet](./comptia/sy0-801/what-changed-from-sy0-701.md)
+
 ## How to use
 
 Open an exam, answer each question, then select **Show answer** to check your answer and read why each option is right or wrong.

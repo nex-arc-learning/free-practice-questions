@@ -4,6 +4,8 @@
 
 10 sample questions from our full practice exam, with answers and explanations. [20 more free questions and the full practice exam](<https://nex-arc-learning.com/comptia/sy0-801>)
 
+Also free: [What changed from SY0-701 to SY0-801: study worksheet](./what-changed-from-sy0-701.md)
+
 ## <a id="q-0f2d7a51"></a>Question 1
 
 *Domain: General Security Concepts*
